@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escuadrón 5</title>
-<meta name="claude:search" content="Juego de acción cooperativo en línea para hasta cinco jugadores, cada uno en su computadora, con controles tipo MOBA: clic derecho para moverse, clic izquierdo para atacar, Q W E R para habilidades y Espacio para saltar. Roles Luchador, Tanque, Soporte y Tirador explorando un mapa largo zona por zona contra subjefes y un Jefe final. Se sube del nivel 1 al 20 en cada misión, los monstruos sueltan oro y mejoras, y cada piloto guarda su historial, inventario y tienda de objetos.">
+<meta name="claude:search" content="Juego de acción cooperativo en línea para hasta cinco jugadores, cada uno en su computadora, con controles tipo MOBA: clic derecho para moverse, clic izquierdo para atacar, Q W E R para habilidades y D para saltar (o con flechas y Espacio desde ⚙ Controles). Roles Luchador, Tanque, Soporte y Tirador explorando un mapa largo zona por zona contra subjefes y un Jefe final. Se sube del nivel 1 al 20 en cada misión, los monstruos sueltan oro y mejoras, y cada piloto guarda su historial, inventario y tienda de objetos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -109,7 +109,7 @@ input[type=text]{min-height:46px;border-radius:8px;border:1px solid var(--line);
   <header class="hero">
    <h1>Escuadrón <span>5</span></h1>
    <p>Arena cooperativa en línea para hasta cinco pilotos, cada uno en su computadora. Suban del nivel 1 al 20 cazando monstruos, revivan a los caídos y exploren un mapa largo zona por zona, derroten a los subjefes que cuidan cada paso y al Jefe al final.</p>
-   <div class="pills"><span class="pill" id="netPill">Conectando a la sala…</span><span class="pill">Oro: <b id="goldPill">0</b></span><span class="pill" id="savePill">Guardado en este navegador</span><button type="button" class="pill encbtn" id="encBtn">📖 Enciclopedia</button><button type="button" class="pill encbtn" id="achBtn">🏆 Logros</button><button type="button" class="pill encbtn" id="musBtn" title="Encender o apagar la música (tecla M)">🔊 Música</button></div>
+   <div class="pills"><span class="pill" id="netPill">Conectando a la sala…</span><span class="pill">Oro: <b id="goldPill">0</b></span><span class="pill" id="savePill">Guardado en este navegador</span><button type="button" class="pill encbtn" id="encBtn">📖 Enciclopedia</button><button type="button" class="pill encbtn" id="achBtn">🏆 Logros</button><button type="button" class="pill encbtn" id="musBtn" title="Encender o apagar la música (tecla M)">🔊 Música</button><button type="button" class="pill encbtn" id="cfgBtn" title="Configuración de controles">⚙ Controles</button></div>
   </header>
  </div>
 
@@ -142,7 +142,7 @@ input[type=text]{min-height:46px;border-radius:8px;border:1px solid var(--line);
     <div id="lobbyMsg"></div>
     <div class="ctl">
      <div><b>Clic derecho</b> moverte · <b>clic izquierdo</b> ataque básico (mantén para seguir atacando)</div>
-     <div><b>Q W E</b> habilidades · <b>R</b> definitiva · cada nivel da 1 punto para aprender o mejorar Q W E (hasta 5) y R (niveles 6, 11 y 16) con <b>Mayús + tecla</b> o el botón <b>+</b> · <b>Espacio</b> salto en línea recta</div>
+     <div><b>Q W E</b> habilidades · <b>R</b> definitiva · cada nivel da 1 punto para aprender o mejorar Q W E (hasta 5) y R (niveles 6, 11 y 16) con <b>Mayús + tecla</b> o el botón <b>+</b> · <b>D</b> salto en línea recta · <b>⚙ Controles</b> para jugar con las flechas</div>
      <div><b>Dificultad:</b> Normal, Difícil, Experto o Diabólico (la elige el anfitrión). Más difícil = más monstruos, más fuertes, más oro y objetos de mejor calidad: Mejorado (2 estadísticas extra), Épico (3–4) y Diabólico (4 + una pasiva de equipo).</div>
      <div><b>Energía:</b> Q, W, E y R gastan energía (el tanque también un poco de vida). El ataque básico es gratis. La energía se recarga sola y crece con tu nivel.</div>
      <div><b>Tesoros:</b> hay cofres de bronce (fácil), plata (media) y oro (difícil). Al acercarte salen guardianes; derrótalos y quédate junto al cofre para abrirlo. Dan oro, objetos, curación, escudo temporal y pasivas que duran toda la misión. Si un aliado cae, una flecha te lleva a su círculo.</div>
@@ -803,6 +803,13 @@ function smUpgrade(id){const lv=(prof.up||{})[id]|0,c=smCost(lv+1);if(!c||!prof.
  const win=Math.random()<c.p;prof.up=prof.up||{};prof.up[id]=win?lv+1:Math.max(0,lv-1);if(!prof.up[id])delete prof.up[id];saveProf();syncMe();sfx(win?'lvl':'no');
  openSmith(win?`✔ ¡Éxito! ${ITEM[id].n} ahora es +${lv+1}.`:`✖ Falló. ${ITEM[id].n} bajó a ${lv-1>0?'+'+(lv-1):'+0'}.`)}
 function bagHtml(){const used=prof.bag.reduce((a,n)=>a+Math.ceil(n/BAGST),0);return `<div class="bagbox"><h4 class="wsh">Mochila para la torre · ${used}/${BAGMAX} espacios (10 por espacio)</h4><p class="sub" style="font-size:13px;margin:0 0 6px">El herrero solo puede usar lo que lleves aquí más lo que consigas en la torre. Lo que no uses se queda en tu perfil.</p>${MATS.map((m,i)=>`<div class="bagr">${matSvg(i,20)}<span>${m.n} <small>(tienes ${prof.mat[i]})</small></span><button type="button" data-bag="${i}:-5">−5</button><button type="button" data-bag="${i}:-1">−</button><b>${Math.min(prof.bag[i],prof.mat[i])}</b><button type="button" data-bag="${i}:1">+</button><button type="button" data-bag="${i}:5">+5</button></div>`).join('')}</div>`}
+const kbMode=()=>prof&&prof.ctl==='teclado';
+const KEYS=new Set();
+function cfgHtml(){const kb=kbMode(),opt=(v,t,d)=>`<button type="button" class="ach ${(kb?'teclado':'raton')===v?'ok':''}" data-ctl="${v}" style="text-align:left;cursor:pointer;flex-direction:column;align-items:flex-start;gap:4px"><b>${(kb?'teclado':'raton')===v?'✔ ':''}${t}</b><small>${d}</small></button>`;
+ return `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">`+opt('raton','Ratón (estilo MOBA)','Clic derecho: moverte · Clic izquierdo: ataque básico · Q W E R: habilidades · D: saltar hacia el cursor')+opt('teclado','Teclado (flechas)','Flechas: moverte · Espacio: ataque básico (apunta solo al enemigo más cercano) · Q W E R: habilidades hacia el cursor · D: saltar hacia donde caminas')+`</div><p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · B tienda · I bolsa · M música · F herrero · Esc menú.</p>`}
+function openCfg(){$('enc').querySelector('.ench b').textContent='Controles';$('encTabs').innerHTML='';$('encC').innerHTML=cfgHtml();$('encC').scrollTop=0;$('enc').style.display='flex'}
+function setCtl(v){prof.ctl=v==='teclado'?'teclado':'raton';saveProf();KEYS.clear();if(L){L.mv=false;L.atk=false}const n=$('ctln');if(n)n.textContent=kbMode()?'Teclado':'Ratón';$('encC').innerHTML=cfgHtml();toast(kbMode()?'Controles: teclado. Flechas para moverte, Espacio para atacar, D para saltar':'Controles: ratón. Clic derecho para moverte, clic izquierdo para atacar, D para saltar',3)}
+function kbAim(){let best=null,bd=650;for(const v of mvList()){if(v.t==='P')continue;const d=Math.hypot(v.x-L.x,v.y-L.y);if(d<bd){bd=d;best=v}}if(CURM.pvp&&G)G.ps.forEach((peer,i)=>{if(peer===myPeer||G.pl[i][6])return;const v=PV.get(peer);if(!v)return;const d=Math.hypot(v.x-L.x,v.y-L.y);if(d<bd){bd=d;best=v}});return best?Math.atan2(best.y-L.y,best.x-L.x):(L.face??-Math.PI/2)}
 function openAch(){$('enc').querySelector('.ench b').textContent='Logros';$('encTabs').innerHTML='';$('encC').innerHTML=achHtml();$('encC').scrollTop=0;$('enc').style.display='flex'}
 function itemLive(st){if(!L||!st)return;const lv=+st[2]||1;if(L.ilv==null){L.ilv=lv;return}if(lv<=L.ilv)return;const p=L.ilv;L.ilv=lv;
  const on=(me.lo||[]).map(id=>ITEM[id]).filter(B=>B&&B.lv>p&&B.lv<=lv&&rolOk(B.rol,me.rl));if(!on.length)return;
@@ -956,7 +963,7 @@ $('roomBox').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');
  if(k==='new')joinCode(newCode());else if(k==='join')joinCode(($('rcIn')||{}).value);else if(k==='leave')leaveCode();
  else if(k==='copy'){const ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>{b.textContent='Copiar código'},1500)};try{navigator.clipboard.writeText(rcode).then(ok,()=>{$('rcMsg').textContent='Cópialo a mano: '+rcode})}catch(_){$('rcMsg').textContent='Cópialo a mano: '+rcode}}});
 $('roomBox').addEventListener('keydown',e=>{if(e.target.id==='rcIn'&&e.key==='Enter'){e.preventDefault();joinCode(e.target.value)}e.stopPropagation()});
-$('encBtn').addEventListener('click',()=>openEnc());$('achBtn').addEventListener('click',openAch);$('encX').addEventListener('click',()=>{$('enc').style.display='none'});$('enc').addEventListener('click',e=>{if(e.target.id==='enc'){$('enc').style.display='none';return}{const u=e.target.closest('[data-smup]');if(u){smUpgrade(u.dataset.smup);return}}const b=e.target.closest('[data-et]');if(b)openEnc(b.dataset.et)});addEventListener('keydown',e=>{if(e.key==='Escape'&&$('enc').style.display!=='none')$('enc').style.display='none'});
+$('encBtn').addEventListener('click',()=>openEnc());$('cfgBtn').addEventListener('click',openCfg);$('achBtn').addEventListener('click',openAch);$('encX').addEventListener('click',()=>{$('enc').style.display='none'});$('enc').addEventListener('click',e=>{if(e.target.id==='enc'){$('enc').style.display='none';return}{const u=e.target.closest('[data-smup]');if(u){smUpgrade(u.dataset.smup);return}}{const c=e.target.closest('[data-ctl]');if(c){setCtl(c.dataset.ctl);return}}const b=e.target.closest('[data-et]');if(b)openEnc(b.dataset.et)});addEventListener('keydown',e=>{if(e.key==='Escape'&&$('enc').style.display!=='none')$('enc').style.display='none'});
 $('forja').addEventListener('click',e=>{const f=e.target.closest('[data-forja]');if(f){const it=ITEM[f.dataset.forja];if(!it||!it.set||prof.items[it.id])return;const mk=SETS[it.set].mat;if((prof[mk]||0)<10){flashForja(`Te faltan ${SETS[it.set].matn}: necesitas 10.`);return}prof[mk]-=10;prof.items[it.id]=1;saveProf();renderArsenal();renderHero();flashForja(`Forjaste ${it.n} con 10 ${SETS[it.set].matn}. Ya está en tu inventario.`)}});
 function flashForja(t){const el=$('forjaMsg');if(el)el.textContent=t;flashMsg(t)}
 $('shop').addEventListener('click',e=>{{const f=e.target.closest('[data-forja]');if(f){const it=ITEM[f.dataset.forja];if(!it||!it.set||prof.items[it.id])return;const mk=SETS[it.set].mat;if((prof[mk]||0)<10)return;prof[mk]-=10;prof.items[it.id]=1;saveProf();renderArsenal();renderHero();flashMsg(`Forjaste ${it.n} con 10 ${SETS[it.set].matn}.`);return}}const b=e.target.closest('[data-buy]');if(!b)return;const it=ITEM[b.dataset.buy];if(prof.items[it.id]){flashMsg(`Ya tienes ${it.n}: solo puedes tener uno.`);return}if(prof.gold<it.p)return;prof.gold-=it.p;prof.items[it.id]=1;saveProf();renderArsenal();flashMsg(`Compraste ${it.n}.`)});
@@ -1317,15 +1324,15 @@ function enterGame(g){if(TITLE){TITLE=0;$('title').style.display='none';$('menu'
  FOG=new Uint8Array(FCOLS*FROWS);L={x:pvp0?pvp0[0]:WW/2+Math.cos(a)*90,y:pvp0?pvp0[1]:WH-260+Math.sin(a)*90,tx:0,ty:0,mv:false,jt:0,jvx:0,jvy:0,jcd:0,cds:{b:0,q:0,w:0,e:0,r:0},seq:0,atk:false,lvl:1,res:false};
  FX=[];TXT=[];PART=[];MV=new Map();PV=new Map();seenAct={};ANIM={};maxHt=0;PDEAD=[];{const q=runeSet(prof.ru);RUL={as:(q.s.has('ritmo')?.08:0)+.04*q.f.ata,ms:(q.s.has('agil')?.05:0)+(q.s.has('brisa')?.03:0)+.03*q.f.vel}}lastG=performance.now();
  me.x=L.x;me.y=L.y;mode='game';
- $('menu').style.display='none';['team','wave','bottom','toast'].forEach(i=>$(i).style.display=i==='bottom'?'grid':'block');$('potbar').style.display='flex';$('gshop').style.display='none';$('potbar').innerHTML=POT.map((p,i)=>`<button type="button" class="pot" data-dp="${i}" title="${p.n} · ${p.d}"><i class="pfill" id="pf${i}" style="background:${p.col}40"></i>${potSvg(i)}<kbd>${i+1}</kbd><b id="potn${i}">0</b></button>`).join('')+`<button type="button" class="pot shopb" data-gb="1" title="Bolsa de la misión">Bolsa<kbd>I</kbd><b id="bagn">0</b></button><button type="button" class="pot shopb" data-gs="1" title="Tienda">Tienda<kbd>B</kbd></button><button type="button" class="pot shopb" data-gm="1" title="Música (tecla M)">Música<kbd>M</kbd><b id="musn">${MUS.on?'Sí':'No'}</b></button>`;$('gbag').style.display='none';bagKey='';
- $('abil').innerHTML=['q','w','e','r'].map(k=>`<div class="ab ${k==='r'?'ult':''}" id="ab_${k}"><kbd>${k.toUpperCase()}</kbd><small>${ROLES[me.rl].ab[k][0]}</small><small class="ec">${costTxt(me.rl,k)}</small><small class="dm" id="dm_${k}"></small><div class="cd"></div><div class="t"></div><div class="rk"></div><button type="button" class="up" data-up="${k}" title="Subir (Mayús + ${k.toUpperCase()})">+</button></div>`).join('')+`<div class="ab" id="ab_j"><kbd>␣</kbd><small>Salto</small><div class="cd"></div><div class="t"></div></div>`;
+ $('menu').style.display='none';['team','wave','bottom','toast'].forEach(i=>$(i).style.display=i==='bottom'?'grid':'block');$('potbar').style.display='flex';$('gshop').style.display='none';$('potbar').innerHTML=POT.map((p,i)=>`<button type="button" class="pot" data-dp="${i}" title="${p.n} · ${p.d}"><i class="pfill" id="pf${i}" style="background:${p.col}40"></i>${potSvg(i)}<kbd>${i+1}</kbd><b id="potn${i}">0</b></button>`).join('')+`<button type="button" class="pot shopb" data-gb="1" title="Bolsa de la misión">Bolsa<kbd>I</kbd><b id="bagn">0</b></button><button type="button" class="pot shopb" data-gs="1" title="Tienda">Tienda<kbd>B</kbd></button><button type="button" class="pot shopb" data-gm="1" title="Música (tecla M)">Música<kbd>M</kbd><b id="musn">${MUS.on?'Sí':'No'}</b></button><button type="button" class="pot shopb" data-gc="1" title="Configuración de controles">⚙<b id="ctln">${kbMode()?'Teclado':'Ratón'}</b></button>`;$('gbag').style.display='none';bagKey='';
+ $('abil').innerHTML=['q','w','e','r'].map(k=>`<div class="ab ${k==='r'?'ult':''}" id="ab_${k}"><kbd>${k.toUpperCase()}</kbd><small>${ROLES[me.rl].ab[k][0]}</small><small class="ec">${costTxt(me.rl,k)}</small><small class="dm" id="dm_${k}"></small><div class="cd"></div><div class="t"></div><div class="rk"></div><button type="button" class="up" data-up="${k}" title="Subir (Mayús + ${k.toUpperCase()})">+</button></div>`).join('')+`<div class="ab" id="ab_j"><kbd>D</kbd><small>Salto</small><div class="cd"></div><div class="t"></div></div>`;
  toast(g.ps.length>1?`Misión con ${g.ps.length} pilotos`:'Misión en solitario',2.5);push(true);
 }
 let abTipK='';
 function abTip(e){const tip=$('abTip');if(!tip)return;let el=null;if(G&&mode==='game'||G){const ab=$('abil');if(ab&&ab.offsetParent)for(const c of ab.querySelectorAll('.ab')){const r=c.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){el=c;break}}}
  if(!el){if(abTipK){abTipK='';tip.style.display='none'}return}
  if(abTipK===el.id+'|'+me.rl&&tip.style.display==='block')return;abTipK=el.id+'|'+me.rl;
- const k=el.id.replace('ab_','');const R=ROLES[me.rl];let h;if(k==='j')h='<b>Salto</b><small>Espacio</small><p>Saltas en línea recta hacia el cursor. Mientras estás en el aire esquivas golpes y proyectiles.</p>';else{const a=R.ab[k];if(!a)return;const dm=($('dm_'+k)||{}).textContent||'';h=`<b>${a[0]}</b><small>${k.toUpperCase()} · recarga ${a[1]} s · ${costTxt(me.rl,k)}${k==='r'?' · desde nivel 6':''}</small><p>${a[2]}</p>${dm?`<small class="td">${dm}</small>`:''}`}
+ const k=el.id.replace('ab_','');const R=ROLES[me.rl];let h;if(k==='j')h='<b>Salto</b><small>D</small><p>Saltas en línea recta '+(kbMode()?'hacia donde caminas.':'hacia el cursor.')+' Mientras estás en el aire esquivas golpes y proyectiles.</p>';else{const a=R.ab[k];if(!a)return;const dm=($('dm_'+k)||{}).textContent||'';h=`<b>${a[0]}</b><small>${k.toUpperCase()} · recarga ${a[1]} s · ${costTxt(me.rl,k)}${k==='r'?' · desde nivel 6':''}</small><p>${a[2]}</p>${dm?`<small class="td">${dm}</small>`:''}`}
  tip.innerHTML=h;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-tip.offsetHeight-10)+'px'}
 document.addEventListener('mousemove',abTip,{passive:true});
 function pvTxt(){const al=G.ps.filter((_,i)=>!G.pl[i][6]&&!G.pl[i][15]).length,st=G.pl[idx]||[],k=+st[37]||0;if(G.ps.length<2)return `Práctica de enfrentamiento: aguanta ${Math.max(0,180-(G.pvt|0))} s · Cuidado con lo que cae`;return `Enfrentamiento · Quedan ${al} héroes · Eliminaste a ${k} · El último en pie gana`}
@@ -1363,7 +1370,7 @@ function sendAct(k){
 L.seq++;me.act.push([L.seq,k,Math.round(w.x),Math.round(w.y)]);if(me.act.length>8)me.act.shift();
  seenAct[myPeer]=L.seq;spawnFx(idx,me.rl,k,L.x,L.y,w.x,w.y);sfx(k==='b'?'shot':'ab');push(true);
 }
-function jump(){if(mode!=='game'||!G||G.st!=='play'||introLock()||(G.pl[idx][14]&4096)||G.pl[idx][6]||L.jcd>0||L.jt>0)return;const w=mouseWorld(),d=Math.hypot(w.x-L.x,w.y-L.y)||1;L.jt=.22;L.jvx=(w.x-L.x)/d*960;L.jvy=(w.y-L.y)/d*960;L.jcd=(CURM.ice?8:JCD)*(1-G.pl[idx][19]/100);L.mv=false;if(L.wu>0){L.wu=0;L.cds.b=0}L.bs=0;sfx('ab')}
+function jump(){if(mode!=='game'||!G||G.st!=='play'||introLock()||(G.pl[idx][14]&4096)||G.pl[idx][6]||L.jcd>0||L.jt>0)return;const w=kbMode()?{x:L.x+Math.cos(L.face??-Math.PI/2)*100,y:L.y+Math.sin(L.face??-Math.PI/2)*100}:mouseWorld(),d=Math.hypot(w.x-L.x,w.y-L.y)||1;L.jt=.22;L.jvx=(w.x-L.x)/d*960;L.jvy=(w.y-L.y)/d*960;L.jcd=(CURM.ice?8:JCD)*(1-G.pl[idx][19]/100);L.mv=false;if(L.wu>0){L.wu=0;L.cds.b=0}L.bs=0;sfx('ab')}
 // efectos visuales locales a partir de las acciones de cada piloto
 const VC={};
 function mvList(){return [...MV.values()].filter(v=>v.hp>0)}
@@ -1456,11 +1463,12 @@ function clientTick(dt,now){
  G.pl.forEach((s,i)=>{const d=s[6]&&!s[15];if(d&&!PDEAD[i]&&i!==idx){toast(String(G.nm[i]).slice(0,16)+' cayó: sigue la flecha para revivirlo',2.4);sfx('hit')}PDEAD[i]=d});
  if(st[2]>L.lvl){L.lvl=st[2];toast('¡Nivel '+st[2]+'!'+(st[2]===6?' Definitiva lista':''),1.6);sfx('lvl')}
  if(!dead&&!introLock()&&!(st[14]&4096)){
-  if(L.wu>0){L.wu-=dt;if(L.wu<=0){L.wu=0;sendAct('b');L.bs=Math.min(.3,cdLocal('b')*.4)}}else if(L.bs>0)L.bs-=dt;
+  if(kbMode()&&KEYS.size){const dx=(KEYS.has('ArrowRight')?1:0)-(KEYS.has('ArrowLeft')?1:0),dy=(KEYS.has('ArrowDown')?1:0)-(KEYS.has('ArrowUp')?1:0);if(dx||dy){const d=Math.hypot(dx,dy);L.face=Math.atan2(dy,dx);L.tx=clamp(L.x+dx/d*80,20,WW-20);L.ty=clamp(L.y+dy/d*80,20,WH-20);L.mv=true}}
+  if(L.wu>0){L.wu-=dt;if(L.wu<=0){L.wu=0;if(kbMode())me.a=kbAim();sendAct('b');L.bs=Math.min(.3,cdLocal('b')*.4)}}else if(L.bs>0)L.bs-=dt;
   if(L.jt>0){L.jt-=dt;L.x+=L.jvx*dt;L.y+=L.jvy*dt;if(Math.random()<.8)PART.push({x:L.x,y:L.y,vx:0,vy:0,t:.3,m:.3,c:SLOTC[idx]})}
   else if(L.mv&&!(L.wu>0)&&!(L.bs>0)){const dx=L.tx-L.x,dy=L.ty-L.y,d=Math.hypot(dx,dy),s=R.sp*(1+.12*((st[20]||[])[5]||0)+RUL.ms+((st[34]||[])[0]||0)/100)*((st[14]&128)?1.6:1)*((st[14]&256)?.7:1)*((st[14]&512)?1.1:1)*dt;if(d<=s){L.x=L.tx;L.y=L.ty;L.mv=false}else{L.x+=dx/d*s;L.y+=dy/d*s}}
   pushOut(L,16,G.mid);L.x=clamp(L.x,20,WW-20);L.y=Math.max(L.y,gateY(G.gz||0)+16);L.y=clamp(L.y,20,WH-20);
-  const w=mouseWorld();me.a=Math.atan2(w.y-L.y,w.x-L.x);
+  const w=mouseWorld();me.a=kbMode()&&(L.atk||L.wu>0)?kbAim():Math.atan2(w.y-L.y,w.x-L.x);
   if(L.atk&&L.cds.b<=0)doAct('b');
  }else{L.mv=false;L.jt=0;L.wu=0;L.bs=0}
  me.j=L.jt>0?1:0;L.jcd-=dt;for(const k in L.cds)L.cds[k]-=dt;
@@ -1526,7 +1534,9 @@ addEventListener('keydown',e=>{
  if(mode!=='game')return;
  const k={KeyQ:'q',KeyW:'w',KeyE:'e',KeyR:'r'}[e.code];
  if(k){e.preventDefault();if(!e.repeat){if(e.shiftKey)upAct(k);else doAct(k)}}
- if(e.code==='Space'){e.preventDefault();jump()}
+ if(e.code==='KeyD'){e.preventDefault();if(!e.repeat)jump()}
+ if(e.code==='Space'){e.preventDefault();if(kbMode()){if(L&&!e.repeat){L.atk=true;doAct('b')}}else jump()}
+ if(e.code.startsWith('Arrow')){e.preventDefault();if(kbMode())KEYS.add(e.code)}
  const pk={Digit1:0,Digit2:1,Digit3:2}[e.code];if(pk!=null&&!e.repeat){e.preventDefault();drinkPot(pk)}
  if(e.code==='KeyB'&&!e.repeat){e.preventDefault();toggleGShop()}
   if(e.code==='KeyI'&&!e.repeat){e.preventDefault();toggleBag()}
@@ -1535,9 +1545,10 @@ addEventListener('keydown',e=>{
  if(e.code==='Escape'){e.preventDefault();if($('over').style.display==='grid')return;const l=$('leave');l.style.display=l.style.display==='grid'?'none':'grid';$('leaveTxt').textContent=H?'Eres el anfitrión: si sales, la misión termina para todos. El juego sigue mientras este menú está abierto.':'El juego sigue mientras este menú está abierto. Si sales, te llevas el 70 % del oro y todos los objetos que ya recogiste.'}
 });
 $('gshop').addEventListener('click',e=>{if(e.target.closest('[data-gx]')){toggleGShop();return}const bp=e.target.closest('[data-bp]');if(bp){pushAct('k'+bp.dataset.bp);sfx('pick');return}const ge=e.target.closest('[data-ge]');if(ge){const id=ge.dataset.ge,cap=Math.min(prof.slots,DIF[G.df|0].sl);if(prof.lo.includes(id))prof.lo=prof.lo.filter(x=>x!==id);else{const q=equipLo(prof.lo,id);if(!q.old&&prof.lo.length>=cap){toast('Espacios llenos ('+cap+'): quita uno primero',1.6);return}prof.lo=q.lo;if(q.old)toast(`Cambiaste ${ITEM[q.old].n} por ${ITEM[id].n} (solo un objeto de tipo ${KINDN[KIND[id]]})`,2.2)}saveProf();syncMe();renderGShop(true)}});
-$('potbar').addEventListener('mousedown',e=>{e.stopPropagation();const b=e.target.closest('[data-dp]');if(b)drinkPot(+b.dataset.dp);if(e.target.closest('[data-gs]'))toggleGShop();if(e.target.closest('[data-gb]'))toggleBag();if(e.target.closest('[data-gm]'))musToggle()});
+$('potbar').addEventListener('mousedown',e=>{e.stopPropagation();const b=e.target.closest('[data-dp]');if(b)drinkPot(+b.dataset.dp);if(e.target.closest('[data-gs]'))toggleGShop();if(e.target.closest('[data-gb]'))toggleBag();if(e.target.closest('[data-gm]'))musToggle();if(e.target.closest('[data-gc]'))openCfg()});
 $('abil').addEventListener('mousedown',e=>{const b=e.target.closest('[data-up]');if(b){e.preventDefault();e.stopPropagation();upAct(b.dataset.up)}});
-addEventListener('blur',()=>{if(L){L.atk=false;L.rdrag=false}});
+addEventListener('blur',()=>{KEYS.clear();if(L){L.atk=false;L.rdrag=false}});
+addEventListener('keyup',e=>{if(e.code.startsWith('Arrow')){KEYS.delete(e.code);if(kbMode()&&L&&!KEYS.size)L.mv=false}if(e.code==='Space'&&kbMode()&&L)L.atk=false});
 
 // ================= Dibujo =================
 function drawShape(pts){cx.beginPath();pts.forEach(([x,y],k)=>cx[k?'lineTo':'moveTo'](x,y));cx.closePath()}
