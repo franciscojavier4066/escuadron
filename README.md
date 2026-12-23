@@ -25,6 +25,13 @@ Abre http://localhost:8080 en dos ventanas para probar el multijugador.
 - `main`: versión estable.
 - `develop`: versión de prueba. Los cambios nuevos entran aquí primero.
 
-## Publicarlo en AWS
+## Jugar desde GitHub Pages (sin servidor)
+
+Cada cambio en `develop` se publica solo en https://franciscojavier4066.github.io/escuadron/.
+En GitHub Pages no hay servidor propio, así que los jugadores se conectan entre sí (WebRTC con PeerJS): quien crea la sala reparte la información a los demás. Si quien creó la sala se va, la sala se cierra.
+
+Para activarlo una sola vez: en el repositorio, **Settings → Pages → Source: GitHub Actions**.
+
+## Publicarlo en AWS (con servidor)
 
 Ver [docs/aws.md](docs/aws.md).
