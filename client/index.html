@@ -804,6 +804,11 @@ function smUpgrade(id){const lv=(prof.up||{})[id]|0,c=smCost(lv+1);if(!c||!prof.
  openSmith(win?`✔ ¡Éxito! ${ITEM[id].n} ahora es +${lv+1}.`:`✖ Falló. ${ITEM[id].n} bajó a ${lv-1>0?'+'+(lv-1):'+0'}.`)}
 function bagHtml(){const used=prof.bag.reduce((a,n)=>a+Math.ceil(n/BAGST),0);return `<div class="bagbox"><h4 class="wsh">Mochila para la torre · ${used}/${BAGMAX} espacios (10 por espacio)</h4><p class="sub" style="font-size:13px;margin:0 0 6px">El herrero solo puede usar lo que lleves aquí más lo que consigas en la torre. Lo que no uses se queda en tu perfil.</p>${MATS.map((m,i)=>`<div class="bagr">${matSvg(i,20)}<span>${m.n} <small>(tienes ${prof.mat[i]})</small></span><button type="button" data-bag="${i}:-5">−5</button><button type="button" data-bag="${i}:-1">−</button><b>${Math.min(prof.bag[i],prof.mat[i])}</b><button type="button" data-bag="${i}:1">+</button><button type="button" data-bag="${i}:5">+5</button></div>`).join('')}</div>`}
 function openAch(){$('enc').querySelector('.ench b').textContent='Logros';$('encTabs').innerHTML='';$('encC').innerHTML=achHtml();$('encC').scrollTop=0;$('enc').style.display='flex'}
+function itemLive(st){if(!L||!st)return;const lv=+st[2]||1;if(L.ilv==null){L.ilv=lv;return}if(lv<=L.ilv)return;const p=L.ilv;L.ilv=lv;
+ const on=(me.lo||[]).map(id=>ITEM[id]).filter(B=>B&&B.lv>p&&B.lv<=lv&&rolOk(B.rol,me.rl));if(!on.length)return;
+ const nm=on.map(B=>{const u=(prof.up||{})[B.id]|0;return `${B.n}${u?' +'+u:''} (${kindTxt(B.id).toLowerCase()})`});
+ setTimeout(()=>{if(!G||G.st!=='play')return;toast(`⚔ Nivel ${lv}: ${nm.length>1?'se activaron '+nm.slice(0,-1).join(', ')+' y '+nm[nm.length-1]:'se activó '+nm[0]}`,3.5);sfx('ab')},1000);
+ if(typeof PART!=='undefined')for(let k=0;k<18;k++){const a=k/18*6.283;PART.push({x:L.x,y:L.y,vx:Math.cos(a)*220,vy:Math.sin(a)*220,t:.6,m:.6,c:'#fbbf24',s:5,g:0})}}
 function achLive(st){if(!L||!st)return;L.achA=L.achA||new Set();const nw=ACH.filter(a=>!prof.ach[a.id]&&!L.achA.has(a.id)&&a.c!=='w'&&achVal(a,prof,st)>=a.n);if(!nw.length)return;nw.forEach(a=>L.achA.add(a.id));toast(`🏆 ¡Logro desbloqueado! ${nw.map(a=>a.t+' (+'+a.g+' oro)').join(' · ')}. El oro llega al terminar la misión`,4);sfx('lvl')}
 const MATS=[{id:'nc',n:'Núcleo de ceniza',c:'#fb923c',w:'Coloso del vacío (Valle Ceniza); a veces los subjefes de Valle Ceniza'},{id:'ce',n:'Cristal de escarcha',c:'#7dd3fc',w:'Rey Troll de Escarcha (Glaciar Eco); a veces los subjefes del Glaciar'},{id:'cb',n:'Corazón de brasa',c:'#ef4444',w:'Dragón de la Catacumba'},{id:'fa',n:'Fragmento del abismo',c:'#e11d48',w:'Cada piso de la Torre del Abismo y el Señor del Abismo'}];
 const matSvg=(i,sz=18)=>{const c=MATS[i].c;return `<svg viewBox="0 0 16 16" width="${sz}" height="${sz}" aria-hidden="true" style="vertical-align:middle"><path d="M8 1 14 6 8 15 2 6Z" fill="${c}" stroke="#0b1020" stroke-width="1"/><path d="M8 1 10 6 8 15 6 6Z" fill="#ffffff55"/></svg>`};
@@ -1449,7 +1454,7 @@ function clientTick(dt,now){
  if(idx<0)return;
  const st=G.pl[idx],dead=st[6],R=ROLES[me.rl];
  G.pl.forEach((s,i)=>{const d=s[6]&&!s[15];if(d&&!PDEAD[i]&&i!==idx){toast(String(G.nm[i]).slice(0,16)+' cayó: sigue la flecha para revivirlo',2.4);sfx('hit')}PDEAD[i]=d});
- if(st[2]>L.lvl){L.lvl=st[2];toast('¡Nivel '+st[2]+'!'+(st[2]===6?' Definitiva lista':''),1.6);sfx('lvl');const it=me.lo.map(id=>ITEM[id]).find(it=>it.lv===st[2]);if(it)setTimeout(()=>toast(it.n+' activado',1.8),900)}
+ if(st[2]>L.lvl){L.lvl=st[2];toast('¡Nivel '+st[2]+'!'+(st[2]===6?' Definitiva lista':''),1.6);sfx('lvl')}
  if(!dead&&!introLock()&&!(st[14]&4096)){
   if(L.wu>0){L.wu-=dt;if(L.wu<=0){L.wu=0;sendAct('b');L.bs=Math.min(.3,cdLocal('b')*.4)}}else if(L.bs>0)L.bs-=dt;
   if(L.jt>0){L.jt-=dt;L.x+=L.jvx*dt;L.y+=L.jvy*dt;if(Math.random()<.8)PART.push({x:L.x,y:L.y,vx:0,vy:0,t:.3,m:.3,c:SLOTC[idx]})}
@@ -1478,7 +1483,7 @@ function clientTick(dt,now){
  PART.forEach(p=>{if(p.g)p.vy+=p.g*dt;if(p.dr){const k=Math.max(0,1-p.dr*dt);p.vx*=k;p.vy*=k}p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt});PART=PART.filter(p=>p.t>0).slice(-500);
  TXT.forEach(t=>{t.y-=30*dt;t.t-=dt});TXT=TXT.filter(t=>t.t>0);
  toastT-=dt;if(toastT<=0)$('toast').textContent=dead&&CURM.pvp?'Te eliminaron. Espera a que termine el enfrentamiento.':dead?(G.ps.filter((_,i)=>!G.pl[i][6]&&!G.pl[i][15]).length?`Caíste. Tu equipo debe pararse en tu círculo: ${Math.min(100,st[7]*4)} %`:''):'';
- achLive(st);
+ achLive(st);itemLive(st);
  if(G.st==='over')finish(G,(G.pw!=null?G.pw===myPeer:G.win)?'Victoria':'Derrota');
  push(false);
 }
