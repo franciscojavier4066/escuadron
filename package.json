@@ -1,0 +1,13 @@
+{
+  "name": "escuadron-5",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Escuadrón 5: juego cooperativo en línea para hasta 5 jugadores",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "check": "node --check server/server.js && node scripts/check-client.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
