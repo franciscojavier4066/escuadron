@@ -1,0 +1,68 @@
+// Lo que dice cada paso. [Q] se muestra como tecla. `c` trae lo que cambia según el jugador:
+//   teclado, aprendida { tecla, nombre }, mejorables, definitiva, pociones, tiendaAbierta
+export const TEXTOS = {
+  mover: (c) => ({
+    titulo: 'Muévete',
+    texto: c.teclado
+      ? 'Usa las flechas [←] [↑] [→] [↓] para llegar al círculo naranja.'
+      : 'Da [clic derecho] en el suelo, sobre el círculo naranja, y tu héroe camina hasta ahí.',
+  }),
+  atacar: (c) => ({
+    titulo: 'Ataca',
+    texto: c.teclado
+      ? 'Acércate al monstruo y mantén presionado [Espacio]. Apuntas solo al más cercano.'
+      : 'Acércate al monstruo, pon el cursor sobre él y mantén [clic izquierdo] para atacar.',
+  }),
+  aprender: () => ({
+    titulo: 'Aprende tu primera habilidad',
+    texto: 'Tienes 1 punto de habilidad. Mantén [Mayús] y pulsa [Q], o haz clic en el botón [+] que brilla sobre la habilidad.',
+  }),
+  usar: (c) => ({
+    titulo: 'Úsala',
+    texto:
+      `Pulsa [${c.aprendida.tecla}] para lanzar «${c.aprendida.nombre}»` +
+      (c.teclado ? '. Apunta sola al enemigo más cercano.' : ' hacia donde está el cursor.') +
+      ' Gasta la barra de energía y luego tarda unos segundos en recargarse.',
+  }),
+  nivel: () => ({
+    titulo: 'Sube de nivel',
+    texto: 'Derrota a 3 monstruos. Cada uno llena la barra morada; cuando se llena, subes de nivel.',
+  }),
+  mejorar: (c) => ({
+    titulo: 'Cada nivel te da 1 punto',
+    texto: `Úsalo para aprender otra habilidad o mejorar una que ya tienes: [Mayús] + ${c.mejorables}, o el botón [+].`,
+  }),
+  destello: (c) => ({
+    titulo: 'Esquiva con el destello',
+    texto:
+      `Pulsa [D] para dar un salto rápido ${c.teclado ? 'hacia donde caminas' : 'hacia el cursor'}.` +
+      ' Mientras saltas no te hacen daño. Tarda en recargarse, así que guárdalo para los golpes fuertes.',
+  }),
+  pocion: (c) => ({
+    titulo: 'Cúrate con una poción',
+    texto: c.pociones
+      ? 'Ya la tienes. Pulsa [1] para beberla y recuperar vida.'
+      : c.tiendaAbierta
+        ? 'Compra la «Poción de vida». Se paga con el oro que sueltan los monstruos.'
+        : 'Te falta vida. Abre la tienda con [T].',
+  }),
+  aprenderR: () => ({
+    titulo: 'Aprende tu definitiva',
+    texto: 'Te subimos al nivel 6. Ahora puedes aprender tu habilidad más fuerte: [Mayús] + [R], o su botón [+].',
+  }),
+  definitiva: (c) => ({
+    titulo: 'Lanza la definitiva',
+    texto: `Pulsa [R] para usar «${c.definitiva}» contra el grupo.`,
+  }),
+  fin: () => ({
+    titulo: '¡Listo para la misión!',
+    texto: 'Ya sabes lo básico. Recuerda esto en las misiones:',
+    lista: [
+      'Cada vez que subas de nivel, gasta tu punto con [Mayús] + [Q] [W] [E] [R].',
+      'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
+      'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
+      'Toca los «?» que sueltan los monstruos para ganar una pasiva. Con [C] ves cuáles se combinan.',
+      '[T] abre la tienda, [I] el inventario y [Esc] el menú.',
+    ],
+  }),
+};

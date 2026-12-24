@@ -5,6 +5,7 @@ import { xpNeed } from '../heroes/niveles.js';
 import { CURM, ZN, gateY } from '../mundos/mapa.js';
 import { pstats } from './estadisticas.js';
 import { H, bmask, pst } from './estado.js';
+import { infoEntrenamiento } from './entrenamiento.js';
 import { DOTM } from './estados-alterados.js';
 import { zoneInfo } from './grupos.js';
 import { svOn } from './pasivas.js';
@@ -26,6 +27,7 @@ export function snap() {
     zp: h.pk ? zoneInfo(h, Math.min(h.gz || 0, ZN - 1)) : null,
     wt: h.ex ? 1 : 0,
     tw: twInfo(h),
+    tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,
     sm: h.sm ? [Math.round(h.sm.x), Math.round(h.sm.y)] : null,

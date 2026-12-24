@@ -2,6 +2,7 @@ import { CURM, gateY } from '../mundos/mapa.js';
 import { pasoCofres } from './cofres.js';
 import { endHost } from './crear.js';
 import { pvShadows, pvTick } from './enfrentamiento.js';
+import { pasoEntrenamiento } from './entrenamiento.js';
 import { H } from './estado.js';
 import { hordeTick, wakePacks } from './grupos.js';
 import { pasoJugador, pasoRevivir } from './jugadores.js';
@@ -58,6 +59,7 @@ export function hostTick(dt) {
   pasoProyectiles(h, live, dt);
   pasoAreas(h, live, dt);
   h.mons = h.mons.filter((m) => m.hp > 0 && !m.pv);
+  if (h.tt) pasoEntrenamiento(h, dt);
   pasoBotin(h, live, dt);
   for (const x of h.ht) x[5] -= dt;
   h.ht = h.ht.filter((x) => x[5] > 0).slice(-14);

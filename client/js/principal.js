@@ -18,6 +18,7 @@ import { iniciarEntrada } from './presentacion/partida/entrada.js';
 import { iniciarLienzo } from './presentacion/partida/lienzo.js';
 import { iniciarSalida } from './presentacion/partida/terminar.js';
 import { iniciarMusica } from './presentacion/sonido/musica.js';
+import { iniciarTutorial } from './presentacion/tutorial/tutorial.js';
 
 conectarPuertos({ leerJugador: presOf, publicar: publicarPartida });
 alAvisar('guardado', (enLinea) => {
@@ -37,6 +38,7 @@ iniciarBolsa();
 iniciarCombinaciones();
 iniciarSalida();
 iniciarEntrada();
+iniciarTutorial();
 iniciarMedidas();
 renderMenu();
 iniciarTitulo();

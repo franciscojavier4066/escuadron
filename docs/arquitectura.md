@@ -36,6 +36,7 @@ Las dependencias van solo hacia adentro: `presentacion` → `datos` → `dominio
 | El diccionario de combinaciones | `presentacion/hud/combinaciones/` (ya usa MVVM) y `dominio/perfil/combinaciones.js` |
 | Un menú | `presentacion/menu/` |
 | La barra, tienda o inventario en partida | `presentacion/hud/` |
+| El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |
 
 ## Variables compartidas
