@@ -16,8 +16,11 @@ const LUGAR = {
 };
 function casillaHtml(c, enPartida) {
   const lugar = LUGAR[c.k];
-  if (!c.it)
-    return `<div class="dc emp" style="${lugar}" title="${c.tipo[0].toUpperCase() + c.tipo.slice(1)}: vacío"><span>${c.tipo}</span></div>`;
+  if (!c.it) {
+    const etiqueta = enPartida ? 'div' : 'button',
+      accion = enPartida ? 'vacío' : 'ver cuáles tienes';
+    return `<${etiqueta} class="dc emp" ${enPartida ? '' : `type="button" data-hueco="${c.k}"`} style="${lugar}" title="${c.tipo[0].toUpperCase() + c.tipo.slice(1)}: ${accion}"><span>${c.tipo}</span></${etiqueta}>`;
+  }
   const { it, mejora, calidad, activa } = c,
     nota = !enPartida ? ' · clic para quitar' : activa ? ' · activo' : ' · se activa en nivel ' + it.lv;
   return `<button type="button" class="dc on ${activa ? '' : 'off'} ${enPartida && activa ? 'lit' : ''}" style="${lugar};--ic:${calidad?.c ?? it.col}" ${enPartida ? '' : `data-un="${it.id}"`} title="${it.n}${mejora ? ' +' + mejora : ''}${calidad ? ' ' + calidad.n : ''} · ${c.tipo} · Nivel ${it.lv}${nota}">${itemSvg(it, 40)}<i>Nv ${it.lv}</i>${mejora ? `<em>+${mejora}</em>` : ''}</button>`;

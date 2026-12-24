@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { ITEMS } from '../client/js/dominio/objetos/catalogo.js';
+import { porSegmento } from '../client/js/dominio/objetos/segmentos.js';
 import { test } from 'node:test';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { crearEnciclopediaVM } from '../client/js/presentacion/menu/enciclopedia/viewmodel.js';
@@ -78,6 +80,43 @@ test('inventario: una pieza del mismo tipo se cambia y con los espacios llenos a
   assert.equal(puerto.guardados, 0);
   assert.match(vm.alternar('daga'), /Solo puedes llevar un objeto de tipo arma/);
   assert.deepEqual(p.lo, ['daga', 'corona', 'botas']);
+});
+
+test('segmentos: cada objeto del juego está en uno solo y los escudos van aparte', () => {
+  const grupos = porSegmento(ITEMS, (it) => it.id);
+  assert.equal(
+    grupos.reduce((a, g) => a + g.objetos.length, 0),
+    ITEMS.length,
+  );
+  assert.deepEqual(
+    ['egida', 'tomo', 'botas'].map((id) => grupos.find((g) => g.objetos.some((it) => it.id === id)).n),
+    ['Escudos', 'Tomos y orbes', 'Botas'],
+  );
+});
+
+test('inventario: al elegir un tipo salen solo los de ese tipo', () => {
+  const { puerto } = conPerfil({ items: { filo: 1, botas: 1, botasg: 1, tomo: 1 }, lo: [] }),
+    vm = crearInventarioVM(puerto),
+    ids = () => vm.estado().objetos.map((f) => f.id);
+  assert.equal(ids().length, 4);
+  vm.verSegmento('botas');
+  assert.deepEqual(ids().sort(), ['botas', 'botasg']);
+  assert.ok(ids().includes(vm.estado().detalle.id));
+  vm.verTipo('mano'); // casilla vacía: no hay escudos, pero sí un tomo
+  assert.deepEqual(ids(), ['tomo']);
+  vm.verSegmento('casco');
+  assert.deepEqual([ids(), vm.estado().detalle, vm.estado().vacio], [[], null, false]);
+});
+
+test('tienda: el filtro muestra un solo tipo', () => {
+  const vm = crearTiendaVM(conPerfil({}).puerto);
+  vm.verSegmento('escudo');
+  assert.deepEqual(
+    vm.estado().grupos.map((g) => g.n),
+    ['Escudos'],
+  );
+  vm.verSegmento('todo');
+  assert.ok(vm.estado().grupos.length > 5);
 });
 
 test('inventario: poner y sacar una piedra no la pierde', () => {

@@ -2,6 +2,7 @@ import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { KIND, KINDN } from '../../../dominio/objetos/equipo.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
+import { porSegmento } from '../../../dominio/objetos/segmentos.js';
 import { alternarPieza } from '../../../dominio/perfil/arsenal.js';
 
 const MAX_POCIONES = 3;
@@ -23,7 +24,12 @@ export function crearTiendaPartidaVM({ leer, guardar, leerMision, pedirPocion })
         })),
         usados: p.lo.length,
         espacios: espacios(),
-        objetos: ITEMS.filter((it) => p.items[it.id]).map((it) => ({ it, equipado: p.lo.includes(it.id) })),
+        grupos: porSegmento(
+          ITEMS.filter((it) => p.items[it.id])
+            .sort((a, b) => a.lv - b.lv)
+            .map((it) => ({ it, equipado: p.lo.includes(it.id) })),
+          (o) => o.it.id,
+        ),
       };
     },
     comprarPocion: pedirPocion,

@@ -32,7 +32,7 @@ export function pintarTiendaPartida() {
   const s = vm.estado();
   pintarSiCambia(
     'gshop',
-    `<div class="gsh"><b>Tienda</b><span>Oro ${s.oro}</span><button type="button" data-gx="1">Cerrar (T)</button></div><h4>Pociones (máx. 3 de cada una)</h4>${s.pociones.map(pocionHtml).join('')}<h4>Tus objetos (${s.usados}/${s.espacios} espacios)</h4>${s.objetos.map(objetoHtml).join('') || '<p class="sub">Aún no tienes objetos.</p>'}`,
+    `<div class="gsh"><b>Tienda</b><span>Oro ${s.oro}</span><button type="button" data-gx="1">Cerrar (T)</button></div><h4>Pociones (máx. 3 de cada una)</h4>${s.pociones.map(pocionHtml).join('')}<h4>Tus objetos (${s.usados}/${s.espacios} espacios)</h4>${s.grupos.map((g) => `<h5 class="segt">${g.n}</h5>${g.objetos.map(objetoHtml).join('')}`).join('') || '<p class="sub">Aún no tienes objetos.</p>'}`,
   );
 }
 export function alternarTienda() {
