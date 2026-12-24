@@ -28,8 +28,8 @@ export const CONTROLES = (c) => [
   c.teclado ? 'Moverte: [←] [↑] [→] [↓]' : 'Moverte: [clic derecho] en el suelo',
   c.teclado ? 'Atacar: mantén [Espacio]' : 'Atacar: mantén [clic izquierdo] sobre el enemigo',
   c.auto
-    ? 'Ataque automático: prendido, pega solo pero llega menos lejos. Se apaga en [⚙]'
-    : '¿Que ataque solo? Prende el ataque automático en [⚙]',
+    ? 'Ataque automático: prendido, pega solo pero llega menos lejos. Se apaga con [A]'
+    : '¿Que ataque solo? Prende el ataque automático con [A]',
   'Subir una habilidad: clic en la que brilla, o [Mayús] + [Q] [W] [E] [R]',
   'Usar una habilidad: [Q] [W] [E], y [R] desde el nivel 6',
   `Destello para esquivar: [D]${c.teclado ? ', hacia donde caminas' : ', hacia el cursor'}`,
@@ -101,7 +101,7 @@ export const TEXTOS = {
       'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
       'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
       'Toca los «?» que sueltan los monstruos para ganar una pasiva. Con [C] ves cuáles se combinan.',
-      'En [⚙] puedes prender el ataque básico automático: pega solo, pero llega menos lejos.',
+      'Con [A] prendes o apagas el ataque básico automático: pega solo, pero llega menos lejos.',
       '[T] abre la tienda, [I] el inventario, [H] los controles y [Esc] el menú.',
     ],
   }),

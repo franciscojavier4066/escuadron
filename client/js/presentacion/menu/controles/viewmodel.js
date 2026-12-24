@@ -17,7 +17,7 @@ const MODOS = [
 
 const AUTO = {
   n: 'Ataque básico automático',
-  d: `Tu héroe ataca solo al enemigo más cercano que alcance, y sigue caminando después de cada golpe. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. Funciona con ratón y con teclado.`,
+  d: `Tu héroe ataca solo al enemigo más cercano que alcance, y sigue caminando después de cada golpe. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. En la partida se cambia con la tecla A o el botón Auto.`,
 };
 
 export function crearControlesVM({ leer, guardar }) {

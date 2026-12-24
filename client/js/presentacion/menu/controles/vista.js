@@ -4,6 +4,7 @@ import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
 import { toast } from '../../comun/toast.js';
 import { abrirVentana, cerrarVentana, subirVentana } from '../../comun/ventana.js';
+import { pintarBotonAuto } from '../../hud/barra/armar.js';
 import { KEYS, kbMode } from '../../partida/controles.js';
 import { L } from '../../partida/estado.js';
 import { ofrecerTutorial } from '../../tutorial/tutorial.js';
@@ -16,7 +17,7 @@ const opcionHtml = (m) =>
 const autoHtml = (a) =>
   `<button type="button" class="ach ctlauto ${a.prendido ? 'ok' : ''}" data-auto="1" aria-pressed="${a.prendido}"><span><b>${a.n}</b><small>${a.d}</small></span><em>${a.prendido ? 'Sí' : 'No'}</em></button>`;
 const opcionesHtml = ({ modos, auto }) =>
-  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div>${autoHtml(auto)}<p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · T tienda · I inventario · M música · F herrero · Esc menú.</p>`;
+  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div>${autoHtml(auto)}<p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · A ataque automático · T tienda · I inventario · M música · F herrero · Esc menú.</p>`;
 
 export function abrirControles(primeraVez = false) {
   vm.abrir(primeraVez);
@@ -47,10 +48,12 @@ function elegir(id) {
   $('encC').innerHTML = opcionesHtml(vm.estado());
   toast(aviso, 3);
 }
-function alternarAuto() {
+// Desde la ventana de Controles, el botón «Auto» de la partida o la tecla A.
+export function alternarAuto() {
   const aviso = vm.alternarAuto();
   publicarAuto();
-  $('encC').innerHTML = opcionesHtml(vm.estado());
+  if ($('encC').querySelector('[data-auto]')) $('encC').innerHTML = opcionesHtml(vm.estado());
+  pintarBotonAuto(vm.estado().auto.prendido);
   toast(aviso, 3);
 }
 export function iniciarControles() {

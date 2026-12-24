@@ -45,7 +45,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Quiero cambiar… | Archivo |
 |---|---|
 | Un héroe o sus habilidades | `dominio/heroes/` y `dominio/partida/habilidades.js` |
-| El alcance del ataque básico y a quién pega el automático | `dominio/heroes/basico.js` (cuándo pega solo: `presentacion/partida/automatico.js`) |
+| El alcance del ataque básico y a quién pega el automático (cercanía, rumbo, invulnerables) | `dominio/heroes/basico.js` (cuándo pega solo: `presentacion/partida/automatico.js`) |
 | Un objeto, set o precio | `dominio/objetos/` (su icono en `presentacion/graficos/objetos-iconos.js`) |
 | Un objeto con efecto propio de Cuenca de Peste, Cumbre de Tormenta o Grieta del Vacío | `dominio/objetos/mundos-objetos.js` (estadísticas, textos y números), `dominio/partida/efectos-objetos.js` (lo que hace), `presentacion/efectos/objetos.js` (lo que se ve) y `presentacion/graficos/objetos-mundos-iconos.js` (icono) |
 | Qué tan seguido cae un objeto propio del mundo | `PROPIO` en `dominio/partida/botin.js` |
