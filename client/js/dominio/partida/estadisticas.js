@@ -40,5 +40,6 @@ export function pstats(P) {
     apen: sum('apen'),
     ms: Math.min(0.5, sum('ms')),
     as: sum('as'),
+    ten: sum('ten'),
   };
 }

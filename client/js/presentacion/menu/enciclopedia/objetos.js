@@ -5,6 +5,7 @@ import { SLOTMAX, SLOTP0, kindTxt } from '../../../dominio/objetos/equipo.js';
 import { PESO, PESO_SET } from '../../../dominio/objetos/peso.js';
 import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
+import { TENACIDAD, TENACIDAD_SET } from '../../../dominio/objetos/tenacidad.js';
 import { COSTO_FORJA } from '../../../dominio/perfil/arsenal.js';
 import { gemSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
@@ -35,6 +36,7 @@ export const calidades = () => {
     '',
   )}<div class="ei" style="--ic:#ff7a1a"><div><b style="color:#ff7a1a">Dragón (la mejor)</b><small>Solo las piezas del set de Dragón. El doble de estadísticas base, 4 extras siempre al máximo y los bonos del set.</small><small>${W('Sale del Dragón de la Catacumba o de la Forja de escamas.')}</small></div></div><div class="ei" style="--ic:#7dd3fc"><div><b style="color:#7dd3fc">Hielo (igual de alta)</b><small>Solo las piezas del set de Hielo. Mismo nivel que Dragón, con más defensa y velocidad de habilidades.</small><small>${W('Sale del Rey Troll de Escarcha o de la Forja de pieles.')}</small></div></div></div>
 <h4>Peso</h4><p>Cada casco, armadura y escudo quita velocidad de movimiento, y pesa más cuanto mejor es: ${PESO.map((v, i) => `${QN[i] || 'Normal'} −${Math.round(-v * 100)} %`).join(', ')}, Dragón y Hielo −${Math.round(-PESO_SET * 100)} %. Las botas dan velocidad y ayudan a compensarlo.</p>
+<h4>Tenacidad</h4><p>Las capas dan tenacidad: la lentitud y el congelado te duran menos. Sube con la calidad de la capa: ${TENACIDAD.map((v, i) => `${QN[i] || 'Normal'} +${Math.round(v * 100)} %`).join(', ')}, Dragón y Hielo +${Math.round(TENACIDAD_SET * 100)} %. No baja el daño del hielo, y los ríos helados te frenan mientras estés dentro.</p>
 <h4>Cómo mejorar</h4><ul class="steps"><li>Juega en una dificultad más alta: los objetos caen con mejor calidad.</li><li>Si te cae un objeto que ya tienes pero de mejor calidad, reemplaza al tuyo solo.</li><li>Si te cae repetido y no es mejor, recibes el 30 % de su precio en oro.</li><li>Compra más espacios de objetos en la sección Equipo (el primero cuesta ${SLOTP0} oro y cada uno siguiente sale más caro, hasta ${SLOTMAX}).</li><li>Pon piedras de dragón en armas, escudos y armaduras (funcionan en nivel ${GEMLV}).</li><li>Completa el set de Dragón para sus bonos.</li><li>Gasta puntos de habilidad al subir de nivel (Mayús + Q, W, E o R).</li></ul>`;
 };
 

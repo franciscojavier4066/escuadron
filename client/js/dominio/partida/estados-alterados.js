@@ -28,16 +28,23 @@ export function addFire(Q, m) {
   Q.fm = Math.max(nw ? 0 : Q.fm || 0, m || 1);
   if (nw) ht(Q.x, Q.y - 56, 0, 48);
 }
+// Lo que dura un control sobre el jugador después de su tenacidad.
+const conTenacidad = (P, t) => t * (1 - pstats(P).ten);
+// Deja lento al jugador `t` segundos. El set de Hielo completo es inmune.
+export function frenar(P, t) {
+  if (P.hset >= 10) return;
+  P.bf.lag = Math.max(P.bf.lag || 0, conTenacidad(P, t));
+}
 export function addCold(Q, m) {
   if (Q.dead || Q.left || Q.hset >= 10) return;
   const nw = !(Q.ct > 0);
   Q.ct = 4;
   Q.cm = Math.max(nw ? 0 : Q.cm || 0, m || 1);
-  Q.bf.lag = Math.max(Q.bf.lag || 0, 4);
+  frenar(Q, 4);
   Q.ch = (Q.ch || []).filter((x) => H.t - x < 4);
   Q.ch.push(H.t);
   if (Q.ch.length >= 3 && !(Q.frz > 0)) {
-    Q.frz = 1;
+    Q.frz = conTenacidad(Q, 1);
     Q.ch = [];
     ht(Q.x, Q.y - 62, 0, 49);
   } else if (nw) ht(Q.x, Q.y - 56, 0, 50);

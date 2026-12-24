@@ -23,6 +23,7 @@ const ESTADISTICAS = {
   apen: ['Pen. de armadura'],
   ms: ['Vel. de movimiento', 1],
   as: ['Vel. de ataque', 1],
+  ten: ['Tenacidad', 1],
 };
 
 // Las 10 casillas alrededor del héroe. Con `nivel` (en partida) dice cuáles piezas ya están activas.

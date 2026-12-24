@@ -8,7 +8,7 @@ import { hostActions } from './acciones.js';
 import { dmgMon, dmgPlayer, heal, revive } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { DK, ht, pst, setDK, setPVC } from './estado.js';
-import { dotTick } from './estados-alterados.js';
+import { dotTick, frenar } from './estados-alterados.js';
 import { spinTick } from './habilidades.js';
 import { svTick } from './pasivas.js';
 import { puertos } from './puertos.js';
@@ -81,7 +81,7 @@ export function pasoJugador(h, P, dt) {
   }
   if (P.hset >= 10 && P.bf.lag > 0) P.bf.lag = 0;
   if (CURM.ice && !P.dead && !P.left && !P.bd && !P.j && !(P.hset >= 10) && inRiver(P.x, P.y)) {
-    P.bf.lag = Math.max(P.bf.lag || 0, 0.4);
+    frenar(P, 0.4);
     P.rvt = (P.rvt || 0) - dt;
     if (P.rvt <= 0) {
       P.rvt = 0.5;

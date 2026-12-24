@@ -4,7 +4,7 @@ import { MON } from '../mundos/monstruos.js';
 import { dmgMon, dmgPlayer } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { ht, setDK } from './estado.js';
-import { addCold, addFire } from './estados-alterados.js';
+import { addCold, addFire, frenar } from './estados-alterados.js';
 
 // Proyectiles enemigos y rocas que ruedan.
 export function pasoProyectiles(h, live, dt) {
@@ -17,7 +17,7 @@ export function pasoProyectiles(h, live, dt) {
         if (!P.j && !p.hit.includes(P) && Math.hypot(P.x - p.x, P.y - p.y) < 52) {
           p.hit.push(P);
           dmgPlayer(P, pstats(P).maxhp * p.pct, 't', 0);
-          P.bf.lag = Math.max(P.bf.lag || 0, 1.2);
+          frenar(P, 1.2);
           ht(P.x, P.y - 40, 0, 45);
         }
       continue;
@@ -26,7 +26,7 @@ export function pasoProyectiles(h, live, dt) {
     for (const P of live)
       if (p.t > 0 && !P.j && Math.hypot(P.x - p.x, P.y - p.y) < 20) {
         dmgPlayer(P, p.dmg, p.tr ? 't' : 'm', p.el, 0, p.ps);
-        if (p.sl && !(P.hset >= 10)) P.bf.lag = Math.max(P.bf.lag || 0, 2);
+        if (p.sl) frenar(P, 2);
         if (p.fire || CURM.drag) addFire(P);
         if (p.sl) addCold(P);
         p.t = 0;
@@ -65,7 +65,7 @@ export function pasoAreas(h, live, dt) {
               continue;
             }
             dmgPlayer(P, a.dmg, 'm', a.el);
-            if (a.sl && !(P.hset >= 10)) P.bf.lag = Math.max(P.bf.lag || 0, 2.5);
+            if (a.sl) frenar(P, 2.5);
             if (a.fire || CURM.drag) addFire(P);
             if (a.sl) addCold(P);
           }

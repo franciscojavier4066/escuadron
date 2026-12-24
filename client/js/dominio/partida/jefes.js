@@ -4,7 +4,7 @@ import { CURM, WH, ZN, zi } from '../mundos/mapa.js';
 import { MON, ZTY } from '../mundos/monstruos.js';
 import { dmgPlayer } from './dano.js';
 import { H, ht } from './estado.js';
-import { addCold, addFire } from './estados-alterados.js';
+import { addCold, addFire, frenar } from './estados-alterados.js';
 import { spawnMon } from './grupos.js';
 
 // Inteligencia de los jefes. Cada función devuelve true si el monstruo ya gastó su turno (embestir, volar, soplar).
@@ -111,7 +111,7 @@ export function pasoDragon(h, m, T, live, dt) {
     ey = T.y - m.y,
     hf = m.hp / m.mh;
   if (IC) {
-    for (const P of live) if (Math.hypot(P.x - m.x, P.y - m.y) < 280 && !(P.hset >= 10)) P.bf.lag = Math.max(P.bf.lag || 0, 0.4);
+    for (const P of live) if (Math.hypot(P.x - m.x, P.y - m.y) < 280) frenar(P, 0.4);
   }
   if (!m.ph2 && hf < 0.35) {
     m.ph2 = 1;
@@ -179,7 +179,7 @@ export function pasoDragon(h, m, T, live, dt) {
       if (d2 < 420 && Math.abs(da) < 0.5 && !(P.brh > H.t)) {
         P.brh = H.t + 0.35;
         dmgPlayer(P, m.dmg * (IC ? 0.55 : 0.65), 'm', 1, 1, IC ? 0 : 1);
-        if (IC && !(P.hset >= 10)) P.bf.lag = Math.max(P.bf.lag || 0, 2.5);
+        if (IC) frenar(P, 2.5);
         if (IC) addCold(P);
         else addFire(P);
       }
