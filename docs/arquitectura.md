@@ -30,6 +30,8 @@ Las dependencias van solo hacia adentro: `presentacion` → `datos` → `dominio
 | Un objeto, set o precio | `dominio/objetos/` (su icono en `presentacion/graficos/objetos-iconos.js`) |
 | Un monstruo o jefe | `dominio/mundos/monstruos.js`, `dominio/partida/jefes.js` (su figura en `presentacion/graficos/monstruos-sprites.js`) |
 | Un mapa o la dificultad | `dominio/mundos/` |
+| Cómo cruzan las rocas los monstruos | `dominio/partida/saltos.js` (quién vuela: `vuela` en `dominio/mundos/monstruos.js`) |
+| Dónde queda lo que cae al suelo | `dominio/partida/suelo.js` |
 | Daño, botín o pasivas del «?» | `dominio/partida/` |
 | Un menú | `presentacion/menu/` |
 | La barra, tienda o inventario en partida | `presentacion/hud/` |
