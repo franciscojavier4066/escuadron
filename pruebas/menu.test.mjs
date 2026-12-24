@@ -27,7 +27,8 @@ const enSala = (listos, yo = {}) => {
     yo: { rdy: 0, df: 0, wm: [0, 0], ...yo },
     miId: 'yo',
     listos,
-    presentes: listos.length,
+    codigo: '',
+    fuera: [],
     enLinea: true,
     sinSala: false,
   };
@@ -160,6 +161,25 @@ test('escuadrón: solo el primero en estar listo elige e inicia', () => {
   sala.s.listos.shift();
   vm.iniciar();
   assert.equal(sala.s.inicio.length, 1);
+});
+
+test('escuadrón: tras la misión se ve a los compañeros y solo entra quien ya cerró su resumen', () => {
+  const sala = enSala([listo('yo'), listo('beto', { mid: 'm1' })], { rdy: 1 }),
+    vm = crearEscuadronVM(sala);
+  sala.s.codigo = 'ABCDE';
+  sala.s.fuera = [{ ...listo('caro', { rdy: 0, mid: 'm1' }), jugando: true }];
+  const s = vm.estado();
+  assert.deepEqual(
+    s.lugares.map((l) => l && [l.listo, l.enResumen]),
+    [[true, false], [true, true], [false, false], null, null],
+  );
+  assert.equal(s.lugares[2].heroe, 'En una misión');
+  assert.match(s.mensaje, /Falta que beto cierre su resumen/);
+  vm.iniciar();
+  assert.deepEqual(
+    sala.s.inicio.map((o) => o.peer),
+    ['yo'],
+  );
 });
 
 test('mapas: solo se abre lo ganado y al cambiar de mundo propone el mapa que falta', () => {

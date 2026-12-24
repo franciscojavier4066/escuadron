@@ -16,6 +16,7 @@ export function mostrarResumen(s) {
   $('overT').textContent = s.titulo;
   $('overT').style.color = s.ganada ? '#4ade80' : '#ff8a8f';
   $('overS').textContent = s.texto;
+  $('back').textContent = s.salir;
   $('res').innerHTML = [
     seccion('Tu resumen', 'rsg', s.tarjetas.map(tarjetaHtml).join('')),
     seccion(

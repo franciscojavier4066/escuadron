@@ -13,7 +13,7 @@ const vm = crearEscuadronVM(sala);
 
 const lugarHtml = (l, i) =>
   l
-    ? `<div class="mem" style="--c:${SLOTC[i]}"><i></i><span>${esc(l.nombre)}${l.soyYo ? ' (tú)' : ''}${l.anfitrion ? '<span class="tag">Anfitrión</span>' : ''}</span><small>${esc(l.heroe)}</small></div>`
+    ? `<div class="mem${l.listo ? '' : ' empty'}" style="--c:${l.listo ? SLOTC[i] : 'transparent'}"><i></i><span>${esc(l.nombre)}${l.soyYo ? ' (tú)' : ''}${l.anfitrion ? '<span class="tag">Anfitrión</span>' : ''}${l.enResumen ? '<span class="tag">Viendo el resumen</span>' : ''}</span><small>${esc(l.heroe)}</small></div>`
     : '<div class="mem empty"><span></span><span>Lugar libre</span><small></small></div>';
 
 export function pintarEscuadron() {

@@ -1,10 +1,11 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
-import { hostG, me, myPeer, push, setHostG } from '../../datos/sala.js';
+import { hostG, me, myPeer, push, rcode, setHostG } from '../../datos/sala.js';
 import { CURM, ZN } from '../../dominio/mundos/mapa.js';
 import { defMap } from '../../dominio/mundos/progreso.js';
 import { endHost } from '../../dominio/partida/crear.js';
 import { H, setH } from '../../dominio/partida/estado.js';
 import { cobrarMision } from '../../dominio/perfil/recompensas.js';
+import { sigueEnEscuadron } from '../../dominio/sala/escuadron.js';
 import { $ } from '../comun/dom.js';
 import { setMode } from '../comun/modo.js';
 import { cerrarPaneles } from '../hud/paneles.js';
@@ -14,6 +15,8 @@ import { vistaResumen } from '../resumen/viewmodel.js';
 import { mostrarResumen } from '../resumen/vista.js';
 import { pintarPanel } from '../tutorial/vista.js';
 import { G, done, setG, setL } from './estado.js';
+
+const ABANDONO = 'Abandonó la misión';
 
 function cobrar(g, st, resultado) {
   const cobro = cobrarMision(prof, {
@@ -36,9 +39,12 @@ export function finish(g, resultado) {
     toMenu(); // la práctica no da oro, objetos ni historial
     return;
   }
+  // Sigue en el escuadrón desde ya, para que la sala no se vacíe mientras cada quien ve su resumen.
+  me.rdy = sigueEnEscuadron({ abandono: resultado === ABANDONO, codigo: rcode, pilotos: g.ps.length }) ? 1 : 0;
+  push(true);
   const yo = g.ps.indexOf(myPeer),
     cobro = g.pl[yo] ? cobrar(g, g.pl[yo], resultado) : null;
-  mostrarResumen(vistaResumen({ g, yo, resultado, cobro, pvp: !!CURM.pvp, zonas: ZN }));
+  mostrarResumen(vistaResumen({ g, yo, resultado, cobro, pvp: !!CURM.pvp, zonas: ZN, enSala: !!rcode }));
   $('leave').style.display = 'none';
 }
 export function toMenu() {
@@ -60,7 +66,8 @@ export function toMenu() {
   $('menu').style.display = '';
   push(true);
   pintarMenu();
-  scrollTo(0, 0);
+  if (rcode) $('roomBox').parentElement.scrollIntoView({ block: 'start' });
+  else scrollTo(0, 0);
 }
 export function iniciarSalida() {
   $('back').onclick = toMenu;
@@ -71,6 +78,6 @@ export function iniciarSalida() {
     if (H && H.st === 'play') {
       endHost(0);
       finish(hostG, 'Misión terminada');
-    } else finish(G, 'Abandonó la misión');
+    } else finish(G, ABANDONO);
   };
 }

@@ -56,7 +56,7 @@ function equipo(g) {
 }
 
 // Pantalla final. `yo` es mi lugar en la partida (-1 si no estaba) y `cobro` lo que pasó a mi perfil.
-export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas }) {
+export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas, enSala }) {
   const victoria = resultado === 'Victoria',
     st = g.pl[Math.max(0, yo)] || [],
     // El nombre del mapa solo se muestra a quien jugó la misión.
@@ -65,6 +65,7 @@ export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas }) {
   return {
     titulo: victoria ? '¡Victoria!' : resultado,
     ganada: victoria || !!g.cat,
+    salir: enSala ? 'Volver a la sala' : 'Aceptar',
     texto:
       (mapa ? mapa + ': ' : '') + (pvp || g.pvt > 0 ? textoEnfrentamiento(g, g.pl[yo], victoria) : textoMision(g, cobro, zonas)),
     tarjetas: tarjetas(st, cobro),
