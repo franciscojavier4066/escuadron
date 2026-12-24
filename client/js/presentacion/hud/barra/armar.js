@@ -1,0 +1,21 @@
+import { ROLES } from '../../../dominio/heroes/heroes.js';
+import { POT } from '../../../dominio/objetos/pociones.js';
+import { $ } from '../../comun/dom.js';
+import { potSvg } from '../../graficos/iconos.js';
+import { costTxt } from '../../textos.js';
+
+// Botones fijos de la partida: se arman una vez al entrar y barra/vista.js solo cambia sus datos.
+const botonera = (musica, teclado) =>
+  `<button type="button" class="pot shopb" data-gb="1" title="Inventario (tecla I)">Inventario<kbd>I</kbd><b id="bagn">0</b></button><button type="button" class="pot shopb" data-gs="1" title="Tienda (tecla T)">Tienda<kbd>T</kbd></button><button type="button" class="pot shopb" data-gk="1" title="Combinaciones de pasivas (tecla C)">Combos<kbd>C</kbd><b id="combn"></b></button><button type="button" class="pot shopb" data-gm="1" title="Música (tecla M)">Música<kbd>M</kbd><b id="musn">${musica ? 'Sí' : 'No'}</b></button><button type="button" class="pot shopb" data-gc="1" title="Configuración de controles">⚙<b id="ctln">${teclado ? 'Teclado' : 'Ratón'}</b></button>`;
+const pocion = (p, i) =>
+  `<button type="button" class="pot" data-dp="${i}" title="${p.n} · ${p.d}"><i class="pfill" id="pf${i}" style="background:${p.col}40"></i>${potSvg(i)}<kbd>${i + 1}</kbd><b id="potn${i}">0</b></button>`;
+const habilidad = (heroe, k) =>
+  `<div class="ab ${k === 'r' ? 'ult' : ''}" id="ab_${k}"><kbd>${k.toUpperCase()}</kbd><small>${ROLES[heroe].ab[k][0]}</small><small class="ec">${costTxt(heroe, k)}</small><small class="dm" id="dm_${k}"></small><div class="cd"></div><div class="t"></div><div class="rk"></div><button type="button" class="up" data-up="${k}" title="Subir (Mayús + ${k.toUpperCase()})">+</button></div>`;
+
+export function armarBarra({ heroe, musica, teclado }) {
+  $('potbar').innerHTML = botonera(musica, teclado);
+  $('abil').innerHTML =
+    `<div class="sts" id="stc"></div><div class="pots">${POT.map(pocion).join('')}</div>` +
+    ['q', 'w', 'e', 'r'].map((k) => habilidad(heroe, k)).join('') +
+    '<div class="spl"><div class="ab mini" id="ab_j"><kbd>D</kbd><small>Destello</small><div class="cd"></div><div class="t"></div></div></div>';
+}

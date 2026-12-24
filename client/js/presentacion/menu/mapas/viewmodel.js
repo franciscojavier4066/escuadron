@@ -1,0 +1,83 @@
+import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { LAYN, LENN, WORLDS } from '../../../dominio/mundos/mundos.js';
+import { mapOpen, worldDone, worldOpen, wpOf } from '../../../dominio/mundos/progreso.js';
+import { eleccion } from '../escuadron/eleccion.js';
+
+// Lo que distingue a los mapas con jefe, según el jefe (`bt`); sin `bt` es el Coloso.
+const JEFES = {
+  Y: {
+    premio: 'hielo',
+    texto:
+      'Ríos helados que quitan vida: el destello se recarga en 8 s. El Rey Troll de Escarcha suelta el set de Hielo desde Difícil.',
+  },
+  A: {
+    premio: 'herrero',
+    texto:
+      'Siete pisos con retos distintos. Al vencer al Señor del Abismo aparece el herrero: mejora tus objetos hasta +9 con oro y materiales. Lleva materiales en la mochila.',
+  },
+  coloso: {
+    premio: 'dragon',
+    texto: 'Desde Difícil, al vencer al Coloso se abre el portal a la Catacumba del Dragón: ahí cae el set de Dragón.',
+  },
+};
+const PVP = 'Todos contra todos. El último héroe en pie gana. Si juegas solo es práctica: aguanta 3 minutos.';
+
+export function crearMapasVM({ leer, leerSala, cambiar }) {
+  function mundo(p, w, i, e) {
+    const abierto = worldOpen(p, i),
+      ganados = wpOf(p, i).filter((x) => x >= 0).length;
+    return {
+      n: w.n,
+      c: w.col,
+      elegido: i === e.mundo,
+      sePuede: e.puedoElegir && abierto,
+      nota: w.soon
+        ? 'Próximamente'
+        : !abierto
+          ? '🔒 Completa el mundo anterior'
+          : worldDone(p, i)
+            ? 'Completado ✓'
+            : `${ganados}/${w.maps.length} mapas`,
+    };
+  }
+  function mapa(p, m, i, e) {
+    const abierto = mapOpen(p, e.mundo, i),
+      mejor = wpOf(p, e.mundo)[i],
+      jefe = m.boss ? JEFES[m.bt] || JEFES.coloso : null;
+    return {
+      n: `${i + 1}. ${m.n}`,
+      forma: m.lay,
+      conJefe: !!m.boss,
+      premio: jefe?.premio,
+      elegido: i === e.mapa,
+      sePuede: e.puedoElegir && abierto,
+      nota: abierto ? `${LENN[m.z]} · ${m.z} zonas · ${LAYN[m.lay]}` : '🔒 Gana el mapa anterior',
+      detalles: abierto ? [m.pvp && PVP, jefe?.texto].filter(Boolean) : [],
+      ganado: DIF.map((d, k) => ({ n: d.n, c: mejor >= k ? d.col : '' })),
+    };
+  }
+  return {
+    estado() {
+      const p = leer(),
+        e = eleccion(leerSala());
+      return {
+        puedoElegir: e.puedoElegir,
+        mundos: WORLDS.map((w, i) => mundo(p, w, i, e)),
+        mapas: (WORLDS[e.mundo].maps || []).map((m, i) => mapa(p, m, i, e)),
+      };
+    },
+    // Al cambiar de mundo se propone el primer mapa que falta ganar.
+    elegirMundo(i) {
+      cambiar({
+        wm: [
+          i,
+          Math.max(
+            0,
+            wpOf(leer(), i).findIndex((x) => x < 0),
+          ),
+        ],
+      });
+    },
+    elegirMapa: (i) => cambiar({ wm: [leerSala().yo.wm[0], i] }),
+  };
+}

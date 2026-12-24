@@ -18,6 +18,24 @@ Las dependencias van solo hacia adentro: `presentacion` → `datos` → `dominio
 - **Los datos avisan** (`datos/avisos.js`) y la presentación decide qué pintar.
 - **La conexión** (`datos/conexion/`) ofrece la misma sala en Claude, con WebSocket o con PeerJS.
 
+## MVVM en menús, tienda, inventario y HUD
+
+Cada pantalla tiene su carpeta en `presentacion/menu/` o `presentacion/hud/`:
+
+| Archivo | Qué hace | Qué no hace |
+|---|---|---|
+| `viewmodel.js` | Prepara el estado que se muestra y ofrece las acciones | Tocar el DOM. Recibe por parámetro cómo leer y guardar |
+| `vista.js` | Pinta ese estado y convierte los clics en acciones | Calcular reglas ni cambiar el perfil |
+
+- **Las reglas están en el dominio.** Comprar, equipar o forjar vive en `dominio/perfil/arsenal.js`; el ViewModel la llama, guarda y devuelve el mensaje.
+- **Al guardar se repinta solo.** `menu/perfil.js` avisa a las vistas que se apuntaron con `alCambiarPerfil`.
+- **Los clics** se atienden con `alPulsar` (`comun/clics.js`) según el `data-*` del botón.
+- **`npm run check` lo vigila:** falla si un `viewmodel.js` usa el navegador, `datos` o una vista.
+- **Se prueban sin navegador:** `pruebas/menu.test.mjs` y `pruebas/hud.test.mjs`.
+- El bucle de la partida, los controles del héroe y el dibujo en Canvas no usan MVVM.
+
+Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, luego la vista, y llama a su `iniciar…` en `menu/menu.js` o en `principal.js`.
+
 ## Un paso de la partida
 
 `dominio/partida/simulacion.js` corre solo en la PC del anfitrión y llama a cada fase en orden: jugadores, revivir, nave, grupos, torre, cofres, pasivas, quemaduras, monstruos, proyectiles, áreas y botín.
@@ -33,9 +51,13 @@ Las dependencias van solo hacia adentro: `presentacion` → `datos` → `dominio
 | Cómo cruzan las rocas los monstruos | `dominio/partida/saltos.js` (quién vuela: `vuela` en `dominio/mundos/monstruos.js`) |
 | Dónde queda lo que cae al suelo | `dominio/partida/suelo.js` |
 | Daño, botín o pasivas del «?» | `dominio/partida/` (nombres y combinaciones en `pasivas-catalogo.js`) |
-| El diccionario de combinaciones | `presentacion/hud/combinaciones/` (ya usa MVVM) y `dominio/perfil/combinaciones.js` |
-| Un menú | `presentacion/menu/` |
-| La barra, tienda o inventario en partida | `presentacion/hud/` |
+| El diccionario de combinaciones | `presentacion/hud/combinaciones/` y `dominio/perfil/combinaciones.js` |
+| Comprar, equipar, forjar, piedras o mochila | `dominio/perfil/arsenal.js` |
+| El herrero | `dominio/perfil/herrero.js` y `presentacion/menu/herrero/` |
+| Lo que ganas al terminar una misión | `dominio/perfil/recompensas.js` (la pantalla final en `presentacion/resumen/`) |
+| Cómo se ve un menú | su carpeta en `presentacion/menu/` |
+| La barra, tienda o inventario en partida | su carpeta en `presentacion/hud/` |
+| Los datos de un jugador que viajan por la red | `dominio/partida/resumen.js` (se escriben) y `leer-resumen.js` (se leen con nombre) |
 | El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |
 
@@ -45,5 +67,4 @@ El estado que cambia vive en un solo archivo (`dominio/partida/estado.js`, `pres
 
 ## Pendiente
 
-- **MVVM en menús, tienda, inventario y HUD.** Hoy cada pantalla todavía calcula y pinta en el mismo archivo, y `presentacion/menu/eventos.js` cambia el perfil directamente. Falta sacar esas acciones a ViewModels.
 - Dividir los archivos más largos de dibujo (`mundo.js`, `crear.js`).

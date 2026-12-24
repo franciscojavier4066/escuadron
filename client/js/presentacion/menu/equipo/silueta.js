@@ -1,0 +1,34 @@
+import { heroImg } from '../../graficos/heroes-sprites.js';
+import { itemSvg } from '../../graficos/objetos-iconos.js';
+
+// Silueta del héroe con sus casillas. La comparten el menú y el inventario de la partida.
+const LUGAR = {
+  casco: 'grid-column:1;grid-row:1',
+  arma: 'grid-column:1;grid-row:2',
+  guantes: 'grid-column:1;grid-row:3',
+  cinturon: 'grid-column:1;grid-row:4',
+  amuleto: 'grid-column:3;grid-row:1',
+  mano: 'grid-column:3;grid-row:2',
+  anillo: 'grid-column:3;grid-row:3',
+  capa: 'grid-column:3;grid-row:4',
+  armadura: 'grid-column:2;justify-self:start;grid-row:4',
+  botas: 'grid-column:2;justify-self:end;grid-row:4',
+};
+function casillaHtml(c, enPartida) {
+  const lugar = LUGAR[c.k];
+  if (!c.it)
+    return `<div class="dc emp" style="${lugar}" title="${c.tipo[0].toUpperCase() + c.tipo.slice(1)}: vacío"><span>${c.tipo}</span></div>`;
+  const { it, mejora, calidad, activa } = c,
+    nota = !enPartida ? ' · clic para quitar' : activa ? ' · activo' : ' · se activa en nivel ' + it.lv;
+  return `<button type="button" class="dc on ${activa ? '' : 'off'} ${enPartida && activa ? 'lit' : ''}" style="${lugar};--ic:${calidad?.c ?? it.col}" ${enPartida ? '' : `data-un="${it.id}"`} title="${it.n}${mejora ? ' +' + mejora : ''}${calidad ? ' ' + calidad.n : ''} · ${c.tipo} · Nivel ${it.lv}${nota}">${itemSvg(it, 40)}<i>Nv ${it.lv}</i>${mejora ? `<em>+${mejora}</em>` : ''}</button>`;
+}
+
+export function siluetaHtml(casillas, heroe, enPartida = false) {
+  const [armadura, botas] = [casillas.at(-2), casillas.at(-1)];
+  return `<div class="doll">${casillas
+    .slice(0, -2)
+    .map((c) => casillaHtml(c, enPartida))
+    .join(
+      '',
+    )}<div class="dhero" style="grid-column:2;grid-row:1/4">${heroImg(heroe, enPartida ? 3.6 : 4.6)}</div>${casillaHtml(armadura, enPartida)}${casillaHtml(botas, enPartida)}</div>`;
+}

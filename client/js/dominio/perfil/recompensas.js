@@ -1,0 +1,99 @@
+import { CATA, WORLDS } from '../mundos/mundos.js';
+import { wpOf } from '../mundos/progreso.js';
+import { calidadDe, idec } from '../objetos/calidad.js';
+import { ITEMS } from '../objetos/catalogo.js';
+import { GK } from '../objetos/piedras.js';
+import { ACH, BKK, achVal } from './logros.js';
+
+const ORO_AL_PERDER = 0.7,
+  PAGO_REPETIDO = 0.3,
+  MAX_HISTORIAL = 15;
+const entre = (n, max) => Math.max(0, Math.min(max, +n || 0));
+const lista = (v) => (Array.isArray(v) ? v : []);
+export const botinDe = (st) =>
+  lista(st[16])
+    .map((c) => idec(+c || 0))
+    .filter((d) => ITEMS[d.i])
+    .map((d) => ({ it: ITEMS[d.i], q: d.q, sd: d.sd }));
+
+function guardarObjeto(p, { it, q, sd }) {
+  const nuevo = !p.items[it.id];
+  if (nuevo || q > calidadDe(p, it.id).q) p.items[it.id] = q ? { q, sd } : 1;
+  if (!nuevo) p.gold += Math.floor(it.p * PAGO_REPETIDO);
+}
+function guardarMateriales(p, st, gastados) {
+  const materiales = lista(st[36]);
+  p.esc = (p.esc || 0) + Math.max(0, +st[28] || 0);
+  p.pie = (p.pie || 0) + entre(st[32], 8);
+  p.mat = [0, 1, 2, 3].map((i) => (p.mat[i] || 0) + entre((+materiales[i] || 0) - gastados[i], 40));
+  lista(st[29]).forEach((n, i) => {
+    if (GK[i]) p.gm[GK[i]] = (p.gm[GK[i]] || 0) + entre(n, 5);
+  });
+}
+// Marca el mapa como ganado y dice qué se abrió.
+function avanzarMundo(p, g) {
+  const w = g.wd | 0,
+    m = g.mp | 0,
+    mundo = WORLDS[w],
+    ganados = wpOf(p, w).slice(),
+    primeraVez = ganados[m] < 0;
+  ganados[m] = Math.max(ganados[m], g.df | 0);
+  p.wp = { ...p.wp, [mundo.id]: ganados };
+  if (!primeraVez) return '';
+  if (m + 1 < mundo.maps.length) return mundo.maps[m + 1].n;
+  const siguiente = WORLDS[w + 1];
+  if (!siguiente?.soon) return siguiente ? siguiente.n : '';
+  return WORLDS.filter((x) => !x.soon && x.req === w)
+    .map((x) => x.n)
+    .join(', ');
+}
+function sumarLogros(p, st, ahora) {
+  const jefes = lista(st[35]);
+  BKK.forEach((k, i) => (p.bk[k] = (p.bk[k] || 0) + entre(jefes[i], 60)));
+  const nuevos = [];
+  // Cada logro se revisa con lo anterior ya sumado.
+  for (const a of ACH) {
+    if (p.ach[a.id] || achVal(a, p) < a.n) continue;
+    p.ach[a.id] = ahora;
+    p.gold += a.g;
+    nuevos.push(a);
+  }
+  return nuevos;
+}
+
+export function nombreMapa(g) {
+  return g.cat ? CATA.n : WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.n || '';
+}
+// Pasa al perfil `p` lo que el jugador ganó en la misión `g`. `st` son sus datos en el resumen de la partida.
+// Al perder se queda con el 70 % del oro; objetos y materiales siempre completos.
+export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fecha }) {
+  const victoria = resultado === 'Victoria',
+    mapa = nombreMapa(g),
+    botin = botinDe(st),
+    oro = Math.max(0, +st[8] || 0),
+    completo = victoria || (g.pw == null && !!g.win),
+    oroGanado = completo ? oro : Math.floor(oro * ORO_AL_PERDER);
+  p.gold += oroGanado;
+  guardarMateriales(p, st, gastados);
+  botin.forEach((o) => guardarObjeto(p, o));
+  const abierto = (victoria || g.cat) && WORLDS[g.wd | 0]?.maps ? avanzarMundo(p, g) : '';
+  p.tot.m++;
+  if (victoria) p.tot.win++;
+  p.tot.k += +st[13] || 0;
+  p.tot.best = Math.max(p.tot.best, +(g.zr || 0));
+  const logros = sumarLogros(p, st, ahora);
+  p.hist = [
+    {
+      d: fecha,
+      rl: heroe,
+      r: resultado + (mapa ? ' · ' + mapa : ''),
+      w: +(g.zr || 0),
+      lvl: +st[2] || 1,
+      k: +st[13] || 0,
+      g: oroGanado,
+      it: botin.map((o) => o.it.id),
+    },
+    ...p.hist,
+  ].slice(0, MAX_HISTORIAL);
+  return { oro, oroGanado, abierto, logros };
+}
