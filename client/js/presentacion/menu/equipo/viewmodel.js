@@ -37,12 +37,10 @@ function totales(piezas) {
   const T = {};
   for (const f of piezas.filter((x) => x.sirve))
     for (const [k, v] of [...Object.entries(f.it.s), ...f.afijos]) T[k] = (T[k] || 0) + v;
-  return Object.keys(ESTADISTICAS)
-    .filter((k) => T[k])
-    .map((k) => {
-      const [n, pct] = ESTADISTICAS[k];
-      return { n, valor: pct ? Math.round(T[k] * 100) + ' %' : String(Math.round(T[k])) };
-    });
+  return Object.entries(ESTADISTICAS)
+    .map(([k, [n, pct]]) => ({ n, pct, v: Math.round((T[k] || 0) * (pct ? 100 : 1)) }))
+    .filter((x) => x.v)
+    .map(({ n, pct, v }) => ({ n, valor: `${v < 0 ? '−' : '+'}${Math.abs(v)}${pct ? ' %' : ''}` }));
 }
 const setsPuestos = (piezas, rol) =>
   Object.keys(SETS)

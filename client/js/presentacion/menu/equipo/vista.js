@@ -23,7 +23,7 @@ const piezaHtml = (f) =>
 const estadisticasHtml = ({ piezas, totales, sets }) =>
   piezas.length
     ? sets.map(setHtml).join('') +
-      `<div class="eqtot"><h4>Total del equipo</h4><div>${totales.map((t) => `<span><b>+${t.valor}</b>${t.n}</span>`).join('')}</div><small>Cada objeto se activa al llegar a su nivel en la misión. En Normal y Difícil se usan hasta 8 piezas; en Experto y Diabólico, hasta 10.</small></div><div class="eqlist">${piezas.map(piezaHtml).join('')}</div>`
+      `<div class="eqtot"><h4>Total del equipo</h4><div>${totales.map((t) => `<span><b>${t.valor}</b>${t.n}</span>`).join('')}</div><small>Cada objeto se activa al llegar a su nivel en la misión. En Normal y Difícil se usan hasta 8 piezas; en Experto y Diabólico, hasta 10.</small></div><div class="eqlist">${piezas.map(piezaHtml).join('')}</div>`
     : '<p class="slotinfo">Cada pieza va en su casilla. Toca un objeto de la lista «Tus objetos» para ponértelo.</p>';
 
 export function pintarEquipo() {
