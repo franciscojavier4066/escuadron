@@ -8,6 +8,7 @@ import { H, bmask, pst } from './estado.js';
 import { DOTM } from './estados-alterados.js';
 import { zoneInfo } from './grupos.js';
 import { svOn } from './pasivas.js';
+import { alturaSalto, enSalto } from './saltos.js';
 import { twInfo } from './torre.js';
 import { BKK } from '../perfil/logros.js';
 
@@ -125,6 +126,7 @@ export function snap() {
         m.ph2 ? 1 : 0,
         m.fly > 0 ? 1 : 0,
         m.brt > 0 ? Math.round(m.ta * 100) : null,
+        ...(enSalto(m) ? [alturaSalto(m)] : []),
       ]),
     ep: h.ep.slice(0, 24).map((p) => [Math.round(p.x), Math.round(p.y), p.sl ? 1 : 0, p.big ? 1 : 0]),
     dr: h.dr.slice(-16).map((d) => [d.id, d.t, Math.round(d.x), Math.round(d.y), d.v, d.o ?? -1]),
