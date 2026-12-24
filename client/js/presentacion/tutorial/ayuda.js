@@ -1,5 +1,6 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
 import { mode } from '../comun/modo.js';
+import { autoActivo } from '../partida/automatico.js';
 import { kbMode } from '../partida/controles.js';
 import { G, L, idx } from '../partida/estado.js';
 import { SABE_TODO, aprender, leerSabe, vistaAyuda } from './ayuda-viewmodel.js';
@@ -28,7 +29,15 @@ export function ayudaDeMision() {
     rangos = st[24] || [0, 0, 0, 0];
   if (st[6] || G.st !== 'play') return null;
   guardar(aprender(leerSabe(prof), observar(rangos)));
-  return vistaAyuda({ sabe: leerSabe(prof), abierta, teclado: kbMode(), nivel: st[2], rangos, segundos: G.ht2 });
+  return vistaAyuda({
+    sabe: leerSabe(prof),
+    abierta,
+    teclado: kbMode(),
+    auto: autoActivo(),
+    nivel: st[2],
+    rangos,
+    segundos: G.ht2,
+  });
 }
 export function alternarAyuda() {
   if (mode === 'game' && G && !G.tu) abierta = !abierta;

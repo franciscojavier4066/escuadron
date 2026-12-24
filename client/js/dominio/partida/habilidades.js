@@ -1,3 +1,4 @@
+import { alcanceBasico } from '../heroes/basico.js';
 import { ROLES } from '../heroes/heroes.js';
 import { MON } from '../mundos/monstruos.js';
 import { dmgMon, heal, revive } from './dano.js';
@@ -124,6 +125,7 @@ export function cast(P, k, tx, ty) {
       P.stk = Math.min(5, (P.bf.stk > 0 ? P.stk || 0 : 0) + 1);
       P.bf.stk = 3;
     }
+    const alcance = alcanceBasico(P.rl, P.auto);
     let bm = 1;
     if (P.rs?.has('triada')) {
       P.tri = (P.tri || 0) + 1;
@@ -133,11 +135,11 @@ export function cast(P, k, tx, ty) {
       P.rafN--;
       bm += 0.6;
     }
-    if (R.melee) hitAll(cone(R.rng, 0.9), bm, 0);
+    if (R.melee) hitAll(cone(alcance, 0.9), bm, 0);
     else {
       let best = null,
         bu = 1e9;
-      const t = line(R.rng, 26);
+      const t = line(alcance, 26);
       for (const m of H.mons)
         if (m.hp > 0 && t(m)) {
           const u = (m.x - P.x) * Math.cos(a) + (m.y - P.y) * Math.sin(a);

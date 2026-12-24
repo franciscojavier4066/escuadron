@@ -1,5 +1,5 @@
 // Lo que dice cada paso. [Q] se muestra como tecla. `c` trae lo que cambia según el jugador:
-//   teclado, aprendida { tecla, nombre }, mejorables, definitiva, pociones, tiendaAbierta
+//   teclado, auto (básico automático), aprendida { tecla, nombre }, mejorables, definitiva, pociones, tiendaAbierta
 export const AYUDA = {
   mover: (c) => ({
     titulo: 'Muévete',
@@ -13,9 +13,11 @@ export const AYUDA = {
   }),
   atacar: (c) => ({
     titulo: 'Ataca',
-    texto: c.teclado
-      ? 'Acércate a un monstruo y mantén [Espacio]. Apuntas solo al más cercano.'
-      : 'Pon el cursor sobre un monstruo y mantén [clic izquierdo].',
+    texto: c.auto
+      ? 'Acércate a un monstruo: tienes el ataque automático y tu héroe pega solo.'
+      : c.teclado
+        ? 'Acércate a un monstruo y mantén [Espacio]. Apuntas solo al más cercano.'
+        : 'Pon el cursor sobre un monstruo y mantén [clic izquierdo].',
   }),
   usar: (c) => ({
     titulo: 'Usa tu habilidad',
@@ -25,6 +27,9 @@ export const AYUDA = {
 export const CONTROLES = (c) => [
   c.teclado ? 'Moverte: [←] [↑] [→] [↓]' : 'Moverte: [clic derecho] en el suelo',
   c.teclado ? 'Atacar: mantén [Espacio]' : 'Atacar: mantén [clic izquierdo] sobre el enemigo',
+  c.auto
+    ? 'Ataque automático: prendido, pega solo pero llega menos lejos. Se apaga en [⚙]'
+    : '¿Que ataque solo? Prende el ataque automático en [⚙]',
   'Subir una habilidad: clic en la que brilla, o [Mayús] + [Q] [W] [E] [R]',
   'Usar una habilidad: [Q] [W] [E], y [R] desde el nivel 6',
   `Destello para esquivar: [D]${c.teclado ? ', hacia donde caminas' : ', hacia el cursor'}`,
@@ -41,9 +46,11 @@ export const TEXTOS = {
   }),
   atacar: (c) => ({
     titulo: 'Ataca',
-    texto: c.teclado
-      ? 'Acércate al monstruo y mantén presionado [Espacio]. Apuntas solo al más cercano.'
-      : 'Acércate al monstruo, pon el cursor sobre él y mantén [clic izquierdo] para atacar.',
+    texto: c.auto
+      ? 'Acércate al monstruo: tienes el ataque automático y tu héroe pega solo al más cercano.'
+      : c.teclado
+        ? 'Acércate al monstruo y mantén presionado [Espacio]. Apuntas solo al más cercano.'
+        : 'Acércate al monstruo, pon el cursor sobre él y mantén [clic izquierdo] para atacar.',
   }),
   aprender: () => ({
     titulo: 'Aprende tu primera habilidad',
@@ -94,6 +101,7 @@ export const TEXTOS = {
       'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
       'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
       'Toca los «?» que sueltan los monstruos para ganar una pasiva. Con [C] ves cuáles se combinan.',
+      'En [⚙] puedes prender el ataque básico automático: pega solo, pero llega menos lejos.',
       '[T] abre la tienda, [I] el inventario, [H] los controles y [Esc] el menú.',
     ],
   }),

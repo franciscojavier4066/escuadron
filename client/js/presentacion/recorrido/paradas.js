@@ -79,7 +79,7 @@ export const MENU = [
     donde: ['#barraMenu'],
     titulo: 'Tu oro y los botones',
     texto:
-      'Aquí ves tu oro. La Enciclopedia dice cómo se juega y explica cada objeto, monstruo y mapa. Los Logros dan oro. En Controles cambias entre ratón y teclado.',
+      'Aquí ves tu oro. La Enciclopedia dice cómo se juega y explica cada objeto, monstruo y mapa. Los Logros dan oro. En Controles cambias entre ratón y teclado y prendes el ataque automático.',
   },
 ];
 export const PARTIDA = [
@@ -150,6 +150,6 @@ export const PARTIDA = [
     donde: ['#potbar'],
     titulo: 'Inventario, tienda y más',
     texto:
-      'Inventario [I]: tu equipo y lo que recogiste. Tienda [T]: pociones y cambio de objetos. Combos [C], música [M] y [⚙] para cambiar los controles.',
+      'Inventario [I]: tu equipo y lo que recogiste. Tienda [T]: pociones y cambio de objetos. Combos [C], música [M] y [⚙] para cambiar los controles o prender el ataque básico automático.',
   },
 ];

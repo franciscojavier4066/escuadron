@@ -1,3 +1,6 @@
+import { AUTO_ALCANCE } from '../../../dominio/heroes/basico.js';
+
+const MENOS = Math.round((1 - AUTO_ALCANCE) * 100);
 // Lo básico de la partida, en un solo lugar.
 const TEMAS = [
   '<b>Moverte y atacar:</b> <b>clic derecho</b> moverte · <b>clic izquierdo</b> ataque básico (mantén para seguir atacando)',
@@ -7,6 +10,7 @@ const TEMAS = [
   '<b>Tesoros:</b> hay cofres de bronce (fácil), plata (media) y oro (difícil). Al acercarte salen guardianes; derrótalos y quédate junto al cofre para abrirlo. Dan oro, objetos, curación, escudo temporal y pasivas que duran toda la misión. Si un aliado cae, una flecha te lleva a su círculo.',
   '<b>Entorno:</b> las rocas grandes son sólidas: nadie las atraviesa y frenan los disparos enemigos. Las plantas curativas se rompen a golpes: curan a todo el equipo y un poco más a quien da el último golpe. Vuelven a crecer.',
   '<b>Kiteo:</b> el básico tiene una preparación corta en la que te detienes. Justo cuando sale el golpe o el proyectil, da clic derecho para moverte y cortar el final de la animación; el siguiente ataque llega igual de rápido. Si te mueves antes de que salga, cancelas el golpe. En modo Teclado, con flechas y Espacio presionados caminas solo entre golpes.',
+  `<b>Ataque automático:</b> se prende en <b>⚙ Controles</b>, también a media partida. Tu héroe ataca solo al enemigo más cercano que alcance y sigue caminando después de cada golpe, pero su básico llega ${MENOS} % menos lejos. Con clic derecho durante la preparación lo cancelas. Las plantas curativas y los sellos de la Torre los atacas tú.`,
   '<b>Revivir:</b> si alguien cae, todos los vivos se paran en su círculo 5 s para revivirlo.',
 ];
 

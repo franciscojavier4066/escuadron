@@ -1,4 +1,5 @@
 import { rnd } from '../../dominio/comun/util.js';
+import { alcanceBasico } from '../../dominio/heroes/basico.js';
 import { CLS, ROLES } from '../../dominio/heroes/heroes.js';
 import { chainTargets, meteorTargets } from '../../dominio/partida/habilidades.js';
 import { APAL, HPAL, PAL } from './paletas.js';
@@ -57,7 +58,7 @@ function zapTo(x, y, tx, ty, rng, chain) {
     }
   }
 }
-export function spawnFx(i, rl, k, x, y, tx, ty) {
+export function spawnFx(i, rl, k, x, y, tx, ty, auto) {
   const col = SLOTC[i] || '#fff',
     a = Math.atan2(ty - y, tx - x),
     R = ROLES[rl];
@@ -67,13 +68,14 @@ export function spawnFx(i, rl, k, x, y, tx, ty) {
     ANIM[i] = performance.now() / 1000;
     const ca = Math.cos(a),
       sa = Math.sin(a),
-      cl = CLS(rl);
+      cl = CLS(rl),
+      rng = alcanceBasico(rl, auto);
     if (cl === 'luchador') {
-      FX.push({ k: 'axe', x, y, a, r: R.rng + 20, c: col, t: 0.32, m: 0.32 });
+      FX.push({ k: 'axe', x, y, a, r: rng + 20, c: col, t: 0.32, m: 0.32 });
     } else if (R.melee) FX.push({ k: 'ring', x: x + ca * 34, y: y + sa * 34, r: 9, c: '#ffffff', fill: 0, t: 0.12, m: 0.12 });
     else if (rl === 'voltra') {
       VC[i] = (VC[i] || 0) + 1;
-      zapTo(x, y, tx, ty, R.rng, VC[i] % 3 === 0);
+      zapTo(x, y, tx, ty, rng, VC[i] % 3 === 0);
     } else if (cl === 'mago')
       FX.push({
         k: 'orb',
@@ -81,8 +83,8 @@ export function spawnFx(i, rl, k, x, y, tx, ty) {
         y: y + sa * 22,
         vx: ca * 950,
         vy: sa * 950,
-        t: R.rng / 950,
-        m: R.rng / 950,
+        t: rng / 950,
+        m: rng / 950,
         c: '#ff7a1a',
       });
     else if (cl === 'soporte')
@@ -92,12 +94,12 @@ export function spawnFx(i, rl, k, x, y, tx, ty) {
         y: y + sa * 22,
         vx: ca * 900,
         vy: sa * 900,
-        t: R.rng / 900,
-        m: R.rng / 900,
+        t: rng / 900,
+        m: rng / 900,
         c: '#4ade80',
       });
     else {
-      FX.push({ k: 'shot', x: x + ca * 24, y: y + sa * 24, vx: ca * 1500, vy: sa * 1500, t: R.rng / 1500, c: col });
+      FX.push({ k: 'shot', x: x + ca * 24, y: y + sa * 24, vx: ca * 1500, vy: sa * 1500, t: rng / 1500, c: col });
       FX.push({ k: 'ring', x: x + ca * 24, y: y + sa * 24, r: 7, c: '#ffffff', fill: 1, t: 0.08, m: 0.08 });
     }
     return;

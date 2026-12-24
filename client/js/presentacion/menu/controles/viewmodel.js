@@ -1,3 +1,5 @@
+import { AUTO_ALCANCE } from '../../../dominio/heroes/basico.js';
+
 const MODOS = [
   {
     id: 'raton',
@@ -13,15 +15,27 @@ const MODOS = [
   },
 ];
 
+const AUTO = {
+  n: 'Ataque básico automático',
+  d: `Tu héroe ataca solo al enemigo más cercano que alcance, y sigue caminando después de cada golpe. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. Funciona con ratón y con teclado.`,
+};
+
 export function crearControlesVM({ leer, guardar }) {
   let primeraVez = false;
   return {
     estado: () => ({
       titulo: primeraVez ? '¿Cómo quieres jugar?' : 'Controles',
       primeraVez,
+      auto: { ...AUTO, prendido: !!leer().auto },
       modos: MODOS.map(({ id, n, d }) => ({ id, n, d, elegido: leer().ctl === id })),
     }),
     abrir: (primera) => (primeraVez = !!primera),
+    alternarAuto() {
+      const p = leer();
+      p.auto = p.auto ? 0 : 1;
+      guardar();
+      return p.auto ? 'Ataque básico automático prendido: acércate y tu héroe ataca solo' : 'Ataque básico automático apagado';
+    },
     // Guarda el modo y dice qué avisar y si era la primera vez.
     elegir(id) {
       const m = MODOS.find((x) => x.id === id) || MODOS[0],

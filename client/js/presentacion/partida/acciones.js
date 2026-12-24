@@ -32,7 +32,7 @@ function noEnergy(k, need, have) {
   if (L) TXT.push({ x: L.x, y: L.y - 50, s: 'Sin energía', c: '#60a5fa', z: 16, t: 1, m: 1 });
   sfx('no');
 }
-export function doAct(k) {
+export function doAct(k, auto = false) {
   if (mode !== 'game' || !G || G.st !== 'play' || introLock() || G.pl[idx][14] & 4096) return;
   const st = G.pl[idx];
   if (st[6]) return;
@@ -59,7 +59,8 @@ export function doAct(k) {
   }
   if (k === 'b') {
     if (L.wu > 0) return;
-    if (!kbMode()) L.mv = false;
+    L.auto = auto;
+    if (!kbMode() && !auto) L.mv = false; // el automático no cancela a dónde vas
     const cd = cdLocal('b');
     L.cds.b = cd;
     L.wu = L.wuM = Math.min(0.22, cd * 0.3);
@@ -98,9 +99,9 @@ export function drinkPot(i) {
   pushAct('o' + i);
   sfx('pick');
 }
-export function sendAct(k) {
-  const w = kbMode() ? kbPt() : mouseWorld();
-  if (kbMode()) me.a = Math.atan2(w.y - L.y, w.x - L.x);
+export function sendAct(k, blanco) {
+  const w = blanco || (kbMode() ? kbPt() : mouseWorld());
+  if (blanco || kbMode()) me.a = Math.atan2(w.y - L.y, w.x - L.x);
   if (k !== 'b') L.cds[k] = cdLocal(k);
   if (me.rl === 'tempo' && k !== 'b') for (const o of ['q', 'w', 'e', 'r']) if (o !== k && L.cds[o] > 0) L.cds[o] -= 1;
   if (me.rl === 'gorrak' && k === 'r') {
@@ -136,7 +137,7 @@ export function sendAct(k) {
   me.act.push([L.seq, k, Math.round(w.x), Math.round(w.y)]);
   if (me.act.length > 8) me.act.shift();
   seenAct[myPeer] = L.seq;
-  spawnFx(idx, me.rl, k, L.x, L.y, w.x, w.y);
+  spawnFx(idx, me.rl, k, L.x, L.y, w.x, w.y, me.au);
   sfx(k === 'b' ? 'shot' : 'ab');
   push(true);
 }

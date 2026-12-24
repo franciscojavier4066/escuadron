@@ -183,6 +183,15 @@ test('la ayuda habla del control que usa cada quien', () => {
   assert.match(ver({ abierta: true }).lista[0], /clic derecho/);
 });
 
+test('con el ataque automático, la ayuda no pide mantener ningún botón', () => {
+  const sabe = { ...SABE_TODO, atacar: 0 };
+  for (const teclado of [true, false]) {
+    assert.match(ver({ sabe, teclado, auto: true, rangos: [1, 0, 0, 0] }).texto, /pega solo/);
+    assert.ok(ver({ abierta: true, teclado, auto: true }).lista.some((x) => /automático: prendido/.test(x)));
+    assert.ok(ver({ abierta: true, teclado }).lista.some((x) => /Prende el ataque automático/.test(x)));
+  }
+});
+
 test('el tutorial se ofrece una vez a todos, también a quien ya había jugado', () => {
   assert.equal(faltaTutorial({ tot: { m: 4 } }), true);
   assert.equal(faltaTutorial({ tut: 'no' }), false);

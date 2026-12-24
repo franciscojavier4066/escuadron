@@ -18,6 +18,7 @@ import { animarSalto } from '../efectos/salto-monstruos.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { svEvents } from '../hud/pasivas.js';
 import { doAct, mouseWorld, sendAct } from './acciones.js';
+import { blancoAuto } from './automatico.js';
 import { achLive, itemLive } from './avisos.js';
 import { KEYS, kbAim, kbMode, kbPt } from './controles.js';
 import { clientCata, findGame } from './entrar.js';
@@ -74,6 +75,18 @@ export function posOf(i) {
   const v = PV.get(peer);
   return v || (s ? { x: +s.x || WW / 2, y: +s.y || WH / 2, a: +s.a || 0, j: s.j } : { x: WW / 2, y: WH / 2, a: 0, j: 0 });
 }
+// Sale el golpe al terminar su preparación.
+function lanzarBasico() {
+  const blanco = L.auto ? blancoAuto() : null;
+  if (L.auto && !blanco) {
+    L.cds.b = 0; // el enemigo se fue antes del golpe: no se gasta
+    return;
+  }
+  if (kbMode()) me.a = kbAim();
+  sendAct('b', blanco);
+  // Con el automático, quien iba caminando sigue sin esperar (kiteo).
+  L.bs = L.auto && L.mv ? 0 : Math.min(0.3, cdLocal('b') * 0.4);
+}
 export function clientTick(dt, now) {
   const g = findGame();
   if (g && g.cat && g.pm && g.pm === me.mid) clientCata(g);
@@ -118,9 +131,7 @@ export function clientTick(dt, now) {
       L.wu -= dt;
       if (L.wu <= 0) {
         L.wu = 0;
-        if (kbMode()) me.a = kbAim();
-        sendAct('b');
-        L.bs = Math.min(0.3, cdLocal('b') * 0.4);
+        lanzarBasico();
       }
     } else if (L.bs > 0) L.bs -= dt;
     if (L.jt > 0) {
@@ -154,7 +165,13 @@ export function clientTick(dt, now) {
     L.y = clamp(L.y, 20, WH - 20);
     const w = kbMode() ? kbPt() : mouseWorld();
     me.a = Math.atan2(w.y - L.y, w.x - L.x);
-    if (L.atk && L.cds.b <= 0) doAct('b');
+    L.pausaAuto -= dt;
+    const blanco = blancoAuto();
+    if (blanco && L.auto && (L.wu > 0 || L.bs > 0)) me.a = Math.atan2(blanco.y - L.y, blanco.x - L.x);
+    if (L.cds.b <= 0) {
+      if (L.atk) doAct('b');
+      else if (blanco && !(L.pausaAuto > 0)) doAct('b', true);
+    }
   } else {
     L.mv = false;
     L.jt = 0;
@@ -195,7 +212,7 @@ export function clientTick(dt, now) {
     }
     for (const a of acts) {
       if (Array.isArray(a) && +a[0] > seenAct[peer]) {
-        spawnFx(i, G.rl[i], a[1], v.x, v.y, +a[2], +a[3]);
+        spawnFx(i, G.rl[i], a[1], v.x, v.y, +a[2], +a[3], s.au);
       }
     }
     seenAct[peer] = Math.max(seenAct[peer], top);

@@ -356,6 +356,17 @@ test('controles: solo la primera vez pide seguir con el tutorial', () => {
   assert.equal(p.ctl, 'raton');
 });
 
+test('controles: el básico automático se prende y se apaga sin cambiar el modo', () => {
+  const { p, puerto } = conPerfil({ ctl: 'teclado' }),
+    vm = crearControlesVM(puerto);
+  assert.equal(vm.estado().auto.prendido, false);
+  assert.match(vm.alternarAuto(), /prendido/);
+  assert.deepEqual([vm.estado().auto.prendido, p.auto, p.ctl, puerto.guardados], [true, 1, 'teclado', 1]);
+  assert.match(vm.alternarAuto(), /apagado/);
+  assert.equal(p.auto, 0);
+  assert.equal(normProf({ auto: 'x' }).auto, 1);
+});
+
 test('enciclopedia: recuerda la última pestaña', () => {
   const { puerto } = conPerfil({ items: { filo: 1 } }),
     vm = crearEnciclopediaVM({ leer: puerto.leer, leerCombinaciones: () => [] });
