@@ -42,18 +42,23 @@ function holgura(x, y, x2, y2, mid) {
   );
 }
 // Salen cerca, a la vista y sin piedras en medio: un principiante no debe tener que buscarlos.
+// Si el héroe está encajonado entre piedras, salen más cerca, en su mismo hueco.
+const RADIO = 16;
 function lugarLibre(h, P) {
+  const giro = rnd(0, 6.283);
   let mejor = null;
-  for (let i = 0; i < 40; i++) {
-    const a = rnd(0, 6.283),
-      d = rnd(170, 230),
-      x = clamp(P.x + Math.cos(a) * d, 60, WW - 60),
-      y = clamp(P.y + Math.sin(a) * d, gateY(h.gz) + 60, WH - 60),
-      lejos = Math.hypot(x - P.x, y - P.y) > 120,
-      libre = (lejos ? 0 : -500) + Math.min(60, holgura(P.x, P.y, x, y, h.mid));
-    if (!mejor || libre > mejor.libre) mejor = { x, y, libre };
+  for (const d of [rnd(170, 230), 120, 80, 50]) {
+    for (let i = 0; i < 120; i++) {
+      const a = giro + (i / 120) * 6.283,
+        x = P.x + Math.cos(a) * d,
+        y = P.y + Math.sin(a) * d;
+      if (x < 60 || x > WW - 60 || y < gateY(h.gz) + 60 || y > WH - 60) continue;
+      const libre = Math.min(60, holgura(P.x, P.y, x, y, h.mid));
+      if (!mejor || libre > mejor.libre) mejor = { x, y, libre };
+    }
+    if (mejor?.libre >= RADIO) break;
   }
-  return mejor;
+  return mejor || { x: P.x, y: P.y };
 }
 function ponerMonstruos(h, P, paso) {
   for (let i = 0; i < paso.monstruos; i++) {

@@ -87,6 +87,7 @@ test('en el tutorial no se puede morir ni aparecen grupos, cofres u objetos', ()
 test('los monstruos salen cerca y sin piedras en medio, sea cual sea el mapa', () => {
   const j = practica('luchador');
   j.h.tt.i = PASOS.findIndex((p) => p.id === 'atacar');
+  semilla(9); // crear la práctica gasta azar según la hora: así los 300 casos son siempre los mismos
   for (let n = 0; n < 300; n++) {
     j.h.mid = j.s.mid = 'mapa' + n;
     j.h.mons = [];
@@ -96,7 +97,7 @@ test('los monstruos salen cerca y sin piedras en medio, sea cual sea el mapa', (
     hostTick(0.05);
     const [m] = j.h.mons,
       d = Math.hypot(m.x - j.s.x, m.y - j.s.y);
-    assert.ok(d > 100 && d < 240, `mapa ${n}: a ${Math.round(d)}`);
+    assert.ok(d > 45 && d < 240, `mapa ${n}: a ${Math.round(d)}`);
     for (let k = 0; k <= 1; k += 0.05) {
       const x = j.s.x + (m.x - j.s.x) * k,
         y = j.s.y + (m.y - j.s.y) * k;
