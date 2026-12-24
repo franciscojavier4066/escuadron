@@ -46,6 +46,7 @@ export function vistaTutorial({ tu, teclado, heroe, nivel, rangos, pociones, tie
     acciones: fin
       ? [
           { id: 'terminar', texto: 'Ir a la base', principal: true },
+          { id: 'barra', texto: '¿Qué es cada cosa?' },
           { id: 'repetir', texto: 'Repetir' },
         ]
       : [{ id: 'omitir', texto: 'Salir del tutorial' }],

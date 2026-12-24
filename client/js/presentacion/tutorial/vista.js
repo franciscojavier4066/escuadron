@@ -1,8 +1,7 @@
-import { $, esc } from '../comun/dom.js';
+import { $, esc, teclas } from '../comun/dom.js';
 
 // Pinta el panel del tutorial y marca en la barra lo que hay que usar (body[data-tuto]).
 let pintado = '';
-const teclas = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>');
 
 // Debajo de la lista del equipo, que crece con cada compañero.
 function acomodar(el) {

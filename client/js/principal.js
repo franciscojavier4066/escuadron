@@ -17,6 +17,7 @@ import { iniciarTitulo } from './presentacion/menu/titulo.js';
 import { iniciarEntrada } from './presentacion/partida/entrada.js';
 import { iniciarLienzo } from './presentacion/partida/lienzo.js';
 import { iniciarSalida } from './presentacion/partida/terminar.js';
+import { iniciarRecorrido } from './presentacion/recorrido/recorrido.js';
 import { iniciarMusica } from './presentacion/sonido/musica.js';
 import { iniciarTutorial } from './presentacion/tutorial/tutorial.js';
 
@@ -30,6 +31,7 @@ alAvisar('perfil', () => {
 });
 
 prepararSprites();
+iniciarRecorrido(); // antes que los demás: mientras está abierto, las teclas son suyas
 iniciarSala();
 iniciarMenu();
 iniciarLienzo();

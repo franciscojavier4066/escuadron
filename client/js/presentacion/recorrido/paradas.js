@@ -1,0 +1,143 @@
+// Qué explica cada parada y qué parte de la pantalla ilumina (`donde`: selectores, o 'minimapa').
+export const MENU = [
+  {
+    id: 'heroe',
+    donde: ['#roleBtns', '#heroBtns'],
+    titulo: 'Tu héroe',
+    texto:
+      'Elige un rol y uno de sus héroes. El tanque aguanta, el soporte cura, y el luchador, el tirador y el mago hacen daño. Conviene no repetir rol: los monstruos se hacen más fuertes.',
+  },
+  {
+    id: 'equipo',
+    donde: ['#slots'],
+    titulo: 'Equipamiento',
+    texto:
+      'Son los objetos que llevas a la misión, uno de cada tipo. Empiezas con 3 espacios y compras más con oro. Cada objeto se activa cuando llegas a su nivel dentro de la partida.',
+  },
+  {
+    id: 'sala',
+    donde: ['#roomBox'],
+    titulo: 'Sala',
+    texto: 'Para jugar con amigos, uno pulsa «Crear sala» y comparte el código. Los demás lo escriben y pulsan «Unirse».',
+  },
+  {
+    id: 'dificultad',
+    donde: ['#diffBtns'],
+    titulo: 'Dificultad',
+    texto:
+      'Más difícil trae más monstruos y más fuertes, pero también más oro y mejores objetos. La elige el anfitrión. Para empezar, Normal.',
+  },
+  {
+    id: 'mapas',
+    donde: ['#worldSel'],
+    titulo: 'Mundo y mapa',
+    texto:
+      'Elige dónde jugar. Al ganar un mapa se abre el siguiente. Los puntos de color marcan en qué dificultad ya lo ganaste.',
+  },
+  {
+    id: 'iniciar',
+    donde: ['#squad', '#readyBtn', '#startBtn'],
+    titulo: 'Empezar la misión',
+    texto:
+      'Todos pulsan «Estoy listo». El primero en hacerlo es el anfitrión, y solo él puede pulsar «Iniciar misión». También puedes jugar solo.',
+  },
+  {
+    id: 'runas',
+    donde: ['#runes'],
+    titulo: 'Runas',
+    texto:
+      'Son mejoras gratis que valen en todas tus misiones. Elige una rama, una runa en cada fila y 2 bonos pequeños. Puedes cambiarlas cuando quieras.',
+  },
+  {
+    id: 'tienda',
+    donde: ['#shop'],
+    titulo: 'Tienda',
+    texto:
+      'Aquí gastas el oro de tus misiones en objetos que se quedan contigo. Después de comprar, ve a «Tu héroe» y pulsa «Equipar».',
+  },
+  {
+    id: 'forja',
+    donde: ['#forja'],
+    titulo: 'Forja',
+    texto:
+      'Aquí creas piezas de los sets de Dragón y de Hielo, las más fuertes. No usa oro: pide 10 escamas o 10 pieles, que sueltan sus jefes. Es para más adelante.',
+  },
+  {
+    id: 'botones',
+    donde: ['#menu .pills'],
+    titulo: 'Tu oro y los botones',
+    texto:
+      'Aquí ves tu oro. La Enciclopedia explica cada objeto, monstruo y mapa. Los Logros dan oro. En Controles cambias entre ratón y teclado.',
+  },
+];
+export const PARTIDA = [
+  {
+    id: 'objetivo',
+    donde: ['#wave'],
+    titulo: 'Qué hacer ahora',
+    texto:
+      'En las misiones aquí dice tu objetivo: explorar la zona, vencer al subjefe para abrir el paso o derrotar al Jefe final.',
+  },
+  {
+    id: 'minimapa',
+    donde: 'minimapa',
+    titulo: 'Mapa',
+    texto:
+      'Avanzas de abajo hacia arriba. Los círculos de color son tu equipo, los puntos rojos son monstruos y los cuadros son cofres. Lo negro aún no lo exploran.',
+  },
+  {
+    id: 'equipo',
+    donde: ['#team'],
+    titulo: 'Tu equipo',
+    texto:
+      'La vida y el nivel de cada compañero. Si alguien cae, párense todos los vivos en su círculo 5 segundos para revivirlo.',
+  },
+  {
+    id: 'barras',
+    donde: ['#bottom .bars'],
+    titulo: 'Nivel, vida y energía',
+    texto:
+      'Morada: cuánto te falta para subir de nivel. Verde: tu vida. Azul: tu energía, que se gasta al usar habilidades y se recarga sola.',
+  },
+  {
+    id: 'habilidades',
+    donde: ['#ab_q', '#ab_w', '#ab_e', '#ab_r'],
+    titulo: 'Tus habilidades',
+    texto:
+      'Pasa el cursor sobre una para ver qué hace. Si brilla, tienes un punto: haz clic en ella o pulsa [Mayús] y su tecla. El número grande son los segundos que le faltan.',
+  },
+  {
+    id: 'destello',
+    donde: ['#ab_j'],
+    titulo: 'Destello',
+    texto: 'Un salto rápido con [D] para escapar o esquivar. Tarda en recargarse.',
+  },
+  {
+    id: 'pociones',
+    donde: ['#abil .pots'],
+    titulo: 'Pociones',
+    texto:
+      'Se usan con [1] [2] [3] y se compran en la tienda [T]. La de vida sirve desde el nivel 1; la de energía y la de furia, desde el 12.',
+  },
+  {
+    id: 'numeros',
+    donde: ['#stc'],
+    titulo: 'Oro y defensas',
+    texto:
+      'De arriba abajo: oro de esta misión, probabilidad de golpe crítico, armadura (contra daño físico) y resistencia mágica. Si pierden, te quedas con el 70 % del oro.',
+  },
+  {
+    id: 'pasivas',
+    donde: ['#stats'],
+    titulo: 'Pasivas «?» y objetos',
+    texto:
+      'Algunos monstruos sueltan un «?». Tócalo y elige 1 de 3 poderes con [1] [2] [3]. Llevas hasta 4, y ciertas parejas se combinan en uno más fuerte: míralas con [C]. Aquí también salen tus objetos equipados.',
+  },
+  {
+    id: 'botones',
+    donde: ['#potbar'],
+    titulo: 'Inventario, tienda y más',
+    texto:
+      'Inventario [I]: tu equipo y lo que recogiste. Tienda [T]: pociones y cambio de objetos. Combos [C], música [M] y [⚙] para cambiar los controles.',
+  },
+];
