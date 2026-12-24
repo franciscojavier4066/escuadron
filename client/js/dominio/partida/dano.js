@@ -27,6 +27,7 @@ import { addPoison, clearDots } from './estados-alterados.js';
 import { orilla } from './terreno/agua.js';
 import { botinMapa } from './botin-mapa.js';
 import { explotaClon } from './glaciar/enemigos.js';
+import { alMorirJefe } from './jefes-mundos.js';
 import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
 import { twSp } from './torre.js';
@@ -175,7 +176,15 @@ export function killMon(m, P) {
   if (P) P.kills++;
   {
     const c =
-      m.zb != null ? 's' : m.t === 'J' || m.t === 'D' || m.t === 'Y' || m.t === 'A' ? m.t : m.fin && m.t === 'S' ? 'F' : '';
+      m.zb != null
+        ? 's'
+        : m.t === 'J' || m.t === 'D' || m.t === 'Y' || m.t === 'A'
+          ? m.t
+          : m.fin && m.t === 'S'
+            ? 'F'
+            : m.fin && D.mundo
+              ? D.logro || 's'
+              : '';
     if (c)
       for (const Q of H.pl)
         if (!Q.left) {
@@ -188,6 +197,7 @@ export function killMon(m, P) {
     if (P.rs.has('frenesi')) P.bf.fren = 3;
   }
   if (D.meteo) return;
+  alMorirJefe(H, m);
   if (D.guardian) {
     botinGuardian(H, m);
     return;
@@ -234,7 +244,10 @@ export function killMon(m, P) {
     else if (m.t === 'Y') gm(1, [1, 2, 3, 4][df]);
     else if (m.t === 'D') gm(2, [1, 1, 2, 3][df]);
     else if (m.t === 'A') gm(3, [3, 4, 6, 8][df]);
-    else if (m.t === 'S' && !CURM.tower) {
+    else if (D.mat) gm(D.mat[0], D.mat[1][df]);
+    else if (D.boss && D.mundo) {
+      if (m.fin || Math.random() < 0.5) gm(0, 1);
+    } else if (m.t === 'S' && !CURM.tower) {
       if (m.fin) gm(CURM.ice ? 1 : 0, 1);
       else if (Math.random() < (CURM.ice ? 0.3 : 0.5)) gm(CURM.ice ? 1 : 0, 1);
     }

@@ -3,12 +3,14 @@ import { clamp, rnd } from '../comun/util.js';
 import { DIF } from '../mundos/dificultad.js';
 import { CURM, WH, ZH, ZN, gateY, mapOf, pushOut, zi } from '../mundos/mapa.js';
 import { cercaDeFranja } from '../mundos/terreno/losas.js';
-import { grupoDe } from '../mundos/poblacion.js';
+import { grupoDe, subjefeDe } from '../mundos/poblacion.js';
 import { MON, ZTY } from '../mundos/monstruos.js';
 import { inRiver } from '../mundos/rios.js';
 import { H, ht } from './estado.js';
 import { meteoritoOcupado } from './meteorito.js';
 import { svEvt } from './pasivas.js';
+import { brotar } from './peste/brotes.js';
+import { avanceSemilla, juntoASemilla } from './peste/semilla.js';
 
 export function makePacks(h) {
   if (CURM.pvp || CURM.arena) {
@@ -26,7 +28,7 @@ export function makePacks(h) {
   for (let z = 0; z < ZN; z++) {
     const y0 = WH - (z + 1) * ZH,
       y1 = WH - z * ZH;
-    for (let k = 0; k < 8; k++) {
+    for (let k = 0; k < (CURM.semilla ? 5 : 8); k++) {
       let x,
         y,
         t = 0;
@@ -40,6 +42,7 @@ export function makePacks(h) {
           pk.some((p) => Math.hypot(p.x - x, p.y - y) < 380) ||
           (z === 0 && y > WH - 700) ||
           inRiver(x, y) ||
+          juntoASemilla(h, x, y) ||
           cercaDeFranja(y, 40))
       );
       pk.push({ x, y, z, s: 0 });
@@ -50,6 +53,7 @@ export function makePacks(h) {
   h.pk = pk;
 }
 export function zoneInfo(h, z) {
+  if (h.semillas) return avanceSemilla(h, z);
   const ps = h.pk.filter((p) => p.z === z && !p.sub && !p.boss);
   return [ps.filter((p) => p.s).length, Math.ceil(ps.length * 0.6)];
 }
@@ -112,7 +116,7 @@ export function wakePacks(h, live) {
     if (p.boss || p.sub) {
       const fj = p.boss && CURM.boss;
       spawnMon(
-        p.boss && CURM.drag ? 'D' : p.boss && !fj ? 'S' : p.boss ? CURM.bt || 'J' : CURM.sub || 'S',
+        p.boss && CURM.drag ? 'D' : p.boss && fj ? CURM.bt || 'J' : subjefeDe(CURM, p.z),
         0,
         0,
         0,
@@ -124,9 +128,10 @@ export function wakePacks(h, live) {
       if (p.sub) m.zb = p.z;
       if (p.boss) {
         m.fin = 1;
-        if (!fj) m.r = MON.S.r * 1.3;
+        if (!fj) m.r = MON[m.t].r * 1.3;
       }
-      ht(p.x, p.y - 90, p.boss ? (CURM.drag ? 3 : fj ? 1 : 2) : 0, 21);
+      if (m.t !== 'S' && !fj && CURM.mon && !CURM.drag) ht(p.x, p.y - 90, Object.keys(MON).indexOf(m.t), 54);
+      else ht(p.x, p.y - 90, p.boss ? (CURM.drag ? 3 : fj ? 1 : 2) : 0, 21);
     } else {
       const cnt = Math.max(3, Math.round(rnd(4, 7) * (0.6 + 0.22 * n) * DIF[h.df | 0].cnt * (1 + 0.12 * p.z))),
         ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : ZTY[zi(p.z)],
@@ -145,6 +150,7 @@ export function wakePacks(h, live) {
         }
       }
     }
+    if (CURM.brotes && !p.boss && !p.sub) brotar(h, p.x, p.y);
     h.w = Math.max(ow, h.w);
   }
 }

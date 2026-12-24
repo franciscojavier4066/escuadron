@@ -9,6 +9,7 @@ import { pst } from './estado.js';
 import { addCold, addFire } from './estados-alterados.js';
 import { turnoPropio } from './glaciar/enemigos.js';
 import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
+import { ataquesJefe, esJefeDeMundo } from './jefes-mundos.js';
 import { ataquesGuardian } from './meteorito-guardianes.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
 
@@ -107,7 +108,8 @@ function pasoMonstruo(h, m, live, dt) {
       if (m.t === 'f' || m.t === 'Y') addCold(T);
     }
   }
-  if (D.guardian) ataquesGuardian(h, m, T, live, dt);
+  if (esJefeDeMundo(m)) ataquesJefe(h, m, T, live, dt);
+  else if (D.guardian) ataquesGuardian(h, m, T, live, dt);
   else if (D.boss) llamarAyudantes(h, m, dt);
   if ((m.t === 'D' || m.t === 'Y') && pasoDragon(h, m, T, live, dt)) return;
   if (m.t === 'A') pasoSenorDelAbismo(h, m, live, dt);

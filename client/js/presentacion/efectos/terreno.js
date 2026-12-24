@@ -27,7 +27,7 @@ export function eventoTerreno(k, x, y, a, b) {
     toast(
       a > oleadasDe(CURM.arena)
         ? `¡${MON[CURM.arena.jefe].n}!`
-        : `Oleada ${a} de ${oleadasDe(CURM.arena)} · la tormenta se cierra`,
+        : `Oleada ${a} de ${oleadasDe(CURM.arena)} · el círculo se cierra`,
       2.6,
     );
     sfx(a > oleadasDe(CURM.arena) ? 'impacto' : 'hit');

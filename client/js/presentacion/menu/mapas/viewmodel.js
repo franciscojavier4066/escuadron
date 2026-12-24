@@ -11,6 +11,11 @@ const JEFES = {
     texto:
       'Ríos helados que quitan vida: el destello se recarga en 8 s. El Rey Troll de Escarcha suelta el set de Hielo desde Difícil.',
   },
+  PL: {
+    premio: 'peste',
+    texto:
+      'La Larva madre escupe veneno en abanico, llama zumbadores y deja charcos nuevos; bajo media vida ataca más seguido. Da Corazón de brasa para el herrero.',
+  },
   A: {
     premio: 'herrero',
     texto:

@@ -2,6 +2,7 @@ import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { CURM, ZH, ZN } from '../../../dominio/mundos/mapa.js';
 import { oleadasDe } from '../../../dominio/mundos/terreno/arena.js';
 import { vientoEn } from '../../../dominio/mundos/terreno/viento.js';
+import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
 import { MON } from '../../../dominio/mundos/monstruos.js';
 import { WORLDS } from '../../../dominio/mundos/mundos.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
@@ -36,11 +37,14 @@ function tarea(G) {
     faltaPaso = zona < ZN - 1;
   if (G.wt && G.sm) return '¡Victoria! Habla con el herrero (F) y luego suban a la nave';
   if (G.wt) return G.pt ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba' : '¡Victoria! Suban a la nave';
+  if (G.sl && G.sl[2] < 100) return `Quédate en el círculo de la semilla hasta que florezca: ${G.sl[2]} %`;
   if (G.zp && G.zp[0] < G.zp[1])
     return `Explora la zona: ${G.zp[0]}/${G.zp[1]} grupos encontrados para que aparezca ${faltaPaso ? 'el subjefe' : 'el último enemigo'}`;
   if (faltaPaso) return `Derrota al subjefe ${zona + 1} para abrir el paso`;
   if (G.cat) return 'Encuentra y derrota al Dragón';
-  return WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss ? 'Encuentra y derrota al Jefe' : 'Derrota al Acechador alfa';
+  if (WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss) return 'Encuentra y derrota al Jefe';
+  const ultimo = subjefeDe(CURM, ZN - 1);
+  return ultimo === 'S' ? 'Derrota al Acechador alfa' : `Último enemigo: ${MON[ultimo].n} alfa`;
 }
 function camara([ola, quedan, , descanso, falta]) {
   const total = oleadasDe(CURM.arena),
@@ -52,6 +56,8 @@ function camara([ola, quedan, , descanso, falta]) {
 // Lo que hay que cuidar en cada mapa.
 function peligro(G) {
   if (CURM.rio) return 'Ríos helados: destello (8 s) · ';
+  if (CURM.charcos) return 'Charcos tóxicos: no te quedes dentro · ';
+  if (CURM.nubes) return 'Nubes de esporas: rodéalas · ';
   if (CURM.liso) return 'Hielo liso: te deslizas · ';
   if (CURM.losas) return 'Losas agrietadas: no te quedes encima · ';
   const V = CURM.viento && vientoEn(G.mid, G.ht2 || 0);

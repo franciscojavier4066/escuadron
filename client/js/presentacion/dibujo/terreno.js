@@ -11,7 +11,9 @@ import { H2, W, cx } from '../partida/lienzo.js';
 
 // Los peligros del suelo y del aire. Los avisos van en rojo o naranja para que resalten sobre el hielo.
 const PIXEL = 4,
-  ALERTA = '#ff4d2e';
+  ALERTA = '#ff4d2e',
+  // Lo que hay fuera del círculo de una arena: [fondo, lo que arrastra el viento]
+  CLIMA = { nieve: ['#071226b8', '#dbeafe'], esporas: ['#16200cc4', '#bef264'] };
 const seVe = (x, y, r) => x + r > camX && x - r < camX + W && y + r > camY && y - r < camY + H2;
 const pintar = (im, x, y) =>
   cx.drawImage(
@@ -114,10 +116,11 @@ export function dibujarTormenta(t) {
   cx.beginPath();
   cx.rect(0, 0, WW, WH);
   cx.arc(c.x, c.y, r, 0, Math.PI * 2, true);
-  cx.fillStyle = '#071226b8';
+  const [fondo, soplo] = CLIMA[CURM.arena.clima];
+  cx.fillStyle = fondo;
   cx.fill();
   cx.clip();
-  cx.fillStyle = '#dbeafe';
+  cx.fillStyle = soplo;
   for (let k = 0; k < 130; k++) {
     const x = (((k * 397 + t * 520) % WW) + WW) % WW,
       y = (k * 211 + t * 160 + Math.sin(t + k) * 40) % WH;

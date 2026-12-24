@@ -13,6 +13,8 @@ import { infoCharcos } from './terreno/charcos.js';
 import { infoLosas } from './terreno/losas.js';
 import { zoneInfo } from './grupos.js';
 import { infoMeteorito } from './meteorito.js';
+import { infoToxicos } from './peste/charcos.js';
+import { infoSemilla } from './peste/semilla.js';
 import { svOn } from './pasivas.js';
 import { alturaSalto, enSalto } from './saltos.js';
 import { twInfo } from './torre.js';
@@ -36,6 +38,8 @@ export function snap() {
     ls: infoLosas(h),
     hz: infoCharcos(h),
     cam: infoArena(h),
+    cq: infoToxicos(h),
+    sl: infoSemilla(h),
     tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,

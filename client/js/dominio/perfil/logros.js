@@ -1,4 +1,4 @@
-export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A'];
+export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A', 'PL'];
 export const ACH = [
   { id: 'k100', c: 'k', n: 100, g: 150, t: 'Cazador novato', i: '⚔️' },
   { id: 'k500', c: 'k', n: 500, g: 300, t: 'Cazador', i: '⚔️' },
@@ -19,6 +19,8 @@ export const ACH = [
   { id: 'Y10', c: 'Y', n: 10, g: 1200, t: 'Corona de escarcha', i: '❄️' },
   { id: 'A1', c: 'A', n: 1, g: 500, t: 'Conquistador de la torre', i: '🗼' },
   { id: 'A10', c: 'A', n: 10, g: 1500, t: 'Señor de la torre', i: '🗼' },
+  { id: 'PL1', c: 'PL', n: 1, g: 400, t: 'Fumigador', i: '🐛' },
+  { id: 'PL10', c: 'PL', n: 10, g: 1200, t: 'Antídoto viviente', i: '🐛' },
   { id: 'g25', c: 'g', n: 25, g: 2000, t: 'Cazagigantes', i: '👑' },
   { id: 'w1', c: 'w', n: 1, g: 100, t: 'Primera victoria', i: '🏆' },
   { id: 'w10', c: 'w', n: 10, g: 400, t: 'Escuadrón probado', i: '🏆' },
@@ -34,7 +36,9 @@ export const ACHD = {
   D: (n) => (n > 1 ? `Derrota ${n} veces al Dragón de la Catacumba.` : 'Derrota al Dragón de la Catacumba.'),
   Y: (n) => (n > 1 ? `Derrota ${n} veces al Rey Troll de Escarcha.` : 'Derrota al Rey Troll de Escarcha.'),
   A: (n) => (n > 1 ? `Derrota ${n} veces al Señor del Abismo.` : 'Derrota al Señor del Abismo en lo alto de la torre.'),
-  g: (n) => `Derrota ${n} jefes gigantes (Acechador final, Coloso, Dragón o Rey Troll).`,
+  PL: (n) =>
+    n > 1 ? `Derrota ${n} veces a la Larva madre de la Cuenca de Peste.` : 'Derrota a la Larva madre de la Cuenca de Peste.',
+  g: (n) => `Derrota ${n} jefes gigantes (Acechador final o el jefe de un mundo).`,
   w: (n) => (n > 1 ? `Gana ${n} misiones.` : 'Gana tu primera misión.'),
 };
 export function achVal(a, p, st) {
@@ -43,6 +47,6 @@ export function achVal(a, p, st) {
     bk = p.bk || {};
   if (a.c === 'k') return (p.tot.k || 0) + (st ? Math.max(0, +st[13] || 0) : 0);
   if (a.c === 'w') return p.tot.win || 0;
-  if (a.c === 'g') return ['J', 'D', 'Y', 'F', 'A'].reduce((t, k) => t + (bk[k] || 0) + lv(BKK.indexOf(k)), 0);
+  if (a.c === 'g') return BKK.filter((k) => k !== 's').reduce((t, k) => t + (bk[k] || 0) + lv(BKK.indexOf(k)), 0);
   return (bk[a.c] || 0) + lv(BKK.indexOf(a.c));
 }

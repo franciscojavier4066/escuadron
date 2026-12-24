@@ -1,5 +1,6 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { CURM, WH } from '../../dominio/mundos/mapa.js';
+import { AMBIENTES, PALETAS_DECO } from '../graficos/ambientes.js';
 import { cx } from '../partida/lienzo.js';
 
 export const ENVC = {};
@@ -28,7 +29,7 @@ const ENVP = {
 };
 function groundTileL(k) {
   if (ENVC['l' + k]) return ENVC['l' + k];
-  const P = ENVP[k] || ENVP.valle,
+  const P = AMBIENTES[k]?.suelo || ENVP[k] || ENVP.valle,
     N = 32,
     c = document.createElement('canvas');
   c.width = c.height = N;
@@ -169,7 +170,7 @@ function dImg(t, p) {
   const k = 'd' + t + p;
   if (ENVC[k]) return ENVC[k];
   const g = DSPR[t],
-    P = DPAL[p],
+    P = DPAL[p] || PALETAS_DECO[p],
     c = document.createElement('canvas');
   c.width = g[0].length;
   c.height = g.length;
@@ -188,7 +189,7 @@ export function envDeco() {
   const k = envKey() + WH;
   if (ENVC.dk === k) return ENVC.dl;
   const R = srand(WH * 7 + k.length * 131),
-    L0 = DSET_ENV[HELADOS.includes(envKey()) ? 'hielo' : envKey()] || DSET_ENV.valle,
+    L0 = AMBIENTES[envKey()]?.deco || DSET_ENV[HELADOS.includes(envKey()) ? 'hielo' : envKey()] || DSET_ENV.valle,
     n = Math.round((WW * WH) / 52000),
     a = [];
   for (let i = 0; i < n; i++) {
@@ -204,13 +205,15 @@ function rockImg(o) {
   if (o._im && o._k === k) return o._im;
   const S = 4,
     cata = k === 'cata',
-    C = cata
-      ? ['#140506', '#3a1416', '#5a1d1a', '#7a2a1e', '#a0482a']
-      : HELADOS.includes(k)
-        ? ['#0a1626', '#2a5478', '#4a86b8', '#86c0e8', '#e6f4ff']
-        : k === 'laberinto'
-          ? ['#0d0a1a', '#2a2048', '#3a2d62', '#4f3f82', '#6c5aa8']
-          : ['#0b0e20', '#262c4c', '#353d68', '#4a5488', '#6873b0'];
+    C = AMBIENTES[k]
+      ? AMBIENTES[k].roca
+      : cata
+        ? ['#140506', '#3a1416', '#5a1d1a', '#7a2a1e', '#a0482a']
+        : HELADOS.includes(k)
+          ? ['#0a1626', '#2a5478', '#4a86b8', '#86c0e8', '#e6f4ff']
+          : k === 'laberinto'
+            ? ['#0d0a1a', '#2a2048', '#3a2d62', '#4f3f82', '#6c5aa8']
+            : ['#0b0e20', '#262c4c', '#353d68', '#4a5488', '#6873b0'];
   const R0 = o.r * 1.16,
     n = Math.ceil((R0 * 2) / S) + 2,
     c = document.createElement('canvas');
@@ -324,8 +327,9 @@ export function mapThumb(lay, boss, cata, wide) {
   const q = c.getContext('2d'),
     R = srand(k.length * 53 + lay.charCodeAt(0));
   for (let gx = 0; gx < w; gx += 32) q.drawImage(groundTileL(tk), gx, 0);
-  const rc =
-    tk === 'cata'
+  const rc = AMBIENTES[tk]
+    ? [0, 2, 4].map((i) => AMBIENTES[tk].roca[i])
+    : tk === 'cata'
       ? ['#140506', '#5a1d1a', '#a0482a']
       : HELADOS.includes(tk)
         ? ['#0a1626', '#4a86b8', '#e6f4ff']
@@ -381,7 +385,37 @@ export function mapThumb(lay, boss, cata, wide) {
       q.fillStyle = x % 15 === 5 ? '#163e6e' : '#7fa9c9';
       q.fillRect(x, (h >> 1) - 2, 4, 4);
     }
-  if (lay === 'camara') {
+  if (lay === 'charcas' || lay === 'larva')
+    for (const [x, y, r] of [
+      [w * 0.3, h * 0.4, 4],
+      [w * 0.6, h * 0.7, 5],
+      [w * 0.85, h * 0.35, 3],
+    ]) {
+      q.fillStyle = '#a3e635';
+      q.fillRect(Math.round(x - r), Math.round(y - r / 2), r * 2, r);
+      q.fillStyle = '#4d7c0f';
+      q.fillRect(Math.round(x - r + 1), Math.round(y - r / 2 + 1), r * 2 - 2, r - 2);
+    }
+  if (lay === 'esporas') {
+    q.fillStyle = '#a8bf6acc';
+    for (const [x, y] of [
+      [8, 4],
+      [26, 9],
+      [38, 3],
+    ]) {
+      q.fillRect(x, y, 9, 5);
+      q.fillRect(x + 2, y - 1, 5, 7);
+    }
+  }
+  if (lay === 'raices') {
+    q.strokeStyle = '#fde047';
+    q.beginPath();
+    q.arc(w / 2, h / 2, 6, 0, 7);
+    q.stroke();
+    q.fillStyle = '#4ade80';
+    q.fillRect((w >> 1) - 1, (h >> 1) - 2, 2, 4);
+  }
+  if (lay === 'camara' || lay === 'nido') {
     q.strokeStyle = '#ff4d2e';
     q.beginPath();
     q.ellipse(w / 2, h / 2, w * 0.28, h * 0.42, 0, 0, 7);

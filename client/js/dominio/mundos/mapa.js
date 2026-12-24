@@ -3,6 +3,9 @@ import { clamp, srng } from '../comun/util.js';
 import { CATA, WORLDS } from './mundos.js';
 import { nearRiver } from './rios.js';
 import { ARENA, centroArena } from './terreno/arena.js';
+import { FORMAS } from './formas.js';
+import { CHARCOS } from './terreno/charcos.js';
+import { NUBES } from './terreno/nubes.js';
 import { LOSAS, cercaDeFranja } from './terreno/losas.js';
 import { VIENTO, fogatas } from './terreno/viento.js';
 import { zonasLisas } from './terreno/lisas.js';
@@ -43,6 +46,11 @@ export function setMap(w, m) {
     viento: D.viento ? { ...VIENTO, ...D.viento } : null,
     losas: D.losas ? { ...LOSAS, ...D.losas } : null,
     arena: D.arena ? { ...ARENA, ...D.arena } : null,
+    charcos: D.charcos ? { ...CHARCOS, ...D.charcos } : null,
+    nubes: D.nubes ? { ...NUBES, ...D.nubes } : null,
+    brotes: D.brotes ? 1 : 0,
+    semilla: D.semilla ? 1 : 0,
+    colmenas: D.colmenas || null, // cuántas en cada oleada de su arena
     mon: D.mon || null,
     horda: D.horda || null,
     llama: D.llama || null,
@@ -150,6 +158,20 @@ function makeMap(mid) {
       const x = r(120, WW - 120),
         y = r(120, WH - 120);
       if (Math.hypot(x - c.x, y - c.y) > 620) add(x, y, r(42, 74));
+    }
+  } else if (FORMAS[lay]) {
+    const F = FORMAS[lay],
+      c = centroArena();
+    if (F.paredes)
+      for (let y = 200; y < WH - 100; y += 100) {
+        add(r(50, 130), y + r(-15, 15), r(56, 74), 1);
+        add(WW - r(50, 130), y + r(-15, 15), r(56, 74), 1);
+      }
+    const total = ob.length + (F.abierta ? 12 : ZN * F.sueltas);
+    for (let k = 0; k < ZN * 600 && ob.length < total; k++) {
+      const x = r(F.paredes ? 300 : 150, WW - (F.paredes ? 300 : 150)),
+        y = r(150, WH - 150);
+      if (!F.abierta || Math.hypot(x - c.x, y - c.y) > 620) add(x, y, r(42, 82));
     }
   } else if (lay === 'arena') {
     const sp = pvSpots();

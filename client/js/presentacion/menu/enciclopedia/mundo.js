@@ -3,6 +3,7 @@ import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
 import { CATA, LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
 import { mapThumb } from '../../dibujo/escenario.js';
+import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
 import { monImg } from '../../graficos/monstruos-sprites.js';
 import { dorado as W } from './dorado.js';
 
@@ -33,14 +34,22 @@ const DONDE = {
   Si: 'Ríos del Santuario y huecos del Puente de las Grietas. Bajo el agua no recibe daño; asoma para lanzar agua o jalarte hacia ella (franja roja).',
   Nu: 'Mini-jefe de la Cámara del Núcleo Helado. Onda que empuja y lluvia de carámbanos; bajo media vida ataca más seguido.',
   D: 'Solo en la Catacumba del Dragón. Aliento de fuego avisado, coletazo, vuelo y lluvia de fuego.',
+  Pb: 'Subjefe de las Charcas Ácidas. Sus escupitajos dejan charcos y al morir revienta: aléjate del círculo rojo.',
+  Pv: 'Subjefe de la Raíz Podrida. Lanza raíces en fila y clava brotes que lo curan: rómpelos.',
+  Pn: 'Subjefe del Túnel de Esporas. Tenerla cerca te envenena y te frena; se deshace y aparece en el círculo marcado. Vuela.',
+  Pr: 'Mini-jefe del Nido de Zumbadores. Aguijones en abanico, picada marcada en el suelo y zumbadores a su servicio. Vuela.',
+  PL: 'Jefe de la Cuenca de Peste. Veneno en abanico, charcos nuevos y zumbadores; bajo media vida suma un anillo de veneno.',
+  Po: 'Raíz Podrida. Cura a los monstruos dentro de su aro rojo. Rómpelo primero.',
+  Pc: 'Nido de Zumbadores. Suelta 2 zumbadores cada 6 s y la oleada no termina mientras siga en pie.',
   Gb: 'Pisotón de fuego y brasas que caen sobre cada héroe.',
   Ge: 'Abanico de cristales que te enfría y golpe helado a su alrededor.',
   Gp: 'Escupe veneno en abanico y llama zumbadores.',
   Gt: 'Marca el suelo donde estás y aparece ahí; también lanza rayos sobre cada héroe. Vuela.',
   Gv: 'Anillos de proyectiles de daño verdadero y zonas de vacío. Vuela.',
 };
+const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>
-  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : m === MON.Nu ? 'Mini-jefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ' · 20 % crítico, parte de su daño es verdadero' : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
+  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ' · 20 % crítico, parte de su daño es verdadero' : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
 const pct = (v) => Math.round(v * 100);
 const meteoritos = () =>
   `<h4>Meteoritos</h4><p class="in">En cada partida hay ${pct(METEO.prob)} % de probabilidad de que caiga uno, y nunca más de uno. Cae donde haya más héroes juntos: sal del círculo rojo antes de que llegue o pierdes ${METEO.dano
@@ -49,7 +58,7 @@ const meteoritos = () =>
     .replace(
       /, (\d+)$/,
       ' o $1',
-    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en la Cámara del Núcleo Helado ni en la Catacumba del Dragón.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
+    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en las arenas de oleadas ni en la Catacumba del Dragón.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
 export const monstruos = () => {
   return `<p class="in">Todos los monstruos y dónde aparecen.</p><div class="eg">${Object.entries(MON)
     .filter(([, m]) => !m.meteo && !m.guardian)
@@ -59,17 +68,18 @@ export const monstruos = () => {
     )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona.</p>${meteoritos()}`;
 };
 
-const JEFE = { Y: 'Rey Troll de Escarcha', A: 'Señor del Abismo', J: 'Coloso del vacío' };
 const jefeDe = (m) => {
   if (m.pvp) return 'Todos contra todos';
   if (m.arena) return `Mini-jefe: ${MON[m.arena.jefe].n}`;
-  return `Jefe: ${m.boss ? JEFE[m.bt || 'J'] : 'Acechador gigante'}`;
+  return `Jefe: ${m.boss ? MON[m.bt || 'J'].n : m.sub ? `${MON[subjefeDe(m, m.z - 1)].n} alfa` : 'Acechador gigante'}`;
 };
 const premioDe = (m) => {
   if (!m.oro) return '';
   const material = m.mat
     ? `, y desde Difícil ${m.mat[1]} a ${m.mat[2]} ${MATERIALES[m.mat[0]].varios} (en Diabólico siempre ${m.mat[2]})`
-    : ', pieles de hielo y, desde Difícil, piezas del set de Hielo';
+    : m.bt !== 'Y'
+      ? ''
+      : ', pieles de hielo y, desde Difícil, piezas del set de Hielo';
   return `Al ganar: ${m.oro[0]} a ${m.oro[1]} de oro extra en Normal${material}.`;
 };
 const mapaHtml = (m, w) =>

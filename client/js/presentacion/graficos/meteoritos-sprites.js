@@ -1,6 +1,6 @@
 import { METEORITOS } from '../../dominio/mundos/meteoritos.js';
 import { MSPR } from './monstruos-sprites.js';
-import { PXK, pCanvas, pD, pOut, pP, pR, pxGrid } from './pixel.js';
+import { PXK, linea, pCanvas, pD, pOut, pP, pR, pxGrid } from './pixel.js';
 
 // Figuras propias de los 5 meteoritos y de su enemigo especial, en pixel art.
 // Tonos de cada tipo: [piedra oscura, piedra, piedra clara, brillo apagado, brillo, brillo encendido]
@@ -10,14 +10,6 @@ const TONO = {
   peste: ['#22301a', '#3a4f27', '#5b7438', '#4d7c0f', '#a3e635', '#ecfccb'],
   tormenta: ['#23253d', '#3a3e63', '#5c6291', '#ca8a04', '#facc15', '#fffbe0'],
   vacio: ['#1a0f2e', '#33205a', '#523488', '#7e22ce', '#c084fc', '#fbe8ff'],
-};
-const linea = (g, puntos, c) => {
-  for (let i = 1; i < puntos.length; i++) {
-    const [x0, y0] = puntos[i - 1],
-      [x1, y1] = puntos[i],
-      n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1;
-    for (let k = 0; k <= n; k++) pP(g, x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n, c);
-  }
 };
 const cristal = (g, x, y, alto, c, luz) => {
   for (let k = 0; k < alto; k++) {
