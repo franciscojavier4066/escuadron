@@ -1,47 +1,43 @@
-# Publicar Escuadrón 5 en AWS
+# Servidor de Escuadrón 5 en AWS
 
-El juego necesita un servidor que esté siempre encendido, porque las salas en línea usan WebSocket. Una página estática sola (S3 o una carpeta del sitio) muestra el juego, pero no permite jugar juntos.
+Las salas pasan por un servidor pequeño siempre encendido (WebSocket). Así entra cualquiera desde su casa, aunque su módem no permita conexiones directas entre jugadores.
 
-## Opción recomendada para develop: EC2 o Lightsail con Docker
+El enlace para jugar sigue siendo el de GitHub Pages: la página usa este servidor cuando existe la variable `E5_SERVIDOR`. Sin ella, los jugadores se conectan entre sí con PeerJS, lo que falla entre algunas redes.
 
-1. Crea una instancia pequeña (por ejemplo Lightsail de 5 USD/mes o EC2 t4g.micro) con Ubuntu.
-2. Abre los puertos 80 y 443.
-3. Instala Docker y Git, y luego:
+## Crear el servidor (Lightsail)
 
-```bash
-git clone -b develop https://github.com/franciscojavier4066/escuadron.git
-cd escuadron
-docker build -t escuadron5 .
-docker run -d --restart unless-stopped -p 8080:8080 --name escuadron5 escuadron5
-```
-
-4. Pon delante un proxy con HTTPS (Caddy es el más sencillo). Ejemplo de `/etc/caddy/Caddyfile` para un subdominio:
-
-```
-escuadron-dev.digitalconquest.agency {
-    reverse_proxy localhost:8080
-}
-```
-
-Caddy saca el certificado solo y deja pasar el WebSocket (`/ws`) sin configuración extra.
-
-5. En el DNS del dominio, crea un registro A de `escuadron-dev` apuntando a la IP de la instancia.
-
-Para actualizar después de cada cambio en `develop`:
+1. Lightsail → **Create instance** → Virginia, Linux, **OS Only: Ubuntu 24.04**, plan de 5 USD al mes con IPv4.
+2. En **Add launch script** pega:
 
 ```bash
-cd escuadron && git pull && docker build -t escuadron5 . && docker rm -f escuadron5 && docker run -d --restart unless-stopped -p 8080:8080 --name escuadron5 escuadron5
+#!/bin/bash
+apt-get update && apt-get install -y git
+git clone --depth 1 -b develop https://github.com/franciscojavier4066/escuadron.git /root/escuadron
+bash /root/escuadron/server/aws/instalar.sh
 ```
 
-## Si quieres el juego dentro de un sitio que ya tienes
+3. En **Networking**: crea una **IP estática** y agrégala a la instancia, y abre el puerto **HTTPS 443** (el 80 ya viene abierto).
+4. El servidor queda en `https://IP-CON-GUIONES.sslip.io` (por ejemplo `https://3-80-1-2.sslip.io`). `/health` debe responder `ok`.
+5. En GitHub: **Settings → Secrets and variables → Actions → Variables**, crea `E5_SERVIDOR` con `wss://IP-CON-GUIONES.sslip.io/ws` y vuelve a correr «Publicar en GitHub Pages».
 
-Corre `npm ci && npm run build` y sube lo que queda en `dist/web/` a una carpeta del sitio (por ejemplo `/escuadron/`) y dejar el servidor corriendo en otra parte. En ese caso agrega esta línea dentro del `<head>` de `index.html`, con la dirección real del servidor:
+## Publicación automática
 
-```html
-<meta name="e5-server" content="wss://escuadron-dev.digitalconquest.agency/ws">
+El servidor busca cambios en `develop` cada 2 minutos (`escuadron-actualizar.timer`). No hay claves de AWS en GitHub: es el servidor quien baja el código público.
+
+- Una versión nueva solo entra si pasa `npm run check`, `npm test` y `npm run build`.
+- Espera a que no haya nadie en una sala privada, para no cortar partidas.
+- Si no arranca, vuelve la anterior.
+
+La página de GitHub se publica por su lado con cada cambio en `develop`.
+
+## Revisar o arreglar
+
+En Lightsail, botón **Connect using SSH**:
+
+```bash
+systemctl status escuadron caddy
+journalctl -u escuadron-actualizar -n 50
+sudo systemctl start escuadron-actualizar   # publicar ya
 ```
 
-## Comprobar que funciona
-
-- `https://TU-DOMINIO/health` debe responder `ok`.
-- Abre el juego en dos navegadores. Arriba debe decir «Sala pública conectada». Crea una sala en uno y únete con el código en el otro.
+Para dejar de pagar: borra la instancia **y** la IP estática (una IP sin instancia sí cobra), y borra la variable `E5_SERVIDOR`.

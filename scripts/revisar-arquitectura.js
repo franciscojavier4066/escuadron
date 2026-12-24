@@ -15,7 +15,7 @@ const JS =
   );
 const NAVEGADOR_EN_DATOS = ['document', 'HTMLElement', 'Image', 'Path2D'];
 // Únicos lugares de datos que tocan el documento: leer <meta> y cargar PeerJS.
-const DOCUMENTO_PERMITIDO = ['datos/conexion/configuracion.js', 'datos/conexion/p2p.js'];
+const DOCUMENTO_PERMITIDO = ['datos/conexion/configuracion.js', 'datos/conexion/peerjs.js'];
 
 const archivos = fs
   .readdirSync(RAIZ, { recursive: true })

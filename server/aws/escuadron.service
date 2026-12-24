@@ -1,0 +1,19 @@
+[Unit]
+Description=Escuadrón 5
+After=network.target
+ConditionPathExists=/opt/escuadron/actual/server/server.js
+
+[Service]
+User=escuadron
+WorkingDirectory=/opt/escuadron/actual
+Environment=NODE_ENV=production PORT=8080 HOST=127.0.0.1 CLIENTE=/opt/escuadron/actual/dist/web
+ExecStart=/usr/bin/node server/server.js
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

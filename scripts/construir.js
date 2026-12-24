@@ -33,6 +33,11 @@ const js = esbuild.buildSync({
   write: false,
 }).outputFiles[0].text;
 
+// Servidor de salas para la página de GitHub Pages. Sin él, los jugadores se conectan entre sí. Ver docs/aws.md.
+const SERVIDOR = (process.env.E5_SERVIDOR || '').trim();
+if (SERVIDOR && !/^wss:\/\/[^\s"<>&]+$/.test(SERVIDOR)) throw new Error('E5_SERVIDOR debe ser una dirección wss:// completa');
+const servidor = SERVIDOR ? `<meta name="e5-server" content="${SERVIDOR}">\n` : '';
+
 const escribir = (archivo, texto) => {
   fs.mkdirSync(path.dirname(archivo), { recursive: true });
   fs.writeFileSync(archivo, texto);
@@ -50,7 +55,7 @@ escribir(path.join(SALIDA, 'web', 'juego.js'), js);
 escribir(path.join(SALIDA, 'web', 'juego.css'), css);
 escribir(
   path.join(SALIDA, 'web', 'index.html'),
-  armar('<link rel="stylesheet" href="juego.css">\n', '<script defer src="juego.js"></script>', ''),
+  armar(`${servidor}<link rel="stylesheet" href="juego.css">\n`, '<script defer src="juego.js"></script>', ''),
 );
 escribir(
   path.join(SALIDA, 'claude', 'index.html'),
