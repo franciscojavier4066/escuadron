@@ -599,7 +599,7 @@ function zoneInfo(h,z){const ps=h.pk.filter(p=>p.z===z&&!p.sub&&!p.boss);return[
 function hordeTick(h,live,dt){if(CURM.tower||CURM.pvp||h.st!=='play'||h.hd===2)return;
  if(!h.hd){if(h.t>8&&live.some(P=>!P.dead&&P.y<WH/2)){h.hd=1;h.hdt=1.3;const P0=live.find(P=>P.y<WH/2);svEvt('hd',P0.x,P0.y,0,0)}return}
  h.hdt-=dt;if(h.hdt>0)return;h.hd=2;const al=live.filter(P=>!P.dead);if(!al.length)return;const cx0=al.reduce((a,P)=>a+P.x,0)/al.length,cy0=al.reduce((a,P)=>a+P.y,0)/al.length,n=h.pl.filter(P=>!P.left).length,z=clamp(Math.floor((WH-cy0)/ZH),0,ZN-1);
- const ty=CURM.drag?['w','b','h','w','e']:CURM.ice?['f','r','i','b','f']:ZTY[zi(z)],cnt=Math.round((10+4*n)*DIF[h.df|0].cnt),ow=h.w;h.w=Math.max(1,Math.round(1+12*z/Math.max(1,ZN-1)));
+ const ty=CURM.drag?['w','b','h','w','e']:CURM.ice?['f','r','i','b','f']:ZTY[zi(z)],cnt=Math.round((10+5*n)*DIF[h.df|0].cnt),ow=h.w;h.w=Math.max(1,Math.round(1+12*z/Math.max(1,ZN-1)));
  for(let i=0;i<cnt;i++){let tt=ty[Math.floor(Math.random()*ty.length)];if(tt==='z')tt='r';spawnMon(tt);const m=h.mons[h.mons.length-1],a=i/cnt*6.283+rnd(-.2,.2),d=rnd(430,600);m.x=clamp(cx0+Math.cos(a)*d,40,WW-40);m.y=clamp(cy0+Math.sin(a)*d,Math.max(40,gateY(h.gz)+40),WH-40);pushOut(m,m.r,h.mid);m.hd=1}
  h.w=Math.max(ow,h.w);svEvt('hs',cx0,cy0,cnt,0)}
 function zoneReady(h,z){const[a,b]=zoneInfo(h,z);return a>=b}
