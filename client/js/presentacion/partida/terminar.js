@@ -66,7 +66,7 @@ export function toMenu() {
   $('menu').style.display = '';
   push(true);
   pintarMenu();
-  if (rcode) $('roomBox').parentElement.scrollIntoView({ block: 'start' });
+  if (rcode) $('squad').scrollIntoView({ block: 'center' });
   else scrollTo(0, 0);
 }
 export function iniciarSalida() {
