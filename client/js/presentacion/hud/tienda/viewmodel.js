@@ -1,6 +1,8 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { calidadDe } from '../../../dominio/objetos/calidad.js';
 import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { KIND, KINDN } from '../../../dominio/objetos/equipo.js';
+import { conPeso } from '../../../dominio/objetos/peso.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { porSegmento } from '../../../dominio/objetos/segmentos.js';
 import { alternarPieza } from '../../../dominio/perfil/arsenal.js';
@@ -27,7 +29,7 @@ export function crearTiendaPartidaVM({ leer, guardar, leerMision, pedirPocion })
         grupos: porSegmento(
           ITEMS.filter((it) => p.items[it.id])
             .sort((a, b) => a.lv - b.lv)
-            .map((it) => ({ it, equipado: p.lo.includes(it.id) })),
+            .map((it) => ({ it: conPeso(it, calidadDe(p, it.id).q), equipado: p.lo.includes(it.id) })),
           (o) => o.it.id,
         ),
       };

@@ -3,10 +3,8 @@ import { clamp } from '../comun/util.js';
 import { maxEn } from '../heroes/energia.js';
 import { CLS, ROLES } from '../heroes/heroes.js';
 import { CURM, WH, ZN, setMap, setMapCata } from '../mundos/mapa.js';
-import { rollAff } from '../objetos/calidad.js';
-import { ITEM, ITEMS, rolOk } from '../objetos/catalogo.js';
-import { upS } from '../objetos/mejora.js';
-import { GEMS } from '../objetos/piedras.js';
+import { ITEM } from '../objetos/catalogo.js';
+import { mkIt } from '../objetos/equipo.js';
 import { normRu, runeSet } from '../objetos/runas.js';
 import { bagGive, spawnChests, spawnPlant } from './botin.js';
 import { pvSpots } from './enfrentamiento.js';
@@ -59,17 +57,7 @@ export function newHost(R) {
     const RS = runeSet(P.ru);
     P.rs = RS.s;
     P.fr = RS.f;
-    P.it = P.lo
-      .map((id, k) => {
-        const B = ITEM[id],
-          q = clamp((P.lq[k] || [])[0] | 0, 0, 3),
-          sd = Math.max(0, (P.lq[k] || [])[1] | 0),
-          A = rollAff(ITEMS.indexOf(B), q, sd),
-          s = upS(B.s, (P.lq[k] || [])[2]);
-        for (const [key, v] of A.x) s[key] = (s[key] || 0) + v;
-        return { id, lv: B.lv, s, ps: A.ps, set: B.set, g: GEMS[(P.lg || [])[k]] ? P.lg[k] : '', off: !rolOk(B.rol, P.rl) };
-      })
-      .filter((x) => !x.off);
+    mkIt(P);
     P.ips = new Set();
     P.hp = pstats(P).maxhp;
     P.en = maxEn(P.rl, 1);

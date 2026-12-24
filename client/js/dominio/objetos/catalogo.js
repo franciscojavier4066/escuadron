@@ -1,8 +1,8 @@
 import { CLS } from '../heroes/heroes.js';
+import { PESO, PESO_SET } from './peso.js';
 
-// Cascos, armaduras y escudos pesan: cada uno quita 1 % de velocidad de movimiento.
+// Los cascos, armaduras y escudos pesan (peso.js); aquí llevan el peso de la calidad Normal o el de set.
 // Todas las botas dan velocidad, más o menos según para qué sirven (pedidos de Francisco).
-const PESO = -0.01;
 
 export const ITEMS = [
   {
@@ -21,7 +21,7 @@ export const ITEMS = [
     lv: 7,
     p: 400,
     col: '#8fb3ff',
-    s: { ar: 40, ms: PESO },
+    s: { ar: 40, ms: PESO[0] },
     d: '+40 de armadura y −1 % de velocidad de movimiento',
   },
   { id: 'capa', n: 'Capa del vacío', lv: 7, p: 400, col: '#c4b5fd', s: { mr: 40 }, d: '+40 de resistencia mágica' },
@@ -33,7 +33,7 @@ export const ITEMS = [
     lv: 12,
     p: 800,
     col: '#38bdf8',
-    s: { sh: 220, ms: PESO },
+    s: { sh: 220, ms: PESO[0] },
     d: '+220 de escudo máximo y −1 % de velocidad de movimiento',
   },
   {
@@ -52,7 +52,7 @@ export const ITEMS = [
     lv: 18,
     p: 1800,
     col: '#ffe066',
-    s: { dmg: 0.25, crit: 0.1, ms: PESO },
+    s: { dmg: 0.25, crit: 0.1, ms: PESO[0] },
     d: '+25 % de daño, +10 % de crítico y −1 % de velocidad de movimiento',
   },
   {
@@ -63,8 +63,8 @@ export const ITEMS = [
     col: '#ef4444',
     set: 'dragon',
     nobuy: 1,
-    s: { ar: 60, mr: 60, hp: 300, ms: PESO },
-    d: '+60 de armadura, +60 de res. mágica, +300 de vida y −1 % de velocidad de movimiento',
+    s: { ar: 60, mr: 60, hp: 300, ms: PESO_SET },
+    d: '+60 de armadura, +60 de res. mágica, +300 de vida y −5 % de velocidad de movimiento',
   },
   {
     id: 'darmadura',
@@ -74,8 +74,8 @@ export const ITEMS = [
     col: '#ef4444',
     set: 'dragon',
     nobuy: 1,
-    s: { ar: 90, hp: 640, dmg: 0.03, ms: PESO },
-    d: '+90 de armadura, +640 de vida, +3 % de daño y −1 % de velocidad de movimiento',
+    s: { ar: 90, hp: 640, dmg: 0.03, ms: PESO_SET },
+    d: '+90 de armadura, +640 de vida, +3 % de daño y −5 % de velocidad de movimiento',
   },
   {
     id: 'dbotas',
@@ -97,8 +97,8 @@ export const ITEMS = [
     set: 'dragon',
     nobuy: 1,
     rol: 'tanque',
-    s: { ar: 80, mr: 80, sh: 440, ms: PESO },
-    d: '+80 de armadura, +80 de res. mágica, +440 de escudo y −1 % de velocidad de movimiento',
+    s: { ar: 80, mr: 80, sh: 440, ms: PESO_SET },
+    d: '+80 de armadura, +80 de res. mágica, +440 de escudo y −5 % de velocidad de movimiento',
   },
   {
     id: 'despada',
@@ -132,8 +132,8 @@ export const ITEMS = [
     col: '#7dd3fc',
     set: 'hielo',
     nobuy: 1,
-    s: { mr: 70, hp: 260, cdr: 0.06, ms: PESO },
-    d: '+70 de res. mágica, +260 de vida, +6 % de velocidad de habilidades y −1 % de velocidad de movimiento',
+    s: { mr: 70, hp: 260, cdr: 0.06, ms: PESO_SET },
+    d: '+70 de res. mágica, +260 de vida, +6 % de velocidad de habilidades y −5 % de velocidad de movimiento',
   },
   {
     id: 'harmadura',
@@ -143,8 +143,8 @@ export const ITEMS = [
     col: '#7dd3fc',
     set: 'hielo',
     nobuy: 1,
-    s: { ar: 70, mr: 50, hp: 560, ms: PESO },
-    d: '+70 de armadura, +50 de res. mágica, +560 de vida y −1 % de velocidad de movimiento',
+    s: { ar: 70, mr: 50, hp: 560, ms: PESO_SET },
+    d: '+70 de armadura, +50 de res. mágica, +560 de vida y −5 % de velocidad de movimiento',
   },
   {
     id: 'hbotas',
@@ -166,8 +166,8 @@ export const ITEMS = [
     set: 'hielo',
     nobuy: 1,
     rol: 'tanque',
-    s: { ar: 70, mr: 90, sh: 480, ms: PESO },
-    d: '+70 de armadura, +90 de res. mágica, +480 de escudo y −1 % de velocidad de movimiento',
+    s: { ar: 70, mr: 90, sh: 480, ms: PESO_SET },
+    d: '+70 de armadura, +90 de res. mágica, +480 de escudo y −5 % de velocidad de movimiento',
   },
   {
     id: 'hespada',
@@ -308,7 +308,7 @@ ITEMS.push(
     lv: 7,
     p: 400,
     col: '#cbd5e1',
-    s: { ar: 22, hp: 120, ms: PESO },
+    s: { ar: 22, hp: 120, ms: PESO[0] },
     d: '+22 de armadura, +120 de vida y −1 % de velocidad de movimiento',
   },
   {
@@ -383,7 +383,7 @@ ITEMS.push(
     lv: 12,
     p: 800,
     col: '#7c3aed',
-    s: { mr: 35, sh: 120, ms: PESO },
+    s: { mr: 35, sh: 120, ms: PESO[0] },
     d: '+35 de res. mágica, +120 de escudo y −1 % de velocidad de movimiento',
   },
   {
@@ -437,7 +437,7 @@ ITEMS.push(
     lv: 15,
     p: 1200,
     col: '#a8a29e',
-    s: { hp: 250, ar: 25, mr: 25, ms: PESO },
+    s: { hp: 250, ar: 25, mr: 25, ms: PESO[0] },
     d: '+250 de vida, +25 de armadura, +25 de res. mágica y −1 % de velocidad de movimiento',
   },
   {
@@ -446,7 +446,7 @@ ITEMS.push(
     lv: 18,
     p: 1800,
     col: '#6d28d9',
-    s: { ap: 80, mpen: 20, ms: PESO },
+    s: { ap: 80, mpen: 20, ms: PESO[0] },
     d: '+80 de poder de habilidad, +20 de penetración mágica y −1 % de velocidad de movimiento',
   },
   {

@@ -1,6 +1,7 @@
 import { IPAS, QC, QN, affTxt, calidadDe, rollAff } from '../../../dominio/objetos/calidad.js';
 import { ITEMS, ROLN, rolOk } from '../../../dominio/objetos/catalogo.js';
 import { kindTxt } from '../../../dominio/objetos/equipo.js';
+import { conPeso } from '../../../dominio/objetos/peso.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 
 // Todo lo que las pantallas muestran de un objeto del perfil, ya resuelto.
@@ -9,7 +10,7 @@ export function fichaObjeto(p, it) {
     A = rollAff(ITEMS.indexOf(it), o.q, o.sd),
     S = SETS[it.set];
   return {
-    it,
+    it: conPeso(it, o.q),
     id: it.id,
     tipo: kindTxt(it.id),
     equipado: p.lo.includes(it.id),
