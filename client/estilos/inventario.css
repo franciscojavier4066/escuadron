@@ -1,0 +1,86 @@
+.inv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  background: var(--deep);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+.item.eq {
+  border-color: var(--ic);
+}
+.gem {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 4px var(--ic));
+}
+.item small {
+  grid-column: 2/4;
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.item button {
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  padding: 0 10px;
+  font-size: 13px;
+}
+.item .lv {
+  font: 700 13px 'Chakra Petch';
+  color: var(--acc2);
+}
+.empty {
+  color: var(--mute);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  color: var(--mute);
+  font-weight: 600;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stats div {
+  background: var(--deep);
+  border-radius: 10px;
+  padding: 10px;
+}
+.stats b {
+  display: block;
+  font: 700 26px/1.1 'Chakra Petch';
+}
+.stats span {
+  font-size: 13px;
+  color: var(--mute);
+}
+footer {
+  padding: 30px 0 60px;
+  color: var(--mute);
+  font-size: 14px;
+}

@@ -1,0 +1,150 @@
+import { WW } from '../comun/constantes.js';
+import { clamp, srng } from '../comun/util.js';
+import { CATA, WORLDS } from './mundos.js';
+import { nearRiver } from './rios.js';
+import { pvSpots } from '../partida/enfrentamiento.js';
+
+export let WH = 6400;
+export let ZN = 5;
+export const ZH = 1280,
+  FCELL = 200,
+  FCOLS = Math.ceil(WW / FCELL);
+export let FROWS = Math.ceil(WH / FCELL);
+export let CURM = { w: 0, m: 0, lay: 'valle', boss: 0 };
+export function setMapCata() {
+  ZN = 2;
+  WH = ZN * ZH;
+  FROWS = Math.ceil(WH / FCELL);
+  CURM = { w: CURM.w, m: CURM.m, lay: 'catacumba', boss: 0, drag: 1, n: CATA.n };
+  MAPC = { mid: null, ob: [] };
+}
+export function setMap(w, m) {
+  let W0 = WORLDS[w | 0];
+  if (!W0 || W0.soon) {
+    W0 = WORLDS[0];
+    m = 0;
+  }
+  const D = W0.maps[clamp(m | 0, 0, W0.maps.length - 1)];
+  ZN = D.z;
+  WH = ZN * ZH;
+  FROWS = Math.ceil(WH / FCELL);
+  CURM = {
+    w: WORLDS.indexOf(W0),
+    m: W0.maps.indexOf(D),
+    lay: D.lay,
+    boss: D.boss ? 1 : 0,
+    ice: D.ice ? 1 : 0,
+    tower: D.tower ? 1 : 0,
+    pvp: D.pvp ? 1 : 0,
+    bt: D.bt || 'J',
+    n: D.n,
+  };
+  MAPC = { mid: null, ob: [] };
+}
+export const zi = (z) => Math.min(4, Math.round((z * 4) / Math.max(1, ZN - 1)));
+export const gateY = (g) => (g >= ZN - 1 ? -1e9 : WH - (g + 1) * ZH);
+function makeMap(mid) {
+  const R = srng(mid),
+    r = (a, b) => a + R() * (b - a),
+    ob = [],
+    lay = CURM.lay;
+  const ok = (o) => {
+    if (Math.hypot(o.x - WW / 2, o.y - (WH - 260)) < o.r + 340) return false;
+    if (o.y < o.r + 700 && Math.abs(o.x - WW / 2) < 700) return false;
+    for (let g = 1; g < ZN; g++) if (Math.abs(o.y - (WH - g * ZH)) < o.r + 200) return false;
+    return o.x > 40 && o.x < WW - 40 && o.y > 40 && o.y < WH - 40;
+  };
+  const add = (x, y, rr, force) => {
+    const o = { x, y, r: rr };
+    if (!ok(o)) return;
+    if (!force && ob.some((q) => Math.hypot(q.x - o.x, q.y - o.y) < q.r + o.r + 150)) return;
+    o.v = Array.from({ length: 12 }, () => r(0.86, 1.08));
+    o.rot = r(0, 6);
+    ob.push(o);
+  };
+  if (lay === 'pasillo') {
+    for (let y = 200; y < WH - 100; y += 95) {
+      add(r(80, 190), y + r(-20, 20), r(55, 75), 1);
+      add(WW - r(80, 190), y + r(-20, 20), r(55, 75), 1);
+      if (R() < 0.55) add(r(280, 430), y, r(45, 65), 1);
+      if (R() < 0.55) add(WW - r(280, 430), y, r(45, 65), 1);
+    }
+    for (let k = 0; k < 800 && ob.length < (WH / 95) * 3 + ZN * 5; k++) add(r(650, WW - 650), r(170, WH - 170), r(42, 80));
+  } else if (lay === 'laberinto') {
+    for (let z = 0; z < ZN; z++) {
+      const y0 = WH - (z + 1) * ZH;
+      for (const f of [0.38, 0.72]) {
+        const y = y0 + ZH * f,
+          gap = r(350, WW - 350);
+        for (let x = 60; x < WW; x += 100) if (Math.abs(x - gap) > 200) add(x, y + r(-12, 12), r(52, 62), 1);
+      }
+    }
+    for (let k = 0; k < 1200 && ob.length < ZN * 58; k++) add(r(170, WW - 170), r(170, WH - 170), r(42, 80));
+  } else if (lay === 'islas') {
+    for (let k = 0; k < ZN * 60; k++) {
+      const c0 = r(320, WW - 320),
+        c1 = r(320, WH - 320);
+      if (ob.some((q) => Math.hypot(q.x - c0, q.y - c1) < 520)) continue;
+      const m = Math.floor(r(6, 9)),
+        R0 = r(150, 220),
+        gp = Math.floor(r(0, m));
+      for (let i = 0; i < m; i++) {
+        if (i === gp) continue;
+        const a = (i / m) * 6.28;
+        add(c0 + Math.cos(a) * R0, c1 + Math.sin(a) * R0, r(46, 66), 1);
+      }
+    }
+  } else if (lay === 'hielo') {
+    for (let k = 0; k < ZN * 600 && ob.length < ZN * 8; k++) {
+      const x = r(170, WW - 170),
+        y = r(170, WH - 170),
+        rr = r(44, 80);
+      if (!nearRiver(x, y, rr + 50)) add(x, y, rr);
+    }
+  } else if (lay === 'arena') {
+    const sp = pvSpots();
+    for (let k = 0; k < 60 && ob.length < 22; k++) {
+      const x = r(200, WW - 200),
+        y = r(200, WH - 200);
+      if (sp.some(([a, b]) => Math.hypot(a - x, b - y) < 380)) continue;
+      add(x, y, r(42, 78));
+    }
+  } else if (lay === 'torre') {
+    for (let y = 200; y < WH - 100; y += 100) {
+      add(r(60, 140), y + r(-10, 10), r(58, 72), 1);
+      add(WW - r(60, 140), y + r(-10, 10), r(58, 72), 1);
+    }
+    for (let z = 0; z < ZN; z++) {
+      const y0 = WH - (z + 1) * ZH;
+      for (const fy of [0.22, 0.86]) for (const fx of [0.16, 0.84]) add(WW * fx, y0 + ZH * fy, r(44, 52), 1);
+    }
+  } else if (lay === 'catacumba') {
+    for (let y = 200; y < WH - 100; y += 90) {
+      add(r(60, 150), y + r(-15, 15), r(60, 80), 1);
+      add(WW - r(60, 150), y + r(-15, 15), r(60, 80), 1);
+    }
+    for (let z = 0; z < ZN; z++) {
+      const y0 = WH - (z + 1) * ZH;
+      for (const fy of [0.3, 0.62])
+        for (const fx of [0.25, 0.42, 0.58, 0.75]) add(WW * fx + r(-30, 30), y0 + ZH * fy + r(-30, 30), r(38, 50), 1);
+    }
+  } else for (let k = 0; k < ZN * 500 && ob.length < ZN * 9; k++) add(r(170, WW - 170), r(170, WH - 170), r(42, 88));
+  return ob;
+}
+let MAPC = { mid: null, ob: [] };
+export function mapOf(mid) {
+  if (MAPC.mid !== mid) MAPC = { mid, ob: makeMap(mid) };
+  return MAPC.ob;
+}
+export function pushOut(o, rad, mid) {
+  for (const b of mapOf(mid)) {
+    const dx = o.x - b.x,
+      dy = o.y - b.y,
+      d = Math.hypot(dx, dy) || 1e-3,
+      m = b.r * 0.97 + rad;
+    if (d < m) {
+      o.x = b.x + (dx / d) * m;
+      o.y = b.y + (dy / d) * m;
+    }
+  }
+}

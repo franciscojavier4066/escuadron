@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --bg: #060918;
+  --panel: #0d1330;
+  --panel2: #121a40;
+  --deep: #0a1028;
+  --line: #25305f;
+  --ink: #eef1ff;
+  --mute: #a3acd6;
+  --acc: #ff7a1a;
+  --acc2: #ffb066;
+  --gold: #ffd166;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: 'Chakra Petch', Inter, sans-serif;
+  line-height: 1.05;
+  margin: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid var(--acc2);
+  outline-offset: 2px;
+}
+.scroll {
+  overflow-x: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

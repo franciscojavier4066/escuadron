@@ -35,7 +35,7 @@ cd escuadron && git pull && docker build -t escuadron5 . && docker rm -f escuadr
 
 ## Si quieres el juego dentro de un sitio que ya tienes
 
-Puedes subir `client/index.html` y `client/net.js` a una carpeta del sitio (por ejemplo `/escuadron/`) y dejar el servidor corriendo en otra parte. En ese caso agrega esta línea dentro del `<head>` de `index.html`, con la dirección real del servidor:
+Corre `npm ci && npm run build` y sube lo que queda en `dist/web/` a una carpeta del sitio (por ejemplo `/escuadron/`) y dejar el servidor corriendo en otra parte. En ese caso agrega esta línea dentro del `<head>` de `index.html`, con la dirección real del servidor:
 
 ```html
 <meta name="e5-server" content="wss://escuadron-dev.digitalconquest.agency/ws">

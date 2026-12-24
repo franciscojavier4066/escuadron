@@ -1,0 +1,91 @@
+.rtabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rtabs button,
+.rrow button,
+.frag button {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--ink);
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rtabs button[aria-pressed='true'] {
+  border-color: var(--rc);
+  box-shadow: 0 0 0 1px var(--rc) inset;
+  color: var(--rc);
+}
+.rkey {
+  border: 1px solid var(--rc);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--deep);
+  font-size: 14px;
+}
+.rkey b {
+  color: var(--rc);
+  font-size: 17px;
+  display: block;
+  margin: 2px 0;
+}
+.rrow,
+.frag {
+  display: grid;
+  grid-template-columns: 76px 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+  margin-bottom: 8px;
+}
+.frag {
+  grid-template-columns: 76px repeat(4, minmax(0, 1fr));
+}
+.rti {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.rrow > span,
+.frag > span {
+  color: var(--mute);
+  font-size: 13px;
+  align-self: center;
+}
+.rtabs small,
+.rrow button small,
+.frag button small {
+  display: block;
+  color: var(--mute);
+  font-size: 12.5px;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.rrow button[aria-pressed='true'] {
+  border-color: var(--rc);
+  background: color-mix(in srgb, var(--rc) 16%, var(--deep));
+}
+.frag button[aria-pressed='true'] {
+  border-color: #ffd166;
+  background: color-mix(in srgb, #ffd166 14%, var(--deep));
+}
+@media (max-width: 700px) {
+  .rtabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rrow,
+  .frag {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rrow > span,
+  .frag > span {
+    grid-column: 1/3;
+  }
+}

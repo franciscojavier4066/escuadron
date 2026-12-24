@@ -1,0 +1,64 @@
+import { CURM, gateY } from '../mundos/mapa.js';
+import { pasoCofres } from './cofres.js';
+import { endHost } from './crear.js';
+import { pvShadows, pvTick } from './enfrentamiento.js';
+import { H } from './estado.js';
+import { hordeTick, wakePacks } from './grupos.js';
+import { pasoJugador, pasoRevivir } from './jugadores.js';
+import { pasoMonstruos, pasoQuemaduras } from './monstruos.js';
+import { pasoNave } from './nave.js';
+import { svWorld } from './pasivas.js';
+import { pasoAreas, pasoProyectiles } from './proyectiles.js';
+import { pasoBotin } from './recoger.js';
+import { towerTick } from './torre.js';
+
+// Un paso de la partida (solo corre en la PC del anfitrión). El orden de las fases importa.
+export function hostTick(dt) {
+  const h = H;
+  h.t += dt;
+  if (h.st !== 'play') return;
+  if (CURM.pvp) pvShadows(h);
+  for (const P of h.pl) if (!P.left) pasoJugador(h, P, dt);
+  const live = h.pl.filter((P) => !P.left && !P.dead);
+  if (!live.length) {
+    if (h.ex) {
+      h.ex.go = h.ex.go || h.ex.t;
+    } else {
+      endHost(0);
+      return;
+    }
+  }
+  if (CURM.pvp) {
+    const act = h.pl.filter((P) => !P.left);
+    if (act.length >= 2 && live.length <= 1) {
+      h.pw = live[0] ? live[0].peer : '';
+      endHost(live.length);
+      return;
+    }
+    if (act.length < 2 && h.t >= 180) {
+      h.pw = live[0] ? live[0].peer : '';
+      endHost(1);
+      return;
+    }
+    pvTick(h, live, dt);
+  }
+  pasoRevivir(h, live, dt);
+  if (h.ex && pasoNave(h, dt)) return;
+  {
+    const gy = gateY(h.gz);
+    for (const P of h.pl) if (!P.dead && P.y < gy + 16) P.y = gy + 16;
+  }
+  wakePacks(h, live);
+  hordeTick(h, live, dt);
+  if (CURM.tower) towerTick(h, live, dt);
+  pasoCofres(h, live, dt);
+  svWorld(h, dt);
+  pasoQuemaduras(h, dt);
+  pasoMonstruos(h, live, dt);
+  pasoProyectiles(h, live, dt);
+  pasoAreas(h, live, dt);
+  h.mons = h.mons.filter((m) => m.hp > 0 && !m.pv);
+  pasoBotin(h, live, dt);
+  for (const x of h.ht) x[5] -= dt;
+  h.ht = h.ht.filter((x) => x[5] > 0).slice(-14);
+}
