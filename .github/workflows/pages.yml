@@ -23,6 +23,9 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
+        env:
+          # Servidor de salas en AWS (docs/aws.md). Sin esta línea, los jugadores se conectan entre sí con PeerJS.
+          E5_SERVIDOR: wss://100-61-95-2.sslip.io/ws
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

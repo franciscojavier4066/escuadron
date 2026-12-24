@@ -1,5 +1,5 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
-import { me, myPeer, newCode, push, rcode, roster, setHostG, syncMe } from '../../datos/sala.js';
+import { crearCodigo, me, myPeer, push, rcode, roster, setHostG, syncMe } from '../../datos/sala.js';
 import { CLS, ROLES } from '../../dominio/heroes/heroes.js';
 import { wpOf } from '../../dominio/mundos/progreso.js';
 import { ITEM } from '../../dominio/objetos/catalogo.js';
@@ -144,7 +144,7 @@ export function iniciarMenu() {
     const b = e.target.closest('[data-rc]');
     if (!b) return;
     const k = b.dataset.rc;
-    if (k === 'new') joinCode(newCode());
+    if (k === 'new') joinCode(crearCodigo());
     else if (k === 'join') joinCode(($('rcIn') || {}).value);
     else if (k === 'leave') leaveCode();
     else if (k === 'copy') {

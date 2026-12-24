@@ -26,6 +26,11 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     return res.end('ok');
   }
+  // Jugadores dentro de una sala privada: server/aws/actualizar.sh espera a que no haya nadie.
+  if (url === '/jugando') {
+    res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
+    return res.end(String([...peers.values()].filter((c) => roomOf(c) !== '').length));
+  }
   const file = path.normalize(path.join(ROOT, url === '/' ? 'index.html' : url));
   if (!file.startsWith(ROOT + path.sep)) {
     res.writeHead(403);
@@ -101,4 +106,4 @@ setInterval(() => {
   }
 }, 30000);
 
-server.listen(PORT, () => console.log(`Escuadrón 5 listo en http://localhost:${PORT}`));
+server.listen(PORT, process.env.HOST, () => console.log(`Escuadrón 5 listo en http://localhost:${PORT}`));

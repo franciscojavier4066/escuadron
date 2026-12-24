@@ -7,7 +7,21 @@ import { renderLobby } from './lobby.js';
 
 let r0T = 0,
   rbGone = false,
-  ultimaLista = 0;
+  ultimaLista = 0,
+  aviso = '';
+const PROBLEMAS = {
+  'sin-ruta':
+    'La sala existe, pero tu red y la del anfitrión no logran conectarse. Sigo intentando. Si no entra, prueben con otra red, por ejemplo compartiendo internet del celular.',
+  'sin-senal': 'No hay respuesta del servicio que conecta a los jugadores. Sigo intentando; revisa tu internet.',
+  'sin-sala': 'No encontré esa sala. Revisa el código y que tu amigo siga dentro de la sala.',
+  llena: 'Esa sala ya está llena (5 jugadores).',
+};
+// Si la sala no existe o está llena, se vuelve a la pantalla de «Crear sala / Unirse» con el motivo.
+function pintarProblema(t) {
+  if (t === 'sin-sala' || t === 'llena') leaveCode();
+  aviso = PROBLEMAS[t] || '';
+  if ($('rcMsg')) $('rcMsg').textContent = aviso;
+}
 export function joinCode(c) {
   if (mode !== 'menu') return;
   c = String(c || '')
@@ -74,14 +88,15 @@ function renderRoomBox() {
     return;
   }
   el.innerHTML = rcode
-    ? `<div class="rcode"><span>Sala privada</span><b>${rcode}</b><button type="button" class="btn" data-rc="copy">Copiar código</button><button type="button" class="btn" data-rc="leave">Salir de la sala</button></div><p class="sub rcs">Pásale este código a tus amigos. Ellos abren el juego, lo escriben en «Unirse», eligen su héroe y pulsan «Estoy listo». Cuando estén todos, el anfitrión inicia la misión.</p><p class="sub rcs" id="rcMsg"></p>`
-    : `<div class="rjoin"><button type="button" class="btn pri" data-rc="new">Crear sala</button><span class="sub">o</span><input id="rcIn" maxlength="6" placeholder="CÓDIGO" autocomplete="off" spellcheck="false"><button type="button" class="btn" data-rc="join">Unirse</button></div><p class="sub rcs">${MODO === 'p2p' ? '' : 'Estás en la sala pública. '}Crea una sala privada y comparte su código con tus amigos, o escribe el código que te pasaron.</p><p class="sub rcs" id="rcMsg"></p>`;
+    ? `<div class="rcode"><span>Sala privada</span><b>${rcode}</b><button type="button" class="btn" data-rc="copy">Copiar código</button><button type="button" class="btn" data-rc="leave">Salir de la sala</button></div><p class="sub rcs">Pásale este código a tus amigos. Ellos abren el juego, lo escriben en «Unirse», eligen su héroe y pulsan «Estoy listo». Cuando estén todos, el anfitrión inicia la misión.</p><p class="sub rcs" id="rcMsg">${aviso}</p>`
+    : `<div class="rjoin"><button type="button" class="btn pri" data-rc="new">Crear sala</button><span class="sub">o</span><input id="rcIn" maxlength="6" placeholder="CÓDIGO" autocomplete="off" spellcheck="false"><button type="button" class="btn" data-rc="join">Unirse</button></div><p class="sub rcs">${MODO === 'p2p' ? '' : 'Estás en la sala pública. '}Crea una sala privada y comparte su código con tus amigos, o escribe el código que te pasaron.</p><p class="sub rcs" id="rcMsg">${aviso}</p>`;
 }
 export function iniciarSala() {
   alAvisar('red', (s) => {
     pintarRed(s);
     renderLobby();
   });
+  alAvisar('problema', pintarProblema);
   alAvisar('jugadores', pintarJugadores);
   alAvisar('sala', (termino) => {
     if (termino) rbGone = true;

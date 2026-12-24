@@ -1,0 +1,9 @@
+[Unit]
+Description=Buscar cambios de Escuadrón 5 en GitHub
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=2min
+
+[Install]
+WantedBy=timers.target

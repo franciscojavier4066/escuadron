@@ -37,13 +37,13 @@ Abre http://localhost:8080 en dos ventanas para probar el multijugador. No hace 
 - `main`: versión estable.
 - `develop`: versión de prueba. Los cambios nuevos entran aquí primero.
 
-## Jugar desde GitHub Pages (sin servidor)
+## Jugar desde GitHub Pages
 
 Cada cambio en `develop` se publica solo en https://franciscojavier4066.github.io/escuadron/.
-En GitHub Pages no hay servidor propio, así que los jugadores se conectan entre sí (WebRTC con PeerJS): quien crea la sala reparte la información a los demás. Si quien creó la sala se va, la sala se cierra.
+Las salas pasan por el servidor del juego en AWS (dirección `E5_SERVIDOR` en `.github/workflows/pages.yml`, ver [docs/aws.md](docs/aws.md)). Sin esa dirección, los jugadores se conectan entre sí (WebRTC con PeerJS): quien crea la sala reparte la información a los demás. Ese modo no funciona entre algunas redes, por ejemplo con módems que no permiten conexiones directas.
 
 Para activarlo una sola vez: en el repositorio, **Settings → Pages → Source: GitHub Actions**.
 
-## Publicarlo en AWS (con servidor)
+## Servidor en AWS y publicación automática
 
 Ver [docs/aws.md](docs/aws.md).
