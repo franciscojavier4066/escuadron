@@ -1,0 +1,39 @@
+import { alPulsar } from '../../comun/clics.js';
+import { $ } from '../../comun/dom.js';
+import { abrirVentana, subirVentana } from '../../comun/ventana.js';
+import { combinaciones } from '../../hud/combinaciones/modelo.js';
+import { perfil } from '../perfil.js';
+import { mapas, monstruos } from './mundo.js';
+import { calidades, objetos, piedras } from './objetos.js';
+import { herrero, otros, pasivas } from './partida.js';
+import { setDragon, setHielo } from './sets.js';
+import { crearEnciclopediaVM } from './viewmodel.js';
+
+const vm = crearEnciclopediaVM({ leer: perfil.leer, leerCombinaciones: () => combinaciones.estado().filas });
+const SECCIONES = {
+  obj: objetos,
+  mej: calidades,
+  drag: setDragon,
+  hie: setHielo,
+  pie: piedras,
+  her: herrero,
+  mon: monstruos,
+  map: mapas,
+  otr: otros,
+  sv: pasivas,
+};
+
+function abrirEnciclopedia(pestana) {
+  vm.abrir(pestana);
+  const s = vm.estado();
+  abrirVentana(
+    'Enciclopedia',
+    SECCIONES[s.abierta](s),
+    s.pestanas.map((t) => `<button type="button" data-et="${t.id}" class="${t.abierta ? 'on' : ''}">${t.n}</button>`).join(''),
+  );
+  subirVentana();
+}
+export function iniciarEnciclopedia() {
+  $('encBtn').addEventListener('click', () => abrirEnciclopedia());
+  alPulsar('enc', { et: abrirEnciclopedia });
+}

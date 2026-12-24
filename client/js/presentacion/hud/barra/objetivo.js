@@ -1,0 +1,54 @@
+import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { CURM, ZH, ZN } from '../../../dominio/mundos/mapa.js';
+import { WORLDS } from '../../../dominio/mundos/mundos.js';
+import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
+import { TWN } from '../../../dominio/partida/torre.js';
+
+// Texto de arriba: qué tiene que hacer el equipo ahora. `G` es la partida, `y` la altura del héroe en el mapa.
+const SEGUNDOS_PRACTICA = 180;
+
+function enfrentamiento(G, idx) {
+  if (G.ps.length < 2)
+    return `Práctica de enfrentamiento: aguanta ${Math.max(0, SEGUNDOS_PRACTICA - (G.pvt | 0))} s · Cuidado con lo que cae`;
+  const jugadores = G.pl.map(leerJugador),
+    vivos = jugadores.filter((j) => !j.caido && !j.salio).length;
+  return `Enfrentamiento · Quedan ${vivos} héroes · Eliminaste a ${jugadores[idx].eliminados} · El último en pie gana`;
+}
+function pisoTorre([piso, tipo, quedan]) {
+  const titulo = `Piso ${piso + 1}/7 · ${TWN[tipo] || ''}`;
+  if (quedan < 0) return titulo + ': avanza para empezar';
+  const retos = [
+    `quedan ${quedan} monstruos`,
+    'derrota al Caballero que lleva la llave',
+    `aguanta ${quedan} s`,
+    `quedan ${quedan} obeliscos en pie`,
+    'rompe uno: los falsos traen emboscada',
+    `sepáralos, juntos se curan (quedan ${quedan})`,
+    'derrótalo para que aparezca el herrero',
+  ];
+  return `${titulo}: ${retos[tipo]}`;
+}
+function tarea(G) {
+  const zona = G.gz || 0,
+    faltaPaso = zona < ZN - 1;
+  if (G.wt && G.sm) return '¡Victoria! Habla con el herrero (F) y luego suban a la nave';
+  if (G.wt) return G.pt ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba' : '¡Victoria! Suban a la nave';
+  if (G.zp && G.zp[0] < G.zp[1])
+    return `Explora la zona: ${G.zp[0]}/${G.zp[1]} grupos encontrados para que aparezca ${faltaPaso ? 'el subjefe' : 'el último enemigo'}`;
+  if (faltaPaso) return `Derrota al subjefe ${zona + 1} para abrir el paso`;
+  if (G.cat) return 'Encuentra y derrota al Dragón';
+  return WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss ? 'Encuentra y derrota al Jefe' : 'Derrota al Acechador alfa';
+}
+export function textoObjetivo(G, idx, y) {
+  if (G.tu) return 'Tutorial';
+  const dificultad = G.df ? DIF[G.df].n + ' · ' : '';
+  if (CURM.pvp) return dificultad + enfrentamiento(G, idx);
+  if (CURM.tower && G.tw && !G.wt) return dificultad + pisoTorre(G.tw);
+  const zona = Math.min(ZN, Math.max(1, ZN - Math.floor(y / ZH)));
+  return (
+    dificultad +
+    (CURM.ice ? 'Ríos helados: destello (8 s) · ' : '') +
+    (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) +
+    tarea(G)
+  );
+}

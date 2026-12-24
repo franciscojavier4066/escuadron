@@ -1,0 +1,20 @@
+import { $ } from './dom.js';
+
+// Ventana que comparten Enciclopedia, Logros, Controles, Herrero y la oferta del tutorial.
+export function abrirVentana(titulo, html, pestanas = '') {
+  $('enc').querySelector('.ench b').textContent = titulo;
+  $('encTabs').innerHTML = pestanas;
+  $('encC').innerHTML = html;
+  $('enc').style.display = 'flex';
+}
+export const subirVentana = () => ($('encC').scrollTop = 0);
+export const cerrarVentana = () => ($('enc').style.display = 'none');
+export function iniciarVentana() {
+  $('encX').addEventListener('click', cerrarVentana);
+  $('enc').addEventListener('click', (e) => {
+    if (e.target.id === 'enc') cerrarVentana();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('enc').style.display !== 'none') cerrarVentana();
+  });
+}

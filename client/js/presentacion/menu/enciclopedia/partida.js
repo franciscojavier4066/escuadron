@@ -1,0 +1,34 @@
+import { CHT } from '../../../dominio/objetos/cofres.js';
+import { MATS, UPC } from '../../../dominio/objetos/mejora.js';
+import { POT } from '../../../dominio/objetos/pociones.js';
+import { SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { chestImg } from '../../dibujo/objetos.js';
+import { SVI, matSvg, potSvg } from '../../graficos/iconos.js';
+import { filasHtml } from '../../hud/combinaciones/filas.js';
+
+export const herrero = (s) => {
+  return `<p class="in">El herrero aparece en lo alto de la Torre del Abismo al vencer al Señor del Abismo (pulsa F junto a él). Mejora cualquier objeto tuyo hasta +9: cada nivel da +7 % a todas sus estadísticas (+9 = +63 %). Si falla, el objeto no se rompe pero baja un nivel, y pierdes el oro y los materiales. Antes de entrar a la torre, elige en la mochila qué materiales llevas (6 espacios de 10).</p><div class="eg">${MATS.map((m, i) => `<div class="ei" style="--ic:${m.c}">${matSvg(i, 34)}<div><b>${m.n}</b> <small style="display:inline;color:#4ade80">· Tienes ${s.materiales[i]}</small><small>Lo suelta: ${m.w}</small></div></div>`).join('')}</div><h4 class="wsh">Costo de cada mejora</h4><div class="eg">${UPC.slice(
+    1,
+  )
+    .map(
+      (c, k) =>
+        `<div class="ei"><div><b>+${k + 1}</b><small>${Math.round(c[0] * 100)} % de éxito · ${c[1]} oro · ${c[2][1]} ${MATS[c[2][0]].n.toLowerCase()} · ${c[3]} fragmento${c[3] > 1 ? 's' : ''} del abismo</small></div></div>`,
+    )
+    .join('')}</div>`;
+};
+
+export const pasivas = (s) => {
+  return (
+    `<p class="in">Los monstruos a veces sueltan un <b>?</b> (2.5 %; los subjefes siempre). Cada ? tiene dueño, como el botín. Al tocarlo eliges 1 de 3 pasivas en 5 s (teclas 1 2 3 o clic); la partida sigue y recibes 50 % menos daño mientras eliges. Llevas hasta 4 pasivas; si repites una, sube de nivel (I, II, III). Solo existen dentro de la partida: no se compran y se pierden al terminar la misión.</p><div class="achg">` +
+    SVP.map(
+      (P0, i) =>
+        `<div class="ach" style="border-color:${P0.c}"><span style="width:34px;height:34px;display:inline-block">${SVI[i]}</span><div><b style="color:${P0.c}">${P0.n}</b><small>${P0.d}</small></div></div>`,
+    ).join('') +
+    `</div><h4>Combinaciones</h4><p class="in">Hay parejas de pasivas que, con las dos en nivel III, se unen en una más fuerte. Se revelan aquí y en la partida (tecla C) cuando las consigues.</p>${filasHtml(s.combinaciones)}`
+  );
+};
+
+export const otros = () => {
+  return `<h4>Pociones (tienda en partida, tecla T)</h4><div class="eg">${POT.map((p, i) => `<div class="ei" style="--ic:${p.col}">${potSvg(i)}<div><b>${p.n}</b><small>Desde nivel ${p.lv} · ${p.p} oro de la misión · ${p.d}</small></div></div>`).join('')}</div><p class="in">Máximo 3 de cada una. Se usan con las teclas 1, 2 y 3.</p>
+<h4>Cofres</h4><div style="display:flex;gap:14px;margin:4px 0 8px">${[0, 1, 2].map((tr) => `<div style="text-align:center;font-size:12px"><img src="${chestImg(tr, 0).toDataURL()}" width="72" height="64" style="image-rendering:pixelated"><br>${CHT[tr].n}</div>`).join('')}</div><p>Hay cofres de bronce, plata y oro por el mapa. Al acercarte salen guardianes: derrótalos y quédate junto al cofre para abrirlo. Dan oro, objetos, curación, escudo y pasivas que duran toda la misión.</p><h4>Botín</h4><p>Cada objeto que cae tiene dueño (el que menos lleva). Solo él lo recoge. Si no lo recoge, se va a su Inventario (tecla I) y al terminar la misión pasa a su Arsenal.</p><h4>Runas</h4><p>En la sección Runas del menú eliges una rama (Filo, Bastión, Arcano o Viento), una runa por fila y 2 bonos pequeños. Valen en todas las misiones.</p><h4>Plantas curativas</h4><p>Rómpelas a golpes para curar a todo el equipo. Vuelven a crecer.</p>`;
+};

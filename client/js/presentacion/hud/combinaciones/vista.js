@@ -1,5 +1,7 @@
+import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
 import { toast } from '../../comun/toast.js';
+import { abrirPanel, alCerrarPanel, cerrarPanel } from '../paneles.js';
 import { filasHtml } from './filas.js';
 import { combinaciones } from './modelo.js';
 
@@ -17,11 +19,7 @@ function pintar() {
   }
 }
 export function alternarCombinaciones() {
-  if (combinaciones.alternar()) for (const id of ['gbag', 'gshop']) $(id).style.display = 'none';
-  pintar();
-}
-export function cerrarCombinaciones() {
-  combinaciones.cerrar();
+  if (combinaciones.alternar()) abrirPanel('gcomb');
   pintar();
 }
 // El HUD la llama con el estado del jugador; st[38][1] son sus combinaciones activas.
@@ -31,7 +29,9 @@ export function mostrarCombinaciones(st) {
   pintar();
 }
 export function iniciarCombinaciones() {
-  $('gcomb').addEventListener('click', (e) => {
-    if (e.target.closest('[data-cbx]')) cerrarCombinaciones();
+  alCerrarPanel('gcomb', () => {
+    combinaciones.cerrar();
+    pintar();
   });
+  alPulsar('gcomb', { cbx: () => cerrarPanel('gcomb') });
 }

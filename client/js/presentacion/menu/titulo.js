@@ -1,7 +1,7 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { $ } from '../comun/dom.js';
 import { drawHeroSpr } from '../graficos/heroes-sprites.js';
-import { openCfg } from './controles.js';
+import { abrirControles } from './controles/vista.js';
 import { ofrecerTutorial } from '../tutorial/tutorial.js';
 import { stars } from '../partida/estado.js';
 import { H2, W, cx } from '../partida/lienzo.js';
@@ -85,7 +85,7 @@ export function closeTitle() {
   $('title').style.display = 'none';
   $('menu').style.display = '';
   sfx('lvl');
-  setTimeout(() => (prof.ctl ? ofrecerTutorial() : openCfg(1)), 250);
+  setTimeout(() => (prof.ctl ? ofrecerTutorial() : abrirControles(true)), 250);
 }
 export function drawTitleBg(t) {
   cx.fillStyle = '#060918';

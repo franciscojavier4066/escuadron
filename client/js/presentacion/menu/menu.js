@@ -1,16 +1,42 @@
-import { prof } from '../../datos/perfil-repositorio.js';
-import { $ } from '../comun/dom.js';
-import { renderArsenal } from './arsenal.js';
-import { renderHero } from './heroe.js';
-import { renderHist } from './historial.js';
-import { renderLobby } from './lobby.js';
-import { renderRunes } from './runas.js';
+import { iniciarControles } from './controles/vista.js';
+import { iniciarEnciclopedia } from './enciclopedia/vista.js';
+import { iniciarEquipo, pintarEquipo } from './equipo/vista.js';
+import { iniciarEscuadron, pintarEscuadron } from './escuadron/vista.js';
+import { iniciarForja, pintarForja } from './forja/vista.js';
+import { iniciarHeroe, pintarHeroe, pintarNombre } from './heroe/vista.js';
+import { iniciarHerrero } from './herrero/vista.js';
+import { pintarHistorial } from './historial/vista.js';
+import { iniciarInventario, pintarInventario } from './inventario/vista.js';
+import { iniciarLogros } from './logros/vista.js';
+import { iniciarRunas, pintarRunas } from './runas/vista.js';
+import { iniciarSala } from './sala/vista.js';
+import { iniciarTienda, pintarTienda } from './tienda/vista.js';
+import { iniciarVentana } from '../comun/ventana.js';
 
-export function renderMenu() {
-  $('pname').value = prof.name;
-  renderHero();
-  renderRunes();
-  renderArsenal();
-  renderHist();
-  renderLobby();
+// Pinta todas las pantallas del menú: al abrir el juego y al volver de una misión.
+export function pintarMenu() {
+  pintarNombre();
+  pintarHeroe();
+  pintarEquipo();
+  pintarRunas();
+  pintarInventario();
+  pintarForja();
+  pintarTienda();
+  pintarHistorial();
+  pintarEscuadron();
+}
+export function iniciarMenu() {
+  iniciarSala();
+  iniciarVentana();
+  iniciarHeroe(pintarEscuadron);
+  iniciarEquipo();
+  iniciarInventario();
+  iniciarForja();
+  iniciarTienda();
+  iniciarRunas();
+  iniciarEscuadron();
+  iniciarEnciclopedia();
+  iniciarLogros();
+  iniciarControles();
+  iniciarHerrero();
 }
