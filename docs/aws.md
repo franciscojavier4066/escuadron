@@ -2,7 +2,9 @@
 
 Las salas pasan por un servidor pequeño siempre encendido (WebSocket). Así entra cualquiera desde su casa, aunque su módem no permita conexiones directas entre jugadores.
 
-El enlace para jugar sigue siendo el de GitHub Pages: la página usa este servidor cuando existe la variable `E5_SERVIDOR`. Sin ella, los jugadores se conectan entre sí con PeerJS, lo que falla entre algunas redes.
+El enlace para jugar sigue siendo el de GitHub Pages: la página usa la dirección `E5_SERVIDOR` de `.github/workflows/pages.yml`. Sin ella, los jugadores se conectan entre sí con PeerJS, lo que falla entre algunas redes.
+
+Servidor actual: instancia `escuadron5` en Lightsail (Virginia), https://100-61-95-2.sslip.io
 
 ## Crear el servidor (Lightsail)
 
@@ -16,9 +18,9 @@ git clone --depth 1 -b develop https://github.com/franciscojavier4066/escuadron.
 bash /root/escuadron/server/aws/instalar.sh
 ```
 
-3. En **Networking**: crea una **IP estática** y agrégala a la instancia, y abre el puerto **HTTPS 443** (el 80 ya viene abierto).
+3. Cuando `/health` ya responda, en **Networking** crea una **IP estática** y agrégala a la instancia, y abre el puerto **HTTPS 443** (el 80 ya viene abierto).
 4. El servidor queda en `https://IP-CON-GUIONES.sslip.io` (por ejemplo `https://3-80-1-2.sslip.io`). `/health` debe responder `ok`.
-5. En GitHub: **Settings → Secrets and variables → Actions → Variables**, crea `E5_SERVIDOR` con `wss://IP-CON-GUIONES.sslip.io/ws` y vuelve a correr «Publicar en GitHub Pages».
+5. Pon `wss://IP-CON-GUIONES.sslip.io/ws` en `E5_SERVIDOR`, dentro de `.github/workflows/pages.yml`.
 
 ## Publicación automática
 
@@ -40,4 +42,4 @@ journalctl -u escuadron-actualizar -n 50
 sudo systemctl start escuadron-actualizar   # publicar ya
 ```
 
-Para dejar de pagar: borra la instancia **y** la IP estática (una IP sin instancia sí cobra), y borra la variable `E5_SERVIDOR`.
+Para dejar de pagar: borra la instancia **y** la IP estática (una IP sin instancia sí cobra), y quita `E5_SERVIDOR` de `pages.yml`.
