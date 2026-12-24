@@ -92,7 +92,7 @@ export const TORMENTA = {
       bt: 'TH',
       fza: [1.02, 1.02],
       oro: [550, 750],
-      d: 'Las torres vuelven y el Heraldo del trueno pelea desde el aire. Al vencerlo da Cristal de escarcha para el herrero',
+      d: 'Vuelven las torres pararrayos y en la cima espera el Heraldo del trueno',
     },
   ],
 };

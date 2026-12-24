@@ -380,6 +380,26 @@ export function mapThumb(lay, boss, cata, wide) {
     q.fillStyle = '#f97316';
     q.fillRect(w >> 1, h >> 1, 2, 3);
   }
+  if (lay === 'sineco')
+    for (let x = 0; x < w; x += 5) {
+      q.fillStyle = x % 15 === 5 ? '#05020d' : '#8d86b5';
+      q.fillRect(x, (h >> 1) - 2, 4, 4);
+    }
+  if (lay === 'borde' || lay === 'nucleo')
+    for (const x0 of [w * 0.15, w * 0.6])
+      for (let i = 0; i < 14; i++) {
+        q.fillStyle = '#f0abfc';
+        q.fillRect(Math.round(x0 + i), Math.round(h * 0.5 + Math.sin(i * 1.1) * 2), 1, 2);
+      }
+  if (lay === 'astral')
+    for (const x of [w * 0.25, w * 0.72]) {
+      q.strokeStyle = '#f0abfc';
+      q.beginPath();
+      q.arc(Math.round(x), h >> 1, 5, 0, 7);
+      q.stroke();
+      q.fillStyle = '#fdf4ff';
+      q.fillRect(Math.round(x), (h >> 1) - 2, 1, 5);
+    }
   if (lay === 'puente')
     for (let x = 0; x < w; x += 5) {
       q.fillStyle = x % 15 === 5 ? '#163e6e' : '#7fa9c9';
@@ -433,7 +453,7 @@ export function mapThumb(lay, boss, cata, wide) {
     q.fillStyle = '#4ade80';
     q.fillRect((w >> 1) - 1, (h >> 1) - 2, 2, 4);
   }
-  if (lay === 'camara' || lay === 'nido' || lay === 'ciclon') {
+  if (lay === 'camara' || lay === 'nido' || lay === 'ciclon' || lay === 'anillo') {
     q.strokeStyle = '#ff4d2e';
     q.beginPath();
     q.ellipse(w / 2, h / 2, w * 0.28, h * 0.42, 0, 0, 7);

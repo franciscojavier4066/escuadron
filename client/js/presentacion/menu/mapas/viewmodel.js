@@ -21,6 +21,11 @@ const JEFES = {
     texto:
       'El Heraldo del trueno se eleva y hace caer rayos sobre cada héroe, y aparece donde marca el suelo; bajo media vida ataca más seguido. Da Cristal de escarcha para el herrero.',
   },
+  VD: {
+    premio: 'vacio',
+    texto:
+      'El Devorador del vacío jala, suelta anillos de daño verdadero y se eleva mientras deja zonas de vacío; bajo media vida ataca más seguido. Da Fragmento del abismo para el herrero.',
+  },
   A: {
     premio: 'herrero',
     texto:

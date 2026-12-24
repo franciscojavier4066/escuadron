@@ -34,6 +34,22 @@ Object.assign(AMBIENTES, {
 });
 for (const k of ['cresta', 'descarga', 'canon', 'ciclon', 'pinaculo'])
   Object.assign(AMBIENTES[k], { roca: RISCO, deco: DECO_RISCO });
+// Piedra rota sobre la nada: morados apagados, para que resalten el blanco y el rosa de los peligros.
+const RESTO = ['#080512', '#231a45', '#3a2d6b', '#5a4a95', '#9a8bd0'],
+  DECO_RESTO = [
+    ['cry', 'cry'],
+    ['peb', 'peb'],
+    ['skull', 'skull'],
+    ['peb', 'peb'],
+  ];
+Object.assign(AMBIENTES, {
+  borde: { suelo: { b: ['#1a1430', '#1e1737', '#161129'], sp: ['#2e244f', '#3a2e62'], dk: '#0a0716', em: '#a78bfa' } },
+  astral: { suelo: { b: ['#131a36', '#17203f', '#10162e'], sp: ['#25305c', '#303d72'], dk: '#080b1a', em: '#67e8f9' } },
+  sineco: { suelo: { b: ['#1d1d28', '#22222f', '#181822'], sp: ['#33334a', '#40405c'], dk: '#0c0c14', em: '#c4b5fd' } },
+  anillo: { suelo: { b: ['#1c1238', '#211641', '#170f2f'], sp: ['#352564', '#44307d'], dk: '#0b0718', em: '#e879f9', slab: 1 } },
+  nucleo: { suelo: { b: ['#22102c', '#281434', '#1c0d25'], sp: ['#42204f', '#552a64'], dk: '#0e0613', em: '#f0abfc', slab: 1 } },
+});
+for (const k of ['borde', 'astral', 'sineco', 'anillo', 'nucleo']) Object.assign(AMBIENTES[k], { roca: RESTO, deco: DECO_RESTO });
 for (const k of ['charcas', 'raices', 'esporas', 'nido', 'larva'])
   Object.assign(AMBIENTES[k], { roca: PANTANO, deco: DECO_PANTANO });
 export const PALETAS_DECO = {

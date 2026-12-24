@@ -13,7 +13,12 @@ import { H2, W, cx } from '../partida/lienzo.js';
 const PIXEL = 4,
   ALERTA = '#ff4d2e',
   // Lo que hay fuera del círculo de una arena: [fondo, lo que arrastra el viento]
-  CLIMA = { nieve: ['#071226b8', '#dbeafe'], esporas: ['#16200cc4', '#bef264'], rayos: ['#0c0a1ecc', '#fde047'] };
+  CLIMA = {
+    nieve: ['#071226b8', '#dbeafe'],
+    esporas: ['#16200cc4', '#bef264'],
+    rayos: ['#0c0a1ecc', '#fde047'],
+    vacio: ['#05020dd9', '#c084fc'],
+  };
 const seVe = (x, y, r) => x + r > camX && x - r < camX + W && y + r > camY && y - r < camY + H2;
 const pintar = (im, x, y) =>
   cx.drawImage(
@@ -35,7 +40,11 @@ function losas(t) {
           c = lugarLosa(i),
           l = estado.get(i);
         pintar(
-          losaImg(l?.[1] ? CURM.losas.hueco : esFragil(G.mid, i) ? 'fragil' : 'firme', l?.[1] ? Math.floor(t * 3) % 2 : 0),
+          losaImg(
+            l?.[1] ? CURM.losas.hueco : esFragil(G.mid, i) ? 'fragil' : 'firme',
+            l?.[1] ? Math.floor(t * 3) % 2 : 0,
+            CURM.losas.hueco,
+          ),
           c.x,
           c.y,
         );

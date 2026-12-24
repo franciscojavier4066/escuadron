@@ -6,9 +6,10 @@ import { pstats } from './estadisticas.js';
 import { dejarToxico } from './peste/charcos.js';
 import { alEsquivar, atraer } from './efectos-objetos.js';
 import { ht, setDK } from './estado.js';
-import { addCold, addFire, addPoison, descargar, frenar } from './estados-alterados.js';
+import { addCold, addFire, addPoison, descargar, frenar, romperEscudos } from './estados-alterados.js';
 import { svEvt } from './pasivas.js';
 import { dejarCharco } from './terreno/charcos.js';
+import { dejarVacio } from './vacio/zonas.js';
 import { empujar } from './terreno/empujar.js';
 
 // Proyectiles enemigos y rocas que ruedan.
@@ -31,14 +32,14 @@ export function pasoProyectiles(h, live, dt) {
         }
       continue;
     }
-    if (mapOf(h.mid).some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r * 0.95)) p.t = 0;
+    if (!p.pasa && mapOf(h.mid).some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r * 0.95)) p.t = 0;
     for (const P of live)
       if (p.t > 0 && Math.hypot(P.x - p.x, P.y - p.y) < 20) {
         if (P.j) {
           alEsquivar(P);
           continue;
         }
-        dmgPlayer(P, p.dmg, p.tr ? 't' : 'm', p.el, 0, p.ps);
+        dmgPlayer(P, p.pct ? pstats(P).maxhp * p.pct : p.dmg, p.tr ? 't' : 'm', p.el, 0, p.ps);
         if (p.sl) frenar(P, 2);
         if (p.fire || CURM.drag) addFire(P);
         if (p.sl) addCold(P);
@@ -63,6 +64,7 @@ export function pasoAreas(h, live, dt) {
     a.t -= dt;
     if (a.t <= 0) {
       if (a.rayo) svEvt('b', a.x, a.y, 0, 0);
+      if (a.vacio) dejarVacio(h, a.x, a.y, Math.min(90, Math.round(a.r * 0.8)));
       if (a.toxico) dejarToxico(h, a.x, a.y, Math.min(80, Math.round(a.r * 0.75)));
       if (a.ally) {
         setDK('r');
@@ -82,6 +84,7 @@ export function pasoAreas(h, live, dt) {
               if (a.desc) descargar(P, a.desc);
               continue;
             }
+            if (a.rompe) romperEscudos(P);
             dmgPlayer(P, a.dmg, 'm', a.el);
             if (a.sl) frenar(P, 2.5);
             if (a.fire || CURM.drag) addFire(P);

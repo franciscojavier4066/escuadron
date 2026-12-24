@@ -4,9 +4,10 @@ import { MON } from '../mundos/monstruos.js';
 import { ht } from './estado.js';
 import { PESTE } from './peste/jefes.js';
 import { TORMENTA } from './tormenta/jefes.js';
+import { VACIO } from './vacio/jefes.js';
 
 // Subjefes y jefes finales de los mundos nuevos, por su clave en MON.
-const JEFES = { ...PESTE, ...TORMENTA };
+const JEFES = { ...PESTE, ...TORMENTA, ...VACIO };
 export const esJefeDeMundo = (m) => !!JEFES[m.t];
 
 export function ataquesJefe(h, m, T, live, dt) {

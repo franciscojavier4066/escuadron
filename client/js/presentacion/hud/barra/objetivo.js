@@ -39,6 +39,7 @@ function tarea(G) {
   if (G.wt && G.sm) return '¡Victoria! Habla con el herrero (F) y luego suban a la nave';
   if (G.wt) return G.pt ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba' : '¡Victoria! Suban a la nave';
   if (G.sl && G.sl[2] < 100) return `Quédate en el círculo de la semilla hasta que florezca: ${G.sl[2]} %`;
+  if (CURM.fisuras && G.zp && G.zp[0] < G.zp[1]) return `Rompe las fisuras: ${G.zp[0]}/${G.zp[1]}`;
   if (G.zp && G.zp[0] < G.zp[1])
     return `Explora la zona: ${G.zp[0]}/${G.zp[1]} grupos encontrados para que aparezca ${faltaPaso ? 'el subjefe' : 'el último enemigo'}`;
   if (faltaPaso) return `Derrota al subjefe ${zona + 1} para abrir el paso`;
@@ -63,6 +64,8 @@ function peligro(G) {
   const D = descargaEn(G.ht2 || 0);
   if (D) return D.activa ? '¡Descarga! Pégate a una roca · ' : `Descarga en ${Math.ceil(D.falta)} s · `;
   if (CURM.liso) return 'Hielo liso: te deslizas · ';
+  if (CURM.grietas) return 'Grietas: rompen tu escudo · ';
+  if (CURM.fisuras) return '';
   if (CURM.losas) return 'Losas agrietadas: no te quedes encima · ';
   const V = CURM.viento && vientoEn(G.mid, G.ht2 || 0);
   if (!V) return '';

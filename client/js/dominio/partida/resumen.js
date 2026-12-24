@@ -10,6 +10,7 @@ import { infoEntrenamiento } from './entrenamiento.js';
 import { DOTM } from './estados-alterados.js';
 import { infoArena } from './terreno/arena.js';
 import { infoCharcos } from './terreno/charcos.js';
+import { infoVacios } from './vacio/zonas.js';
 import { infoLosas } from './terreno/losas.js';
 import { zoneInfo } from './grupos.js';
 import { infoMeteorito } from './meteorito.js';
@@ -38,6 +39,7 @@ export function snap() {
     ls: infoLosas(h),
     hz: infoCharcos(h),
     cam: infoArena(h),
+    vz: infoVacios(h),
     cq: infoToxicos(h),
     sl: infoSemilla(h),
     tu: infoEntrenamiento(h),

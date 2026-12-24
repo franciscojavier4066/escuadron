@@ -2,7 +2,7 @@ import { ACH, ACHD, achVal } from '../../../dominio/perfil/logros.js';
 
 const GRUPOS = [
   { n: 'Enemigos derrotados', clases: ['k'] },
-  { n: 'Enemigos gigantes', clases: ['s', 'F', 'J', 'D', 'Y', 'A', 'PL', 'TH', 'g'] },
+  { n: 'Enemigos gigantes', clases: ['s', 'F', 'J', 'D', 'Y', 'A', 'PL', 'TH', 'VD', 'g'] },
   { n: 'Victorias', clases: ['w'] },
 ];
 const num = (n) => n.toLocaleString('es-MX');

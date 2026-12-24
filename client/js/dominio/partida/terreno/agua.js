@@ -12,7 +12,9 @@ const losaRota = (h, x, y) => h.ls?.get(losaEn(x, y))?.rota;
 export const enAgua = (h, x, y) => inRiver(x, y) || !!losaRota(h, x, y);
 
 export function pasoAgua(h, P, dt) {
-  const mojado = !P.dead && !P.left && !P.bd && !P.j && !(P.hset >= 10) && enAgua(h, P.x, P.y);
+  // El set de Hielo protege del agua, no del vacío.
+  const inmune = P.hset >= 10 && CURM.losas?.hueco !== 'vacio',
+    mojado = !P.dead && !P.left && !P.bd && !P.j && !inmune && enAgua(h, P.x, P.y);
   if (!mojado) {
     P.rvt = 0;
     return;
