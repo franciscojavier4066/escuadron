@@ -1,5 +1,6 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { clamp, rnd } from '../../dominio/comun/util.js';
+import { medidasMinimapa } from './minimapa-medidas.js';
 import { CURM, FCELL, FCOLS, FROWS, WH, ZN, gateY, mapOf } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { RIVH, inRiver, rivY, rivers } from '../../dominio/mundos/rios.js';
@@ -490,10 +491,7 @@ export function drawWorld(t, dt) {
     }
   // minimapa
   if (G) {
-    const mh = Math.min(300, H2 * 0.45),
-      mw = (mh * WW) / WH,
-      mx = W - mw - 12,
-      my = 12,
+    const { x: mx, y: my, w: mw, h: mh } = medidasMinimapa(W, H2),
       s = mw / WW;
     cx.fillStyle = '#0d1330d9';
     cx.fillRect(mx, my, mw, mh);

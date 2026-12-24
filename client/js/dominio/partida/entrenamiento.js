@@ -7,11 +7,12 @@ import { newHost } from './crear.js';
 import { revive } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { spawnMon } from './grupos.js';
+import { svI } from './pasivas.js';
 
 const PAUSA = 1.1; // segundos que se ve «¡Bien!» antes del siguiente paso
 
 // Partida de práctica: un jugador, sin grupos, cofres ni jefe, y sin poder perder.
-export function crearEntrenamiento({ peer, s }) {
+export function crearEntrenamiento({ peer, s }, paso = 0) {
   const h = newHost([{ peer, s: { ...s, wm: [0, 0], df: 0 } }]);
   h.t = 7; // sin la entrada en nave
   h.pk = [];
@@ -19,8 +20,9 @@ export function crearEntrenamiento({ peer, s }) {
   h.mons = [];
   h.hd = 2; // sin horda
   h.prt = Infinity; // sin plantas
+  svI(h.pl[0]); // las casillas «?» se ven desde el inicio
   h.tt = {};
-  empezarPaso(h, 0);
+  empezarPaso(h, paso);
   return h;
 }
 function empezarPaso(h, i) {

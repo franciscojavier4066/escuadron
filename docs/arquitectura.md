@@ -59,6 +59,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | La barra, tienda o inventario en partida | su carpeta en `presentacion/hud/` |
 | Los datos de un jugador que viajan por la red | `dominio/partida/resumen.js` (se escriben) y `leer-resumen.js` (se leen con nombre) |
 | El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |
+| La guía «¿qué es cada cosa?» | paradas y textos en `presentacion/recorrido/paradas.js`; el recuadro en `presentacion/recorrido/vista.js` |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |
 
 ## Variables compartidas

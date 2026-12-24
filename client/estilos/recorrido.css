@@ -1,0 +1,50 @@
+#rec {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: none;
+}
+#recHueco {
+  position: absolute;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 200vmax #02040acc;
+}
+#recTarjeta {
+  position: absolute;
+  width: min(380px, calc(100% - 24px));
+  background: #0d1330;
+  border: 2px solid var(--acc);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+#recTarjeta > small {
+  color: var(--acc2);
+  font-weight: 600;
+}
+#recTarjeta > b {
+  display: block;
+  font: 700 21px/1.2 'Chakra Petch';
+  margin: 2px 0 6px;
+}
+#recTarjeta p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#recTarjeta .btn {
+  font-size: 14px;
+  padding: 7px 14px;
+}
+.que {
+  width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #f59e0b88;
+  background: #2a1d05;
+  color: #fde68a;
+  font: 700 14px/1 'Chakra Petch';
+  vertical-align: middle;
+}
