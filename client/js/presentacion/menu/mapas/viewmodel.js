@@ -1,6 +1,7 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { LAYN, LENN, WORLDS } from '../../../dominio/mundos/mundos.js';
-import { mapOpen, worldDone, worldOpen, wpOf } from '../../../dominio/mundos/progreso.js';
+import { mapOpen, worldOpen, wpOf } from '../../../dominio/mundos/progreso.js';
 import { eleccion } from '../escuadron/eleccion.js';
 
 // Lo que distingue a los mapas con jefe, según el jefe (`bt`); sin `bt` es el Coloso.
@@ -20,6 +21,11 @@ const JEFES = {
     texto: 'Desde Difícil, al vencer al Coloso se abre el portal a la Catacumba del Dragón: ahí cae el set de Dragón.',
   },
 };
+const material = (m) => {
+  if (!m.mat) return '';
+  const [cual, min, max] = m.mat;
+  return `Desde Difícil da ${min} a ${max} ${MATERIALES[cual].varios}: en la Forja se funden en pieles de hielo`;
+};
 const PVP = 'Todos contra todos. El último héroe en pie gana. Si juegas solo es práctica: aguanta 3 minutos.';
 
 export function crearMapasVM({ leer, leerSala, cambiar }) {
@@ -32,7 +38,11 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
       c: w.col,
       elegido: i === e.mundo,
       sePuede: e.puedoElegir && abierto,
-      nota: !abierto ? '🔒 Gana el mundo anterior' : worldDone(p, i) ? 'Completado ✓' : `${ganados}/${w.maps.length} mapas`,
+      nota: !abierto
+        ? '🔒 Gana el mundo anterior'
+        : ganados === w.maps.length
+          ? 'Completado ✓'
+          : `${ganados}/${w.maps.length} mapas`,
     };
   }
   function mapa(p, m, i, e) {
@@ -47,8 +57,8 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
       elegido: i === e.mapa,
       sePuede: e.puedoElegir && abierto,
       abierto,
-      nota: `${LENN[m.z]} · ${m.z} zonas · ${LAYN[m.lay]}`,
-      detalles: [m.pvp && PVP, jefe?.texto].filter(Boolean),
+      nota: `${LENN[m.z]} · ${m.z === 1 ? '1 arena' : m.z + ' zonas'} · ${LAYN[m.lay]}`,
+      detalles: [m.pvp && PVP, m.d, material(m), jefe?.texto].filter(Boolean),
       ganado: DIF.map((d, k) => ({ n: d.n, c: mejor >= k ? d.col : '' })),
     };
   }

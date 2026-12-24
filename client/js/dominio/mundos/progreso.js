@@ -4,12 +4,19 @@ export const wpOf = (p, w) => {
   const W0 = WORLDS[w];
   return W0.maps ? p.wp?.[W0.id] || W0.maps.map(() => -1) : [];
 };
+// Glaciar Eco empezó con un solo mapa, que hoy es el último: esa victoria se pasa a su lugar.
+export const ganadosDe = (W, guardado) => {
+  if (!Array.isArray(guardado)) return [];
+  if (W.id === 'glaciar' && guardado.length === 1) return [...W.maps.slice(1).map(() => -1), guardado[0]];
+  return guardado;
+};
 export const worldDone = (p, w) => {
   const b = wpOf(p, w);
   return b.length > 0 && b[b.length - 1] >= 0;
 };
 export const worldOpen = (p, w) => !WORLDS[w].soon && (w === 0 || WORLDS[w].free || worldDone(p, WORLDS[w].req ?? w - 1));
-export const mapOpen = (p, w, m) => worldOpen(p, w) && (m === 0 || wpOf(p, w)[m - 1] >= 0);
+// Un mapa ya ganado sigue abierto aunque falten los de antes: así queda quien ganó el Santuario cuando era el único.
+export const mapOpen = (p, w, m) => worldOpen(p, w) && (m === 0 || wpOf(p, w)[m - 1] >= 0 || wpOf(p, w)[m] >= 0);
 export function defMap(p) {
   for (let w = 0; w < WORLDS.length; w++) {
     if (!worldOpen(p, w)) continue;

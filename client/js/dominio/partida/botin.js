@@ -159,7 +159,9 @@ export function openChest(c) {
   if (Math.random() < T.it) drop('i', itemCode(c.tr === 2));
   trimDr();
 }
-export function rollQ() {
+// Calidad al azar. Con varios `tiros` se queda con la mejor.
+export const rollQ = (tiros = 1) => Math.max(...Array.from({ length: tiros }, unaCalidad));
+function unaCalidad() {
   const w = DIF[H.df | 0].q;
   let x = Math.random();
   for (let k = 0; k < 4; k++) {
@@ -167,8 +169,8 @@ export function rollQ() {
   }
   return 0;
 }
-export function itemCode(boss) {
-  return icode(pickItem(boss), rollQ(), Math.floor(Math.random() * 10000));
+export function itemCode(boss, tiros) {
+  return icode(pickItem(boss), rollQ(tiros), Math.floor(Math.random() * 10000));
 }
 export function pickItem(boss) {
   const c = ITEMS.map((it, i) => [i, it]).filter(([i, it]) => !it.set && it.lv <= H.w + (boss ? 8 : 4));

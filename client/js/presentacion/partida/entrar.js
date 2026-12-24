@@ -34,7 +34,7 @@ import {
   setShake,
   setTXT,
 } from './estado.js';
-import { setFOG } from './niebla.js';
+import { FOG, setFOG } from './niebla.js';
 import { sfx } from '../sonido/efectos.js';
 import { MUS } from '../sonido/musica.js';
 import { dupMsg } from '../textos.js';
@@ -106,6 +106,7 @@ export function enterGame(g) {
     lvl: 1,
     res: false,
   });
+  if (CURM.arena) FOG.fill(1); // la Cámara se ve entera
   setFX([]);
   setTXT([]);
   setPART([]);

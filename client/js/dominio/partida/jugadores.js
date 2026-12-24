@@ -2,13 +2,14 @@ import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
 import { ENER, maxEn } from '../heroes/energia.js';
 import { CURM, WH } from '../mundos/mapa.js';
-import { inRiver } from '../mundos/rios.js';
+import { FOGATA, enFogata } from '../mundos/terreno/viento.js';
 import { GEMLV } from '../objetos/piedras.js';
 import { hostActions } from './acciones.js';
-import { dmgMon, dmgPlayer, heal, revive } from './dano.js';
+import { dmgMon, heal, revive } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { DK, ht, pst, setDK, setPVC } from './estado.js';
-import { dotTick, frenar } from './estados-alterados.js';
+import { dotTick } from './estados-alterados.js';
+import { pasoAgua } from './terreno/agua.js';
 import { spinTick } from './habilidades.js';
 import { svTick } from './pasivas.js';
 import { puertos } from './puertos.js';
@@ -80,14 +81,7 @@ export function pasoJugador(h, P, dt) {
     }
   }
   if (P.hset >= 10 && P.bf.lag > 0) P.bf.lag = 0;
-  if (CURM.ice && !P.dead && !P.left && !P.bd && !P.j && !(P.hset >= 10) && inRiver(P.x, P.y)) {
-    frenar(P, 0.4);
-    P.rvt = (P.rvt || 0) - dt;
-    if (P.rvt <= 0) {
-      P.rvt = 0.5;
-      dmgPlayer(P, pstats(P).maxhp * 0.02, 't', 0);
-    }
-  } else P.rvt = 0;
+  pasoAgua(h, P, dt);
   if (P.dset >= 6) P.ips.add('quemar');
   P.gs = {};
   if (P.lvl >= GEMLV) for (const x of P.it || []) if (x.g && x.lv <= P.lvl) P.gs[x.g] = (P.gs[x.g] || 0) + 1;
@@ -116,7 +110,7 @@ export function pasoJugador(h, P, dt) {
     {
       const E = ENER[P.rl].e,
         me2 = maxEn(P.rl, P.lvl);
-      P.en = Math.min(me2, (P.en || 0) + (E[2] + E[3] * (P.lvl - 1)) * dt);
+      P.en = Math.min(me2, (P.en || 0) + (E[2] + E[3] * (P.lvl - 1)) * (enFogata(h.mid, P.x, P.y) ? FOGATA.energia : 1) * dt);
     }
     if (P.hot > 0) {
       P.hot -= dt;

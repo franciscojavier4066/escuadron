@@ -4,8 +4,8 @@ import { ROLES } from './heroes.js';
 export const AUTO_ALCANCE = 0.85;
 export const alcanceBasico = (rl, auto) => ROLES[rl].rng * (auto ? AUTO_ALCANCE : 1);
 
-// Plantas (curan a quien las rompe) y sellos de la Torre (uno falso es una emboscada): los decide el jugador.
-const SOLO_A_MANO = ['P', 'Q'];
+// Plantas (curan a quien las rompe) y sellos de la Torre (uno falso es una emboscada) y el doble de la Sombra (explota): los decide el jugador.
+const SOLO_A_MANO = ['P', 'Q', 'Cl'];
 
 // El enemigo más cercano al que el básico automático llega. `destino`: hacia dónde camina, o null si está quieto.
 // enemigos: [{ x, y, r, t }]

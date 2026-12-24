@@ -1,0 +1,65 @@
+import { WW } from '../../dominio/comun/constantes.js';
+import { clamp } from '../../dominio/comun/util.js';
+import { AGARRE, enLiso, resbalar } from '../../dominio/mundos/terreno/lisas.js';
+import { enFogata, vientoEn } from '../../dominio/mundos/terreno/viento.js';
+import { CURM, WH } from '../../dominio/mundos/mapa.js';
+import { G, L, idx } from './estado.js';
+
+// Cómo mueve el suelo a mi héroe: hielo liso, charcos, viento y empujones. Los demás jugadores ya llegan movidos.
+const FRENO = 7, // qué tan rápido se acaba un empujón
+  LLEGO = 18, // en hielo, a esta distancia del destino ya deja de caminar
+  SET_COMPLETO = 10; // el set de Hielo entero no resbala en los charcos
+
+function agarre() {
+  const charco = (G.hz || []).some(([x, y, r]) => Math.hypot(x - L.x, y - L.y) < r);
+  if (charco && !(G.pl[idx][31] >= SET_COMPLETO)) return AGARRE.charco;
+  return CURM.liso && enLiso(G.mid, L.x, L.y) ? AGARRE.liso : AGARRE.normal;
+}
+// Camina hacia el destino a `rapidez` px por segundo, o se detiene si es 0.
+export function caminar(rapidez, dt) {
+  const a = agarre(),
+    dx = L.tx - L.x,
+    dy = L.ty - L.y,
+    d = Math.hypot(dx, dy) || 1e-6,
+    vx = rapidez ? (dx / d) * rapidez : 0,
+    vy = rapidez ? (dy / d) * rapidez : 0;
+  if (a === AGARRE.normal) {
+    L.vx = vx;
+    L.vy = vy;
+    if (!rapidez) return;
+    if (d <= rapidez * dt) {
+      L.x = L.tx;
+      L.y = L.ty;
+      L.mv = false;
+      return;
+    }
+  } else {
+    L.vx = resbalar(L.vx || 0, vx, a, dt);
+    L.vy = resbalar(L.vy || 0, vy, a, dt);
+    if (rapidez && d < LLEGO) L.mv = false;
+  }
+  L.x += L.vx * dt;
+  L.y += L.vy * dt;
+}
+// Recorre al héroe `fuerza` píxeles lejos de (x, y); negativa, hacia ahí.
+export function recibirEmpujon(x, y, fuerza) {
+  const d = Math.hypot(L.x - x, L.y - y) || 1;
+  L.ex = ((L.x - x) / d) * fuerza * FRENO;
+  L.ey = ((L.y - y) / d) * fuerza * FRENO;
+}
+export function arrastrar(dt) {
+  if (L.ex || L.ey) {
+    L.x += L.ex * dt;
+    L.y += L.ey * dt;
+    const k = Math.exp(-FRENO * dt);
+    L.ex = Math.abs(L.ex) > 8 ? L.ex * k : 0;
+    L.ey = Math.abs(L.ey) > 8 ? L.ey * k : 0;
+  }
+  const V = !G.ex && vientoEn(G.mid, G.ht2);
+  if (V?.activa && !enFogata(G.mid, L.x, L.y)) {
+    L.x += V.dx * CURM.viento.heroe * dt;
+    L.y += V.dy * CURM.viento.heroe * dt;
+  }
+  L.x = clamp(L.x, 20, WW - 20);
+  L.y = clamp(L.y, 20, WH - 20);
+}

@@ -984,3 +984,30 @@ input[type='text'] {
     grid-template-columns: 1fr;
   }
 }
+/* Materiales de Glaciar Eco que se funden en pieles de hielo. */
+.fundir {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.fundir > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #1e4f7a;
+  border-radius: 8px;
+  background: #0a1626;
+}
+.fundir b {
+  display: block;
+  color: var(--c);
+  font-size: 14px;
+}
+.fundir i {
+  color: var(--mute);
+  font-size: 12.5px;
+  font-style: normal;
+}

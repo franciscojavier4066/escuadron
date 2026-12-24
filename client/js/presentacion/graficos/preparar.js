@@ -1,3 +1,4 @@
+import { buildGlaciarSprites } from './glaciar-sprites.js';
 import { buildHeroSprites } from './heroes-sprites.js';
 import { buildMeteoSprites } from './meteoritos-sprites.js';
 import { buildMonSprites } from './monstruos-sprites.js';
@@ -8,6 +9,7 @@ export function prepararSprites() {
     buildHeroSprites();
     buildMonSprites();
     buildMeteoSprites();
+    buildGlaciarSprites();
   } catch (e) {
     console.error(e);
   }

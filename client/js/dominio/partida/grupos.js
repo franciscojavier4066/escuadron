@@ -2,6 +2,8 @@ import { WW } from '../comun/constantes.js';
 import { clamp, rnd } from '../comun/util.js';
 import { DIF } from '../mundos/dificultad.js';
 import { CURM, WH, ZH, ZN, gateY, mapOf, pushOut, zi } from '../mundos/mapa.js';
+import { cercaDeFranja } from '../mundos/terreno/losas.js';
+import { grupoDe } from '../mundos/poblacion.js';
 import { MON, ZTY } from '../mundos/monstruos.js';
 import { inRiver } from '../mundos/rios.js';
 import { H, ht } from './estado.js';
@@ -9,7 +11,7 @@ import { meteoritoOcupado } from './meteorito.js';
 import { svEvt } from './pasivas.js';
 
 export function makePacks(h) {
-  if (CURM.pvp) {
+  if (CURM.pvp || CURM.arena) {
     h.pk = [];
     return;
   }
@@ -37,7 +39,8 @@ export function makePacks(h) {
         (ob.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 90) ||
           pk.some((p) => Math.hypot(p.x - x, p.y - y) < 380) ||
           (z === 0 && y > WH - 700) ||
-          (CURM.ice && inRiver(x, y)))
+          inRiver(x, y) ||
+          cercaDeFranja(y, 40))
       );
       pk.push({ x, y, z, s: 0 });
     }
@@ -51,7 +54,7 @@ export function zoneInfo(h, z) {
   return [ps.filter((p) => p.s).length, Math.ceil(ps.length * 0.6)];
 }
 export function hordeTick(h, live, dt) {
-  if (CURM.tower || CURM.pvp || h.st !== 'play' || h.hd === 2) return;
+  if (CURM.tower || CURM.pvp || CURM.arena || h.st !== 'play' || h.hd === 2) return;
   if (!h.hd) {
     if (h.t > 8 && !meteoritoOcupado(h, live) && live.some((P) => !P.dead && P.y < WH / 2)) {
       h.hd = 1;
@@ -70,7 +73,7 @@ export function hordeTick(h, live, dt) {
     cy0 = al.reduce((a, P) => a + P.y, 0) / al.length,
     n = h.pl.filter((P) => !P.left).length,
     z = clamp(Math.floor((WH - cy0) / ZH), 0, ZN - 1);
-  const ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : CURM.ice ? ['f', 'r', 'i', 'b', 'f'] : ZTY[zi(z)],
+  const ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : CURM.horda || ZTY[zi(z)],
     cnt = Math.round((10 + 5 * n) * DIF[h.df | 0].cnt),
     ow = h.w;
   h.w = Math.max(1, Math.round(1 + (12 * z) / Math.max(1, ZN - 1)));
@@ -98,18 +101,18 @@ export function wakePacks(h, live) {
   for (const p of h.pk) {
     if (p.s || p.z > h.gz) continue;
     if ((p.sub || p.boss) && !zoneReady(h, p.z)) continue;
-    if (!live.some((P) => Math.hypot(P.x - p.x, P.y - p.y) < (p.boss || p.sub ? 560 : CURM.ice ? 470 : 680))) continue;
+    if (!live.some((P) => Math.hypot(P.x - p.x, P.y - p.y) < (p.boss || p.sub ? 560 : CURM.mon ? 470 : 680))) continue;
     p.s = 1;
     if (h.t < 4.5) return;
     const ow = h.w;
     h.w = 1 + Math.round((12 * p.z) / Math.max(1, ZN - 1)) + (p.boss ? 2 : p.sub ? 1 : 0);
     if (CURM.drag) h.w = Math.max(h.w, 11 + p.z * 2);
-    if (CURM.ice) h.w = Math.max(h.w, 1 + p.z * 5);
+    if (CURM.mon) h.w = Math.max(h.w, 1 + p.z * 5);
     const n = h.pl.filter((P) => !P.left).length;
     if (p.boss || p.sub) {
       const fj = p.boss && CURM.boss;
       spawnMon(
-        p.boss && CURM.drag ? 'D' : p.boss && !fj ? 'S' : p.boss ? CURM.bt || 'J' : 'S',
+        p.boss && CURM.drag ? 'D' : p.boss && !fj ? 'S' : p.boss ? CURM.bt || 'J' : CURM.sub || 'S',
         0,
         0,
         0,
@@ -126,17 +129,10 @@ export function wakePacks(h, live) {
       ht(p.x, p.y - 90, p.boss ? (CURM.drag ? 3 : fj ? 1 : 2) : 0, 21);
     } else {
       const cnt = Math.max(3, Math.round(rnd(4, 7) * (0.6 + 0.22 * n) * DIF[h.df | 0].cnt * (1 + 0.12 * p.z))),
-        ty = CURM.drag
-          ? ['w', 'b', 'h', 'w', 'e']
-          : CURM.ice
-            ? [
-                ['f', 'r', 'r', 'i'],
-                ['i', 'f', 'b', 'f'],
-                ['i', 'f', 'b', 'h', 'i'],
-              ][Math.min(2, p.z)]
-            : ZTY[zi(p.z)];
+        ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : ZTY[zi(p.z)],
+        propios = CURM.mon ? grupoDe(CURM.mon, p.z, cnt) : null;
       for (let i = 0; i < cnt; i++) {
-        const tt = ty[Math.floor(Math.random() * ty.length)],
+        const tt = propios ? propios[i] : ty[Math.floor(Math.random() * ty.length)],
           k2 = tt === 'z' ? 4 : 1;
         i += k2 - 1;
         for (let q = 0; q < k2; q++) {
@@ -151,6 +147,11 @@ export function wakePacks(h, live) {
     }
     h.w = Math.max(ow, h.w);
   }
+}
+// Monstruo que no se mueve de su lugar.
+export function dejarFijo(h, t, x, y) {
+  spawnMon(t);
+  return Object.assign(h.mons[h.mons.length - 1], { x, y, px: x, py: y, fijo: 1 });
 }
 export function spawnMon(t, gx, gy, gd, hm) {
   const D = MON[t],

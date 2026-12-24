@@ -7,6 +7,9 @@ import { pstats } from './estadisticas.js';
 import { H, bmask, pst } from './estado.js';
 import { infoEntrenamiento } from './entrenamiento.js';
 import { DOTM } from './estados-alterados.js';
+import { infoArena } from './terreno/arena.js';
+import { infoCharcos } from './terreno/charcos.js';
+import { infoLosas } from './terreno/losas.js';
 import { zoneInfo } from './grupos.js';
 import { infoMeteorito } from './meteorito.js';
 import { svOn } from './pasivas.js';
@@ -29,6 +32,9 @@ export function snap() {
     wt: h.ex ? 1 : 0,
     tw: twInfo(h),
     me: infoMeteorito(h),
+    ls: infoLosas(h),
+    hz: infoCharcos(h),
+    cam: infoArena(h),
     tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,
@@ -99,6 +105,7 @@ export function snap() {
         P.mat || [0, 0, 0, 0],
         P.pk | 0,
         P.sv ? [Object.entries(P.sv).map(([i, l]) => [+i, l]), P.se, P.so || 0, P.so ? +P.sot.toFixed(1) : 0] : 0,
+        P.mtr || 0,
       ];
     }),
     so: h.pl.map((P) =>
@@ -116,23 +123,30 @@ export function snap() {
       .filter((c) => c.y > gateY(h.gz + 1) - 60)
       .slice(0, 8)
       .map((c) => [c.id, c.tr, Math.round(c.x), Math.round(c.y), c.s, Math.round((c.p / 1.5) * 100)]),
-    m: h.mons
-      .slice(0, 32)
-      .map((m) => [
-        m.id,
-        m.t,
-        Math.round(m.x),
-        Math.round(m.y),
-        Math.max(1, Math.ceil((m.hp / m.mh) * 100)),
-        m.stun > 0 ? 1 : 0,
-        m.slow > 0 ? 1 : 0,
-        m.tel > 0 ? Math.round(m.ta * 100) : null,
-        m.ph2 ? 1 : 0,
-        m.fly > 0 ? 1 : 0,
-        m.brt > 0 ? Math.round(m.ta * 100) : null,
-        ...(enSalto(m) ? [alturaSalto(m)] : []),
+    m: h.mons.slice(0, 32).map((m) => [
+      m.id,
+      m.t,
+      Math.round(m.x),
+      Math.round(m.y),
+      Math.max(1, Math.ceil((m.hp / m.mh) * 100)),
+      m.stun > 0 ? 1 : 0,
+      m.slow > 0 ? 1 : 0,
+      m.tel > 0 ? Math.round(m.ta * 100) : null,
+      m.ph2 ? 1 : 0,
+      m.fly > 0 || m.sub > 0 ? (m.sub > 0 && m.sub < 0.8 ? 2 : 1) : 0, // 2: está por asomar
+      m.brt > 0 ? Math.round(m.ta * 100) : null,
+      ...(enSalto(m) || m.esc > 0 ? [alturaSalto(m)] : []),
+      ...(m.esc > 0 ? [Math.ceil((m.esc / m.escM) * 100)] : []),
+    ]),
+    ep: h.ep
+      .slice(0, 24)
+      .map((p) => [
+        Math.round(p.x),
+        Math.round(p.y),
+        p.sl ? 1 : 0,
+        p.big ? 1 : 0,
+        ...(p.tipo ? [p.tipo, Math.round(Math.atan2(p.vy, p.vx) * 100)] : []),
       ]),
-    ep: h.ep.slice(0, 24).map((p) => [Math.round(p.x), Math.round(p.y), p.sl ? 1 : 0, p.big ? 1 : 0]),
     dr: h.dr.slice(-16).map((d) => [d.id, d.t, Math.round(d.x), Math.round(d.y), d.v, d.o ?? -1]),
     aw: h.aw
       .slice(0, 16)

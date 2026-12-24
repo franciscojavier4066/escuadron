@@ -1,5 +1,8 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { CURM, ZH, ZN } from '../../../dominio/mundos/mapa.js';
+import { oleadasDe } from '../../../dominio/mundos/terreno/arena.js';
+import { vientoEn } from '../../../dominio/mundos/terreno/viento.js';
+import { MON } from '../../../dominio/mundos/monstruos.js';
 import { WORLDS } from '../../../dominio/mundos/mundos.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { TWN } from '../../../dominio/partida/torre.js';
@@ -39,16 +42,28 @@ function tarea(G) {
   if (G.cat) return 'Encuentra y derrota al Dragón';
   return WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss ? 'Encuentra y derrota al Jefe' : 'Derrota al Acechador alfa';
 }
+function camara([ola, quedan, , descanso, falta]) {
+  const total = oleadasDe(CURM.arena),
+    jefe = MON[CURM.arena.jefe].n;
+  if (descanso) return ola < total ? `Oleada ${ola + 1} de ${total} en ${falta} s` : `El ${jefe} llega en ${falta} s`;
+  if (ola > total) return `Derrota al ${jefe} sin salir del círculo`;
+  return `Oleada ${ola} de ${total}: quedan ${quedan} · Quédate dentro del círculo`;
+}
+// Lo que hay que cuidar en cada mapa.
+function peligro(G) {
+  if (CURM.rio) return 'Ríos helados: destello (8 s) · ';
+  if (CURM.liso) return 'Hielo liso: te deslizas · ';
+  if (CURM.losas) return 'Losas agrietadas: no te quedes encima · ';
+  const V = CURM.viento && vientoEn(G.mid, G.ht2 || 0);
+  if (!V) return '';
+  return V.activa ? `¡Ventisca!${CURM.viento.refugios ? ' Ve a una fogata' : ''} · ` : `Ventisca en ${Math.ceil(V.falta)} s · `;
+}
 export function textoObjetivo(G, idx, y) {
   if (G.tu) return 'Tutorial';
   const dificultad = G.df ? DIF[G.df].n + ' · ' : '';
   if (CURM.pvp) return dificultad + enfrentamiento(G, idx);
   if (CURM.tower && G.tw && !G.wt) return dificultad + pisoTorre(G.tw);
+  if (G.cam && !G.wt) return dificultad + camara(G.cam);
   const zona = Math.min(ZN, Math.max(1, ZN - Math.floor(y / ZH)));
-  return (
-    dificultad +
-    (CURM.ice ? 'Ríos helados: destello (8 s) · ' : '') +
-    (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) +
-    tarea(G)
-  );
+  return dificultad + peligro(G) + (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) + tarea(G);
 }

@@ -4,6 +4,7 @@ import { endHost } from './crear.js';
 import { pvShadows, pvTick } from './enfrentamiento.js';
 import { pasoEntrenamiento } from './entrenamiento.js';
 import { H } from './estado.js';
+import { pasoTerreno } from './terreno/terreno.js';
 import { hordeTick, wakePacks } from './grupos.js';
 import { pasoJugador, pasoRevivir } from './jugadores.js';
 import { pasoMeteorito } from './meteorito.js';
@@ -53,6 +54,7 @@ export function hostTick(dt) {
   wakePacks(h, live);
   hordeTick(h, live, dt);
   pasoMeteorito(h, live, dt);
+  pasoTerreno(h, live, dt);
   if (CURM.tower) towerTick(h, live, dt);
   pasoCofres(h, live, dt);
   svWorld(h, dt);

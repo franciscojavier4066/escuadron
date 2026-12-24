@@ -1,6 +1,8 @@
 import { clamp } from '../comun/util.js';
 import { ROLES } from '../heroes/heroes.js';
+import { MATERIALES } from '../mundos/materiales.js';
 import { WORLDS } from '../mundos/mundos.js';
+import { ganadosDe } from '../mundos/progreso.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { kindLo } from '../objetos/equipo.js';
 import { BAGMAX, BAGST } from '../objetos/mejora.js';
@@ -53,8 +55,8 @@ export function normProf(p) {
   r.wp = {};
   for (const W0 of WORLDS)
     if (W0.maps) {
-      const b = (p.wp || {})[W0.id];
-      r.wp[W0.id] = W0.maps.map((_, i) => (Array.isArray(b) ? clamp(Math.round(+b[i]), -1, 3) || (+b[i] === 0 ? 0 : -1) : -1));
+      const b = ganadosDe(W0, (p.wp || {})[W0.id]);
+      r.wp[W0.id] = W0.maps.map((_, i) => clamp(Math.round(+b[i]), -1, 3) || (+b[i] === 0 ? 0 : -1));
     }
   r.lo = r.lo.slice(0, r.slots);
   if (!ROLES[r.role]) r.role = 'luchador';
@@ -63,6 +65,7 @@ export function normProf(p) {
   r.gold = Math.max(0, Math.round(+r.gold || 0));
   r.esc = Math.max(0, Math.round(+p.esc || 0));
   r.pie = Math.max(0, Math.round(+p.pie || 0));
+  for (const { clave } of MATERIALES) r[clave] = Math.max(0, Math.round(+p[clave] || 0));
   r.mat = [0, 1, 2, 3].map((i) => Math.max(0, Math.round(+(p.mat || [])[i] || 0)));
   r.up = Object.fromEntries(
     Object.entries(p.up && typeof p.up === 'object' ? p.up : {})

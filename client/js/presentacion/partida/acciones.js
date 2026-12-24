@@ -1,5 +1,4 @@
 import { me, myPeer, push } from '../../datos/sala.js';
-import { JCD } from '../../dominio/comun/constantes.js';
 import { ENER } from '../../dominio/heroes/energia.js';
 import { RKI, rkCap, rkPts } from '../../dominio/heroes/habilidades.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
@@ -160,7 +159,7 @@ export function jump() {
   L.jt = 0.22;
   L.jvx = ((w.x - L.x) / d) * 960;
   L.jvy = ((w.y - L.y) / d) * 960;
-  L.jcd = (CURM.ice ? 8 : JCD) * (1 - G.pl[idx][19] / 100);
+  L.jcd = CURM.destello * (1 - G.pl[idx][19] / 100);
   L.mv = false;
   if (L.wu > 0) {
     L.wu = 0;

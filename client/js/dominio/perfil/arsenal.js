@@ -1,3 +1,4 @@
+import { MATERIALES } from '../mundos/materiales.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { SLOTMAX, equipLo, slotPrice } from '../objetos/equipo.js';
 import { BAGMAX, BAGST } from '../objetos/mejora.js';
@@ -53,6 +54,14 @@ export function forjarPieza(p, id) {
   p.gold -= COSTO_FORJA.oro;
   p.items[id] = 1;
   return { ok: true, falta: null };
+}
+// Convierte materiales de Glaciar Eco en 1 piel de hielo. Devuelve si alcanzó.
+export function fundirEnPiel(p, i) {
+  const M = MATERIALES[i];
+  if (!M || !(p[M.clave] >= M.cuesta)) return false;
+  p[M.clave] -= M.cuesta;
+  p.pie = (p.pie || 0) + 1;
+  return true;
 }
 export function colocarPiedra(p, id, piedra) {
   if (p.sk[id] || !(p.gm[piedra] > 0) || !SOCK[id]) return false;
