@@ -4,6 +4,7 @@ import { ITEM, ITEMS, ROLN } from '../../../dominio/objetos/catalogo.js';
 import { SLOTMAX, SLOTP0, kindTxt } from '../../../dominio/objetos/equipo.js';
 import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
+import { COSTO_FORJA } from '../../../dominio/perfil/arsenal.js';
 import { gemSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { dorado as W } from './dorado.js';
@@ -15,7 +16,7 @@ export const objetos = (s) => {
     .sort((a, b) => (a.set ? 1 : 0) - (b.set ? 1 : 0) || a.lv - b.lv)
     .map(
       (it) =>
-        `<div class="ei" style="--ic:${it.col}">${itemSvg(it, 34)}<div><b>${it.n}</b>${s.tiene(it.id) ? ' <small style="display:inline;color:#4ade80">· Lo tienes</small>' : ''}<small>Nivel ${it.lv} · ${kindTxt(it.id)} · ${it.d}${it.rol ? ' · solo ' + ROLN[it.rol] : ''}${DAFF[it.id] ? '<br><span style="color:' + SETS[it.set].c + '">Calidad ' + SETS[it.set].q + ': ' + rollAff(ITEMS.indexOf(it), 0, 0).x.map(affTxt).join(' · ') + '</span>' : ''}</small><small>${W(it.set === 'hielo' ? 'Dónde: Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles).' : it.set ? 'Dónde: Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas).' : 'Dónde: Tienda del Arsenal (' + it.p + ' oro) o lo sueltan monstruos y jefes.')}</small>${SOCK[it.id] ? '<small>Tiene hueco para una piedra de dragón.</small>' : ''}</div></div>`,
+        `<div class="ei" style="--ic:${it.col}">${itemSvg(it, 34)}<div><b>${it.n}</b>${s.tiene(it.id) ? ' <small style="display:inline;color:#4ade80">· Lo tienes</small>' : ''}<small>Nivel ${it.lv} · ${kindTxt(it.id)} · ${it.d}${it.rol ? ' · solo ' + ROLN[it.rol] : ''}${DAFF[it.id] ? '<br><span style="color:' + SETS[it.set].c + '">Calidad ' + SETS[it.set].q + ': ' + rollAff(ITEMS.indexOf(it), 0, 0).x.map(affTxt).join(' · ') + '</span>' : ''}</small><small>${W(it.set === 'hielo' ? 'Dónde: Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles y ' + COSTO_FORJA.oro + ' oro).' : it.set ? 'Dónde: Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas y ' + COSTO_FORJA.oro + ' oro).' : 'Dónde: Tienda del Arsenal (' + it.p + ' oro) o lo sueltan monstruos y jefes.')}</small>${SOCK[it.id] ? '<small>Tiene hueco para una piedra de dragón.</small>' : ''}</div></div>`,
     )
     .join('')}</div>`;
 };

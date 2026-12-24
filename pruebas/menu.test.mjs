@@ -106,15 +106,26 @@ test('equipo: suma solo las piezas que sirven a tu héroe y cobra los espacios',
   assert.deepEqual([p.gold, p.slots], [0, 4]);
 });
 
-test('forja: cobra 10 escamas por pieza y avisa si faltan', () => {
-  const { p, puerto } = conPerfil({ esc: 12 }),
+test('forja: cobra 10 escamas y 1200 de oro por pieza y avisa si faltan', () => {
+  const { p, puerto } = conPerfil({ esc: 12, gold: 1500 }),
     vm = crearForjaVM(puerto),
     [a, b] = vm.estado().dragon.piezas.map((x) => x.it.id);
-  assert.match(vm.forjar(a), /^Forjaste .* con 10 escamas/);
-  assert.deepEqual([p.esc, p.items[a]], [2, 1]);
-  assert.match(vm.forjar(b), /Te faltan escamas/);
+  assert.match(vm.forjar(a), /^Forjaste .* con 10 escamas y 1200 de oro/);
+  assert.deepEqual([p.esc, p.gold, p.items[a]], [2, 300, 1]);
+  assert.match(vm.forjar(b), /Te falta: 8 escamas y 900 de oro/);
   assert.equal(vm.forjar(a), '');
   assert.equal(puerto.guardados, 1);
+});
+
+test('forja: con los materiales pero sin oro no forja ni cobra', () => {
+  const { p, puerto } = conPerfil({ pie: 10, gold: 1199 }),
+    vm = crearForjaVM(puerto),
+    [pieza] = vm.estado().hielo.piezas;
+  assert.deepEqual([pieza.sePuede, pieza.falta], [false, '1 de oro']);
+  assert.match(vm.forjar(pieza.it.id), /Te falta: 1 de oro/);
+  assert.deepEqual([p.pie, p.gold, p.items, puerto.guardados], [10, 1199, {}, 0]);
+  p.gold = 1200;
+  assert.equal(vm.estado().hielo.piezas[0].sePuede, true);
 });
 
 test('héroe: el nombre se recorta y nunca queda vacío', () => {

@@ -626,6 +626,9 @@ input[type='text'] {
   color: #fdba74;
   font-size: 11px;
 }
+.forja .fl i.falta {
+  color: #fca5a5;
+}
 @media (max-width: 700px) {
   .forja .fl {
     grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
