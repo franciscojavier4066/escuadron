@@ -8,6 +8,7 @@
   padding: 12px 14px;
   font-size: 15px;
   line-height: 1.5;
+  overflow: auto;
 }
 #tuto > small {
   display: block;
@@ -59,6 +60,19 @@
 #tuto .btn:not(.pri) {
   font-size: 13px;
   padding: 5px 10px;
+}
+#tuto.chico {
+  width: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+#tuto.chico .tub {
+  margin: 0;
+}
+#abil .ab.can {
+  pointer-events: auto;
+  cursor: pointer;
 }
 #tuto.bien {
   border-color: #4ade80;

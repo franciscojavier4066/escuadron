@@ -9,7 +9,8 @@ import { setH } from '../client/js/dominio/partida/estado.js';
 import { conectarPuertos } from '../client/js/dominio/partida/puertos.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
 import { hostTick } from '../client/js/dominio/partida/simulacion.js';
-import { esNuevo, vistaPuntos, vistaTutorial } from '../client/js/presentacion/tutorial/viewmodel.js';
+import { SABE_TODO, aprender, leerSabe, vistaAyuda } from '../client/js/presentacion/tutorial/ayuda-viewmodel.js';
+import { faltaTutorial, vistaTutorial } from '../client/js/presentacion/tutorial/viewmodel.js';
 import { jugador, semilla } from './ayudas.mjs';
 
 function practica(rl) {
@@ -141,17 +142,49 @@ test('cada paso tiene texto propio para ratón y teclado', () => {
   assert.equal(ver(0, true, 1).titulo, '¡Bien hecho!');
 });
 
-test('en misión se avisan los puntos sin usar solo cuando hace falta', () => {
-  const ver = (nivel, rangos, segundos = 60) => vistaPuntos({ nivel, rangos, segundos });
-  assert.equal(ver(1, [0, 0, 0, 0], 3), null);
-  assert.match(ver(1, [0, 0, 0, 0]).texto, /\[Q\] \[W\] \[E\],/);
-  assert.equal(ver(3, [1, 1, 0, 0]), null);
-  assert.match(ver(6, [1, 1, 1, 0]).texto, /\[R\]/);
-  assert.equal(ver(20, [5, 5, 5, 3]), null);
+const ver = (mas) =>
+  vistaAyuda({ sabe: leerSabe({}), abierta: false, teclado: false, nivel: 1, rangos: [0, 0, 0, 0], segundos: 60, ...mas });
+const nada = { recorrido: 0, ataco: false, uso: false, subidas: 0 };
+
+test('en una misión normal, quien no sabe jugar recibe la ayuda en orden y cada parte se va al hacerla', () => {
+  assert.equal(ver({ segundos: 2 }), null);
+  let sabe = leerSabe({});
+  assert.equal(ver({ sabe }).foco, 'mover');
+  sabe = aprender(sabe, { ...nada, recorrido: 200 });
+  assert.equal(ver({ sabe }).foco, 'mejorar');
+  assert.match(ver({ sabe }).texto, /\[Q\] \[W\] \[E\]/);
+  sabe = aprender(sabe, { ...nada, subidas: 1 });
+  assert.equal(ver({ sabe, rangos: [1, 0, 0, 0] }).foco, 'atacar');
+  sabe = aprender(sabe, { ...nada, ataco: true });
+  assert.equal(ver({ sabe, rangos: [1, 0, 0, 0] }).foco, 'usar');
+  sabe = aprender(sabe, { ...nada, uso: true });
+  assert.equal(ver({ sabe, rangos: [1, 0, 0, 0] }).chico, true);
+  // Al subir de nivel se lo recordamos otra vez, hasta que lo haya hecho varias veces.
+  assert.equal(ver({ sabe, nivel: 2, rangos: [1, 0, 0, 0] }).foco, 'mejorar');
 });
 
-test('el tutorial se ofrece solo a quien nunca ha jugado', () => {
-  assert.equal(esNuevo({ tot: { m: 0 } }), true);
-  assert.equal(esNuevo({ tot: { m: 4 } }), false);
-  assert.equal(esNuevo({ tut: 'no', tot: { m: 0 } }), false);
+test('a quien ya sabe solo se le avisa si olvida sus puntos', () => {
+  const sabe = SABE_TODO;
+  assert.equal(ver({ sabe, nivel: 3, rangos: [1, 1, 0, 0] }).chico, true);
+  assert.equal(ver({ sabe, nivel: 1 }).foco, 'mejorar');
+  assert.match(ver({ sabe, nivel: 6, rangos: [1, 1, 1, 0] }).texto, /\[R\]/);
+  assert.equal(ver({ sabe, nivel: 20, rangos: [5, 5, 5, 3] }).chico, true);
+});
+
+test('la ayuda habla del control que usa cada quien', () => {
+  for (const foco of ['mover', 'atacar'])
+    for (const teclado of [true, false]) {
+      const sabe = foco === 'mover' ? leerSabe({}) : { ...SABE_TODO, atacar: 0 };
+      const v = ver({ sabe, teclado, rangos: [1, 0, 0, 0] });
+      assert.equal(v.foco, foco);
+      assert.equal(/clic/.test(v.texto), !teclado);
+    }
+  assert.match(ver({ abierta: true, teclado: true }).lista[0], /←/);
+  assert.match(ver({ abierta: true }).lista[0], /clic derecho/);
+});
+
+test('el tutorial se ofrece una vez a todos, también a quien ya había jugado', () => {
+  assert.equal(faltaTutorial({ tot: { m: 4 } }), true);
+  assert.equal(faltaTutorial({ tut: 'no' }), false);
+  assert.equal(faltaTutorial({ tut: 'hecho' }), false);
 });

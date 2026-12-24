@@ -5,15 +5,14 @@ import { TEXTOS } from './textos.js';
 
 // Prepara lo que se muestra. No toca la pantalla: recibe datos y devuelve datos.
 const TECLAS = Object.keys(RKI);
-const SIN_APRENDER = 4; // segundos de misión: justo al terminar la entrada en nave, antes de los primeros monstruos
-const MUCHOS_PUNTOS = 3;
 
-export const esNuevo = (perfil) => !perfil.tut && !perfil.tot.m;
+// Se ofrece una vez a todos, también a quien jugó antes de que existiera.
+export const faltaTutorial = (perfil) => !perfil.tut;
 
 export function mejorables(nivel, rangos) {
   return rkPts(nivel, rangos) > 0 ? TECLAS.filter((k) => rangos[RKI[k]] < rkCap(nivel, k)) : [];
 }
-const listaTeclas = (ks) => ks.map((k) => `[${k.toUpperCase()}]`).join(' ');
+export const listaTeclas = (ks) => ks.map((k) => `[${k.toUpperCase()}]`).join(' ');
 
 // tu: [paso, avance, meta, x, y, cumplido] de la partida de práctica
 export function vistaTutorial({ tu, teclado, heroe, nivel, rangos, pociones, tiendaAbierta }) {
@@ -50,24 +49,5 @@ export function vistaTutorial({ tu, teclado, heroe, nivel, rangos, pociones, tie
           { id: 'repetir', texto: 'Repetir' },
         ]
       : [{ id: 'omitir', texto: 'Salir del tutorial' }],
-  };
-}
-// En una misión normal: recuerda los puntos sin usar a quien no ha aprendido nada o ya juntó varios.
-export function vistaPuntos({ nivel, rangos, segundos }) {
-  const ks = mejorables(nivel, rangos),
-    puntos = rkPts(nivel, rangos),
-    sinNada = rangos.every((r) => !r);
-  if (!ks.length || !(sinNada ? segundos > SIN_APRENDER : puntos >= MUCHOS_PUNTOS)) return null;
-  return {
-    foco: 'mejorar',
-    etiqueta: 'Consejo',
-    titulo: puntos === 1 ? 'Tienes 1 punto de habilidad' : `Tienes ${puntos} puntos de habilidad`,
-    texto: `${puntos === 1 ? 'Úsalo' : 'Úsalos'} con [Mayús] + ${listaTeclas(ks)}, o con el botón [+] sobre cada habilidad.`,
-    lista: [],
-    progreso: null,
-    contador: '',
-    cumplido: false,
-    fin: false,
-    acciones: [],
   };
 }

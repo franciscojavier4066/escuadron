@@ -180,11 +180,11 @@ export function iniciarEntrada() {
       drinkPot(+p.dataset.dp);
       return;
     }
-    const b = e.target.closest('[data-up]');
+    const b = e.target.closest('.ab.can'); // toda la casilla sube la habilidad, no solo el «+»
     if (b) {
       e.preventDefault();
       e.stopPropagation();
-      upAct(b.dataset.up);
+      upAct(b.id.slice(3));
     }
   });
   addEventListener('blur', () => {
