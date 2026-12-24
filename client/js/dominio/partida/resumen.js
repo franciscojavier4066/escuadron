@@ -8,6 +8,7 @@ import { H, bmask, pst } from './estado.js';
 import { infoEntrenamiento } from './entrenamiento.js';
 import { DOTM } from './estados-alterados.js';
 import { zoneInfo } from './grupos.js';
+import { infoMeteorito } from './meteorito.js';
 import { svOn } from './pasivas.js';
 import { alturaSalto, enSalto } from './saltos.js';
 import { twInfo } from './torre.js';
@@ -27,6 +28,7 @@ export function snap() {
     zp: h.pk ? zoneInfo(h, Math.min(h.gz || 0, ZN - 1)) : null,
     wt: h.ex ? 1 : 0,
     tw: twInfo(h),
+    me: infoMeteorito(h),
     tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,

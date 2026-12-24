@@ -1,4 +1,6 @@
 // `vuela`: pasa por encima de las rocas; los demás las saltan. `fly`: además huye un momento al recibir un golpe.
+const ROCA = { hp: 1000, sp: 0, r: 50, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 60, stat: 1, meteo: 1 },
+  GUARDIAN = { r: 42, dmg: 40, rng: 90, cd: 1.8, xp: 180, boss: 1, guardian: 1 };
 export const MON = {
   r: { n: 'Rastrero', hp: 70, sp: 95, r: 16, dmg: 14, ty: 'f', rng: 30, cd: 1, xp: 12, col: '#ff6b6b' },
   e: { n: 'Escupidor', hp: 55, sp: 80, r: 15, dmg: 18, ty: 'm', rng: 320, cd: 1.8, xp: 14, col: '#c77dff', ranged: 1 },
@@ -57,6 +59,17 @@ export const MON = {
   O: { n: 'Obelisco', hp: 900, sp: 0, r: 30, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 60, col: '#d946ef', stat: 1 },
   Q: { n: 'Sello', hp: 520, sp: 0, r: 26, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 40, col: '#f0abfc', stat: 1 },
   A: { n: 'Señor del Abismo', hp: 6500, sp: 58, r: 66, dmg: 100, ty: 'm', rng: 140, cd: 2, xp: 700, col: '#e11d48', boss: 1 },
+  // Rocas de los meteoritos (`meteo`) y el enemigo especial que sale de cada una (`guardian`): ver meteoritos.js.
+  Mb: { n: 'Meteorito de brasa', ...ROCA, col: '#ff7a1a' },
+  Me: { n: 'Meteorito de escarcha', ...ROCA, col: '#7dd3fc' },
+  Mp: { n: 'Meteorito de peste', ...ROCA, col: '#a3e635' },
+  Mt: { n: 'Meteorito de tormenta', ...ROCA, col: '#facc15' },
+  Mv: { n: 'Meteorito del vacío', ...ROCA, col: '#c084fc' },
+  Gb: { n: 'Gólem de brasa', ...GUARDIAN, hp: 1250, sp: 58, ty: 'f', col: '#ff7a1a' },
+  Ge: { n: 'Centinela de cristal', ...GUARDIAN, hp: 1150, sp: 62, ty: 'f', col: '#7dd3fc' },
+  Gp: { n: 'Larva madre', ...GUARDIAN, hp: 1200, sp: 54, ty: 'f', col: '#a3e635' },
+  Gt: { n: 'Heraldo del trueno', ...GUARDIAN, hp: 1000, sp: 74, ty: 'f', col: '#facc15', vuela: 1 },
+  Gv: { n: 'Devorador del vacío', ...GUARDIAN, hp: 1100, sp: 64, ty: 'f', col: '#c084fc', vuela: 1 },
 };
 export const ZTY = [
     ['r', 'r', 'e', 'z'],

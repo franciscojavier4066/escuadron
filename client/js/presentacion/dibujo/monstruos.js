@@ -81,7 +81,7 @@ export function drawMonster(v, t) {
         cx.scale(1.35, 1.35);
       }
     }
-    if ((v.t === 'J' || v.t === 'A') && v.p2) {
+    if ((v.t === 'J' || v.t === 'A' || D.guardian) && v.p2) {
       cx.save();
       cx.globalAlpha = 0.35 + Math.sin(t * 8) * 0.15;
       cx.strokeStyle = '#ff1f3d';
@@ -100,18 +100,18 @@ export function drawMonster(v, t) {
     const fr =
         (v.t === 'D' || v.t === 'Y') && v.br != null
           ? SP[2]
-          : (v.t === 'J' && v.p2 ? MSPR.J2 : SP)[
-              Math.floor(t * (D.fly || v.fl ? 12 : v.t === 'D' || v.t === 'Y' ? 3 : 4) + (((v.x * 7) | 0) % 3)) % 2
+          : ((v.p2 && MSPR[v.t + '2']) || SP)[
+              Math.floor(t * (D.fly || v.fl ? 12 : v.t === 'D' || v.t === 'Y' || D.meteo ? 3 : 4) + (((v.x * 7) | 0) % 3)) % 2
             ],
       sz = r * ({ z: 2.9, J: 2.5, S: 2.6, P: 2.2, D: 2.9, Y: 2.9, w: 2.6, m: 2.9, k: 2.6, O: 2.6, Q: 2.6, A: 2.6 }[v.t] || 2.7),
       fy = D.vuela ? (D.fly ? 0 : 6) + Math.sin(t * 6) * 3 : alto;
     cx.imageSmoothingEnabled = false;
     cx.drawImage(fr, -sz / 2, -sz / 2 - fy, sz, sz);
-    if (v.t === 'P' || v.t === 'O' || v.t === 'Q') {
+    if (v.t === 'P' || v.t === 'O' || v.t === 'Q' || D.meteo) {
       cx.font = '700 11px "Chakra Petch",sans-serif';
       cx.textAlign = 'center';
       cx.fillStyle = c;
-      cx.fillText(v.t === 'P' ? 'Planta curativa' : v.t === 'O' ? 'Obelisco' : 'Sello', 0, r + 16);
+      cx.fillText(D.n, 0, r + (D.meteo ? 34 : 16));
     }
   }
   cx.fillStyle = c + '33';

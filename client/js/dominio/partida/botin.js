@@ -96,7 +96,8 @@ export function bagGive(h, d) {
     ht(P.x, P.y - 30, d.v, 7);
   }
 }
-export function dropAt(h, t, v, x, y, sp) {
+// `dueno`: índice del jugador; sin él, un objeto es para quien menos lleva.
+export function dropAt(h, t, v, x, y, sp, dueno) {
   const a = Math.random() * 6.283,
     r = t === 'i' ? rnd(55, 105) : rnd(10, sp);
   const d = {
@@ -107,7 +108,10 @@ export function dropAt(h, t, v, x, y, sp) {
     y: clamp(y + Math.sin(a) * r, 20, WH - 20),
     life: t === 'i' ? 75 : 30,
   };
-  if (t === 'i') d.o = lootOwner(h);
+  if (t === 'i' && dueno != null) {
+    d.o = dueno;
+    h.pl[dueno].owe = (h.pl[dueno].owe || 0) + 1;
+  } else if (t === 'i') d.o = lootOwner(h);
   soltar(h, d);
 }
 export function trimDr() {

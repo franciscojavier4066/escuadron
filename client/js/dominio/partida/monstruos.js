@@ -8,6 +8,7 @@ import { dmgPlayer, killMon } from './dano.js';
 import { pst } from './estado.js';
 import { addCold, addFire } from './estados-alterados.js';
 import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
+import { ataquesGuardian } from './meteorito-guardianes.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
 
 // Quemaduras y veneno sobre los monstruos.
@@ -31,10 +32,10 @@ export function pasoQuemaduras(h, dt) {
 // Turno de un monstruo: elegir objetivo, moverse, atacar y, si es jefe, sus ataques propios.
 function pasoMonstruo(h, m, live, dt) {
   if (m.hp <= 0 || m.pv) return;
-  if (m.plant) {
+  if (m.plant || m.fijo) {
     m.x = m.px;
     m.y = m.py;
-    return;
+    if (m.plant) return;
   }
   m.stun -= dt;
   m.slow -= dt;
@@ -103,7 +104,8 @@ function pasoMonstruo(h, m, live, dt) {
       if (m.t === 'f' || m.t === 'Y') addCold(T);
     }
   }
-  if (D.boss) llamarAyudantes(h, m, dt);
+  if (D.guardian) ataquesGuardian(h, m, T, live, dt);
+  else if (D.boss) llamarAyudantes(h, m, dt);
   if ((m.t === 'D' || m.t === 'Y') && pasoDragon(h, m, T, live, dt)) return;
   if (m.t === 'A') pasoSenorDelAbismo(h, m, live, dt);
   if (m.t === 'J') pasoColoso(h, m, live, dt);
@@ -140,7 +142,7 @@ function separarMonstruos(h) {
       }
     }
   for (const m of h.mons) {
-    if (m.plant) {
+    if (m.plant || m.fijo) {
       m.x = m.px;
       m.y = m.py;
       continue;

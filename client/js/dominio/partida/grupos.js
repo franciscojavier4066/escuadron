@@ -5,6 +5,7 @@ import { CURM, WH, ZH, ZN, gateY, mapOf, pushOut, zi } from '../mundos/mapa.js';
 import { MON, ZTY } from '../mundos/monstruos.js';
 import { inRiver } from '../mundos/rios.js';
 import { H, ht } from './estado.js';
+import { meteoritoOcupado } from './meteorito.js';
 import { svEvt } from './pasivas.js';
 
 export function makePacks(h) {
@@ -52,7 +53,7 @@ export function zoneInfo(h, z) {
 export function hordeTick(h, live, dt) {
   if (CURM.tower || CURM.pvp || h.st !== 'play' || h.hd === 2) return;
   if (!h.hd) {
-    if (h.t > 8 && live.some((P) => !P.dead && P.y < WH / 2)) {
+    if (h.t > 8 && !meteoritoOcupado(h, live) && live.some((P) => !P.dead && P.y < WH / 2)) {
       h.hd = 1;
       h.hdt = 1.3;
       const P0 = live.find((P) => P.y < WH / 2);

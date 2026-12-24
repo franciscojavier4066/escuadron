@@ -11,6 +11,7 @@ import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { H } from './estado.js';
 import { makePacks } from './grupos.js';
+import { sortearMeteorito } from './meteorito.js';
 import { puertos } from './puertos.js';
 import { snap } from './resumen.js';
 
@@ -104,6 +105,7 @@ export function newHost(R) {
   }
   spawnChests(h);
   makePacks(h);
+  h.meteo = sortearMeteorito();
   spawnPlant(h);
   spawnPlant(h);
   return h;
@@ -138,6 +140,7 @@ export function enterCata(h) {
   h.mid = pm + 'c';
   h.pm = pm;
   h.cat = 1;
+  h.meteo = null;
   h.gz = 0;
   h.ex = null;
   h.pt = null;
