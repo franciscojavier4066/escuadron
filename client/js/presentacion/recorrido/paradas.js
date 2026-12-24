@@ -150,6 +150,6 @@ export const PARTIDA = [
     donde: ['#potbar'],
     titulo: 'Inventario, tienda y más',
     texto:
-      'Inventario [I]: tu equipo y lo que recogiste. Tienda [T]: pociones y cambio de objetos. Combos [C], música [M] y [⚙] para cambiar los controles o prender el ataque básico automático.',
+      'Inventario [I]: tu equipo y lo que recogiste. Tienda [T]: pociones y cambio de objetos. Combos [C], música [M] y [⚙] para cambiar los controles. Con Auto [A] tu héroe da el básico solo, pero llega menos lejos.',
   },
 ];

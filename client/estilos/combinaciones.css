@@ -95,18 +95,10 @@
 .cbf .cbn {
   color: var(--ink);
 }
-/* Con cinco botones, en pantallas medianas se angostan para no tapar las habilidades. */
-@media (min-width: 1241px) and (max-width: 1420px) {
+/* En pantallas medianas los botones van en dos filas para no tapar las habilidades. */
+@media (min-width: 1241px) and (max-width: 1580px) {
   #potbar {
-    gap: 4px;
-  }
-  #potbar .shopb {
-    width: 50px;
-    padding: 2px;
-    font-size: 9.5px;
-  }
-  #potbar .shopb b {
-    right: 4px;
-    font-size: 11px;
+    flex-wrap: wrap;
+    width: 204px;
   }
 }
