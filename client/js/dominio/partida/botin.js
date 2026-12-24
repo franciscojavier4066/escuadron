@@ -160,7 +160,9 @@ export function openChest(c) {
   if (Math.random() < T.it) drop('i', itemCode(c.tr === 2));
   trimDr();
 }
-export function rollQ() {
+// Calidad al azar. Con varios `tiros` se queda con la mejor.
+export const rollQ = (tiros = 1) => Math.max(...Array.from({ length: tiros }, unaCalidad));
+function unaCalidad() {
   const w = DIF[H.df | 0].q;
   let x = Math.random();
   for (let k = 0; k < 4; k++) {
@@ -168,9 +170,10 @@ export function rollQ() {
   }
   return 0;
 }
-// `mundo`: de qué mundo pueden salir objetos propios; si no se dice, del que se está jugando.
-export function itemCode(boss, mundo) {
-  return icode(pickItem(boss, mundo), rollQ(), Math.floor(Math.random() * 10000));
+// `tiros`: se queda con la mejor calidad de esos intentos. `mundo`: de qué mundo pueden salir objetos propios;
+// si no se dice, del que se está jugando.
+export function itemCode(boss, { tiros, mundo } = {}) {
+  return icode(pickItem(boss, mundo), rollQ(tiros), Math.floor(Math.random() * 10000));
 }
 const PROPIO = { jefe: 0.35, comun: 0.2 }; // qué tan seguido lo que cae es un objeto propio del mundo
 export function pickItem(boss, mundo = WORLDS[CURM.w]?.id) {

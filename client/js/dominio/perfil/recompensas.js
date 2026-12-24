@@ -1,3 +1,4 @@
+import { MATERIALES } from '../mundos/materiales.js';
 import { CATA, WORLDS } from '../mundos/mundos.js';
 import { wpOf } from '../mundos/progreso.js';
 import { calidadDe, idec } from '../objetos/calidad.js';
@@ -26,6 +27,7 @@ function guardarMateriales(p, st, gastados) {
   p.esc = (p.esc || 0) + Math.max(0, +st[28] || 0);
   p.pie = (p.pie || 0) + entre(st[32], 8);
   p.mat = [0, 1, 2, 3].map((i) => (p.mat[i] || 0) + entre((+materiales[i] || 0) - gastados[i], 40));
+  MATERIALES.forEach(({ clave }, i) => (p[clave] = (p[clave] || 0) + entre(lista(st[39])[i], 10)));
   lista(st[29]).forEach((n, i) => {
     if (GK[i]) p.gm[GK[i]] = (p.gm[GK[i]] || 0) + entre(n, 5);
   });
@@ -40,10 +42,8 @@ function avanzarMundo(p, g) {
   ganados[m] = Math.max(ganados[m], g.df | 0);
   p.wp = { ...p.wp, [mundo.id]: ganados };
   if (!primeraVez) return '';
-  if (m + 1 < mundo.maps.length) return mundo.maps[m + 1].n;
-  const siguiente = WORLDS[w + 1];
-  if (!siguiente?.soon) return siguiente ? siguiente.n : '';
-  return WORLDS.filter((x) => !x.soon && x.req === w)
+  if (m + 1 < mundo.maps.length) return ganados[m + 1] < 0 ? mundo.maps[m + 1].n : '';
+  return WORLDS.filter((x, i) => !x.soon && !x.free && i > 0 && (x.req ?? i - 1) === w)
     .map((x) => x.n)
     .join(', ');
 }

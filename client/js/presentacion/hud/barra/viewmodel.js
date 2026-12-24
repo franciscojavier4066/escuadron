@@ -1,4 +1,4 @@
-import { JCD, MAXLV } from '../../../dominio/comun/constantes.js';
+import { MAXLV } from '../../../dominio/comun/constantes.js';
 import { ENER } from '../../../dominio/heroes/energia.js';
 import { RKI, RKMAX, abDmg, rkCap, rkPts } from '../../../dominio/heroes/habilidades.js';
 import { CURM } from '../../../dominio/mundos/mapa.js';
@@ -13,7 +13,6 @@ import { textoObjetivo } from './objetivo.js';
 const TECLAS = Object.keys(RKI);
 const DURACION_VIDA = 4, // segundos que dura cada poción, para llenar su botón
   DURACION_FURIA = 12,
-  DESTELLO_HIELO = 8,
   ESPACIOS_PASIVAS = 4;
 const pct = (n, total) => (n / total) * 100;
 const tope = (n) => Math.min(100, n);
@@ -73,7 +72,7 @@ function pasivas(p) {
 export function vistaBarra({ G, idx, heroe, yo, recarga }) {
   const j = leerJugador(G.pl[idx]),
     fx = j.efectos,
-    destello = (CURM.ice ? DESTELLO_HIELO : JCD) * (1 - j.recargaDestello / 100);
+    destello = CURM.destello * (1 - j.recargaDestello / 100);
   return {
     equipo: G.ps.map((_, i) => companero(G.pl[i], G.nm[i])),
     objetivo: textoObjetivo(G, idx, heroe.y),

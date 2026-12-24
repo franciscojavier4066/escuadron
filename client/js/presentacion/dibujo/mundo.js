@@ -9,8 +9,10 @@ import { ITEMS } from '../../dominio/objetos/catalogo.js';
 import { CHT, UPG } from '../../dominio/objetos/cofres.js';
 import { $ } from '../comun/dom.js';
 import { drawRockPx, envDeco, groundPat, lavaImg } from './escenario.js';
+import { dibujarSueloTerreno, dibujarTormenta, dibujarTormentaMinimapa, dibujarViento } from './terreno.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
+import { dibujarProyectilHelado } from './monstruos-glaciar.js';
 import { drawMonster } from './monstruos.js';
 import { drawShipFx } from './nave.js';
 import { deadArrows, drawBoulder, drawChest, drawMeteor } from './objetos.js';
@@ -82,6 +84,7 @@ export function drawWorld(t, dt) {
     if (d.x < camX - 60 || d.x > camX + W + 60 || d.y < camY - 60 || d.y > camY + H2 + 60) continue;
     cx.drawImage(d.im, Math.round(d.x), Math.round(d.y), d.im.width * 4, d.im.height * 4);
   }
+  dibujarSueloTerreno(t);
   if (G)
     for (const o of mapOf(G.mid)) {
       if (o.x + o.r < camX - 20 || o.x - o.r > camX + W + 20 || o.y + o.r < camY - 20 || o.y - o.r > camY + H2 + 20) continue;
@@ -120,8 +123,9 @@ export function drawWorld(t, dt) {
         continue;
       }
       const al = a[4],
-        c = al ? '#ff7a1a' : a[5] ? '#7dd3fc' : '#ff3b5c';
-      cx.fillStyle = c + '22';
+        // Sobre el hielo, un aviso celeste no se distingue: ahí todos van en rojo.
+        c = al ? '#ff7a1a' : a[5] && !CURM.ice ? '#7dd3fc' : '#ff3b5c';
+      cx.fillStyle = c + (CURM.ice ? '40' : '22');
       cx.strokeStyle = c;
       cx.lineWidth = 2;
       cx.beginPath();
@@ -270,6 +274,10 @@ export function drawWorld(t, dt) {
         drawBoulder(e[0], e[1], t);
         continue;
       }
+      if (e[4]) {
+        dibujarProyectilHelado(e);
+        continue;
+      }
       const ec = e[2] ? '#bae6fd' : '#c77dff';
       cx.fillStyle = ec;
       cx.shadowColor = ec;
@@ -400,6 +408,7 @@ export function drawWorld(t, dt) {
     cx.globalAlpha = 1;
   }
   if (G) dibujarCaida(G.me, t);
+  dibujarTormenta(t);
   if (marker && marker.t > 0) {
     marker.t -= dt;
     cx.strokeStyle = '#4ade80';
@@ -495,6 +504,7 @@ export function drawWorld(t, dt) {
       cx.fillRect(0, 0, W, H2);
       cx.globalAlpha = 1;
     }
+  dibujarViento(t, dt);
   // minimapa
   if (G) {
     const { x: mx, y: my, w: mw, h: mh } = medidasMinimapa(W, H2),
@@ -530,6 +540,7 @@ export function drawWorld(t, dt) {
       cx.fillRect(mx + v.x * s - 1.5, my + v.y * s - 1.5, MON[v.t].boss ? 6 : 3, MON[v.t].boss ? 6 : 3);
     }
     dibujarMeteoritoMinimapa(G.me, mx, my, s, t);
+    dibujarTormentaMinimapa(mx, my, s);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
       const col = CHT[c[1]].col;

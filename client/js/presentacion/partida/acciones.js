@@ -1,5 +1,4 @@
 import { me, myPeer, push } from '../../datos/sala.js';
-import { JCD } from '../../dominio/comun/constantes.js';
 import { ENER } from '../../dominio/heroes/energia.js';
 import { RKI, rkCap, rkPts } from '../../dominio/heroes/habilidades.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
@@ -141,7 +140,7 @@ export function sendAct(k, blanco) {
   sfx(k === 'b' ? 'shot' : 'ab');
   push(true);
 }
-const esperaDestello = () => (CURM.ice ? 8 : JCD) * (1 - G.pl[idx][19] / 100);
+const esperaDestello = () => CURM.destello * (1 - G.pl[idx][19] / 100);
 // Adelanta esa parte de la recarga del Destello.
 export function recargarDestello(parte) {
   L.jcd -= esperaDestello() * parte;

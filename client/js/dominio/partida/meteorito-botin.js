@@ -10,7 +10,7 @@ export function botinGuardian(h, m) {
   h.pl.forEach((P, i) => {
     if (P.left) return;
     if (svLibres(P).length && Math.random() < 0.5) svPara(P, m.x, m.y);
-    else dropAt(h, 'i', itemCode(true, mundo), m.x, m.y, 34, i);
+    else dropAt(h, 'i', itemCode(true, { mundo }), m.x, m.y, 34, i);
   });
   trimDr();
 }

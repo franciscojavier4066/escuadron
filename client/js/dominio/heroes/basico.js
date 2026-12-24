@@ -5,8 +5,9 @@ export const AUTO_ALCANCE = 0.85;
 // `mas`: lo que alargan los proyectiles sus objetos; no cuenta cuerpo a cuerpo.
 export const alcanceBasico = (rl, auto, mas = 1) => ROLES[rl].rng * (auto ? AUTO_ALCANCE : 1) * (ROLES[rl].melee ? 1 : mas);
 
-// Plantas (curan a quien las rompe) y sellos de la Torre (uno falso es una emboscada): los decide el jugador.
-export const SOLO_A_MANO = ['P', 'Q'];
+// Plantas (curan a quien las rompe), sellos de la Torre (uno falso es una emboscada) y el doble de la Sombra (explota):
+// los decide el jugador.
+export const SOLO_A_MANO = ['P', 'Q', 'Cl'];
 
 const APUNTA = 0.6; // radianes a cada lado del rumbo que cuentan como «hacia ahí»
 const giro = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));

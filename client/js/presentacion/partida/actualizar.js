@@ -3,6 +3,7 @@ import { WW } from '../../dominio/comun/constantes.js';
 import { clamp } from '../../dominio/comun/util.js';
 import { RKI } from '../../dominio/heroes/habilidades.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
+import { MATERIALES } from '../../dominio/mundos/materiales.js';
 import { CURM, WH, gateY, pushOut } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { QC, QN, idec } from '../../dominio/objetos/calidad.js';
@@ -47,8 +48,15 @@ import {
   setTXT,
 } from './estado.js';
 import { finish } from './terminar.js';
+import { arrastrar, caminar } from './terreno.js';
 import { sfx } from '../sonido/efectos.js';
 
+// «+3 Esquirlas Glaciales», de un número que trae cuál es (centenas) y cuántos.
+const nombreMaterial = (v) => {
+  const M = MATERIALES[Math.floor(v / 100)] || MATERIALES[0],
+    n = v % 100;
+  return `+${n} ${n === 1 ? M.n : M.varios}`;
+};
 export function cdLocal(k) {
   const R = ROLES[me.rl],
     st = G.pl[idx];
@@ -138,26 +146,18 @@ export function clientTick(dt, now) {
       L.jt -= dt;
       L.x += L.jvx * dt;
       L.y += L.jvy * dt;
+      L.vx = L.vy = 0;
       if (Math.random() < 0.8) PART.push({ x: L.x, y: L.y, vx: 0, vy: 0, t: 0.3, m: 0.3, c: SLOTC[idx] });
-    } else if (L.mv && !(L.wu > 0) && !(L.bs > 0 && !(kbMode() && KEYS.size)) && !(st[14] & 8192)) {
-      const dx = L.tx - L.x,
-        dy = L.ty - L.y,
-        d = Math.hypot(dx, dy),
-        s =
+    } else {
+      const camina = L.mv && !(L.wu > 0) && !(L.bs > 0 && !(kbMode() && KEYS.size)) && !(st[14] & 8192),
+        rapidez =
           R.sp *
           (1 + 0.12 * ((st[20] || [])[5] || 0) + RUL.ms + ((st[34] || [])[0] || 0) / 100) *
           (st[14] & 128 ? 1.6 : 1) *
           (st[14] & 256 ? 0.7 : 1) *
-          (st[14] & 512 ? 1.1 : 1) *
-          dt;
-      if (d <= s) {
-        L.x = L.tx;
-        L.y = L.ty;
-        L.mv = false;
-      } else {
-        L.x += (dx / d) * s;
-        L.y += (dy / d) * s;
-      }
+          (st[14] & 512 ? 1.1 : 1);
+      caminar(camina ? rapidez : 0, dt);
+      arrastrar(dt);
     }
     pushOut(L, 16, G.mid);
     L.x = clamp(L.x, 20, WW - 20);
@@ -236,6 +236,7 @@ export function clientTick(dt, now) {
     v.p2 = m[8];
     v.fl = m[9];
     v.br = m[10];
+    v.esc = m[12] || 0;
     animarSalto(v, m[11] || 0, dt);
   }
   for (const [id, v] of MV)
@@ -306,6 +307,9 @@ export function clientTick(dt, now) {
       48: ['¡Quemado!', '#fb923c', 17],
       49: ['¡Congelado!', '#bae6fd', 20],
       50: ['¡Helado!', '#7dd3fc', 16],
+      51: [nombreMaterial(v), MATERIALES[Math.floor(v / 100)]?.c, 20],
+      52: ['¡Escudo de escarcha!', '#5eead4', 16],
+      53: ['Escudo -' + v, '#5eead4', 14],
       19: ['-' + v, '#84cc16', 14],
     }[k];
     if (k === 9) {

@@ -10,13 +10,18 @@ function srand(seed) {
     return s / 4294967296;
   };
 }
-const envKey = () => (CURM.drag ? 'cata' : CURM.ice ? 'hielo' : CURM.lay || 'valle');
+const envKey = () => (CURM.drag ? 'cata' : CURM.lay || 'valle');
+const HELADOS = ['hielo', 'cristal', 'caverna', 'puente', 'camara'];
 const ENVP = {
   valle: { b: ['#171a2e', '#1b1f36', '#14172a'], sp: ['#262b4a', '#2e3456'], dk: '#0d0f1e', em: '#9a3412' },
   pasillo: { b: ['#191b2c', '#1d2033', '#16182a'], sp: ['#272b44', '#2e3350'], dk: '#0c0d1a', em: '#9a3412', slab: 1 },
   laberinto: { b: ['#1a1430', '#1e1736', '#16112a'], sp: ['#2c2148', '#372a58'], dk: '#0d0a1a', em: '#7c3aed' },
   islas: { b: ['#141b2c', '#172034', '#121828'], sp: ['#203046', '#26384f'], dk: '#0b101c', em: '#0e7490', pud: 1 },
   hielo: { b: ['#13243c', '#172b46', '#112036'], sp: ['#2b4c72', '#3a6390'], dk: '#0a1626', em: '#e0f2fe', frost: 1 },
+  cristal: { b: ['#1a3450', '#1e3b5a', '#173049'], sp: ['#34597f', '#447099'], dk: '#0e2033', em: '#e0f2fe', frost: 1 },
+  caverna: { b: ['#161d3a', '#1a2244', '#131a33'], sp: ['#2c3a6b', '#3a4b85'], dk: '#0b1024', em: '#a5b4fc', frost: 1 },
+  puente: { b: ['#10283a', '#133044', '#0e2333'], sp: ['#25506a', '#326684'], dk: '#081823', em: '#e0f2fe', frost: 1 },
+  camara: { b: ['#122747', '#162e54', '#10223f'], sp: ['#28508a', '#3767a8'], dk: '#0a162b', em: '#7dd3fc', frost: 1, slab: 1 },
   arena: { b: ['#1f1a10', '#241e12', '#1a160d'], sp: ['#3a301a', '#463a20'], dk: '#0f0c06', em: '#ca8a04' },
   torre: { b: ['#1c0b16', '#220d1b', '#180912'], sp: ['#3b1230', '#4a1739'], dk: '#0d0409', em: '#e11d48', slab: 1 },
   cata: { b: ['#241012', '#2a1214', '#1f0d0f'], sp: ['#3a1618', '#451a1a'], dk: '#120506', em: '#f97316', brick: 1 },
@@ -183,7 +188,7 @@ export function envDeco() {
   const k = envKey() + WH;
   if (ENVC.dk === k) return ENVC.dl;
   const R = srand(WH * 7 + k.length * 131),
-    L0 = DSET_ENV[envKey()] || DSET_ENV.valle,
+    L0 = DSET_ENV[HELADOS.includes(envKey()) ? 'hielo' : envKey()] || DSET_ENV.valle,
     n = Math.round((WW * WH) / 52000),
     a = [];
   for (let i = 0; i < n; i++) {
@@ -201,7 +206,7 @@ function rockImg(o) {
     cata = k === 'cata',
     C = cata
       ? ['#140506', '#3a1416', '#5a1d1a', '#7a2a1e', '#a0482a']
-      : k === 'hielo'
+      : HELADOS.includes(k)
         ? ['#0a1626', '#2a5478', '#4a86b8', '#86c0e8', '#e6f4ff']
         : k === 'laberinto'
           ? ['#0d0a1a', '#2a2048', '#3a2d62', '#4f3f82', '#6c5aa8']
@@ -322,7 +327,7 @@ export function mapThumb(lay, boss, cata, wide) {
   const rc =
     tk === 'cata'
       ? ['#140506', '#5a1d1a', '#a0482a']
-      : tk === 'hielo'
+      : HELADOS.includes(tk)
         ? ['#0a1626', '#4a86b8', '#e6f4ff']
         : tk === 'laberinto'
           ? ['#0d0a1a', '#3a2d62', '#6c5aa8']
@@ -353,6 +358,34 @@ export function mapThumb(lay, boss, cata, wide) {
     }
   } else {
     for (let i = 0; i < 7; i++) rock(3 + R() * (w - 6), 3 + R() * (h - 6), 1.5 + R() * 1.5);
+  }
+  if (lay === 'cristal')
+    for (const [x, y] of [
+      [w * 0.25, h * 0.6],
+      [w * 0.62, h * 0.35],
+      [w * 0.85, h * 0.7],
+    ]) {
+      q.fillStyle = '#4f9ac9';
+      q.fillRect(Math.round(x - 6), Math.round(y - 2), 12, 4);
+      q.fillStyle = '#e0f2fe';
+      q.fillRect(Math.round(x - 4), Math.round(y - 1), 5, 1);
+    }
+  if (lay === 'caverna') {
+    q.fillStyle = '#e0f2fe';
+    for (let i = 0; i < 9; i++) q.fillRect(Math.round(R() * w), Math.round(R() * h), 5, 1);
+    q.fillStyle = '#f97316';
+    q.fillRect(w >> 1, h >> 1, 2, 3);
+  }
+  if (lay === 'puente')
+    for (let x = 0; x < w; x += 5) {
+      q.fillStyle = x % 15 === 5 ? '#163e6e' : '#7fa9c9';
+      q.fillRect(x, (h >> 1) - 2, 4, 4);
+    }
+  if (lay === 'camara') {
+    q.strokeStyle = '#ff4d2e';
+    q.beginPath();
+    q.ellipse(w / 2, h / 2, w * 0.28, h * 0.42, 0, 0, 7);
+    q.stroke();
   }
   if (cata) {
     const L = lavaImg();

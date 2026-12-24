@@ -89,8 +89,8 @@ export function newHost(R) {
   h.wt = 0;
   h.wd = CURM.w;
   h.mp = CURM.m;
-  h.mm = 1 + 0.06 * CURM.m;
-  h.mmd = 1 + 0.03 * CURM.m;
+  h.mm = CURM.fza[0];
+  h.mmd = CURM.fza[1];
   h.dup = dupInfo(pl.filter((P) => !P.left).map((P) => P.rl)).n;
   h.mm *= 1 + DUPHP * h.dup;
   h.mmd *= 1 + DUPDM * h.dup;
@@ -103,7 +103,7 @@ export function newHost(R) {
       P.y = sp[i % 5][1];
     });
   }
-  spawnChests(h);
+  if (!CURM.arena) spawnChests(h);
   makePacks(h);
   h.meteo = sortearMeteorito();
   spawnPlant(h);

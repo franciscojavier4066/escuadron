@@ -11,6 +11,7 @@ import { dmgPlayer } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { setDOTF } from './estado.js';
 import { addCold, addFire, addPoison, descargar, romperEscudos } from './estados-alterados.js';
+import { vientoCerca } from './terreno/viento.js';
 import { spawnMon } from './grupos.js';
 import { svEvt } from './pasivas.js';
 
@@ -20,9 +21,10 @@ const JUNTOS = 450, // distancia para contar a dos héroes como grupo
   ENTRE_OLEADAS = 1.2,
   TOPE_MONSTRUOS = 40;
 
-// Al empezar se decide si caerá, cuál y en qué parte del recorrido. En Enfrentamiento ya caen los suyos.
+// Al empezar se decide si caerá, cuál y en qué parte del recorrido. En Enfrentamiento ya caen los suyos,
+// y en la Cámara del Núcleo Helado taparía casi todo el círculo.
 export function sortearMeteorito() {
-  if (CURM.pvp || Math.random() >= METEO.prob) return null;
+  if (CURM.pvp || CURM.arena || Math.random() >= METEO.prob) return null;
   return { tipo: Math.floor(Math.random() * METEORITOS.length), fase: 'espera', y: WH * (1 - rnd(0.12, 0.7)) };
 }
 
@@ -131,7 +133,7 @@ export function pasoMeteorito(h, live, dt) {
   if (!M || M.fase === 'fin') return;
   const T = METEORITOS[M.tipo];
   if (M.fase === 'espera') {
-    if (h.t < 8 || h.ex || !live.some((P) => P.y < M.y) || peleaGrande(h)) return;
+    if (h.t < 8 || h.ex || !live.some((P) => P.y < M.y) || peleaGrande(h) || vientoCerca(h, METEO.aviso + 1)) return;
     const c = lugarDeCaida(h, centroDelGrupo(live));
     if (!c) return;
     Object.assign(M, c, { fase: 'cae', t: METEO.aviso });

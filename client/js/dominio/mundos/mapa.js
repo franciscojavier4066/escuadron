@@ -1,7 +1,11 @@
-import { WW } from '../comun/constantes.js';
+import { JCD, WW } from '../comun/constantes.js';
 import { clamp, srng } from '../comun/util.js';
 import { CATA, WORLDS } from './mundos.js';
 import { nearRiver } from './rios.js';
+import { ARENA, centroArena } from './terreno/arena.js';
+import { LOSAS, cercaDeFranja } from './terreno/losas.js';
+import { VIENTO, fogatas } from './terreno/viento.js';
+import { zonasLisas } from './terreno/lisas.js';
 import { pvSpots } from '../partida/enfrentamiento.js';
 
 export let WH = 6400;
@@ -10,12 +14,12 @@ export const ZH = 1280,
   FCELL = 200,
   FCOLS = Math.ceil(WW / FCELL);
 export let FROWS = Math.ceil(WH / FCELL);
-export let CURM = { w: 0, m: 0, lay: 'valle', boss: 0 };
+export let CURM = { w: 0, m: 0, lay: 'valle', boss: 0, destello: JCD, fza: [1, 1] };
 export function setMapCata() {
   ZN = 2;
   WH = ZN * ZH;
   FROWS = Math.ceil(WH / FCELL);
-  CURM = { w: CURM.w, m: CURM.m, lay: 'catacumba', boss: 0, drag: 1, n: CATA.n };
+  CURM = { w: CURM.w, m: CURM.m, lay: 'catacumba', boss: 0, drag: 1, destello: JCD, fza: CURM.fza, n: CATA.n };
   MAPC = { mid: null, ob: [] };
 }
 export function setMap(w, m) {
@@ -33,7 +37,19 @@ export function setMap(w, m) {
     m: W0.maps.indexOf(D),
     lay: D.lay,
     boss: D.boss ? 1 : 0,
-    ice: D.ice ? 1 : 0,
+    ice: D.ice ? 1 : 0, // mapa helado (cada peligro va aparte)
+    rio: D.rio ? 1 : 0,
+    liso: D.liso ? 1 : 0,
+    viento: D.viento ? { ...VIENTO, ...D.viento } : null,
+    losas: D.losas ? { ...LOSAS, ...D.losas } : null,
+    arena: D.arena ? { ...ARENA, ...D.arena } : null,
+    mon: D.mon || null,
+    horda: D.horda || null,
+    llama: D.llama || null,
+    sub: D.sub || 'S',
+    tiros: D.tiros || 1,
+    destello: D.destello || JCD,
+    fza: D.fza || [1 + 0.06 * W0.maps.indexOf(D), 1 + 0.03 * W0.maps.indexOf(D)],
     tower: D.tower ? 1 : 0,
     pvp: D.pvp ? 1 : 0,
     bt: D.bt || 'J',
@@ -100,6 +116,40 @@ function makeMap(mid) {
         y = r(170, WH - 170),
         rr = r(44, 80);
       if (!nearRiver(x, y, rr + 50)) add(x, y, rr);
+    }
+  } else if (lay === 'cristal') {
+    const lisas = zonasLisas(mid);
+    for (let k = 0; k < ZN * 600 && ob.length < ZN * 9; k++) {
+      const x = r(150, WW - 150),
+        y = r(170, WH - 170);
+      if (!lisas.some((z) => Math.hypot(z.x - x, z.y - y) < z.rx * 0.8)) add(x, y, r(42, 78));
+    }
+  } else if (lay === 'caverna') {
+    const fuego = fogatas(mid);
+    for (let y = 200; y < WH - 100; y += 100) {
+      add(r(50, 130), y + r(-15, 15), r(56, 74), 1);
+      add(WW - r(50, 130), y + r(-15, 15), r(56, 74), 1);
+    }
+    const pared = ob.length;
+    for (let k = 0; k < ZN * 600 && ob.length < pared + ZN * 8; k++) {
+      const x = r(300, WW - 300),
+        y = r(170, WH - 170),
+        rr = r(44, 84);
+      if (!fuego.some((f) => Math.hypot(f.x - x, f.y - y) < rr + 110)) add(x, y, rr);
+    }
+  } else if (lay === 'puente') {
+    for (let k = 0; k < ZN * 600 && ob.length < ZN * 8; k++) {
+      const x = r(150, WW - 150),
+        y = r(170, WH - 170),
+        rr = r(42, 80);
+      if (!cercaDeFranja(y, rr + 50)) add(x, y, rr);
+    }
+  } else if (lay === 'camara') {
+    const c = centroArena();
+    for (let k = 0; k < 400 && ob.length < 12; k++) {
+      const x = r(120, WW - 120),
+        y = r(120, WH - 120);
+      if (Math.hypot(x - c.x, y - c.y) > 620) add(x, y, r(42, 74));
     }
   } else if (lay === 'arena') {
     const sp = pvSpots();

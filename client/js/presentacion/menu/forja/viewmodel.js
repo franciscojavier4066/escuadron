@@ -1,7 +1,8 @@
+import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { DSET, HSET, ITEM, ROLN } from '../../../dominio/objetos/catalogo.js';
 import { GEMS, GK } from '../../../dominio/objetos/piedras.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
-import { COSTO_FORJA, faltaParaForjar, forjarPieza } from '../../../dominio/perfil/arsenal.js';
+import { COSTO_FORJA, faltaParaForjar, forjarPieza, fundirEnPiel } from '../../../dominio/perfil/arsenal.js';
 
 // «8 escamas y 300 de oro», o vacío si no falta nada.
 const textoFalta = ({ material, oro }, set) =>
@@ -26,9 +27,16 @@ export function crearForjaVM({ leer, guardar }) {
         costo: COSTO_FORJA,
         dragon: { tengo: escamas, piezas: piezas(p, DSET) },
         hielo: { tengo: pieles, piezas: piezas(p, HSET) },
+        fundir: MATERIALES.map((M, i) => ({ i, n: M.varios, c: M.c, cuesta: M.cuesta, tengo: p[M.clave] || 0 })),
         piedras,
         totalPiedras: piedras.reduce((a, g) => a + g.tengo, 0),
       };
+    },
+    fundir(i) {
+      const M = MATERIALES[i];
+      if (!fundirEnPiel(leer(), i)) return `Necesitas ${M.cuesta} ${M.varios} para hacer 1 piel de hielo.`;
+      guardar();
+      return `Fundiste ${M.cuesta} ${M.varios} en 1 piel de hielo. Ya tienes ${leer().pie}.`;
     },
     forjar(id) {
       const r = forjarPieza(leer(), id),

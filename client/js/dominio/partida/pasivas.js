@@ -107,7 +107,9 @@ export function svTick(P, dt, h) {
     E = (e) => P.se.includes(e),
     ok = DK;
   setDK('sv');
-  const tg = h.mons.filter((m) => m.hp > 0 && !m.plant && m.pv !== P && !(m.fly > 0) && Math.abs(m.y - P.y) < 800);
+  const tg = h.mons.filter(
+    (m) => m.hp > 0 && !m.plant && m.pv !== P && !(m.fly > 0) && !(m.sub > 0) && !MON[m.t].clon && Math.abs(m.y - P.y) < 800,
+  );
   const near = (r) => {
     let b = null,
       bd = r;

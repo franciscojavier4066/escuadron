@@ -7,6 +7,7 @@ import { spawnPlant } from './botin.js';
 import { dmgPlayer, killMon } from './dano.js';
 import { pst } from './estado.js';
 import { addCold, addFire } from './estados-alterados.js';
+import { turnoPropio } from './glaciar/enemigos.js';
 import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
 import { ataquesGuardian } from './meteorito-guardianes.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
@@ -21,7 +22,7 @@ export function pasoQuemaduras(h, dt) {
       if (m.bp) pst(m.bp).t += m.bd * dt;
       if (m.hp <= 0) killMon(m, m.bp && !m.bp.left ? m.bp : null);
     }
-    if (m.vn > 0 && m.hp > 0 && !(m.fly > 0)) {
+    if (m.vn > 0 && m.hp > 0 && !(m.fly > 0) && !(m.sub > 0)) {
       m.vn -= dt;
       m.hp -= m.vd * dt;
       if (m.vp) pst(m.vp).t += m.vd * dt;
@@ -42,6 +43,7 @@ function pasoMonstruo(h, m, live, dt) {
   m.taunt -= dt;
   m.cd -= dt;
   m.spc -= dt;
+  if (m.esct > 0 && (m.esct -= dt) <= 0) m.esc = 0;
   if (pasoSalto(m, dt)) return;
   if (m.stun > 0) return;
   if (MON[m.t].stat) return;
@@ -77,6 +79,7 @@ function pasoMonstruo(h, m, live, dt) {
       return;
     }
   }
+  if (turnoPropio(h, m, T, live, dt)) return;
   if (m.t === 'S' && pasoAcechador(h, m, T, live, dt)) return;
   const dx = T.x - m.x,
     dy = T.y - m.y,
@@ -92,7 +95,7 @@ function pasoMonstruo(h, m, live, dt) {
     m.x -= (dx / d) * sp * 0.6 * dt;
     m.y -= (dy / d) * sp * 0.6 * dt;
   }
-  if (m.cd <= 0 && !sinTiro && d < D.rng + m.r + 16) {
+  if (m.cd <= 0 && !sinTiro && !D.propio && d < D.rng + m.r + 16) {
     m.cd = D.cd;
     const el = D.boss || m.gd > 0 ? 1 : 0;
     if (D.ranged) h.ep.push({ x: m.x, y: m.y, vx: (dx / d) * 260, vy: (dy / d) * 260, t: 2.2, dmg: m.dmg, el, sl: D.sl ? 1 : 0 });

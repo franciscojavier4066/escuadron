@@ -6,6 +6,8 @@ import { pstats } from './estadisticas.js';
 import { alEsquivar, atraer } from './efectos-objetos.js';
 import { ht, setDK } from './estado.js';
 import { addCold, addFire, frenar } from './estados-alterados.js';
+import { dejarCharco } from './terreno/charcos.js';
+import { empujar } from './terreno/empujar.js';
 
 // Proyectiles enemigos y rocas que ruedan.
 export function pasoProyectiles(h, live, dt) {
@@ -41,6 +43,7 @@ export function pasoProyectiles(h, live, dt) {
         p.t = 0;
       }
   }
+  for (const p of h.ep) if (p.charco && p.t <= 0) dejarCharco(h, p.x, p.y);
   h.ep = h.ep
     .filter(
       (p) =>
@@ -78,6 +81,7 @@ export function pasoAreas(h, live, dt) {
             if (a.sl) frenar(P, 2.5);
             if (a.fire || CURM.drag) addFire(P);
             if (a.sl) addCold(P);
+            if (a.emp) empujar(h, P, a.x, a.y, a.emp);
           }
     }
   }

@@ -7,7 +7,6 @@ import { giveXp } from '../heroes/niveles.js';
 import { DIF } from '../mundos/dificultad.js';
 import { CURM, WH, ZN } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
-import { inRiver, safeY } from '../mundos/rios.js';
 import { icode } from '../objetos/calidad.js';
 import { DSET, HSET, ITEMS } from '../objetos/catalogo.js';
 import { UPK } from '../objetos/cofres.js';
@@ -25,6 +24,9 @@ import { pvHit } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { DK, DOTF, FC, H, PVC, ht, pst, setDK } from './estado.js';
 import { addPoison, clearDots } from './estados-alterados.js';
+import { orilla } from './terreno/agua.js';
+import { botinMapa } from './botin-mapa.js';
+import { explotaClon } from './glaciar/enemigos.js';
 import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
 import { twSp } from './torre.js';
@@ -64,7 +66,7 @@ export function revive(Q, f) {
   ht(Q.x, Q.y - 34, 0, 8);
 }
 export function dmgMon(m, amt, P, S) {
-  if (m.hp <= 0 || m.fly > 0) return;
+  if (m.hp <= 0 || m.fly > 0 || m.sub > 0) return;
   if (m.t === 'k') {
     if (m.stun > 0) m.sbk = 4;
     if (!(m.sbk > 0)) amt *= 0.5;
@@ -125,6 +127,16 @@ export function dmgMon(m, amt, P, S) {
   const cr = FC || Math.random() < S.crit;
   amt = Math.round(amt * (cr ? 1.75 : 1));
   if (P && P.bf && P.bf.pact > 0) P.pdmg = (P.pdmg || 0) + amt;
+  // Escudo de escarcha del Tejedor de Hielo.
+  if (m.esc > 0) {
+    const u = Math.min(m.esc, amt);
+    m.esc -= u;
+    amt -= u;
+    if (!amt) {
+      ht(m.x + rnd(-8, 8), m.y - m.r, u, 53);
+      return;
+    }
+  }
   m.hp -= amt;
   if (P) pst(P)[DK === 'rf' ? 't' : CLS(P.rl) === 'soporte' || CLS(P.rl) === 'mago' ? 'm' : 'f'] += amt;
   ht(m.x + rnd(-8, 8), m.y - m.r, amt, cr ? 1 : 0);
@@ -134,6 +146,10 @@ export function dmgMon(m, amt, P, S) {
 }
 export function killMon(m, P) {
   m.hp = 0;
+  if (MON[m.t].clon) {
+    explotaClon(H, m);
+    return;
+  }
   if (m.zb != null && H.gz <= m.zb) {
     H.gz = m.zb + 1;
     ht(m.x, m.y - 80, 0, 23);
@@ -158,7 +174,8 @@ export function killMon(m, P) {
   for (const Q of H.pl) if (!Q.left && (!CURM.pvp || Q === P)) giveXp(Q, Q === P ? xp * 1.3 : xp);
   if (P) P.kills++;
   {
-    const c = m.zb != null ? 's' : m.t === 'J' || m.t === 'D' || m.t === 'Y' || m.t === 'A' ? m.t : m.fin ? 'F' : '';
+    const c =
+      m.zb != null ? 's' : m.t === 'J' || m.t === 'D' || m.t === 'Y' || m.t === 'A' ? m.t : m.fin && m.t === 'S' ? 'F' : '';
     if (c)
       for (const Q of H.pl)
         if (!Q.left) {
@@ -218,7 +235,7 @@ export function killMon(m, P) {
     else if (m.t === 'D') gm(2, [1, 1, 2, 3][df]);
     else if (m.t === 'A') gm(3, [3, 4, 6, 8][df]);
     else if (m.t === 'S' && !CURM.tower) {
-      if (m.fin) gm(0, 1);
+      if (m.fin) gm(CURM.ice ? 1 : 0, 1);
       else if (Math.random() < (CURM.ice ? 0.3 : 0.5)) gm(CURM.ice ? 1 : 0, 1);
     }
     if (m.t === 'm' && !m.quiet) H.aw.push({ x: m.x, y: m.y, r: 75, t: 0.45, m: 0.45, dmg: m.dmg * 1.6, el: 0 });
@@ -273,9 +290,10 @@ export function killMon(m, P) {
       }
     });
   }
+  if (m.fin) botinMapa(H);
   if (D.boss) {
     drop('g', Math.round((120 + H.w * 10) * DIF[H.df | 0].gold));
-    drop('i', itemCode(true));
+    drop('i', itemCode(true, { tiros: m.fin ? CURM.tiros : 1 }));
     drop(UPK[Math.floor(Math.random() * 5)]);
     drop(UPK[Math.floor(Math.random() * 5)]);
   } else {
@@ -388,7 +406,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp) {
     Q.dead = 1;
     Q.dx = Q.x;
     Q.dy = Q.y;
-    if (CURM.ice && inRiver(Q.dx, Q.dy)) Q.dy = safeY(Q.dx, Q.dy);
+    Q.dy = orilla(H, Q.dx, Q.dy);
     Q.rev = 0;
     Q.tsh = 0;
     Q.bf = {};

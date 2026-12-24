@@ -1,3 +1,5 @@
+import { ESQUIRLA, FRAGMENTO } from './materiales.js';
+
 export const WORLDS = [
   {
     id: 'ceniza',
@@ -19,8 +21,110 @@ export const WORLDS = [
     n: 'Glaciar Eco',
     col: '#7dd3fc',
     req: 0,
-    d: 'Ríos helados que te congelan y el Rey Troll de Escarcha. Aquí cae el set de Hielo.',
-    maps: [{ n: 'Santuario de Escarcha', z: 3, lay: 'hielo', ice: 1, boss: 1, bt: 'Y' }],
+    d: 'Cinco mapas de hielo, cada uno con su propio peligro, hasta el Rey Troll de Escarcha. Aquí se consigue el set de Hielo.',
+    // fza: vida y daño de los monstruos (el Santuario es 1) · oro: recompensa al ganar, en Normal
+    // mon: monstruos por zona (en una arena, por oleada) · horda: los de la horda · sub: subjefe · bt: jefe final · llama: a quién llama el subjefe
+    // viento, losas, arena, liso: peligros del mapa; sus valores se pueden cambiar (mundos/terreno)
+    // mat: [material, mínimo, máximo] desde Difícil · tiros: el objeto del jefe final se queda con la mejor calidad de esos intentos
+    maps: [
+      {
+        n: 'Sendero de Cristal',
+        z: 3,
+        lay: 'cristal',
+        mon: [
+          ['Cr', 'Cr', 'r', 'f'],
+          ['Cr', 'Lc', 'f', 'Cr'],
+          ['Cr', 'Lc', 'f', 'i', 'Cr'],
+        ],
+        horda: ['Cr', 'f', 'Cr', 'Lc'],
+        ice: 1,
+        llama: ['i', 'f'],
+        liso: 1,
+        fza: [0.8, 0.86],
+        oro: [180, 250],
+        mat: [FRAGMENTO, 1, 2],
+        d: 'Tu héroe se desliza un poco al soltar el movimiento',
+      },
+      {
+        n: 'Caverna del Eco',
+        z: 4,
+        lay: 'caverna',
+        mon: [
+          ['Cr', 'f', 'Lc', 'f'],
+          ['Cr', 'Lc', 'Go', 'f'],
+          ['Cr', 'Go', 'So', 'i'],
+          ['Go', 'Lc', 'So', 'Cr', 'i'],
+        ],
+        horda: ['Cr', 'f', 'Cr', 'Lc'],
+        ice: 1,
+        llama: ['i', 'f'],
+        viento: { refugios: 1, trae: 'So' },
+        fza: [0.86, 0.9],
+        oro: [260, 350],
+        mat: [FRAGMENTO, 2, 3],
+        tiros: 2,
+        d: 'Cada 18 s una ventisca empuja y tapa la vista por 5 s. Junto a una fogata de cristal no empuja y tu energía se recarga 25 % más rápido',
+      },
+      {
+        n: 'Puente de las Grietas',
+        z: 4,
+        lay: 'puente',
+        mon: [
+          ['Cr', 'Lc', 'f'],
+          ['Cr', 'Lc', 'Go', 'f'],
+          ['Te', 'Go', 'Cr', 'Lc'],
+          ['Te', 'Go', 'Cr', 'Lc', 'i'],
+        ],
+        horda: ['Cr', 'f', 'Cr', 'Lc'],
+        ice: 1,
+        llama: ['i', 'f'],
+        losas: { sierpe: 0.3 },
+        destello: 8,
+        fza: [0.92, 0.94],
+        oro: [320, 420],
+        mat: [ESQUIRLA, 2, 4],
+        tiros: 3,
+        d: 'Las losas agrietadas se rompen 2 s después de pisarlas y dejan 8 s de río helado. El destello se recarga en 8 s',
+      },
+      {
+        n: 'Cámara del Núcleo Helado',
+        z: 1,
+        lay: 'camara',
+        mon: [
+          ['Cr', 'Cr', 'Lc'],
+          ['Cr', 'Cr', 'Lc', 'Go', 'So'],
+          ['Cr', 'Lc', 'Go', 'So', 'Te'],
+        ],
+        ice: 1,
+        llama: ['i', 'f'],
+        arena: { jefe: 'Nu' },
+        fza: [0.96, 0.97],
+        oro: [400, 550],
+        mat: [ESQUIRLA, 3, 5],
+        tiros: 2,
+        d: 'Tres oleadas y un mini-jefe mientras la tormenta cierra el círculo. Al final puede aparecer un cofre de oro',
+      },
+      {
+        n: 'Santuario de Escarcha',
+        z: 3,
+        lay: 'hielo',
+        mon: [
+          ['f', 'r', 'r', 'i'],
+          ['i', 'f', 'b', 'f', 'Go'],
+          ['i', 'f', 'b', 'h', 'i', 'Go', 'Te'],
+        ],
+        horda: ['f', 'r', 'i', 'b', 'f'],
+        ice: 1,
+        llama: ['i', 'f'],
+        rio: 1,
+        destello: 8,
+        boss: 1,
+        bt: 'Y',
+        fza: [1, 1],
+        oro: [500, 700],
+        d: 'Los ríos helados frenan y hieren, y en ellos viven Sierpes. El destello se recarga en 8 s',
+      },
+    ],
   },
   {
     id: 'abismo',
@@ -49,6 +153,10 @@ export const LAYN = {
     laberinto: 'Laberinto',
     islas: 'Islas',
     hielo: 'Ríos helados',
+    cristal: 'Hielo liso',
+    caverna: 'Ventiscas',
+    puente: 'Losas frágiles',
+    camara: 'Arena cerrada',
   },
-  LENN = { 3: 'Corto', 5: 'Medio', 7: 'Largo' };
+  LENN = { 1: 'Oleadas', 3: 'Corto', 4: 'Medio', 5: 'Medio', 7: 'Largo' };
 export const CATA = { n: 'Catacumba del Dragón', z: 2, lay: 'catacumba' };

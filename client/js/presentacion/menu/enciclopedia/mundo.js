@@ -1,4 +1,5 @@
 import { MON } from '../../../dominio/mundos/monstruos.js';
+import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
 import { CATA, LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
 import { mapThumb } from '../../dibujo/escenario.js';
@@ -23,6 +24,14 @@ const DONDE = {
   Y: 'Jefe del Santuario de Escarcha (Glaciar Eco). Aura que ralentiza, aliento helado, bolas de hielo desde el aire y un salto enorme que aplasta al caer.',
   i: 'Glaciar Eco y meteorito de escarcha. Sus proyectiles de hielo te ralentizan.',
   f: 'Glaciar Eco y meteorito de escarcha. Muy rápido.',
+  Cr: 'Glaciar Eco, mapas 1 a 4. Se lanza en línea recta y tarda en dar la vuelta: hazte a un lado. En manada es peligroso.',
+  Lc: 'Glaciar Eco, mapas 1 a 4. Su carámbano deja 4 s de charco congelado que te frena y te hace resbalar.',
+  Go: 'Glaciar Eco, mapas 2 a 5. Cada 6 s golpea el suelo (círculo rojo) y te empuja lejos: cuidado cerca del agua.',
+  So: 'Caverna del Eco y Cámara del Núcleo Helado. Sale sobre todo durante la ventisca y trae un doble.',
+  Cl: 'Copia translúcida de la Sombra. Si la rompes explota y te enfría: mejor ataca a la Sombra y desaparece sola.',
+  Te: 'Glaciar Eco, mapas 3 a 5. Le pone un escudo al enemigo con más vida que tenga cerca. Derrótalo primero.',
+  Si: 'Ríos del Santuario y huecos del Puente de las Grietas. Bajo el agua no recibe daño; asoma para lanzar agua o jalarte hacia ella (franja roja).',
+  Nu: 'Mini-jefe de la Cámara del Núcleo Helado. Onda que empuja y lluvia de carámbanos; bajo media vida ataca más seguido.',
   D: 'Solo en la Catacumba del Dragón. Aliento de fuego avisado, coletazo, vuelo y lluvia de fuego.',
   Gb: 'Pisotón de fuego y brasas que caen sobre cada héroe.',
   Ge: 'Abanico de cristales que te enfría y golpe helado a su alrededor.',
@@ -31,7 +40,7 @@ const DONDE = {
   Gv: 'Anillos de proyectiles de daño verdadero y zonas de vacío. Vuela.',
 };
 const tarjeta = ([k, m]) =>
-  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ' · 20 % crítico, parte de su daño es verdadero' : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
+  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : m === MON.Nu ? 'Mini-jefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ' · 20 % crítico, parte de su daño es verdadero' : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
 const pct = (v) => Math.round(v * 100);
 const meteoritos = () =>
   `<h4>Meteoritos</h4><p class="in">En cada partida hay ${pct(METEO.prob)} % de probabilidad de que caiga uno, y nunca más de uno. Cae donde haya más héroes juntos: sal del círculo rojo antes de que llegue o pierdes ${METEO.dano
@@ -40,7 +49,7 @@ const meteoritos = () =>
     .replace(
       /, (\d+)$/,
       ' o $1',
-    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento ni en la Catacumba del Dragón.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
+    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en la Cámara del Núcleo Helado ni en la Catacumba del Dragón.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
 export const monstruos = () => {
   return `<p class="in">Todos los monstruos y dónde aparecen.</p><div class="eg">${Object.entries(MON)
     .filter(([, m]) => !m.meteo && !m.guardian)
@@ -50,6 +59,32 @@ export const monstruos = () => {
     )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona.</p>${meteoritos()}`;
 };
 
-export const mapas = () => {
-  return `<p class="in">Mundos y mapas. Ganar un mapa abre el siguiente.</p>${WORLDS.map((w) => `<h4 style="color:${w.col}">${w.n}${w.soon ? ' · próximamente' : ''}</h4>${w.maps ? `<p class="in">${w.d}</p><div class="eg">${w.maps.map((m) => `<div class="ei" style="--ic:${w.col}"><img class="mth" src="${mapThumb(m.lay, m.boss ? 1 : 0)}" alt=""><div><b>${m.n}</b><small>${LAYN[m.lay] || m.lay} · ${m.z} zonas · ${m.boss ? 'Jefe: Coloso del vacío' : 'Jefe: Acechador gigante'}</small>${m.boss ? `<small>${W('Desde Difícil abre el portal a la Catacumba del Dragón.')}</small>` : ''}</div></div>`).join('')}<div class="ei" style="--ic:#ef4444"><img class="mth" src="${mapThumb('valle', 0, 1)}" alt=""><div><b>${CATA.n}</b><small>Mapa secreto · 2 zonas · Jefe: Dragón de la Catacumba</small><small>${W('Entrada: portal tras vencer al Coloso en Difícil o más.')}</small></div></div></div>` : ''}`).join('')}`;
+const JEFE = { Y: 'Rey Troll de Escarcha', A: 'Señor del Abismo', J: 'Coloso del vacío' };
+const jefeDe = (m) => {
+  if (m.pvp) return 'Todos contra todos';
+  if (m.arena) return `Mini-jefe: ${MON[m.arena.jefe].n}`;
+  return `Jefe: ${m.boss ? JEFE[m.bt || 'J'] : 'Acechador gigante'}`;
 };
+const premioDe = (m) => {
+  if (!m.oro) return '';
+  const material = m.mat
+    ? `, y desde Difícil ${m.mat[1]} a ${m.mat[2]} ${MATERIALES[m.mat[0]].varios} (en Diabólico siempre ${m.mat[2]})`
+    : ', pieles de hielo y, desde Difícil, piezas del set de Hielo';
+  return `Al ganar: ${m.oro[0]} a ${m.oro[1]} de oro extra en Normal${material}.`;
+};
+const mapaHtml = (m, w) =>
+  `<div class="ei" style="--ic:${w.col}"><img class="mth" src="${mapThumb(m.lay, m.boss ? 1 : 0)}" alt=""><div><b>${m.n}</b><small>${LAYN[m.lay] || m.lay} · ${m.z === 1 ? '1 arena' : m.z + ' zonas'} · ${jefeDe(m)}</small>${[
+    m.boss && !m.bt && 'Desde Difícil abre el portal a la Catacumba del Dragón.',
+    m.d && m.d + '.',
+    premioDe(m),
+  ]
+    .filter(Boolean)
+    .map((d) => `<small>${W(d)}</small>`)
+    .join('')}</div></div>`;
+const catacumba = () =>
+  `<div class="ei" style="--ic:#ef4444"><img class="mth" src="${mapThumb('valle', 0, 1)}" alt=""><div><b>${CATA.n}</b><small>Mapa secreto · 2 zonas · Jefe: Dragón de la Catacumba</small><small>${W('Entrada: portal tras vencer al Coloso en Difícil o más.')}</small></div></div>`;
+export const mapas = () =>
+  `<p class="in">Mundos y mapas. Ganar un mapa abre el siguiente.</p>${WORLDS.map(
+    (w, i) =>
+      `<h4 style="color:${w.col}">${w.n}${w.soon ? ' · próximamente' : ''}</h4>${w.maps ? `<p class="in">${w.d}</p><div class="eg">${w.maps.map((m) => mapaHtml(m, w)).join('')}${i ? '' : catacumba()}</div>` : ''}`,
+  ).join('')}`;

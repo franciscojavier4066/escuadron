@@ -3,7 +3,7 @@ import { CURM, WH, ZH, ZN } from './mapa.js';
 const RIVC = { k: '', a: [] };
 export const RIVH = 72;
 export function rivers() {
-  if (!CURM.ice) return [];
+  if (!CURM.rio) return [];
   const k = WH + '|' + ZN;
   if (RIVC.k === k) return RIVC.a;
   const a = [];

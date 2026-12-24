@@ -1,4 +1,5 @@
 import { ROLES } from '../../dominio/heroes/heroes.js';
+import { MATERIALES } from '../../dominio/mundos/materiales.js';
 import { QC, QN } from '../../dominio/objetos/calidad.js';
 import { GEMS, GK } from '../../dominio/objetos/piedras.js';
 import { botinDe, nombreMapa } from '../../dominio/perfil/recompensas.js';
@@ -73,6 +74,10 @@ export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas, enSala }) {
     materiales: [
       +st[28] ? { texto: `🐉 ${+st[28]} escamas` } : null,
       +st[32] ? { texto: `❄ ${+st[32]} pieles de hielo` } : null,
+      ...MATERIALES.map((M, i) => {
+        const n = +(st[39] || [])[i] || 0;
+        return n ? { texto: `❄ ${n} ${n === 1 ? M.n : M.varios}` } : null;
+      }),
       ...GK.map((k, i) => (+piedras[i] ? { piedra: k, texto: ` ${+piedras[i]} ${GEMS[k].n}` } : null)),
     ].filter(Boolean),
     equipo: equipo(g),

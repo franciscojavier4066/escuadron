@@ -52,7 +52,10 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Lo que un objeto pesa o la tenacidad que da según su calidad | `dominio/objetos/peso.js` y `tenacidad.js`, unidos en `segun-calidad.js` (la lentitud a un jugador se pone siempre con `frenar()` de `dominio/partida/estados-alterados.js`) |
 | Un monstruo o jefe | `dominio/mundos/monstruos.js`, `dominio/partida/jefes.js` (su figura en `presentacion/graficos/monstruos-sprites.js`) |
 | El meteorito: probabilidad, daño, tipos y qué monstruos salen | `dominio/mundos/meteoritos.js` (fases en `dominio/partida/meteorito.js`, ataques en `meteorito-guardianes.js`, recompensa en `meteorito-botin.js`; se dibuja en `presentacion/dibujo/meteorito.js` y sus figuras en `presentacion/graficos/meteoritos-sprites.js`) |
-| Un mapa o la dificultad | `dominio/mundos/` |
+| Un mapa o la dificultad | `dominio/mundos/mundos.js`: cada mapa dice sus monstruos (`mon`, `horda`, `sub`, `bt`), sus peligros y su recompensa (`oro`, `mat`); sus rocas en `mapa.js` |
+| Los peligros del terreno: hielo liso, viento, losas que se rompen, arena que se cierra | valores en `dominio/mundos/terreno/` (cada mapa cambia los que quiera), qué hacen en `dominio/partida/terreno/`; el movimiento del héroe en `presentacion/partida/terreno.js` y su dibujo en `presentacion/dibujo/terreno.js` |
+| Cómo pelean los enemigos de Glaciar Eco | `dominio/partida/glaciar/` (sus figuras en `presentacion/graficos/glaciar-sprites.js`) |
+| Los materiales que dan los mapas y cuántos hacen una piel | `dominio/mundos/materiales.js` |
 | Cómo cruzan las rocas los monstruos | `dominio/partida/saltos.js` (quién vuela: `vuela` en `dominio/mundos/monstruos.js`) |
 | Dónde queda lo que cae al suelo | `dominio/partida/suelo.js` |
 | Daño, botín o pasivas del «?» | `dominio/partida/` (nombres y combinaciones en `pasivas-catalogo.js`) |

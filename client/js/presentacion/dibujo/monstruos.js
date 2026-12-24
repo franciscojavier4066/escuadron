@@ -1,5 +1,6 @@
 import { rnd } from '../../dominio/comun/util.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
+import { avisoTiron, dibujarSumergida, escudoEscarcha } from './monstruos-glaciar.js';
 import { drawShape } from '../graficos/figuras.js';
 import { MSPR } from '../graficos/monstruos-sprites.js';
 import { PART } from '../partida/estado.js';
@@ -10,6 +11,10 @@ export function drawMonster(v, t) {
     r = D.r,
     c = D.col,
     alto = v.alto || 0;
+  if (v.t === 'Si' && v.fl) {
+    dibujarSumergida(v, t);
+    return;
+  }
   cx.save();
   cx.translate(v.x, v.y);
   const SP = MSPR[v.t];
@@ -81,7 +86,8 @@ export function drawMonster(v, t) {
         cx.scale(1.35, 1.35);
       }
     }
-    if ((v.t === 'J' || v.t === 'A' || D.guardian) && v.p2) {
+    if (v.t === 'Si' && v.tl != null) avisoTiron(v.tl / 100, t);
+    if ((v.t === 'J' || v.t === 'A' || v.t === 'Nu' || D.guardian) && v.p2) {
       cx.save();
       cx.globalAlpha = 0.35 + Math.sin(t * 8) * 0.15;
       cx.strokeStyle = '#ff1f3d';
@@ -106,7 +112,9 @@ export function drawMonster(v, t) {
       sz = r * ({ z: 2.9, J: 2.5, S: 2.6, P: 2.2, D: 2.9, Y: 2.9, w: 2.6, m: 2.9, k: 2.6, O: 2.6, Q: 2.6, A: 2.6 }[v.t] || 2.7),
       fy = D.vuela ? (D.fly ? 0 : 6) + Math.sin(t * 6) * 3 : alto;
     cx.imageSmoothingEnabled = false;
+    if (D.clon) cx.globalAlpha = 0.45 + 0.1 * Math.sin(t * 9);
     cx.drawImage(fr, -sz / 2, -sz / 2 - fy, sz, sz);
+    cx.globalAlpha = 1;
     if (v.t === 'P' || v.t === 'O' || v.t === 'Q' || D.meteo) {
       cx.font = '700 11px "Chakra Petch",sans-serif';
       cx.textAlign = 'center';
@@ -331,6 +339,7 @@ export function drawMonster(v, t) {
   cx.restore();
   cx.save();
   cx.translate(0, -alto);
+  escudoEscarcha(v, t);
   const bw = D.boss ? 120 : Math.max(28, r * 2);
   cx.fillStyle = '#24305e';
   cx.fillRect(v.x - bw / 2, v.y - r - 12, bw, 4);
