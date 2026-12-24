@@ -83,23 +83,6 @@
   margin: 0 auto;
   padding: 0 20px;
 }
-.hero {
-  padding: 44px 0 18px;
-  display: grid;
-  gap: 14px;
-}
-.hero h1 {
-  font-size: clamp(40px, 7vw, 72px);
-}
-.hero h1 span {
-  color: var(--acc);
-}
-.hero p {
-  max-width: 680px;
-  color: var(--mute);
-  margin: 0;
-  font-size: 17px;
-}
 .pills {
   display: flex;
   flex-wrap: wrap;
@@ -137,13 +120,6 @@
 .btn:hover:not(:disabled) {
   filter: brightness(1.12);
 }
-section {
-  padding: 26px 0 8px;
-}
-section h2 {
-  font-size: clamp(26px, 3.4vw, 34px);
-  margin-bottom: 6px;
-}
 .sub {
   color: var(--mute);
   margin: 0 0 16px;
@@ -157,16 +133,6 @@ section h2 {
 .box h3 {
   font-size: 21px;
   margin-bottom: 12px;
-}
-.two {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 16px;
-}
-@media (max-width: 860px) {
-  .two {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 label.f {
   display: grid;
@@ -262,6 +228,12 @@ input[type='text'] {
   padding: 8px 4px;
   font-weight: 600;
   font-size: 14px;
+}
+.roles small {
+  color: var(--mute);
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.25;
 }
 .roles button[aria-pressed='true'] {
   border-color: var(--acc);
@@ -611,12 +583,6 @@ input[type='text'] {
   flex-wrap: wrap;
   gap: 4px 12px;
 }
-#forjaMsg {
-  grid-column: 1/-1;
-  color: #fdba74;
-  font-weight: 600;
-  min-height: 1em;
-}
 .forja .fl button:disabled {
   cursor: default;
   opacity: 0.6;
@@ -711,35 +677,6 @@ input[type='text'] {
   font: 700 13px 'Chakra Petch';
   color: var(--acc2);
 }
-.squad {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.mem {
-  display: grid;
-  grid-template-columns: 12px 1fr auto;
-  gap: 10px;
-  align-items: center;
-  background: var(--deep);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 15px;
-}
-.mem i {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--c);
-}
-.mem small {
-  color: var(--mute);
-}
-.mem.empty {
-  color: var(--mute);
-  border: 1px dashed var(--line);
-  background: none;
-}
 .tag {
   font-size: 12px;
   border: 1px solid var(--acc);
@@ -747,22 +684,6 @@ input[type='text'] {
   border-radius: 10px;
   padding: 1px 8px;
   margin-left: 6px;
-}
-#lobbyMsg {
-  font-size: 14px;
-  color: var(--mute);
-  margin-top: 10px;
-  min-height: 1.4em;
-}
-.ctl {
-  font-size: 14px;
-  color: var(--mute);
-  margin-top: 14px;
-  display: grid;
-  gap: 4px;
-}
-.ctl b {
-  color: var(--ink);
 }
 .mth {
   display: block;
@@ -781,9 +702,6 @@ input[type='text'] {
 }
 .mth {
   filter: brightness(1.45) saturate(1.2);
-}
-.mbtn .mth {
-  aspect-ratio: 100/15;
 }
 .achg {
   display: grid;
@@ -839,50 +757,6 @@ input[type='text'] {
   display: block;
   height: 100%;
   background: #f59e0b;
-}
-.rjoin,
-.rcode {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin: 4px 0 6px;
-}
-#rcIn {
-  width: 120px;
-  text-transform: uppercase;
-  font-family: 'Chakra Petch', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: 3px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid #334155;
-  background: #0b1020;
-  color: #fde68a;
-}
-.rcode span {
-  color: #94a3b8;
-}
-.rcode b {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 28px;
-  letter-spacing: 5px;
-  color: #fde68a;
-  padding: 2px 14px;
-  border: 1px dashed #f59e0b;
-  border-radius: 10px;
-  background: #2a1d05;
-}
-.rcs {
-  font-size: 13px;
-  margin: 0 0 8px;
-}
-#rcMsg:empty {
-  display: none;
-}
-#rcMsg {
-  color: #fde68a;
 }
 #abTip {
   position: fixed;

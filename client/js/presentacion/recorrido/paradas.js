@@ -1,7 +1,41 @@
 // Qué explica cada parada y qué parte de la pantalla ilumina (`donde`: selectores, o 'minimapa').
+// En el menú, `pestana` es la sección que hay que abrir para verla.
 export const MENU = [
   {
+    id: 'sala',
+    pestana: 'jugar',
+    donde: ['#roomBox'],
+    titulo: 'Sala',
+    texto:
+      'Si juegas solo, no hagas nada aquí. Para jugar con amigos, uno pulsa «Crear sala» y comparte el código; los demás lo escriben y pulsan «Unirse».',
+  },
+  {
+    id: 'mapas',
+    pestana: 'jugar',
+    donde: ['#worldSel'],
+    titulo: 'Mundo y mapa',
+    texto:
+      'Elige dónde jugar. Al ganar un mapa se abre el siguiente. Los puntos de color marcan en qué dificultad ya lo ganaste.',
+  },
+  {
+    id: 'dificultad',
+    pestana: 'jugar',
+    donde: ['#diffBtns'],
+    titulo: 'Dificultad',
+    texto:
+      'Más difícil trae más monstruos y más fuertes, pero también más oro y mejores objetos. La elige el anfitrión. Para empezar, Normal.',
+  },
+  {
+    id: 'iniciar',
+    pestana: 'jugar',
+    donde: ['#barraMision'],
+    titulo: 'Empezar la misión',
+    texto:
+      'Esta barra te sigue en todo el menú. Si estás solo, pulsa «Jugar solo». Con amigos, cada uno pulsa «Estoy listo» y el anfitrión, que es quien creó la sala, pulsa «Iniciar misión».',
+  },
+  {
     id: 'heroe',
+    pestana: 'heroe',
     donde: ['#roleBtns', '#heroBtns'],
     titulo: 'Tu héroe',
     texto:
@@ -9,54 +43,31 @@ export const MENU = [
   },
   {
     id: 'equipo',
+    pestana: 'equipo',
     donde: ['#slots'],
     titulo: 'Equipamiento',
     texto:
       'Son los objetos que llevas a la misión, uno de cada tipo. Empiezas con 3 espacios y compras más con oro. Cada objeto se activa cuando llegas a su nivel dentro de la partida.',
   },
   {
-    id: 'sala',
-    donde: ['#roomBox'],
-    titulo: 'Sala',
-    texto: 'Para jugar con amigos, uno pulsa «Crear sala» y comparte el código. Los demás lo escriben y pulsan «Unirse».',
-  },
-  {
-    id: 'dificultad',
-    donde: ['#diffBtns'],
-    titulo: 'Dificultad',
-    texto:
-      'Más difícil trae más monstruos y más fuertes, pero también más oro y mejores objetos. La elige el anfitrión. Para empezar, Normal.',
-  },
-  {
-    id: 'mapas',
-    donde: ['#worldSel'],
-    titulo: 'Mundo y mapa',
-    texto:
-      'Elige dónde jugar. Al ganar un mapa se abre el siguiente. Los puntos de color marcan en qué dificultad ya lo ganaste.',
-  },
-  {
-    id: 'iniciar',
-    donde: ['#squad', '#readyBtn', '#startBtn'],
-    titulo: 'Empezar la misión',
-    texto:
-      'Todos pulsan «Estoy listo». El primero en hacerlo es el anfitrión, y solo él puede pulsar «Iniciar misión». También puedes jugar solo.',
-  },
-  {
     id: 'runas',
+    pestana: 'runas',
     donde: ['#runes'],
     titulo: 'Runas',
     texto:
-      'Son mejoras gratis que valen en todas tus misiones. Elige una rama, una runa en cada fila y 2 bonos pequeños. Puedes cambiarlas cuando quieras.',
+      'Son mejoras gratis que valen en todas tus misiones. Si no sabes cuáles elegir, pulsa «Usar recomendadas». Con «Personalizar» las cambias una por una.',
   },
   {
     id: 'tienda',
+    pestana: 'tienda',
     donde: ['#shop'],
     titulo: 'Tienda',
     texto:
-      'Aquí gastas el oro de tus misiones en objetos que se quedan contigo. Después de comprar, ve a «Tu héroe» y pulsa «Equipar».',
+      'Aquí gastas el oro de tus misiones en objetos que se quedan contigo. Después de comprar, ve a «Equipo» y pulsa «Equipar».',
   },
   {
     id: 'forja',
+    pestana: 'forja',
     donde: ['#forja'],
     titulo: 'Forja',
     texto:
@@ -64,10 +75,11 @@ export const MENU = [
   },
   {
     id: 'botones',
-    donde: ['#menu .pills'],
+    pestana: 'jugar',
+    donde: ['#barraMenu'],
     titulo: 'Tu oro y los botones',
     texto:
-      'Aquí ves tu oro. La Enciclopedia explica cada objeto, monstruo y mapa. Los Logros dan oro. En Controles cambias entre ratón y teclado.',
+      'Aquí ves tu oro. La Enciclopedia dice cómo se juega y explica cada objeto, monstruo y mapa. Los Logros dan oro. En Controles cambias entre ratón y teclado.',
   },
 ];
 export const PARTIDA = [
