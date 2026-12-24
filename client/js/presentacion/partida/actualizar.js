@@ -14,6 +14,7 @@ import { POT } from '../../dominio/objetos/pociones.js';
 import { $ } from '../comun/dom.js';
 import { setToastT, toast, toastT } from '../comun/toast.js';
 import { burst, spawnFx } from '../efectos/crear.js';
+import { animarSalto } from '../efectos/salto-monstruos.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { svEvents } from '../hud/pasivas.js';
 import { doAct, mouseWorld, sendAct } from './acciones.js';
@@ -218,6 +219,7 @@ export function clientTick(dt, now) {
     v.p2 = m[8];
     v.fl = m[9];
     v.br = m[10];
+    animarSalto(v, m[11] || 0, dt);
   }
   for (const [id, v] of MV)
     if (!ids.has(id)) {

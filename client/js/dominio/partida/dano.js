@@ -18,6 +18,7 @@ import { DK, DOTF, FC, H, PVC, ht, pst, setDK } from './estado.js';
 import { addPoison, clearDots } from './estados-alterados.js';
 import { svDrop } from './pasivas.js';
 import { twSp } from './torre.js';
+import { soltar } from './suelo.js';
 
 export function usePot(P, i) {
   const S = pstats(P);
@@ -166,7 +167,7 @@ export function killMon(m, P) {
       if ((H.df | 0) >= 1 && Math.random() < 0.1) {
         const id = HSET[Math.floor(Math.random() * HSET.length)];
         const a = qi * 1.3;
-        H.dr.push({
+        soltar(H, {
           id: H.id++,
           t: 'i',
           v: icode(
@@ -237,7 +238,7 @@ export function killMon(m, P) {
       if (Math.random() < 0.1) {
         const id = DSET[Math.floor(Math.random() * DSET.length)];
         const a = qi * 1.3;
-        H.dr.push({
+        soltar(H, {
           id: H.id++,
           t: 'i',
           v: icode(

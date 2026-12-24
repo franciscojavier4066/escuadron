@@ -135,6 +135,9 @@ function bindRoom(r) {
       },
       () => {},
     );
+    r.onProblem?.((t) => {
+      if (room === r) avisar('problema', t);
+    });
   }
   setNet(r.connected() ? 'on' : 'wait');
   push(true);
@@ -155,9 +158,15 @@ export async function connectRoom() {
   bindRoom(room0);
 }
 const RCH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-export function newCode() {
+function newCode() {
   let c = '';
   for (let i = 0; i < 5; i++) c += RCH[Math.floor(Math.random() * RCH.length)];
+  return c;
+}
+// Reserva un código nuevo: quien lo crea será el anfitrión de la conexión.
+export function crearCodigo() {
+  const c = newCode();
+  room0?.abrirSala?.(c);
   return c;
 }
 export function roster() {
