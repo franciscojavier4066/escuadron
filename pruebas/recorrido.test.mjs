@@ -16,6 +16,10 @@ test('los botones «?» del menú tienen su explicación', () => {
     );
 });
 
+test('cada parada del menú abre una sección que existe', () => {
+  for (const p of MENU) assert.ok(pagina.includes(`data-pestana="${p.pestana}"`), p.id);
+});
+
 test('se puede avanzar, volver y salir en cada parada', () => {
   for (const paradas of [MENU, PARTIDA])
     paradas.forEach((_, i) => {

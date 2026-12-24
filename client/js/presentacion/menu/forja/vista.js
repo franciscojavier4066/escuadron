@@ -26,17 +26,13 @@ const piedrasHtml = (piedras, total) =>
 export function pintarForja() {
   const s = vm.estado();
   $('forja').innerHTML =
-    dragonHtml(s.dragon, s.costo, s.oro) +
-    hieloHtml(s.hielo, s.costo, s.oro) +
-    piedrasHtml(s.piedras, s.totalPiedras) +
-    '<div id="forjaMsg"></div>';
+    dragonHtml(s.dragon, s.costo, s.oro) + hieloHtml(s.hielo, s.costo, s.oro) + piedrasHtml(s.piedras, s.totalPiedras);
 }
 export function iniciarForja() {
   alPulsar('forja', {
     forja: (id) => {
       const mensaje = vm.forjar(id);
       if (!mensaje) return;
-      $('forjaMsg').textContent = mensaje;
       mostrarMensaje(mensaje);
     },
   });

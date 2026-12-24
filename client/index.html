@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos/base.css">
 <link rel="stylesheet" href="estilos/menu.css">
+<link rel="stylesheet" href="estilos/pestanas.css">
+<link rel="stylesheet" href="estilos/sala.css">
 <link rel="stylesheet" href="estilos/runas.css">
 <link rel="stylesheet" href="estilos/inventario.css">
 <link rel="stylesheet" href="estilos/partida.css">
@@ -23,80 +25,99 @@
 <div id="abTip" style="display:none"></div>
 <div id="enc" style="display:none"><div class="encb"><div class="ench"><b>Enciclopedia</b><button type="button" id="encX" aria-label="Cerrar">✕</button></div><div class="enct" id="encTabs"></div><div class="encc" id="encC"></div></div></div>
 <div id="menu" style="display:none">
- <div class="wrap">
-  <header class="hero">
-   <h1>Escuadrón <span>5</span></h1>
-   <p>Arena cooperativa en línea para hasta cinco pilotos, cada uno en su computadora. Suban del nivel 1 al 20 cazando monstruos, revivan a los caídos y exploren un mapa largo zona por zona, derroten a los subjefes que cuidan cada paso y al Jefe al final.</p>
-   <div class="pills"><span class="pill" id="netPill">Conectando a la sala…</span><span class="pill">Oro: <b id="goldPill">0</b></span><span class="pill" id="savePill">Guardado en este navegador</span><button type="button" class="pill encbtn" id="tutBtn">🎓 Tutorial</button><button type="button" class="pill encbtn" id="recBtn">❓ Guía</button><button type="button" class="pill encbtn" id="encBtn">📖 Enciclopedia</button><button type="button" class="pill encbtn" id="achBtn">🏆 Logros</button><button type="button" class="pill encbtn" id="musBtn" title="Encender o apagar la música (tecla M)">🔊 Música</button><button type="button" class="pill encbtn" id="cfgBtn" title="Configuración de controles">⚙ Controles</button><!-- compartir --></div>
-  </header>
- </div>
+ <header class="cab wrap">
+  <h1>Escuadrón <span>5</span></h1>
+  <div class="pills" id="barraMenu"><span class="pill">Oro: <b id="goldPill">0</b></span><button type="button" class="pill encbtn" id="tutBtn">🎓 Tutorial</button><button type="button" class="pill encbtn" id="recBtn">❓ Guía</button><button type="button" class="pill encbtn" id="encBtn">📖 Enciclopedia</button><button type="button" class="pill encbtn" id="achBtn">🏆 Logros</button><button type="button" class="pill encbtn" data-ir="historial">📜 Historial</button><button type="button" class="pill encbtn" id="musBtn" title="Encender o apagar la música (tecla M)">🔊 Música</button><button type="button" class="pill encbtn" id="cfgBtn" title="Configuración de controles">⚙ Controles</button><!-- compartir --></div>
+ </header>
+ <nav class="wrap pestanas" id="pestanas" aria-label="Secciones del menú"></nav>
 
- <section class="wrap">
-  <div class="two">
+ <section class="wrap" data-pestana="jugar">
+  <div class="dos">
    <div class="box">
-    <h3>Tu héroe <button type="button" class="que" data-que="heroe" aria-label="¿Para qué sirve el héroe?">?</button></h3>
-    <label class="f">Nombre<input type="text" id="pname" maxlength="16" autocomplete="off"></label>
-    <div class="roles" id="roleBtns"></div>
-    <div class="heroes" id="heroBtns"></div>
-    <div class="kit" id="kit"></div>
-    <h3 style="font-size:18px;margin-bottom:4px">Equipamiento para la misión <button type="button" class="que" data-que="equipo" aria-label="¿Para qué sirve el equipamiento?">?</button></h3>
-    <p class="sub" style="font-size:14px;margin-bottom:10px">Empiezas con 3 espacios y puedes comprar más hasta 10 (el primero cuesta 850 de oro y cada uno siguiente cuesta más). Solo uno de cada tipo: casco, armadura, botas, capa, cinturón, guantes, anillo, amuleto, arma y mano secundaria. En Normal y Difícil se usan hasta 8; en Experto y Diabólico, hasta 10. Cada objeto se activa al alcanzar su nivel en la misión. Dentro de la partida, la tienda (tecla T) vende pociones y te deja cambiar objetos.</p>
-    <div class="slots" id="slots"></div>
-    <h3 style="font-size:18px;margin:16px 0 4px">Tus objetos</h3>
-    <p class="sub" style="font-size:13px;margin-bottom:8px">Pulsa «Equipar» y el objeto pasa a los espacios de arriba. Si ya llevas uno del mismo tipo, se cambia.</p>
-    <div class="inv" id="inv" style="max-height:560px;overflow:auto;padding-right:4px"></div>
+    <h3><i class="paso">1</i>¿Con quién juegas? <button type="button" class="que" data-que="sala" aria-label="¿Para qué sirve la sala?">?</button></h3>
+    <div id="roomBox"></div>
+    <div id="squad"></div>
+    <p class="red" id="netPill">Conectando a la sala…</p>
    </div>
    <div class="box">
-    <h3>Sala <button type="button" class="que" data-que="sala" aria-label="¿Para qué sirve la sala?">?</button></h3>
-    <div id="roomBox"></div>
-    <div class="diff" id="diffBtns"></div>
+    <h3><i class="paso">2</i>¿Dónde? <button type="button" class="que" data-que="mapas" aria-label="¿Para qué sirve el mapa?">?</button></h3>
     <div id="worldSel"></div>
     <div id="bagBox"></div>
-    <div class="squad" id="squad"></div>
-    <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">
-     <button class="btn ok" id="readyBtn">Estoy listo</button>
-     <button class="btn pri" id="startBtn" disabled>Iniciar misión</button>
-    </div>
-    <div id="lobbyMsg"></div>
-    <div class="ctl">
-     <div><b>Clic derecho</b> moverte · <b>clic izquierdo</b> ataque básico (mantén para seguir atacando)</div>
-     <div><b>Q W E</b> habilidades · <b>R</b> definitiva · cada nivel da 1 punto para aprender o mejorar Q W E (hasta 5) y R (niveles 6, 11 y 16) con <b>Mayús + tecla</b> o el botón <b>+</b> · <b>D</b> destello en línea recta · <b>⚙ Controles</b> para jugar con las flechas</div>
-     <div><b>Dificultad:</b> Normal, Difícil, Experto o Diabólico (la elige el anfitrión). Más difícil = más monstruos, más fuertes, más oro y objetos de mejor calidad: Mejorado (2 estadísticas extra), Épico (3–4) y Diabólico (4 + una pasiva de equipo).</div>
-     <div><b>Energía:</b> Q, W, E y R gastan energía (el tanque también un poco de vida). El ataque básico es gratis. La energía se recarga sola y crece con tu nivel.</div>
-     <div><b>Tesoros:</b> hay cofres de bronce (fácil), plata (media) y oro (difícil). Al acercarte salen guardianes; derrótalos y quédate junto al cofre para abrirlo. Dan oro, objetos, curación, escudo temporal y pasivas que duran toda la misión. Si un aliado cae, una flecha te lleva a su círculo.</div>
-     <div><b>Entorno:</b> las rocas grandes son sólidas: nadie las atraviesa y frenan los disparos enemigos. Las plantas curativas se rompen a golpes: curan a todo el equipo y un poco más a quien da el último golpe. Vuelven a crecer.</div>
-     <div><b>Kiteo:</b> el básico tiene una preparación corta en la que te detienes. Justo cuando sale el golpe o el proyectil, da clic derecho para moverte y cortar el final de la animación; el siguiente ataque llega igual de rápido. Si te mueves antes de que salga, cancelas el golpe. En modo Teclado, con flechas y Espacio presionados caminas solo entre golpes.</div>
-     <div>Si alguien cae, todos los vivos se paran en su círculo 5 s para revivirlo.</div>
-    </div>
+    <h3 class="otro"><i class="paso">3</i>¿Qué tan difícil? <button type="button" class="que" data-que="dificultad" aria-label="¿Para qué sirve la dificultad?">?</button></h3>
+    <div class="diff" id="diffBtns"></div>
+    <p class="nota" id="diffTxt"></p>
    </div>
   </div>
  </section>
 
- <section class="wrap">
+ <section class="wrap" data-pestana="heroe" hidden>
+  <div class="dos">
+   <div class="box">
+    <h3>Elige tu héroe <button type="button" class="que" data-que="heroe" aria-label="¿Para qué sirve el héroe?">?</button></h3>
+    <label class="f">Tu nombre<input type="text" id="pname" maxlength="16" autocomplete="off"></label>
+    <div class="roles" id="roleBtns"></div>
+    <div class="heroes" id="heroBtns"></div>
+   </div>
+   <div class="box">
+    <h3>Lo que sabe hacer</h3>
+    <div class="kit" id="kit"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap" data-pestana="equipo" hidden>
+  <div class="dos">
+   <div class="box">
+    <h3>Lo que llevas puesto <button type="button" class="que" data-que="equipo" aria-label="¿Para qué sirve el equipamiento?">?</button></h3>
+    <div class="slots" id="slots"></div>
+   </div>
+   <div class="box">
+    <h3>Tus objetos</h3>
+    <div class="inv" id="inv"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap" data-pestana="runas" hidden>
   <div class="box">
    <h3>Runas <button type="button" class="que" data-que="runas" aria-label="¿Para qué sirve las runas?">?</button></h3>
-   <p class="sub" style="font-size:14px;margin-bottom:12px">Elige una rama: te da su runa principal. Luego escoge una runa en cada una de sus 4 filas y 2 bonos básicos pequeños. Se guardan en tu perfil y valen en cada misión.</p>
+   <p class="sub">Mejoras gratis que valen en todas tus misiones. Elige un estilo y listo.</p>
    <div id="runes"></div>
   </div>
  </section>
 
- <section class="wrap">
-  <h2>Arsenal</h2>
-  <p class="sub">Compra objetos con oro; los que tienes aparecen en «Tu héroe», debajo de tus espacios. Mientras mejor el objeto, más nivel necesitas dentro de la misión para usarlo.</p>
-  <div>
-   <div class="box"><h3>Tienda <button type="button" class="que" data-que="tienda" aria-label="¿Para qué sirve la tienda?">?</button></h3><p class="sub" style="margin:-4px 0 10px;font-size:13px">Objetos que se compran con oro.</p><div class="inv" id="shop"></div></div>
+ <section class="wrap" data-pestana="tienda" hidden>
+  <div class="box">
+   <h3>Tienda <button type="button" class="que" data-que="tienda" aria-label="¿Para qué sirve la tienda?">?</button></h3>
+   <p class="sub">Lo que compras se queda contigo. Después póntelo en <button type="button" class="enlace" data-ir="equipo">Equipo</button>. «Nv» es el nivel de la misión en el que empieza a funcionar.</p>
+   <div class="inv" id="shop"></div>
   </div>
  </section>
- <section class="wrap">
-  <h2>Forja <button type="button" class="que" data-que="forja" aria-label="¿Para qué sirve la Forja?">?</button></h2>
-  <p class="sub">Cada pieza cuesta 1200 de oro y 10 materiales que sueltan los jefes (escamas o pieles). Toca la pieza que quieras.</p>
-  <div class="fgrid" id="forja"></div>
+
+ <section class="wrap" data-pestana="forja" hidden>
+  <div class="box">
+   <h3>Forja <button type="button" class="que" data-que="forja" aria-label="¿Para qué sirve la Forja?">?</button></h3>
+   <p class="sub">Cada pieza cuesta 1200 de oro y 10 materiales que sueltan los jefes. Toca la pieza que quieras.</p>
+   <div class="fgrid" id="forja"></div>
+  </div>
  </section>
- <section class="wrap">
-  <h2>Historial</h2>
-  <div class="box"><div class="stats" id="tot"></div><div id="hist"></div></div>
+
+ <section class="wrap" data-pestana="historial" hidden>
+  <div class="box">
+   <h3>Historial</h3>
+   <div class="stats" id="tot"></div><div id="hist"></div>
+   <p class="nota" id="savePill">Guardado en este navegador</p>
+  </div>
  </section>
- <footer class="wrap">Se juega con mouse y teclado. Comparte este artefacto con tu equipo: cada quien lo abre en su computadora, elige héroe y pulsa «Estoy listo»; el primero en estar listo es el anfitrión y arranca la misión.</footer>
+
+ <div id="barraMision">
+  <p id="menuAviso" role="status"></p>
+  <div class="wrap">
+   <div id="resumenMision"></div>
+   <div id="lobbyMsg"></div>
+   <div class="acciones"><button type="button" class="btn ok" id="readyBtn">Estoy listo</button><button type="button" class="btn pri" id="startBtn">Jugar solo</button></div>
+  </div>
+ </div>
 </div>
 
 <div id="rec" role="dialog" aria-label="Guía"><div id="recHueco"></div><div id="recTarjeta"></div></div>

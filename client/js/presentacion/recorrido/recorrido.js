@@ -1,5 +1,6 @@
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
+import { irA } from '../menu/pestanas/vista.js';
 import { MENU, PARTIDA } from './paradas.js';
 import { acomodarRecorrido, cerrarVistaRecorrido, pintarParada } from './vista.js';
 import { vistaParada } from './viewmodel.js';
@@ -9,6 +10,7 @@ let r = null;
 export const recorridoAbierto = () => !!r;
 
 function pintar() {
+  if (r.modo === 'menu') irA(r.paradas[r.i].pestana);
   pintarParada(vistaParada(r.paradas, r.i, r));
 }
 function mover(d) {
@@ -17,9 +19,10 @@ function mover(d) {
 }
 export function cerrarRecorrido() {
   if (!r) return;
-  const { alCerrar } = r;
+  const { alCerrar, modo, suelta } = r;
   r = null;
   cerrarVistaRecorrido();
+  if (modo === 'menu' && !suelta) irA('jugar'); // la guía termina donde se empieza a jugar
   alCerrar?.();
 }
 // siguiente: botón que lleva del menú a la pantalla de partida { id, texto, hacer }

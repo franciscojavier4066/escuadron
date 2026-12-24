@@ -2,6 +2,13 @@ import { CLS, CLS_IDS, ROLES, ROLE_IDS } from '../../../dominio/heroes/heroes.js
 import { abDmgTxt, costTxt } from '../../textos.js';
 
 const NOMBRE_VACIO = 'Piloto';
+const QUE_HACE = {
+  luchador: 'Pega de cerca',
+  tanque: 'Aguanta golpes',
+  soporte: 'Cura al equipo',
+  tirador: 'Dispara de lejos',
+  mago: 'Magia en grupo',
+};
 
 export function crearHeroeVM({ leer, guardar }) {
   function elegir(id) {
@@ -16,7 +23,13 @@ export function crearHeroeVM({ leer, guardar }) {
         R = ROLES[role];
       return {
         nombre: name,
-        roles: CLS_IDS.map((id) => ({ id, n: ROLES[id].n, elegido: id === rol, figura: id === rol ? role : id })),
+        roles: CLS_IDS.map((id) => ({
+          id,
+          n: ROLES[id].n,
+          d: QUE_HACE[id],
+          elegido: id === rol,
+          figura: id === rol ? role : id,
+        })),
         heroes: ROLE_IDS.filter((id) => CLS(id) === rol).map((id) => ({
           id,
           n: ROLES[id].hn,

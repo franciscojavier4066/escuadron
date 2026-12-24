@@ -3,6 +3,7 @@ import { $ } from '../../comun/dom.js';
 import { abrirVentana, subirVentana } from '../../comun/ventana.js';
 import { combinaciones } from '../../hud/combinaciones/modelo.js';
 import { perfil } from '../perfil.js';
+import { comoSeJuega } from './como-se-juega.js';
 import { mapas, monstruos } from './mundo.js';
 import { calidades, objetos, piedras } from './objetos.js';
 import { herrero, otros, pasivas } from './partida.js';
@@ -11,6 +12,7 @@ import { crearEnciclopediaVM } from './viewmodel.js';
 
 const vm = crearEnciclopediaVM({ leer: perfil.leer, leerCombinaciones: () => combinaciones.estado().filas });
 const SECCIONES = {
+  jug: comoSeJuega,
   obj: objetos,
   mej: calidades,
   drag: setDragon,

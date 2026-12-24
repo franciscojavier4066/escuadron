@@ -10,7 +10,10 @@ const ESPERA_NOMBRE = 500; // se guarda cuando deja de escribir
 export function pintarHeroe() {
   const s = vm.estado();
   $('roleBtns').innerHTML = s.roles
-    .map((r) => `<button type="button" data-r="${r.id}" aria-pressed="${r.elegido}">${heroImg(r.figura, 1.9)}${r.n}</button>`)
+    .map(
+      (r) =>
+        `<button type="button" data-r="${r.id}" aria-pressed="${r.elegido}">${heroImg(r.figura, 1.9)}${r.n}<small>${r.d}</small></button>`,
+    )
     .join('');
   $('heroBtns').innerHTML = s.heroes
     .map(

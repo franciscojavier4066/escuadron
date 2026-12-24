@@ -10,6 +10,7 @@ import { $ } from '../comun/dom.js';
 import { setMode } from '../comun/modo.js';
 import { cerrarPaneles } from '../hud/paneles.js';
 import { materialesGastados } from '../menu/herrero/vista.js';
+import { irA } from '../menu/pestanas/vista.js';
 import { pintarMenu } from '../menu/menu.js';
 import { vistaResumen } from '../resumen/viewmodel.js';
 import { mostrarResumen } from '../resumen/vista.js';
@@ -66,8 +67,8 @@ export function toMenu() {
   $('menu').style.display = '';
   push(true);
   pintarMenu();
-  if (rcode) $('squad').scrollIntoView({ block: 'center' });
-  else scrollTo(0, 0);
+  irA('jugar');
+  scrollTo(0, 0);
 }
 export function iniciarSalida() {
   $('back').onclick = toMenu;

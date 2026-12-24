@@ -1,5 +1,5 @@
 import { alPulsar } from '../../comun/clics.js';
-import { $ } from '../../comun/dom.js';
+import { pintarSiCambia } from '../../comun/dom.js';
 import { mapThumb } from '../../dibujo/escenario.js';
 import { sala } from '../escuadron/estado-sala.js';
 import { perfil } from '../perfil.js';
@@ -12,16 +12,27 @@ const PREMIOS = {
   herrero: ' <span class="tag" style="border-color:#e11d48;color:#fda4af">Herrero</span>',
   dragon: ' <span class="tag" style="border-color:#f97316;color:#fdba74">Portal al Dragón</span>',
 };
-const mundoHtml = (w, i) =>
-  `<button type="button" class="wbtn" data-wd="${i}" style="--wc:${w.c}" aria-pressed="${w.elegido}" ${w.sePuede ? '' : 'disabled'}><b>${w.n}</b><small>${w.nota}</small></button>`;
+const mundoHtml = (w) =>
+  `<button type="button" class="wbtn" data-wd="${w.i}" style="--wc:${w.c}" aria-pressed="${w.elegido}" ${w.sePuede ? '' : 'disabled'}><b>${w.n}</b><small>${w.nota}</small></button>`;
+const ganadoHtml = (m) =>
+  `<span class="dots">${m.ganado.map((d) => `<i style="background:${d.c || '#ffffff1a'}" title="${d.n}${d.c ? ': ganado' : ''}"></i>`).join('')}</span>`;
 const mapaHtml = (m, i) =>
-  `<button type="button" class="mbtn" data-mp="${i}" aria-pressed="${m.elegido}" ${m.sePuede ? '' : 'disabled'}><img class="mth" src="${mapThumb(m.forma, m.conJefe ? 1 : 0, 0, 1)}" alt=""><b>${m.n}${m.conJefe ? ' <span class="tag">Jefe</span>' + PREMIOS[m.premio] : ''}</b><small>${[m.nota, ...m.detalles].join('<br>')}</small><span class="dots">${m.ganado.map((d) => `<i style="background:${d.c || '#ffffff1a'}" title="${d.n}"></i>`).join('')}</span></button>`;
+  `<button type="button" class="mbtn" data-mp="${i}" aria-pressed="${m.elegido}" ${m.sePuede ? '' : 'disabled'} ${m.abierto ? '' : 'title="Gana el mapa anterior para abrirlo"'}><img class="mth" src="${mapThumb(m.forma, m.conJefe ? 1 : 0, 0, 1)}" alt=""><b>${m.abierto ? '' : '🔒 '}${m.n}</b>${ganadoHtml(m)}</button>`;
+// Solo se explica el mapa elegido.
+const detalleHtml = (m) =>
+  `<p class="nota"><b>${m.n}</b>${m.conJefe ? ' <span class="tag">Jefe</span>' + PREMIOS[m.premio] : ''} · ${[m.nota, ...m.detalles].join('. ')}</p>`;
 
 export function pintarMapas() {
-  const s = vm.estado();
-  $('worldSel').innerHTML =
-    `<h4 class="wsh">Mundo y mapa${s.puedoElegir ? '' : ' · elige el anfitrión'}</h4><div class="worlds">${s.mundos.map(mundoHtml).join('')}</div>` +
-    (s.mapas.length ? `<div class="maps">${s.mapas.map(mapaHtml).join('')}</div>` : '');
+  const s = vm.estado(),
+    elegido = s.mapas.find((m) => m.elegido);
+  pintarSiCambia(
+    'worldSel',
+    (s.puedoElegir ? '' : '<p class="nota">Lo elige el anfitrión.</p>') +
+      `<div class="worlds">${s.mundos.map(mundoHtml).join('')}</div>` +
+      (s.mapas.length > 1 ? `<div class="maps">${s.mapas.map(mapaHtml).join('')}</div>` : '') +
+      (elegido ? detalleHtml(elegido) : '') +
+      (s.hayProximos ? '<p class="nota">Pronto habrá más mundos.</p>' : ''),
+  );
 }
 // `alElegir` repinta el escuadrón completo: la mochila y el mensaje dependen del mapa.
 export function iniciarMapas(alElegir) {

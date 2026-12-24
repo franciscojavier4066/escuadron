@@ -11,6 +11,7 @@ import { crearHerreroVM } from '../client/js/presentacion/menu/herrero/viewmodel
 import { crearInventarioVM } from '../client/js/presentacion/menu/inventario/viewmodel.js';
 import { crearMapasVM } from '../client/js/presentacion/menu/mapas/viewmodel.js';
 import { crearMochilaVM } from '../client/js/presentacion/menu/mochila/viewmodel.js';
+import { crearPestanasVM } from '../client/js/presentacion/menu/pestanas/viewmodel.js';
 import { crearRunasVM } from '../client/js/presentacion/menu/runas/viewmodel.js';
 import { crearSalaVM } from '../client/js/presentacion/menu/sala/viewmodel.js';
 import { crearTiendaVM } from '../client/js/presentacion/menu/tienda/viewmodel.js';
@@ -164,9 +165,9 @@ test('escuadrón: solo el primero en estar listo elige e inicia', () => {
   const sala = enSala([listo('otro', { df: 2 }), listo('yo')], { rdy: 1 }),
     vm = crearEscuadronVM(sala),
     s = vm.estado();
-  assert.deepEqual([s.puedeIniciar, s.dificultades[2].elegida, s.dificultades[0].sePuede], [false, true, false]);
+  assert.deepEqual([s.botones.iniciar, s.dificultades[2].elegida, s.dificultades[0].sePuede], ['', true, false]);
   assert.match(s.mensaje, /Esperando a que otro inicie/);
-  assert.match(s.mensaje, /Rol repetido/);
+  assert.match(s.aviso, /Rol repetido/);
   vm.iniciar();
   assert.equal(sala.s.inicio, undefined);
   sala.s.listos.shift();
@@ -191,6 +192,61 @@ test('escuadrón: tras la misión se ve a los compañeros y solo entra quien ya 
     sala.s.inicio.map((o) => o.peer),
     ['yo'],
   );
+});
+
+test('escuadrón: cada situación muestra un solo botón principal', () => {
+  const sala = enSala([]),
+    vm = crearEscuadronVM(sala),
+    botones = () => vm.estado().botones;
+  assert.deepEqual(botones(), { iniciar: 'Jugar solo', listo: '' });
+  sala.s.fuera = [listo('yo'), listo('beto')]; // alguien más en la sala pública
+  assert.deepEqual(botones(), { iniciar: 'Jugar solo', listo: 'Estoy listo' });
+  sala.s.listos = [listo('beto')];
+  assert.deepEqual(botones(), { iniciar: '', listo: 'Estoy listo' });
+  sala.s.codigo = 'ABCDE';
+  sala.s.listos = [];
+  assert.deepEqual(botones(), { iniciar: '', listo: 'Estoy listo' });
+  sala.s.yo.rdy = 1;
+  sala.s.listos = [listo('yo')];
+  assert.deepEqual(botones(), { iniciar: 'Iniciar misión', listo: 'Cancelar listo' });
+});
+
+test('escuadrón: «Jugar solo» se pone listo e inicia de una vez', () => {
+  const sala = enSala([]);
+  sala.cambiar = (d) => {
+    Object.assign(sala.s.yo, d);
+    sala.s.listos = [listo('yo')];
+  };
+  const vm = crearEscuadronVM(sala);
+  vm.iniciar();
+  assert.deepEqual([sala.s.yo.rdy, sala.s.inicio.map((o) => o.peer)], [1, ['yo']]);
+});
+
+test('pestañas: se abre una a la vez y se ignoran las que no existen', () => {
+  const vm = crearPestanasVM(),
+    abiertas = () =>
+      vm
+        .estado()
+        .pestanas.filter((p) => p.abierta)
+        .map((p) => p.id);
+  assert.deepEqual(abiertas(), ['jugar']);
+  assert.equal(vm.ir('runas'), true);
+  assert.deepEqual(abiertas(), ['runas']);
+  assert.deepEqual([vm.ir('runas'), vm.ir('nada')], [false, false]);
+  assert.equal(vm.ir('historial'), true);
+  assert.deepEqual(abiertas(), []);
+});
+
+test('runas: las recomendadas dependen del héroe y se pueden deshacer', () => {
+  const mias = { b: 1, s: [1, 1, 0, 1], f: ['vel', 'vel'] },
+    { p, puerto } = conPerfil({ role: 'mago', ru: mias }),
+    vm = crearRunasVM(puerto);
+  assert.equal(vm.estado().ramas.find((b) => b.recomendada).n, 'Arcano');
+  vm.usarRecomendadas();
+  assert.deepEqual([p.ru.b, vm.estado().usaRecomendadas, vm.estado().sePuedeDeshacer], [2, true, true]);
+  vm.deshacer();
+  assert.deepEqual([p.ru, vm.estado().sePuedeDeshacer], [mias, false]);
+  assert.equal(vm.estado().activas.length, 6);
 });
 
 test('mapas: solo se abre lo ganado y al cambiar de mundo propone el mapa que falta', () => {

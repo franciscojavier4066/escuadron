@@ -25,20 +25,19 @@ export function crearSalaVM({ leer, crearCodigo, cambiarCodigo }) {
         pantalla: hayRed ? (codigo ? 'dentro' : 'fuera') : buscado ? 'sin-red' : 'buscando',
         codigo,
         enClaude: modo === 'claude',
-        haySalaPublica: modo !== 'p2p',
         aviso,
       };
     },
     textoRed(estado) {
-      const { codigo, modo } = leer();
-      if (estado === 'wait') return 'Conectando a la sala…';
-      if (estado === 'off') return 'Sin sala en línea: puedes practicar solo';
-      if (codigo) return `Sala privada ${codigo} conectada`;
-      return modo === 'p2p' ? 'En línea: crea una sala o únete con un código' : 'Sala pública conectada';
+      const { codigo } = leer();
+      if (estado === 'wait') return 'Conectando…';
+      if (estado === 'off') return 'Sin conexión en línea';
+      if (codigo) return `Conectado a la sala ${codigo}`;
+      return 'En línea';
     },
     terminarBusqueda: () => (buscado = true),
     crear() {
-      if (leer().enMenu) cambiarCodigo(crearCodigo());
+      if (leer().enMenu) cambiarCodigo(crearCodigo(), true);
     },
     // Devuelve el motivo si el código no sirve.
     unirse(texto) {

@@ -1,0 +1,186 @@
+/* Armazón del menú: cabecera, secciones y la barra fija de la misión. */
+#menu {
+  display: flex;
+  flex-direction: column;
+}
+#menu > * {
+  width: 100%;
+}
+#menu [hidden] {
+  display: none;
+}
+.cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-top: 16px;
+  padding-bottom: 12px;
+}
+.cab h1 {
+  font-size: 30px;
+}
+.cab h1 span {
+  color: var(--acc);
+}
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.pestanas button {
+  flex: 1 1 100px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  background: var(--panel);
+  color: var(--mute);
+  font: 700 18px 'Chakra Petch';
+}
+.pestanas button:hover {
+  color: var(--ink);
+}
+.pestanas button[aria-current] {
+  color: var(--ink);
+  background: var(--panel2);
+  border-bottom-color: var(--acc);
+}
+#menu > section {
+  margin-bottom: 18px;
+}
+.dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.paso {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #1a0b00;
+  font: 700 17px/1 'Chakra Petch';
+}
+.box h3.otro {
+  margin-top: 22px;
+}
+.nota {
+  margin: 8px 0 0;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.nota:empty {
+  display: none;
+}
+.nota b {
+  color: var(--ink);
+}
+.nota.ojo {
+  color: #fde68a;
+}
+.enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acc2);
+  text-decoration: underline;
+}
+#barraMision {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: auto;
+  padding: 10px 0;
+  background: #0a1028f5;
+  border-top: 1px solid var(--line);
+}
+#barraMision > .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#resumenMision {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+#resumenMision button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 14px;
+  font-weight: 600;
+}
+#lobbyMsg {
+  flex: 1 1 0;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: right;
+}
+.acciones {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+#menuAviso {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--acc);
+  background: var(--panel2);
+  font-weight: 600;
+}
+#menuAviso:empty {
+  display: none;
+}
+@media (max-width: 860px) {
+  .dos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pestanas button {
+    flex-basis: 30%;
+  }
+  #barraMision > .wrap {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #resumenMision {
+    display: none;
+  }
+  #lobbyMsg {
+    flex-basis: 100%;
+    text-align: left;
+  }
+  .acciones,
+  .acciones .btn {
+    flex: 1 1 auto;
+  }
+}
+/* Acción importante que no compite con el botón naranja de la barra. */
+.btn.sec {
+  border-color: var(--acc);
+  color: var(--acc2);
+}
+#inv {
+  display: block;
+}

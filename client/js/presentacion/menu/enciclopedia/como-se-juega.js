@@ -1,0 +1,13 @@
+// Lo básico de la partida, en un solo lugar.
+const TEMAS = [
+  '<b>Moverte y atacar:</b> <b>clic derecho</b> moverte · <b>clic izquierdo</b> ataque básico (mantén para seguir atacando)',
+  '<b>Habilidades:</b> <b>Q W E</b> habilidades · <b>R</b> definitiva · cada nivel da 1 punto para aprender o mejorar Q W E (hasta 5) y R (niveles 6, 11 y 16) con <b>Mayús + tecla</b> o el botón <b>+</b> · <b>D</b> destello en línea recta · <b>⚙ Controles</b> para jugar con las flechas',
+  '<b>Dificultad:</b> Normal, Difícil, Experto o Diabólico (la elige el anfitrión). Más difícil = más monstruos, más fuertes, más oro y objetos de mejor calidad: Mejorado (2 estadísticas extra), Épico (3–4) y Diabólico (4 + una pasiva de equipo).',
+  '<b>Energía:</b> Q, W, E y R gastan energía (el tanque también un poco de vida). El ataque básico es gratis. La energía se recarga sola y crece con tu nivel.',
+  '<b>Tesoros:</b> hay cofres de bronce (fácil), plata (media) y oro (difícil). Al acercarte salen guardianes; derrótalos y quédate junto al cofre para abrirlo. Dan oro, objetos, curación, escudo temporal y pasivas que duran toda la misión. Si un aliado cae, una flecha te lleva a su círculo.',
+  '<b>Entorno:</b> las rocas grandes son sólidas: nadie las atraviesa y frenan los disparos enemigos. Las plantas curativas se rompen a golpes: curan a todo el equipo y un poco más a quien da el último golpe. Vuelven a crecer.',
+  '<b>Kiteo:</b> el básico tiene una preparación corta en la que te detienes. Justo cuando sale el golpe o el proyectil, da clic derecho para moverte y cortar el final de la animación; el siguiente ataque llega igual de rápido. Si te mueves antes de que salga, cancelas el golpe. En modo Teclado, con flechas y Espacio presionados caminas solo entre golpes.',
+  '<b>Revivir:</b> si alguien cae, todos los vivos se paran en su círculo 5 s para revivirlo.',
+];
+
+export const comoSeJuega = () => `<ul class="steps">${TEMAS.map((t) => `<li>${t}</li>`).join('')}</ul>`;
