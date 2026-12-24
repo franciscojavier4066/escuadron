@@ -57,29 +57,31 @@ export function hud() {
     .join('');
   {
     const zc = Math.min(ZN, Math.max(1, ZN - Math.floor(L.y / ZH)));
-    $('wave').textContent = CURM.pvp
-      ? (G.df ? DIF[G.df].n + ' · ' : '') + pvTxt()
-      : CURM.tower && G.tw && !G.wt
-        ? (G.df ? DIF[G.df].n + ' · ' : '') + twTxt(G.tw)
-        : (G.df ? DIF[G.df].n + ' · ' : '') +
-          (CURM.ice ? 'Ríos helados: destello (8 s) · ' : '') +
-          (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zc}/${ZN} · `) +
-          (G.wt && G.sm ? '¡Victoria! Habla con el herrero (F) y luego suban a la nave' : '') +
-          (G.wt && G.sm
-            ? ''
-            : G.wt
-              ? G.pt
-                ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba'
-                : '¡Victoria! Suban a la nave'
-              : G.zp && G.zp[0] < G.zp[1]
-                ? `Explora la zona: ${G.zp[0]}/${G.zp[1]} grupos encontrados para que aparezca ${(G.gz || 0) < ZN - 1 ? 'el subjefe' : 'el último enemigo'}`
-                : (G.gz || 0) < ZN - 1
-                  ? `Derrota al subjefe ${(G.gz || 0) + 1} para abrir el paso`
-                  : G.cat
-                    ? 'Encuentra y derrota al Dragón'
-                    : WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss
-                      ? 'Encuentra y derrota al Jefe'
-                      : 'Derrota al Acechador alfa');
+    $('wave').textContent = G.tu
+      ? 'Tutorial'
+      : CURM.pvp
+        ? (G.df ? DIF[G.df].n + ' · ' : '') + pvTxt()
+        : CURM.tower && G.tw && !G.wt
+          ? (G.df ? DIF[G.df].n + ' · ' : '') + twTxt(G.tw)
+          : (G.df ? DIF[G.df].n + ' · ' : '') +
+            (CURM.ice ? 'Ríos helados: destello (8 s) · ' : '') +
+            (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zc}/${ZN} · `) +
+            (G.wt && G.sm ? '¡Victoria! Habla con el herrero (F) y luego suban a la nave' : '') +
+            (G.wt && G.sm
+              ? ''
+              : G.wt
+                ? G.pt
+                  ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba'
+                  : '¡Victoria! Suban a la nave'
+                : G.zp && G.zp[0] < G.zp[1]
+                  ? `Explora la zona: ${G.zp[0]}/${G.zp[1]} grupos encontrados para que aparezca ${(G.gz || 0) < ZN - 1 ? 'el subjefe' : 'el último enemigo'}`
+                  : (G.gz || 0) < ZN - 1
+                    ? `Derrota al subjefe ${(G.gz || 0) + 1} para abrir el paso`
+                    : G.cat
+                      ? 'Encuentra y derrota al Dragón'
+                      : WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss
+                        ? 'Encuentra y derrota al Jefe'
+                        : 'Derrota al Acechador alfa');
   }
   $('lvl').textContent = 'Nv ' + st[2];
   $('xpb').style.width = st[3] + '%';

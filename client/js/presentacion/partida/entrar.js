@@ -143,6 +143,6 @@ export function enterGame(g) {
       )
       .join('') +
     `<div class="spl"><div class="ab mini" id="ab_j"><kbd>D</kbd><small>Destello</small><div class="cd"></div><div class="t"></div></div></div>`;
-  toast(g.ps.length > 1 ? `Misión con ${g.ps.length} pilotos` : 'Misión en solitario', 2.5);
+  if (!g.tu) toast(g.ps.length > 1 ? `Misión con ${g.ps.length} pilotos` : 'Misión en solitario', 2.5);
   push(true);
 }

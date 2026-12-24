@@ -3,6 +3,7 @@ import { $ } from '../comun/dom.js';
 import { toast } from '../comun/toast.js';
 import { KEYS, kbMode } from '../partida/controles.js';
 import { L } from '../partida/estado.js';
+import { ofrecerTutorial } from '../tutorial/tutorial.js';
 
 function cfgHtml() {
   const cur = prof && prof.ctl,
@@ -40,6 +41,7 @@ export function setCtl(v) {
   if (first)
     setTimeout(() => {
       $('enc').style.display = 'none';
+      ofrecerTutorial();
     }, 350);
   KEYS.clear();
   if (L) {

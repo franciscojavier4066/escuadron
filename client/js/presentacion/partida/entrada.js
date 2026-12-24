@@ -115,9 +115,11 @@ export function iniciarEntrada() {
       if ($('over').style.display === 'grid') return;
       const l = $('leave');
       l.style.display = l.style.display === 'grid' ? 'none' : 'grid';
-      $('leaveTxt').textContent = H
-        ? 'Eres el anfitrión: si sales, la misión termina para todos. El juego sigue mientras este menú está abierto.'
-        : 'El juego sigue mientras este menú está abierto. Si sales, te llevas el 70 % del oro y todos los objetos que ya recogiste.';
+      $('leaveTxt').textContent = G.tu
+        ? 'Estás en el tutorial. Puedes salir cuando quieras y repetirlo desde el menú.'
+        : H
+          ? 'Eres el anfitrión: si sales, la misión termina para todos. El juego sigue mientras este menú está abierto.'
+          : 'El juego sigue mientras este menú está abierto. Si sales, te llevas el 70 % del oro y todos los objetos que ya recogiste.';
     }
   });
   $('gshop').addEventListener('click', (e) => {

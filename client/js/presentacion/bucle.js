@@ -9,6 +9,8 @@ import { clientTick } from './partida/actualizar.js';
 import { enterGame, findGame } from './partida/entrar.js';
 import { done } from './partida/estado.js';
 import { musPick } from './sonido/musica.js';
+import { dibujarGuia } from './tutorial/guia.js';
+import { actualizarTutorial } from './tutorial/tutorial.js';
 
 let last = performance.now();
 export function loop(now) {
@@ -27,9 +29,11 @@ export function loop(now) {
     clientTick(dt, now);
     if (mode === 'game') {
       drawWorld(t, dt);
+      dibujarGuia(t);
       if (setHudT(hudT + dt) > 0.1) {
         setHudT(0);
         hud();
+        actualizarTutorial();
       }
     }
   }

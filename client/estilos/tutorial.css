@@ -1,0 +1,104 @@
+#tuto {
+  top: 96px;
+  left: 10px;
+  width: 320px;
+  background: #0d1330f2;
+  border: 2px solid var(--acc);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#tuto > small {
+  display: block;
+  color: var(--acc2);
+  font-weight: 600;
+}
+#tuto > b {
+  display: block;
+  font: 700 21px/1.2 'Chakra Petch';
+  margin: 2px 0 6px;
+}
+#tuto p,
+#tuto ul {
+  margin: 0 0 8px;
+}
+#tuto ul {
+  padding-left: 18px;
+}
+#tuto li {
+  margin: 5px 0;
+}
+#tuto kbd {
+  display: inline-block;
+  font: 700 14px 'Chakra Petch';
+  color: #1a1020;
+  background: var(--gold);
+  border-radius: 5px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+#tuto em {
+  display: block;
+  font: 700 18px 'Chakra Petch';
+  color: var(--gold);
+}
+#tuto .hpb {
+  --c: var(--acc);
+  margin: 6px 0 0;
+}
+.tub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#tuto .tub {
+  margin-top: 10px;
+  pointer-events: auto;
+}
+#tuto .btn:not(.pri) {
+  font-size: 13px;
+  padding: 5px 10px;
+}
+#tuto.bien {
+  border-color: #4ade80;
+}
+#tuto.bien > b {
+  color: #4ade80;
+}
+#tuto.fin {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100% - 24px));
+  z-index: 3;
+  padding: 20px 22px;
+}
+/* Lo que hay que usar en cada paso */
+@keyframes tuto {
+  50% {
+    box-shadow:
+      0 0 0 5px #ffd16688,
+      0 0 22px #ffd166;
+  }
+}
+body:is([data-tuto='aprender'], [data-tuto='mejorar']) .ab.can,
+body[data-tuto='aprenderR'] #ab_r,
+body[data-tuto='usar'] .ab:not(.lock, .mini),
+body[data-tuto='definitiva'] #ab_r,
+body[data-tuto='destello'] #ab_j,
+body[data-tuto='pocion'] :is(#potbar [data-gs], #gshop [data-bp='0']:not(:disabled), #abil .pot[data-dp='0']:not(.zero)) {
+  opacity: 1;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+  animation: tuto 1s ease-in-out infinite;
+}
+body[data-tuto='nivel'] .bline:first-child .hpb {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+@media (max-width: 760px) {
+  #tuto:not(.fin) {
+    width: calc(100% - 120px);
+    font-size: 13px;
+  }
+}

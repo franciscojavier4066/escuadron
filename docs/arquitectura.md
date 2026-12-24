@@ -33,6 +33,7 @@ Las dependencias van solo hacia adentro: `presentacion` → `datos` → `dominio
 | Daño, botín o pasivas del «?» | `dominio/partida/` |
 | Un menú | `presentacion/menu/` |
 | La barra, tienda o inventario en partida | `presentacion/hud/` |
+| El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |
 
 ## Variables compartidas

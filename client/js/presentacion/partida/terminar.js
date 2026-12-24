@@ -17,11 +17,16 @@ import { gemSvg } from '../graficos/iconos.js';
 import { itemSvg } from '../graficos/objetos-iconos.js';
 import { SMU } from '../menu/herrero.js';
 import { renderMenu } from '../menu/menu.js';
+import { pintarPanel } from '../tutorial/vista.js';
 import { G, done, setG, setL } from './estado.js';
 
 export function finish(g, reason) {
   if (!g || done.has(me.mid)) return;
   done.add(me.mid);
+  if (g.tu) {
+    toMenu(); // la práctica no da oro, objetos ni historial
+    return;
+  }
   const i = g.ps.indexOf(myPeer),
     st = i >= 0 ? g.pl[i] : null;
   if (st) {
@@ -159,7 +164,7 @@ export function finish(g, reason) {
   $('over').style.display = 'grid';
   $('leave').style.display = 'none';
 }
-function toMenu() {
+export function toMenu() {
   setMode('menu');
   setG(null);
   setL(null);
@@ -171,6 +176,7 @@ function toMenu() {
     setHostG(null);
   }
   ['team', 'wave', 'bottom', 'toast', 'potbar', 'gshop', 'svc'].forEach((i) => ($(i).style.display = 'none'));
+  pintarPanel(null);
   $('over').style.display = 'none';
   $('leave').style.display = 'none';
   $('menu').style.display = '';

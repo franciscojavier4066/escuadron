@@ -38,7 +38,7 @@ export function itemLive(st) {
     }
 }
 export function achLive(st) {
-  if (!L || !st) return;
+  if (!L || !st || G.tu) return;
   L.achA = L.achA || new Set();
   const nw = ACH.filter((a) => !prof.ach[a.id] && !L.achA.has(a.id) && a.c !== 'w' && achVal(a, prof, st) >= a.n);
   if (!nw.length) return;
