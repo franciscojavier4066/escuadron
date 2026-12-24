@@ -10,13 +10,15 @@ import { MATS, UPC } from '../../dominio/objetos/mejora.js';
 import { GEMLV, GEMS, GK, SOCK } from '../../dominio/objetos/piedras.js';
 import { POT } from '../../dominio/objetos/pociones.js';
 import { SETS } from '../../dominio/objetos/sets.js';
-import { SVE, SVP } from '../../dominio/partida/pasivas.js';
+import { SVP } from '../../dominio/partida/pasivas-catalogo.js';
 import { $ } from '../comun/dom.js';
 import { mapThumb } from '../dibujo/escenario.js';
 import { chestImg } from '../dibujo/objetos.js';
-import { SVEI, SVI, gemSvg, matSvg, potSvg } from '../graficos/iconos.js';
+import { SVI, gemSvg, matSvg, potSvg } from '../graficos/iconos.js';
 import { monImg } from '../graficos/monstruos-sprites.js';
 import { itemSvg } from '../graficos/objetos-iconos.js';
+import { filasHtml } from '../hud/combinaciones/filas.js';
+import { combinaciones } from '../hud/combinaciones/modelo.js';
 
 const ENCT = [
   ['obj', 'Objetos'],
@@ -60,12 +62,7 @@ function encHtml(t) {
         (P0, i) =>
           `<div class="ach" style="border-color:${P0.c}"><span style="width:34px;height:34px;display:inline-block">${SVI[i]}</span><div><b style="color:${P0.c}">${P0.n}</b><small>${P0.d}</small></div></div>`,
       ).join('') +
-      `</div><h4 style="margin:14px 0 6px">Combinaciones (las dos en nivel III)</h4><div class="achg">` +
-      SVE.map(
-        (E0, e) =>
-          `<div class="ach" style="border-color:#facc15"><span style="width:34px;height:34px;display:inline-block">${SVEI[e]}</span><div><b style="color:${E0.c}">★ ${E0.n}</b><small>${SVP[E0.a].n} + ${SVP[E0.b].n}: ${E0.d}</small></div></div>`,
-      ).join('') +
-      `</div>`
+      `</div><h4>Combinaciones</h4><p class="in">Hay parejas de pasivas que, con las dos en nivel III, se unen en una más fuerte. Se revelan aquí y en la partida (tecla C) cuando las consigues.</p>${filasHtml(combinaciones.estado().filas)}`
     );
   if (t === 'her')
     return `<p class="in">El herrero aparece en lo alto de la Torre del Abismo al vencer al Señor del Abismo (pulsa F junto a él). Mejora cualquier objeto tuyo hasta +9: cada nivel da +7 % a todas sus estadísticas (+9 = +63 %). Si falla, el objeto no se rompe pero baja un nivel, y pierdes el oro y los materiales. Antes de entrar a la torre, elige en la mochila qué materiales llevas (6 espacios de 10).</p><div class="eg">${MATS.map((m, i) => `<div class="ei" style="--ic:${m.c}">${matSvg(i, 34)}<div><b>${m.n}</b> <small style="display:inline;color:#4ade80">· Tienes ${prof.mat[i]}</small><small>Lo suelta: ${m.w}</small></div></div>`).join('')}</div><h4 class="wsh">Costo de cada mejora</h4><div class="eg">${UPC.slice(

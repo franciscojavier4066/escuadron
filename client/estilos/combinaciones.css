@@ -1,0 +1,112 @@
+#gcomb {
+  right: 12px;
+  top: 210px;
+  width: 330px;
+  max-height: calc(100% - 300px);
+  overflow: auto;
+  pointer-events: auto;
+  background: #0b1026f5;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  z-index: 6;
+}
+#gcomb .sub {
+  font-size: 12.5px;
+  margin: 6px 0 10px;
+}
+#gcomb .gsh button {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--ink);
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cbg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 8px;
+}
+.cbf {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  background: #0d1330;
+  border: 1px solid var(--c);
+  border-radius: 10px;
+  padding: 10px;
+}
+.cbf.no {
+  --c: #3a4060;
+  border-style: dashed;
+}
+.cbe {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.cbe i {
+  font: 700 20px 'Chakra Petch';
+  color: var(--mute);
+}
+.cbi {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #0a1028;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+.cbi svg {
+  width: 30px;
+  height: 30px;
+}
+.cbi.fin {
+  border-color: #facc15;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent);
+}
+.cbi.no {
+  border-style: dashed;
+  border-color: #3a4060;
+  color: #7783b5;
+  font: 700 20px 'Chakra Petch';
+}
+.cbf > b {
+  color: var(--c);
+  font-size: 15px;
+}
+.cbf.no > b {
+  color: #8b95c4;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.cbf small {
+  color: var(--mute);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.cbf .cbn {
+  color: var(--ink);
+}
+/* Con cinco botones, en pantallas medianas se angostan para no tapar las habilidades. */
+@media (min-width: 1241px) and (max-width: 1420px) {
+  #potbar {
+    gap: 4px;
+  }
+  #potbar .shopb {
+    width: 50px;
+    padding: 2px;
+    font-size: 9.5px;
+  }
+  #potbar .shopb b {
+    right: 4px;
+    font-size: 11px;
+  }
+}
