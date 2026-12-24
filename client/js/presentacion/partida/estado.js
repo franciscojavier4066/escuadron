@@ -31,7 +31,7 @@ export let G = null,
   done = new Set(),
   camX = 0,
   camY = 0,
-  mouse = { x: 0, y: 0 },
+  mouse = { x: 0, y: 0, t: -1e9 }, // t: cuándo se movió por última vez
   marker = null,
   shake = 0;
 // efectos visuales locales a partir de las acciones de cada piloto

@@ -8,7 +8,7 @@ import { alternarCombinaciones } from '../hud/combinaciones/vista.js';
 import { elegirPasiva, eligiendoPasiva } from '../hud/eleccion/vista.js';
 import { alternarBolsa } from '../hud/inventario/vista.js';
 import { alternarTienda } from '../hud/tienda/vista.js';
-import { abrirControles } from '../menu/controles/vista.js';
+import { abrirControles, alternarAuto } from '../menu/controles/vista.js';
 import { abrirHerrero } from '../menu/herrero/vista.js';
 import { doAct, drinkPot, jump, mouseWorld, upAct } from './acciones.js';
 import { KEYS, kbMode } from './controles.js';
@@ -49,6 +49,7 @@ export function iniciarEntrada() {
   addEventListener('mousemove', (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    mouse.t = performance.now();
     if (L && L.rdrag) {
       const w = mouseWorld();
       L.tx = clamp(w.x, 20, WW - 20);
@@ -101,6 +102,10 @@ export function iniciarEntrada() {
       e.preventDefault();
       alternarCombinaciones();
     }
+    if (e.code === 'KeyA' && !e.repeat && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      alternarAuto();
+    }
     if (e.code === 'KeyM' && !e.repeat) {
       e.preventDefault();
       musToggle();
@@ -129,6 +134,7 @@ export function iniciarEntrada() {
     if (e.target.closest('[data-gb]')) alternarBolsa();
     if (e.target.closest('[data-gk]')) alternarCombinaciones();
     if (e.target.closest('[data-gm]')) musToggle();
+    if (e.target.closest('[data-ga]')) alternarAuto();
     if (e.target.closest('[data-gc]')) abrirControles();
   });
   $('abil').addEventListener('mousedown', (e) => {
