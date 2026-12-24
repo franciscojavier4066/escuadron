@@ -5,6 +5,7 @@ import { BROTE } from '../../dominio/partida/peste/brotes.js';
 import { SEMILLA } from '../../dominio/partida/peste/semilla.js';
 import { charcoImg, nubeImg, semillaImg } from '../graficos/peste-suelo.js';
 import { G, MV, PART, camX, camY } from '../partida/estado.js';
+import { horaPareja } from '../partida/reloj.js';
 import { H2, W, cx } from '../partida/lienzo.js';
 
 // Los peligros de la Cuenca de Peste: charcos, brotes, semilla que se defiende y nubes de esporas.
@@ -71,15 +72,9 @@ export function dibujarSueloPeste(t) {
   }
   cx.restore();
 }
-// El reloj del anfitrión llega a saltos: aquí corre parejo y solo se corrige si se separa.
-let reloj = { mid: null, t: 0, visto: 0 };
-function hora(t) {
-  if (reloj.mid !== G.mid || Math.abs(reloj.t + (t - reloj.visto) - G.ht2) > 0.5) reloj = { mid: G.mid, t: G.ht2, visto: t };
-  return reloj.t + (t - reloj.visto);
-}
 // Las nubes van encima de todos. `yo`: si el héroe está dentro, la pantalla se cierra a su alrededor.
 export function dibujarNubes(yo, t) {
-  const nubes = nubesEn(G.mid, hora(t));
+  const nubes = nubesEn(G.mid, horaPareja(t));
   if (!nubes.length) return;
   const im = nubeImg(),
     lado = im.width * 6;

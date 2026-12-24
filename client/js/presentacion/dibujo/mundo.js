@@ -11,6 +11,7 @@ import { $ } from '../comun/dom.js';
 import { drawRockPx, envDeco, groundPat, lavaImg } from './escenario.js';
 import { dibujarSueloTerreno, dibujarTormenta, dibujarTormentaMinimapa, dibujarViento } from './terreno.js';
 import { dibujarNubes, dibujarSueloPeste } from './peste.js';
+import { dibujarSueloTormenta } from './tormenta.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
@@ -87,6 +88,7 @@ export function drawWorld(t, dt) {
   }
   dibujarSueloTerreno(t);
   if (G) dibujarSueloPeste(t);
+  if (G) dibujarSueloTormenta(t);
   if (G)
     for (const o of mapOf(G.mid)) {
       if (o.x + o.r < camX - 20 || o.x - o.r > camX + W + 20 || o.y + o.r < camY - 20 || o.y - o.r > camY + H2 + 20) continue;

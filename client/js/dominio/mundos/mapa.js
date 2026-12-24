@@ -5,6 +5,8 @@ import { nearRiver } from './rios.js';
 import { ARENA, centroArena } from './terreno/arena.js';
 import { FORMAS } from './formas.js';
 import { CHARCOS } from './terreno/charcos.js';
+import { PARARRAYOS } from './terreno/pararrayos.js';
+import { RAYOS } from './terreno/rayos.js';
 import { NUBES } from './terreno/nubes.js';
 import { LOSAS, cercaDeFranja } from './terreno/losas.js';
 import { VIENTO, fogatas } from './terreno/viento.js';
@@ -48,6 +50,8 @@ export function setMap(w, m) {
     arena: D.arena ? { ...ARENA, ...D.arena } : null,
     charcos: D.charcos ? { ...CHARCOS, ...D.charcos } : null,
     nubes: D.nubes ? { ...NUBES, ...D.nubes } : null,
+    pararrayos: D.pararrayos ? { ...PARARRAYOS, ...D.pararrayos } : null,
+    rayos: D.rayos ? { ...RAYOS, ...D.rayos } : null,
     brotes: D.brotes ? 1 : 0,
     semilla: D.semilla ? 1 : 0,
     colmenas: D.colmenas || null, // cuántas en cada oleada de su arena

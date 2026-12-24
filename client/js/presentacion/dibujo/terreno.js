@@ -13,7 +13,7 @@ import { H2, W, cx } from '../partida/lienzo.js';
 const PIXEL = 4,
   ALERTA = '#ff4d2e',
   // Lo que hay fuera del círculo de una arena: [fondo, lo que arrastra el viento]
-  CLIMA = { nieve: ['#071226b8', '#dbeafe'], esporas: ['#16200cc4', '#bef264'] };
+  CLIMA = { nieve: ['#071226b8', '#dbeafe'], esporas: ['#16200cc4', '#bef264'], rayos: ['#0c0a1ecc', '#fde047'] };
 const seVe = (x, y, r) => x + r > camX && x - r < camX + W && y + r > camY && y - r < camY + H2;
 const pintar = (im, x, y) =>
   cx.drawImage(
@@ -154,11 +154,36 @@ export function dibujarTormentaMinimapa(mx, my, s) {
 }
 // La ventisca va sobre toda la pantalla: nieve en la dirección del viento y poca vista lejos del héroe.
 let fuerza = 0;
+// Viento eléctrico: no tapa la vista, solo rayas amarillas en la dirección en que empuja.
+function rafagaElectrica(V, t) {
+  cx.save();
+  cx.lineWidth = 3;
+  for (const [color, desde] of [
+    ['#fde047', 0],
+    ['#e0f2fe', 1],
+  ]) {
+    cx.strokeStyle = color;
+    cx.globalAlpha = fuerza * 0.65;
+    cx.beginPath();
+    for (let k = desde; k < 70; k += 2) {
+      const v = 700 + (k % 5) * 140,
+        px = (((k * 173 + V.dx * v * t) % W) + W) % W,
+        py = (((k * 311 + V.dy * v * t) % H2) + H2) % H2,
+        l = 34 + (k % 4) * 12;
+      cx.moveTo(px, py);
+      cx.lineTo(px - V.dx * l * 0.5 - V.dy * 7, py - V.dy * l * 0.5 + V.dx * 7);
+      cx.lineTo(px - V.dx * l, py - V.dy * l);
+    }
+    cx.stroke();
+  }
+  cx.restore();
+}
 export function dibujarViento(t, dt) {
   const V = G && L && !G.ex ? vientoEn(G.mid, G.ht2) : null,
     abrigo = V && enFogata(G.mid, L.x, L.y);
   fuerza += ((V?.activa ? 1 : 0) - fuerza) * Math.min(1, dt * 3);
-  if (!V || fuerza < 0.02 || !CURM.viento.vista) return;
+  if (!V || fuerza < 0.02 || !(CURM.viento.vista || CURM.viento.electrico)) return;
+  if (CURM.viento.electrico) return rafagaElectrica(V, t);
   const x = L.x - camX,
     y = L.y - camY,
     vista = CURM.viento.vista * (abrigo ? 1.35 : 1),

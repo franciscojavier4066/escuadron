@@ -21,7 +21,14 @@ export function eventoTerreno(k, x, y, a, b) {
     FX.push({ k: 'wave', x, y, r: LOSA.lado * 0.7, t: 0.35, m: 0.35, pal: PAL.ice });
     if (cerca) sfx('hit');
   } else if (k === 'xv') {
-    toast(CURM.viento.refugios ? '❄ ¡Ventisca! Una fogata de cristal te protege del viento' : '¡Viento fuerte!', 2.6);
+    toast(
+      CURM.viento.electrico
+        ? '⚡ ¡Viento eléctrico! No toques las rocas'
+        : CURM.viento.refugios
+          ? '❄ ¡Ventisca! Una fogata de cristal te protege del viento'
+          : '¡Viento fuerte!',
+      2.6,
+    );
     sfx('caida');
   } else if (k === 'xo') {
     toast(

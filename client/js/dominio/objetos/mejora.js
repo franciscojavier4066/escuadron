@@ -17,7 +17,7 @@ export const MATS = [
     id: 'ce',
     n: 'Cristal de escarcha',
     c: '#7dd3fc',
-    w: 'Rey Troll de Escarcha (Glaciar Eco); siempre el último Acechador de sus mapas y a veces los subjefes',
+    w: 'Rey Troll de Escarcha (Glaciar Eco); siempre el último Acechador de sus mapas y a veces los subjefes; Heraldo del trueno (Cumbre de Tormenta)',
   },
   { id: 'cb', n: 'Corazón de brasa', c: '#ef4444', w: 'Dragón de la Catacumba y Larva madre (Cuenca de Peste)' },
   { id: 'fa', n: 'Fragmento del abismo', c: '#e11d48', w: 'Cada piso de la Torre del Abismo y el Señor del Abismo' },

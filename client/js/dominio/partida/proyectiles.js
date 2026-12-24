@@ -6,7 +6,8 @@ import { pstats } from './estadisticas.js';
 import { dejarToxico } from './peste/charcos.js';
 import { alEsquivar, atraer } from './efectos-objetos.js';
 import { ht, setDK } from './estado.js';
-import { addCold, addFire, addPoison, frenar } from './estados-alterados.js';
+import { addCold, addFire, addPoison, descargar, frenar } from './estados-alterados.js';
+import { svEvt } from './pasivas.js';
 import { dejarCharco } from './terreno/charcos.js';
 import { empujar } from './terreno/empujar.js';
 
@@ -61,6 +62,7 @@ export function pasoAreas(h, live, dt) {
   for (const a of h.aw) {
     a.t -= dt;
     if (a.t <= 0) {
+      if (a.rayo) svEvt('b', a.x, a.y, 0, 0);
       if (a.toxico) dejarToxico(h, a.x, a.y, Math.min(80, Math.round(a.r * 0.75)));
       if (a.ally) {
         setDK('r');
@@ -77,6 +79,7 @@ export function pasoAreas(h, live, dt) {
             if (a.pct) {
               dmgPlayer(P, pstats(P).maxhp * a.pct, 't', 0);
               if (a.met) addFire(P);
+              if (a.desc) descargar(P, a.desc);
               continue;
             }
             dmgPlayer(P, a.dmg, 'm', a.el);
@@ -84,6 +87,7 @@ export function pasoAreas(h, live, dt) {
             if (a.fire || CURM.drag) addFire(P);
             if (a.sl) addCold(P);
             if (a.ps) addPoison(P);
+            if (a.desc) descargar(P, a.desc);
             if (a.emp) empujar(h, P, a.x, a.y, a.emp);
           }
     }

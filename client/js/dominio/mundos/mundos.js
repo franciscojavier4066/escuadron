@@ -1,4 +1,5 @@
 import { PESTE } from './peste.js';
+import { TORMENTA } from './tormenta.js';
 import { ESQUIRLA, FRAGMENTO } from './materiales.js';
 
 export const WORLDS = [
@@ -145,6 +146,7 @@ export const WORLDS = [
   },
   { id: 'coral', n: 'Abismo Coral', col: '#38bdf8', soon: 1, nm: 7 },
   { id: 'nucleo', n: 'Forja del Núcleo', col: '#ef4444', soon: 1, nm: 7 },
+  TORMENTA,
 ];
 export const LAYN = {
     arena: 'Arena abierta',
@@ -163,6 +165,11 @@ export const LAYN = {
     esporas: 'Nubes de esporas',
     nido: 'Arena de colmenas',
     larva: 'Charcos tóxicos',
+    cresta: 'Torres pararrayos',
+    descarga: 'Lluvia de rayos',
+    canon: 'Viento eléctrico',
+    ciclon: 'Ciclón',
+    pinaculo: 'Torres pararrayos',
   },
   LENN = { 1: 'Oleadas', 3: 'Corto', 4: 'Medio', 5: 'Medio', 7: 'Largo' };
 export const CATA = { n: 'Catacumba del Dragón', z: 2, lay: 'catacumba' };

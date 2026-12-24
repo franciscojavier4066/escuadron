@@ -16,6 +16,11 @@ const JEFES = {
     texto:
       'La Larva madre escupe veneno en abanico, llama zumbadores y deja charcos nuevos; bajo media vida ataca más seguido. Da Corazón de brasa para el herrero.',
   },
+  TH: {
+    premio: 'tormenta',
+    texto:
+      'El Heraldo del trueno se eleva y hace caer rayos sobre cada héroe, y aparece donde marca el suelo; bajo media vida ataca más seguido. Da Cristal de escarcha para el herrero.',
+  },
   A: {
     premio: 'herrero',
     texto:
