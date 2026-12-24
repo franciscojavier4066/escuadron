@@ -1,9 +1,10 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { me, myPeer } from '../../datos/sala.js';
 import { blancoAutomatico } from '../../dominio/heroes/basico.js';
+import { alcanceVisible } from '../../dominio/partida/efectos-objetos.js';
 import { CURM } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
-import { G, L, PV, camX, camY, mvList } from './estado.js';
+import { G, L, PV, camX, camY, idx, mvList } from './estado.js';
 import { H2, W } from './lienzo.js';
 
 export const autoActivo = () => !!prof.auto;
@@ -22,5 +23,6 @@ function enemigos() {
 // A quién le pega solo el héroe en este momento, o null.
 export function blancoAuto() {
   if (!autoActivo() || L.jt > 0) return null;
-  return blancoAutomatico({ rl: me.rl, x: L.x, y: L.y, destino: L.mv ? { x: L.tx, y: L.ty } : null }, enemigos());
+  const mas = alcanceVisible((G.eo || [])[idx]);
+  return blancoAutomatico({ rl: me.rl, x: L.x, y: L.y, destino: L.mv ? { x: L.tx, y: L.ty } : null, mas }, enemigos());
 }

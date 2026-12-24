@@ -1,4 +1,5 @@
 import { CLS } from '../heroes/heroes.js';
+import { OBJETOS_DE_MUNDO } from './mundos-objetos.js';
 import { PESO, PESO_SET } from './peso.js';
 import { TENACIDAD, TENACIDAD_SET } from './tenacidad.js';
 
@@ -689,4 +690,6 @@ ITEMS.push(
     d: '+8 % de velocidad de habilidades, +160 de vida y +3 % de daño',
   },
 );
+// Van al final: el lugar en la lista es el que viaja por la red (icode admite 100 objetos).
+ITEMS.push(...OBJETOS_DE_MUNDO);
 export const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

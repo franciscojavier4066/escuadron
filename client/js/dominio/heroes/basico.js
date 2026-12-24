@@ -2,15 +2,16 @@ import { ROLES } from './heroes.js';
 
 // Ataque básico automático: el héroe pega solo, a cambio de un alcance más corto.
 export const AUTO_ALCANCE = 0.85;
-export const alcanceBasico = (rl, auto) => ROLES[rl].rng * (auto ? AUTO_ALCANCE : 1);
+// `mas`: lo que alargan los proyectiles sus objetos; no cuenta cuerpo a cuerpo.
+export const alcanceBasico = (rl, auto, mas = 1) => ROLES[rl].rng * (auto ? AUTO_ALCANCE : 1) * (ROLES[rl].melee ? 1 : mas);
 
 // Plantas (curan a quien las rompe) y sellos de la Torre (uno falso es una emboscada): los decide el jugador.
-const SOLO_A_MANO = ['P', 'Q'];
+export const SOLO_A_MANO = ['P', 'Q'];
 
 // El enemigo más cercano al que el básico automático llega. `destino`: hacia dónde camina, o null si está quieto.
 // enemigos: [{ x, y, r, t }]
-export function blancoAutomatico({ rl, x, y, destino }, enemigos) {
-  const alcance = alcanceBasico(rl, true);
+export function blancoAutomatico({ rl, x, y, destino, mas }, enemigos) {
+  const alcance = alcanceBasico(rl, true, mas);
   let mejor = null,
     cerca = Infinity;
   for (const m of enemigos) {

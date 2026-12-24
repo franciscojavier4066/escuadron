@@ -34,4 +34,9 @@ export const SOCK = {
   malla: 'armadura',
   capav: 'armadura',
   muralla: 'armadura',
+  filop: 'arma',
+  orbes: 'arma',
+  broquel: 'escudo',
+  corazav: 'armadura',
+  mantoe: 'armadura',
 };

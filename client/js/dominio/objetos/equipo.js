@@ -9,16 +9,16 @@ import { GEMS } from './piedras.js';
 export const KIND = {};
 {
   const K = {
-    casco: 'dcasco hcasco sombrero corona',
-    armadura: 'coraza malla muralla darmadura harmadura',
-    botas: 'botas botasg botasm botash botasv botasa dbotas hbotas',
-    capa: 'capa capav dcapa hcapa',
-    cinturon: 'cintog cintoa cintot dcinto hcinto',
-    guantes: 'guantes punos dguantes hguantes',
-    anillo: 'anillo anillof anillos anillov danillo hanillo',
-    amuleto: 'amuleto talisman ojo vamp corazon pluma reliquia lente damuleto hamuleto',
-    arma: 'filo daga hacha serrada lanza espadon eclipse varita cetro baston despada hespada dballesta hballesta dbaculo hbaculo dmaza hmaza',
-    mano: 'nucleo egida descudo hescudo tomo grimorio orbe dorbe horbe',
+    casco: 'dcasco hcasco sombrero corona yelmot',
+    armadura: 'coraza malla muralla darmadura harmadura corazav',
+    botas: 'botas botasg botasm botash botasv botasa dbotas hbotas botasesp',
+    capa: 'capa capav dcapa hcapa mantoe',
+    cinturon: 'cintog cintoa cintot dcinto hcinto fajal',
+    guantes: 'guantes punos dguantes hguantes guantesv',
+    anillo: 'anillo anillof anillos anillov danillo hanillo anilloh',
+    amuleto: 'amuleto talisman ojo vamp corazon pluma reliquia lente damuleto hamuleto relicario',
+    arma: 'filo daga hacha serrada lanza espadon eclipse varita cetro baston despada hespada dballesta hballesta dbaculo hbaculo dmaza hmaza filop',
+    mano: 'nucleo egida descudo hescudo tomo grimorio orbe dorbe horbe broquel orbes',
   };
   for (const k in K) for (const id of K[k].split(' ')) KIND[id] = k;
 }

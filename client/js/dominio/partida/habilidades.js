@@ -2,6 +2,7 @@ import { alcanceBasico } from '../heroes/basico.js';
 import { ROLES } from '../heroes/heroes.js';
 import { MON } from '../mundos/monstruos.js';
 import { dmgMon, heal, revive } from './dano.js';
+import { AREA_REDONDA, atraer, tamanoDeArea, masAlcance } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { DK, H, setDK, setFC } from './estado.js';
 
@@ -96,7 +97,14 @@ export function cast(P, k, tx, ty) {
         dmgMon(m, A * mult + flat, P, S);
       }
   };
-  const circ = (x, y, r) => (m) => Math.hypot(m.x - x, m.y - y) < r + m.r;
+  const lejos = masAlcance(P),
+    redonda = AREA_REDONDA.includes(P.rl + k),
+    grande = redonda ? tamanoDeArea(P) : 1;
+  let zona = null; // el último círculo que se revisó
+  const circ = (x, y, r) => {
+    zona = { x, y, r: r * grande };
+    return (m) => Math.hypot(m.x - x, m.y - y) < r * grande + m.r;
+  };
   const cone = (r, half) => (m) => {
     const d = Math.hypot(m.x - P.x, m.y - P.y);
     if (d > r + m.r) return false;
@@ -125,7 +133,7 @@ export function cast(P, k, tx, ty) {
       P.stk = Math.min(5, (P.bf.stk > 0 ? P.stk || 0 : 0) + 1);
       P.bf.stk = 3;
     }
-    const alcance = alcanceBasico(P.rl, P.auto);
+    const alcance = alcanceBasico(P.rl, P.auto, lejos);
     let bm = 1;
     if (P.rs?.has('triada')) {
       P.tri = (P.tri || 0) + 1;
@@ -255,7 +263,7 @@ export function cast(P, k, tx, ty) {
       }
       break;
     case 'tiradorq':
-      hitAll(line(680, 36), 1.5, 40 + 9 * lv);
+      hitAll(line(680 * lejos, 36), 1.5, 40 + 9 * lv);
       break;
     case 'tiradorw':
       P.bf.rap = 4;
@@ -293,7 +301,7 @@ export function cast(P, k, tx, ty) {
     case 'gorrakr':
       lim(600);
       P.bf.inv = 0.6;
-      H.aw.push({ x: tx, y: ty, r: 200, t: 0.4, m: 0.4, own: P, dmg: A * 2.5 + 200 + 25 * lv, ally: 1, st: 1.5 });
+      H.aw.push({ x: tx, y: ty, r: 200 * grande, t: 0.4, m: 0.4, own: P, dmg: A * 2.5 + 200 + 25 * lv, ally: 1, st: 1.5 });
       break;
     case 'tempoq':
       lim(560);
@@ -328,14 +336,14 @@ export function cast(P, k, tx, ty) {
       hitAll(circ(tx, ty, 260), 0.8, 60 + 12 * lv, stun(2.5));
       break;
     case 'sableq':
-      hitAll(line(900, 30), 1.8, 50 + 10 * lv);
+      hitAll(line(900 * lejos, 30), 1.8, 50 + 10 * lv);
       break;
     case 'sablew':
       P.bf.rap = 2.5;
       break;
     case 'sablee':
       lim(600);
-      H.aw.push({ x: tx, y: ty, r: 120, t: 0.6, m: 0.6, own: P, dmg: A * 1.3 + 50 + 9 * lv, ally: 1, st: 0.5 });
+      H.aw.push({ x: tx, y: ty, r: 120 * grande, t: 0.6, m: 0.6, own: P, dmg: A * 1.3 + 50 + 9 * lv, ally: 1, st: 0.5 });
       break;
     case 'sabler':
       H.sq = H.sq || [];
@@ -343,7 +351,7 @@ export function cast(P, k, tx, ty) {
       break;
     case 'tiradorr':
       lim(900);
-      H.aw.push({ x: tx, y: ty, r: 300, t: 0.8, m: 0.8, own: P, dmg: A * 4 + 300 + 30 * lv, ally: 1 });
+      H.aw.push({ x: tx, y: ty, r: 300 * grande, t: 0.8, m: 0.8, own: P, dmg: A * 4 + 300 + 30 * lv, ally: 1 });
       break;
     case 'magoq':
       lim(620);
@@ -355,7 +363,7 @@ export function cast(P, k, tx, ty) {
       break;
     case 'magoe':
       lim(600);
-      H.aw.push({ x: tx, y: ty, r: 130, t: 0.7, m: 0.7, own: P, dmg: A * 1.6 + 60 + 10 * lv, ally: 1, st: 1 });
+      H.aw.push({ x: tx, y: ty, r: 130 * grande, t: 0.7, m: 0.7, own: P, dmg: A * 1.6 + 60 + 10 * lv, ally: 1, st: 1 });
       break;
     case 'magor': {
       lim(700);
@@ -368,7 +376,7 @@ export function cast(P, k, tx, ty) {
         H.aw.push({
           x: p.x,
           y: p.y,
-          r: 110,
+          r: 110 * grande,
           t: 0.5 + 0.18 * n,
           m: 0.5 + 0.18 * n,
           own: P,
@@ -379,7 +387,7 @@ export function cast(P, k, tx, ty) {
       break;
     }
     case 'voltraq':
-      hitAll(line(720, 28), 1.4, 40 + 9 * lv);
+      hitAll(line(720 * lejos, 28), 1.4, 40 + 9 * lv);
       break;
     case 'voltraw':
       lim(560);
@@ -403,5 +411,7 @@ export function cast(P, k, tx, ty) {
       break;
     }
   }
+  // Las que caen un momento después atraen al caer (pasoAreas).
+  if (redonda && zona) atraer(P, zona.x, zona.y, zona.r);
   if (P.rs?.has('eco')) hitAll(circ(P.x, P.y, 140), 0.4, 0);
 }

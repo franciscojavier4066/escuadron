@@ -1,7 +1,9 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { WORLDS } from '../../../dominio/mundos/mundos.js';
 import { DAFF, QC, QN, affTxt, rollAff } from '../../../dominio/objetos/calidad.js';
 import { ITEM, ITEMS, ROLN } from '../../../dominio/objetos/catalogo.js';
 import { SLOTMAX, SLOTP0, kindTxt } from '../../../dominio/objetos/equipo.js';
+import { dondeCae } from '../../../dominio/objetos/mundos-objetos.js';
 import { PESO, PESO_SET } from '../../../dominio/objetos/peso.js';
 import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
@@ -11,6 +13,8 @@ import { gemSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { dorado as W } from './dorado.js';
 
+const mundoAbierto = (id) => WORLDS.some((w) => w.id === id && !w.soon);
+
 export const objetos = (s) => {
   return `<p class="in">Todos los objetos del juego. Los equipas en la sección Equipo y se activan cuando llegas a su nivel dentro de la misión.</p><div class="eg">${[
     ...ITEMS,
@@ -18,7 +22,7 @@ export const objetos = (s) => {
     .sort((a, b) => (a.set ? 1 : 0) - (b.set ? 1 : 0) || a.lv - b.lv)
     .map(
       (it) =>
-        `<div class="ei" style="--ic:${it.col}">${itemSvg(it, 34)}<div><b>${it.n}</b>${s.tiene(it.id) ? ' <small style="display:inline;color:#4ade80">· Lo tienes</small>' : ''}<small>Nivel ${it.lv} · ${kindTxt(it.id)} · ${it.d}${it.rol ? ' · solo ' + ROLN[it.rol] : ''}${DAFF[it.id] ? '<br><span style="color:' + SETS[it.set].c + '">Calidad ' + SETS[it.set].q + ': ' + rollAff(ITEMS.indexOf(it), 0, 0).x.map(affTxt).join(' · ') + '</span>' : ''}</small><small>${W(it.set === 'hielo' ? 'Dónde: Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles y ' + COSTO_FORJA.oro + ' oro).' : it.set ? 'Dónde: Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas y ' + COSTO_FORJA.oro + ' oro).' : 'Dónde: Tienda (' + it.p + ' oro) o lo sueltan monstruos y jefes.')}</small>${SOCK[it.id] ? '<small>Tiene hueco para una piedra de dragón.</small>' : ''}</div></div>`,
+        `<div class="ei" style="--ic:${it.col}">${itemSvg(it, 34)}<div><b>${it.n}</b>${s.tiene(it.id) ? ' <small style="display:inline;color:#4ade80">· Lo tienes</small>' : ''}<small>Nivel ${it.lv} · ${kindTxt(it.id)} · ${it.d}${it.rol ? ' · solo ' + ROLN[it.rol] : ''}${DAFF[it.id] ? '<br><span style="color:' + SETS[it.set].c + '">Calidad ' + SETS[it.set].q + ': ' + rollAff(ITEMS.indexOf(it), 0, 0).x.map(affTxt).join(' · ') + '</span>' : ''}</small><small>${W(it.set === 'hielo' ? 'Dónde: Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles y ' + COSTO_FORJA.oro + ' oro).' : it.set ? 'Dónde: Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas y ' + COSTO_FORJA.oro + ' oro).' : it.mundo ? 'Dónde: ' + dondeCae(it, mundoAbierto(it.mundo)) + '.' : 'Dónde: Tienda (' + it.p + ' oro) o lo sueltan monstruos y jefes.')}</small>${SOCK[it.id] ? '<small>Tiene hueco para una piedra de dragón.</small>' : ''}</div></div>`,
     )
     .join('')}</div>`;
 };
@@ -36,7 +40,7 @@ export const calidades = () => {
     '',
   )}<div class="ei" style="--ic:#ff7a1a"><div><b style="color:#ff7a1a">Dragón (la mejor)</b><small>Solo las piezas del set de Dragón. El doble de estadísticas base, 4 extras siempre al máximo y los bonos del set.</small><small>${W('Sale del Dragón de la Catacumba o de la Forja de escamas.')}</small></div></div><div class="ei" style="--ic:#7dd3fc"><div><b style="color:#7dd3fc">Hielo (igual de alta)</b><small>Solo las piezas del set de Hielo. Mismo nivel que Dragón, con más defensa y velocidad de habilidades.</small><small>${W('Sale del Rey Troll de Escarcha o de la Forja de pieles.')}</small></div></div></div>
 <h4>Peso</h4><p>Cada casco, armadura y escudo quita velocidad de movimiento, y pesa más cuanto mejor es: ${PESO.map((v, i) => `${QN[i] || 'Normal'} −${Math.round(-v * 100)} %`).join(', ')}, Dragón y Hielo −${Math.round(-PESO_SET * 100)} %. Las botas dan velocidad y ayudan a compensarlo.</p>
-<h4>Tenacidad</h4><p>Las capas dan tenacidad: la lentitud y el congelado te duran menos. Sube con la calidad de la capa: ${TENACIDAD.map((v, i) => `${QN[i] || 'Normal'} +${Math.round(v * 100)} %`).join(', ')}, Dragón y Hielo +${Math.round(TENACIDAD_SET * 100)} %. No baja el daño del hielo, y los ríos helados te frenan mientras estés dentro.</p>
+<h4>Tenacidad</h4><p>Las capas dan tenacidad: la lentitud y el congelado te duran menos. Sube con la calidad de la capa: ${TENACIDAD.map((v, i) => `${QN[i] || 'Normal'} +${Math.round(v * 100)} %`).join(', ')}, Dragón y Hielo +${Math.round(TENACIDAD_SET * 100)} %. El Manto del Eco Nulo da 8 % más que las otras. No baja el daño del hielo, y los ríos helados te frenan mientras estés dentro.</p>
 <h4>Cómo mejorar</h4><ul class="steps"><li>Juega en una dificultad más alta: los objetos caen con mejor calidad.</li><li>Si te cae un objeto que ya tienes pero de mejor calidad, reemplaza al tuyo solo.</li><li>Si te cae repetido y no es mejor, recibes el 30 % de su precio en oro.</li><li>Compra más espacios de objetos en la sección Equipo (el primero cuesta ${SLOTP0} oro y cada uno siguiente sale más caro, hasta ${SLOTMAX}).</li><li>Pon piedras de dragón en armas, escudos y armaduras (funcionan en nivel ${GEMLV}).</li><li>Completa el set de Dragón para sus bonos.</li><li>Gasta puntos de habilidad al subir de nivel (Mayús + Q, W, E o R).</li></ul>`;
 };
 

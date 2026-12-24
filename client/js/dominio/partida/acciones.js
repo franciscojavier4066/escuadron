@@ -6,6 +6,7 @@ import { ITEM } from '../objetos/catalogo.js';
 import { kindLo, mkIt } from '../objetos/equipo.js';
 import { POT } from '../objetos/pociones.js';
 import { usePot } from './dano.js';
+import { alGastarEnergia, parteDeCostoEnVida } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
 import { cast } from './habilidades.js';
@@ -60,9 +61,10 @@ export function hostActions(P, s) {
     if (H.t - (P.cd[k] ?? -99) < cdOf(P, k) * 0.8) continue;
     if (k !== 'b') {
       const ec = ENER[P.rl].c[k],
-        hc = hpCost(P.rl, k, pstats(P).maxhp);
+        hc = Math.round(hpCost(P.rl, k, pstats(P).maxhp) * parteDeCostoEnVida(P));
       if (P.en < ec - 0.5 || (hc && P.hp <= hc + 1)) continue;
       P.en -= ec;
+      alGastarEnergia(P, ec);
       if (hc) {
         P.hp -= hc;
         ht(P.x + rnd(-6, 6), P.y - 22, hc, 4);

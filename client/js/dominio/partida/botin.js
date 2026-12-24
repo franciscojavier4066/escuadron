@@ -6,6 +6,7 @@ import { ZCH } from '../mundos/monstruos.js';
 import { icode } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
 import { CHT, UPK } from '../objetos/cofres.js';
+import { WORLDS } from '../mundos/mundos.js';
 import { heal } from './dano.js';
 import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
@@ -167,11 +168,16 @@ export function rollQ() {
   }
   return 0;
 }
-export function itemCode(boss) {
-  return icode(pickItem(boss), rollQ(), Math.floor(Math.random() * 10000));
+// `mundo`: de qué mundo pueden salir objetos propios; si no se dice, del que se está jugando.
+export function itemCode(boss, mundo) {
+  return icode(pickItem(boss, mundo), rollQ(), Math.floor(Math.random() * 10000));
 }
-export function pickItem(boss) {
-  const c = ITEMS.map((it, i) => [i, it]).filter(([i, it]) => !it.set && it.lv <= H.w + (boss ? 8 : 4));
+const PROPIO = { jefe: 0.35, comun: 0.2 }; // qué tan seguido lo que cae es un objeto propio del mundo
+export function pickItem(boss, mundo = WORLDS[CURM.w]?.id) {
+  const propios = ITEMS.map((it, i) => [i, it]).filter(([, it]) => it.mundo && it.mundo === mundo);
+  if (propios.length && Math.random() < (boss ? PROPIO.jefe : PROPIO.comun))
+    return propios[Math.floor(Math.random() * propios.length)][0];
+  const c = ITEMS.map((it, i) => [i, it]).filter(([i, it]) => !it.set && !it.mundo && it.lv <= H.w + (boss ? 8 : 4));
   const pool = c.length ? c : [[0, ITEMS[0]]];
   let w = Math.random() * pool.reduce((a, [, it]) => a + 1 / it.lv, 0);
   for (const [i, it] of pool) {

@@ -1,7 +1,7 @@
 import { KIND } from './equipo.js';
 
 // Cómo se ordenan los objetos en las listas. Casi siempre es su tipo; la mano secundaria se parte en dos.
-const ESCUDOS = ['nucleo', 'egida', 'descudo', 'hescudo'];
+const ESCUDOS = ['nucleo', 'egida', 'descudo', 'hescudo', 'broquel'];
 export const SEGMENTOS = [
   { id: 'botas', n: 'Botas', tipo: 'botas' },
   { id: 'casco', n: 'Cascos', tipo: 'casco' },

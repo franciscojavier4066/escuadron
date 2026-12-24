@@ -1,6 +1,7 @@
 import { clamp } from '../comun/util.js';
 import { ROLES } from '../heroes/heroes.js';
 import { ITEM } from '../objetos/catalogo.js';
+import { ataqueDeVoltaje, pasoDeCiclon } from './efectos-objetos.js';
 
 export function pstats(P) {
   const R = ROLES[P.rl],
@@ -38,8 +39,8 @@ export function pstats(P) {
     ap: sum('ap') * (1 + sum('dmg')),
     mpen: sum('mpen'),
     apen: sum('apen'),
-    ms: Math.min(0.5, sum('ms')),
-    as: sum('as'),
+    ms: Math.min(0.5, sum('ms') + pasoDeCiclon(P)),
+    as: sum('as') + ataqueDeVoltaje(P),
     ten: sum('ten'),
   };
 }

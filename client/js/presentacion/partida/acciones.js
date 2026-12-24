@@ -141,6 +141,11 @@ export function sendAct(k, blanco) {
   sfx(k === 'b' ? 'shot' : 'ab');
   push(true);
 }
+const esperaDestello = () => (CURM.ice ? 8 : JCD) * (1 - G.pl[idx][19] / 100);
+// Adelanta esa parte de la recarga del Destello.
+export function recargarDestello(parte) {
+  L.jcd -= esperaDestello() * parte;
+}
 export function jump() {
   if (
     mode !== 'game' ||
@@ -160,7 +165,7 @@ export function jump() {
   L.jt = 0.22;
   L.jvx = ((w.x - L.x) / d) * 960;
   L.jvy = ((w.y - L.y) / d) * 960;
-  L.jcd = (CURM.ice ? 8 : JCD) * (1 - G.pl[idx][19] / 100);
+  L.jcd = esperaDestello();
   L.mv = false;
   if (L.wu > 0) {
     L.wu = 0;
