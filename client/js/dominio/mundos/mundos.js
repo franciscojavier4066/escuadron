@@ -43,7 +43,7 @@ export const WORLDS = [
         fza: [0.8, 0.86],
         oro: [180, 250],
         mat: [FRAGMENTO, 1, 2],
-        d: 'Hielo liso: tu héroe se desliza un poco al soltar el movimiento',
+        d: 'Tu héroe se desliza un poco al soltar el movimiento',
       },
       {
         n: 'Caverna del Eco',
@@ -122,6 +122,7 @@ export const WORLDS = [
         bt: 'Y',
         fza: [1, 1],
         oro: [500, 700],
+        d: 'Los ríos helados frenan y hieren, y en ellos viven Sierpes. El destello se recarga en 8 s',
       },
     ],
   },
