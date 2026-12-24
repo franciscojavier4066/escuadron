@@ -1,0 +1,49 @@
+import { QC, QN, calidadDe, idec } from '../../../dominio/objetos/calidad.js';
+import { ITEMS } from '../../../dominio/objetos/catalogo.js';
+import { casillasEquipo } from '../../menu/equipo/viewmodel.js';
+
+const ESPACIOS = 16,
+  PAGO_REPETIDO = 0.3;
+
+// Inventario de la partida. `leerMision` da { nivel, botin, heroe }.
+export function crearBolsaVM({ leer, leerMision }) {
+  // Dice si el objeto es nuevo, mejor que el que ya tenía, o cuánto oro dará por repetido.
+  function clasificar(p, objetos) {
+    const vistos = new Set();
+    return objetos.map(({ it, q }) => {
+      const nuevo = !p.items[it.id] && !vistos.has(it.id),
+        mejor = !nuevo && q > (vistos.has(it.id) ? 0 : calidadDe(p, it.id).q),
+        oro = nuevo || mejor ? 0 : Math.floor(it.p * PAGO_REPETIDO);
+      if (nuevo || mejor) vistos.add(it.id);
+      return {
+        it,
+        c: QC[q],
+        nota: `${q ? QN[q] : 'Nv ' + it.lv} · ${nuevo ? 'Nuevo' : mejor ? 'Mejor' : `+${oro} oro`}`,
+        oro,
+      };
+    });
+  }
+  return {
+    cuantos: () => leerMision().botin.length,
+    estado() {
+      const p = leer(),
+        m = leerMision(),
+        botin = clasificar(
+          p,
+          m.botin
+            .map((c) => idec(+c || 0))
+            .filter((d) => ITEMS[d.i])
+            .map((d) => ({ it: ITEMS[d.i], q: d.q || 0 })),
+        );
+      return {
+        nivel: m.nivel || 1,
+        heroe: m.heroe,
+        casillas: casillasEquipo(p, m.nivel || 1),
+        botin,
+        espacios: ESPACIOS,
+        libres: Math.max(0, ESPACIOS - botin.length),
+        oroRepetidos: botin.reduce((a, b) => a + b.oro, 0),
+      };
+    },
+  };
+}

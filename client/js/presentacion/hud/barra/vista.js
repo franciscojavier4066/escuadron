@@ -1,0 +1,67 @@
+import { $, esc, pintarSiCambia } from '../../comun/dom.js';
+import { SLOTC } from '../../graficos/figuras.js';
+import { PASI, STI, SVEI, SVI } from '../../graficos/iconos.js';
+import { itemSvg } from '../../graficos/objetos-iconos.js';
+
+const EFECTOS = {
+  veneno: 'color:#a3e635;border-color:#84cc16',
+  fuego: 'color:#fdba74;border-color:#f97316',
+  hielo: 'color:#bae6fd;border-color:#38bdf8',
+  curacion: 'color:#4ade80;border-color:#4ade80',
+  furia: 'color:#ff6b6b;border-color:#ff6b6b',
+};
+const companeroHtml = (c, i) =>
+  `<div class="tm ${c.caido ? 'dead' : ''}" style="--c:${SLOTC[i]}"><div class="n"><span>${esc(c.nombre)}</span><span>${c.nota}</span></div><div class="hpb"><i style="width:${c.vida}%"></i></div></div>`;
+const efectoHtml = (e) => `<span style="${EFECTOS[e.id]}">${e.texto}</span>`;
+const pasivasHtml = (p) =>
+  p
+    ? `<span class="svg">${p.evoluciones.map((E) => `<b class="svs evo" style="--ic:${E.c}" title="★ ${E.n}: ${E.d}">${SVEI[E.e]}<i>★</i></b>`).join('')}${p.sueltas.map((s) => `<b class="svs" style="--ic:${s.c}" title="${s.n} nivel ${s.nivel}: ${s.d}">${SVI[s.i]}<i>${'I'.repeat(s.nivel)}</i></b>`).join('')}${'<b class="svs emp" title="Espacio libre para una pasiva: recoge un ?">?</b>'.repeat(p.libres)}</span>`
+    : '';
+const tesoroHtml = (t) =>
+  `<b class="pai" style="--ic:${t.c}" title="${t.n}: ${t.d}${t.veces > 1 ? ' (×' + t.veces + ')' : ''} · bonificación de tesoro">${PASI[t.k]}${t.veces > 1 ? `<i>×${t.veces}</i>` : ''}</b>`;
+const objetoHtml = ({ it, activo }) =>
+  `<b class="iti ${activo ? '' : 'off'}" style="--ic:${it.col}" title="${it.n} · ${activo ? 'activo' : 'se activa en nivel ' + it.lv}">${itemSvg(it, 30)}${activo ? '' : `<i>${it.lv}</i>`}</b>`;
+const estadisticaHtml = (e) => `<b title="${e.n}: ${e.v}" style="--c:${e.c}">${STI[e.icono]}<span>${e.v}</span></b>`;
+
+function pintarRecarga(el, { recarga, texto }) {
+  el.querySelector('.cd').style.height = recarga + '%';
+  el.querySelector('.t').textContent = texto;
+}
+function pintarHabilidad(a) {
+  const el = $('ab_' + a.k);
+  $('dm_' + a.k).textContent = a.dano;
+  el.classList.toggle('lock', a.bloqueada);
+  el.classList.toggle('can', a.sePuedeSubir);
+  el.classList.toggle('noen', a.sinEnergia);
+  el.querySelector('.rk').innerHTML = Array.from(
+    { length: a.rangoMax },
+    (_, i) => `<i class="${i < a.rango ? 'on' : ''}"></i>`,
+  ).join('');
+  pintarRecarga(el, a);
+}
+function pintarPocion(p, i) {
+  const n = $('potn' + i);
+  n.textContent = p.cantidad;
+  n.parentNode.classList.toggle('zero', p.apagada);
+  $('pf' + i).style.height = p.lleno + '%';
+}
+export function pintarBarra(v) {
+  $('team').innerHTML = v.equipo.map(companeroHtml).join('');
+  $('wave').textContent = v.objetivo;
+  $('lvl').textContent = v.nivel;
+  $('xpb').style.width = v.xp.ancho + '%';
+  $('xpt').textContent = v.xp.texto;
+  $('hpb').style.width = v.vida.ancho + '%';
+  $('shb').style.width = v.vida.escudo + '%';
+  $('hpt').textContent = v.vida.texto;
+  $('enb').style.width = v.energia.ancho + '%';
+  $('ent').textContent = v.energia.texto;
+  v.pociones.forEach(pintarPocion);
+  v.habilidades.forEach(pintarHabilidad);
+  pintarRecarga($('ab_j'), v.destello);
+  pintarSiCambia(
+    'stats',
+    `${v.efectos.map(efectoHtml).join('')}<div class="itr">${pasivasHtml(v.pasivas)}${v.tesoros.map(tesoroHtml).join('')}${v.objetos.map(objetoHtml).join('')}</div>`,
+  );
+  pintarSiCambia('stc', v.estadisticas.map(estadisticaHtml).join(''));
+}

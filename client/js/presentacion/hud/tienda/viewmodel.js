@@ -1,0 +1,39 @@
+import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
+import { KIND, KINDN } from '../../../dominio/objetos/equipo.js';
+import { POT } from '../../../dominio/objetos/pociones.js';
+import { alternarPieza } from '../../../dominio/perfil/arsenal.js';
+
+const MAX_POCIONES = 3;
+
+// Tienda de la partida. `leerMision` da { oro, nivel, pociones, dificultad }; `pedirPocion` se la pide al anfitrión.
+export function crearTiendaPartidaVM({ leer, guardar, leerMision, pedirPocion }) {
+  const espacios = () => Math.min(leer().slots, DIF[leerMision().dificultad].sl);
+  return {
+    estado() {
+      const p = leer(),
+        m = leerMision();
+      return {
+        oro: m.oro,
+        pociones: POT.map((t, i) => ({
+          n: t.n,
+          nota: `${t.d} · tienes ${m.pociones[i]} · tecla ${i + 1}`,
+          boton: m.nivel < t.lv ? 'Nivel ' + t.lv : t.p + ' oro',
+          sePuede: m.nivel >= t.lv && m.oro >= t.p && m.pociones[i] < MAX_POCIONES,
+        })),
+        usados: p.lo.length,
+        espacios: espacios(),
+        objetos: ITEMS.filter((it) => p.items[it.id]).map((it) => ({ it, equipado: p.lo.includes(it.id) })),
+      };
+    },
+    comprarPocion: pedirPocion,
+    // Devuelve el aviso a mostrar, si hay.
+    alternar(id) {
+      const n = espacios(),
+        r = alternarPieza(leer(), id, n);
+      if (!r.ok) return `Espacios llenos (${n}): quita uno primero`;
+      guardar();
+      return r.cambio ? `Cambiaste ${ITEM[r.cambio].n} por ${ITEM[id].n} (solo un objeto de tipo ${KINDN[KIND[id]]})` : '';
+    },
+  };
+}

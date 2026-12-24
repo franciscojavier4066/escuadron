@@ -7,12 +7,12 @@ import { loop } from './presentacion/bucle.js';
 import { $ } from './presentacion/comun/dom.js';
 import { iniciarMedidas } from './presentacion/dibujo/mundo.js';
 import { prepararSprites } from './presentacion/graficos/preparar.js';
-import { iniciarBolsa } from './presentacion/hud/bolsa.js';
 import { iniciarCombinaciones } from './presentacion/hud/combinaciones/vista.js';
-import { iniciarDescripcion } from './presentacion/hud/descripcion.js';
-import { iniciarMenu } from './presentacion/menu/eventos.js';
-import { renderMenu } from './presentacion/menu/menu.js';
-import { iniciarSala } from './presentacion/menu/sala.js';
+import { iniciarDescripcion } from './presentacion/hud/descripcion/vista.js';
+import { iniciarEleccion } from './presentacion/hud/eleccion/vista.js';
+import { iniciarBolsa } from './presentacion/hud/inventario/vista.js';
+import { iniciarTiendaPartida } from './presentacion/hud/tienda/vista.js';
+import { iniciarMenu, pintarMenu } from './presentacion/menu/menu.js';
 import { iniciarTitulo } from './presentacion/menu/titulo.js';
 import { iniciarEntrada } from './presentacion/partida/entrada.js';
 import { iniciarLienzo } from './presentacion/partida/lienzo.js';
@@ -27,22 +27,23 @@ alAvisar('guardado', (enLinea) => {
 });
 alAvisar('perfil', () => {
   syncMe();
-  renderMenu();
+  pintarMenu();
 });
 
 prepararSprites();
 iniciarRecorrido(); // antes que los demás: mientras está abierto, las teclas son suyas
-iniciarSala();
 iniciarMenu();
 iniciarLienzo();
 iniciarDescripcion();
 iniciarBolsa();
+iniciarTiendaPartida();
+iniciarEleccion();
 iniciarCombinaciones();
 iniciarSalida();
 iniciarEntrada();
 iniciarTutorial();
 iniciarMedidas();
-renderMenu();
+pintarMenu();
 iniciarTitulo();
 iniciarMusica();
 

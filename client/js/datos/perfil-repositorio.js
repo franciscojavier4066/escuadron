@@ -1,11 +1,9 @@
 import { avisar } from './avisos.js';
 import { usar } from './conexion/index.js';
+import { calidadDe } from '../dominio/objetos/calidad.js';
 import { defProf, normProf } from '../dominio/perfil/perfil.js';
 
-export function inst(id) {
-  const v = prof.items[id];
-  return v && typeof v === 'object' ? { q: v.q | 0, sd: v.sd | 0 } : { q: 0, sd: 0 };
-}
+export const inst = (id) => calidadDe(prof, id);
 const PKEY = 'escuadron5.v2';
 let db = null,
   uid = null,

@@ -7,6 +7,7 @@ import { newHost } from './crear.js';
 import { revive } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { spawnMon } from './grupos.js';
+import { svI } from './pasivas.js';
 
 const PAUSA = 1.1; // segundos que se ve «¡Bien!» antes del siguiente paso
 
@@ -19,6 +20,7 @@ export function crearEntrenamiento({ peer, s }, paso = 0) {
   h.mons = [];
   h.hd = 2; // sin horda
   h.prt = Infinity; // sin plantas
+  svI(h.pl[0]); // las casillas «?» se ven desde el inicio
   h.tt = {};
   empezarPaso(h, paso);
   return h;

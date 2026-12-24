@@ -1,4 +1,5 @@
 import { $, esc, teclas } from '../comun/dom.js';
+import { abrirVentana, cerrarVentana } from '../comun/ventana.js';
 
 // Pinta el panel del tutorial y marca en la barra lo que hay que usar (body[data-tuto]).
 let pintado = '';
@@ -41,15 +42,12 @@ export function pintarPanel(v) {
   acomodar(el);
 }
 export function pintarOferta(yaJugo) {
-  $('enc').querySelector('.ench b').textContent = yaJugo ? '¿Repasamos los controles?' : '¿Primera vez aquí?';
-  $('encTabs').innerHTML = '';
-  $('encC').innerHTML =
+  abrirVentana(
+    yaJugo ? '¿Repasamos los controles?' : '¿Primera vez aquí?',
     '<p class="in">Aprende a moverte, atacar, subir tus habilidades y curarte en una práctica de 2 minutos. No puedes perder y puedes salir cuando quieras.</p>' +
-    '<div class="tub"><button type="button" class="btn pri" data-tuto-ac="empezar">Empezar tutorial</button>' +
-    '<button type="button" class="btn" data-tuto-ac="despues">Ahora no</button></div>' +
-    '<p class="in" style="margin-top:12px">Lo encuentras siempre en el menú, en el botón 🎓 Tutorial.</p>';
-  $('enc').style.display = 'flex';
+      '<div class="tub"><button type="button" class="btn pri" data-tuto-ac="empezar">Empezar tutorial</button>' +
+      '<button type="button" class="btn" data-tuto-ac="despues">Ahora no</button></div>' +
+      '<p class="in" style="margin-top:12px">Lo encuentras siempre en el menú, en el botón 🎓 Tutorial.</p>',
+  );
 }
-export function cerrarOferta() {
-  $('enc').style.display = 'none';
-}
+export const cerrarOferta = cerrarVentana;

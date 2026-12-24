@@ -1,26 +1,19 @@
-import { prof, saveProf } from '../../datos/perfil-repositorio.js';
-import { syncMe } from '../../datos/sala.js';
 import { WW } from '../../dominio/comun/constantes.js';
 import { clamp } from '../../dominio/comun/util.js';
-import { DIF } from '../../dominio/mundos/dificultad.js';
 import { WH } from '../../dominio/mundos/mapa.js';
-import { ITEM } from '../../dominio/objetos/catalogo.js';
-import { KIND, KINDN, equipLo } from '../../dominio/objetos/equipo.js';
 import { H } from '../../dominio/partida/estado.js';
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
-import { toast } from '../comun/toast.js';
-import { toggleBag } from '../hud/bolsa.js';
 import { alternarCombinaciones } from '../hud/combinaciones/vista.js';
-import { SVO, svChoose } from '../hud/pasivas.js';
-import { renderGShop, toggleGShop } from '../hud/tienda.js';
-import { openCfg } from '../menu/controles.js';
-import { openSmith } from '../menu/herrero.js';
-import { doAct, drinkPot, jump, mouseWorld, pushAct, upAct } from './acciones.js';
+import { elegirPasiva, eligiendoPasiva } from '../hud/eleccion/vista.js';
+import { alternarBolsa } from '../hud/inventario/vista.js';
+import { alternarTienda } from '../hud/tienda/vista.js';
+import { abrirControles } from '../menu/controles/vista.js';
+import { abrirHerrero } from '../menu/herrero/vista.js';
+import { doAct, drinkPot, jump, mouseWorld, upAct } from './acciones.js';
 import { KEYS, kbMode } from './controles.js';
 import { G, L, introLock, mouse, setMarker } from './estado.js';
 import { cv } from './lienzo.js';
-import { sfx } from '../sonido/efectos.js';
 import { musToggle } from '../sonido/musica.js';
 
 export function iniciarEntrada() {
@@ -92,16 +85,16 @@ export function iniciarEntrada() {
     const pk = { Digit1: 0, Digit2: 1, Digit3: 2 }[e.code];
     if (pk != null && !e.repeat) {
       e.preventDefault();
-      if (SVO) svChoose(pk);
+      if (eligiendoPasiva()) elegirPasiva(pk);
       else drinkPot(pk);
     }
     if (e.code === 'KeyT' && !e.repeat) {
       e.preventDefault();
-      toggleGShop();
+      alternarTienda();
     }
     if (e.code === 'KeyI' && !e.repeat) {
       e.preventDefault();
-      toggleBag();
+      alternarBolsa();
     }
     if (e.code === 'KeyC' && !e.repeat && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
@@ -113,7 +106,7 @@ export function iniciarEntrada() {
     }
     if (e.code === 'KeyF' && !e.repeat && G && G.sm && L && Math.hypot(L.x - G.sm[0], L.y - G.sm[1]) < 220) {
       e.preventDefault();
-      openSmith();
+      abrirHerrero();
     }
     if (e.code === 'Escape') {
       e.preventDefault();
@@ -127,50 +120,15 @@ export function iniciarEntrada() {
           : 'El juego sigue mientras este menú está abierto. Si sales, te llevas el 70 % del oro y todos los objetos que ya recogiste.';
     }
   });
-  $('gshop').addEventListener('click', (e) => {
-    if (e.target.closest('[data-gx]')) {
-      toggleGShop();
-      return;
-    }
-    const bp = e.target.closest('[data-bp]');
-    if (bp) {
-      pushAct('k' + bp.dataset.bp);
-      sfx('pick');
-      return;
-    }
-    const ge = e.target.closest('[data-ge]');
-    if (ge) {
-      const id = ge.dataset.ge,
-        cap = Math.min(prof.slots, DIF[G.df | 0].sl);
-      if (prof.lo.includes(id)) prof.lo = prof.lo.filter((x) => x !== id);
-      else {
-        const q = equipLo(prof.lo, id);
-        if (!q.old && prof.lo.length >= cap) {
-          toast('Espacios llenos (' + cap + '): quita uno primero', 1.6);
-          return;
-        }
-        prof.lo = q.lo;
-        if (q.old) toast(`Cambiaste ${ITEM[q.old].n} por ${ITEM[id].n} (solo un objeto de tipo ${KINDN[KIND[id]]})`, 2.2);
-      }
-      saveProf();
-      syncMe();
-      renderGShop(true);
-    }
-  });
   $('potbar').addEventListener('mousedown', (e) => {
     e.stopPropagation();
     const b = e.target.closest('[data-dp]');
     if (b) drinkPot(+b.dataset.dp);
-    if (e.target.closest('[data-gs]')) toggleGShop();
-    if (e.target.closest('[data-gb]')) toggleBag();
+    if (e.target.closest('[data-gs]')) alternarTienda();
+    if (e.target.closest('[data-gb]')) alternarBolsa();
     if (e.target.closest('[data-gk]')) alternarCombinaciones();
     if (e.target.closest('[data-gm]')) musToggle();
-    if (e.target.closest('[data-gc]')) openCfg();
-  });
-  $('svc').addEventListener('mousedown', (e) => {
-    e.stopPropagation();
-    const b = e.target.closest('[data-sv]');
-    if (b) svChoose(+b.dataset.sv);
+    if (e.target.closest('[data-gc]')) abrirControles();
   });
   $('abil').addEventListener('mousedown', (e) => {
     const p = e.target.closest('[data-dp]');

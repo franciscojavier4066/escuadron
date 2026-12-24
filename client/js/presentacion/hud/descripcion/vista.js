@@ -1,0 +1,40 @@
+import { me } from '../../../datos/sala.js';
+import { $ } from '../../comun/dom.js';
+import { kbMode } from '../../partida/controles.js';
+import { G } from '../../partida/estado.js';
+import { descripcionHabilidad } from './viewmodel.js';
+
+const MARGEN = 8;
+let mostrada = '';
+
+function habilidadBajo({ clientX: x, clientY: y }) {
+  const barra = $('abil');
+  if (!G || !barra.offsetParent) return null;
+  return [...barra.querySelectorAll('.ab')].find((el) => {
+    const r = el.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  });
+}
+function ocultar() {
+  if (mostrada) $('abTip').style.display = 'none';
+  mostrada = '';
+}
+function alMover(e) {
+  const el = habilidadBajo(e);
+  if (!el) return ocultar();
+  const clave = el.id + '|' + me.rl;
+  if (clave === mostrada) return;
+  mostrada = clave;
+  const k = el.id.replace('ab_', ''),
+    s = descripcionHabilidad({ heroe: me.rl, k, teclado: kbMode(), dano: $('dm_' + k)?.textContent }),
+    tip = $('abTip');
+  tip.innerHTML = `<b>${s.titulo}</b><small>${s.nota}</small><p>${s.texto}</p>${s.dano ? `<small class="td">${s.dano}</small>` : ''}`;
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(),
+    w = tip.offsetWidth;
+  tip.style.left = Math.max(MARGEN, Math.min(innerWidth - w - MARGEN, r.left + r.width / 2 - w / 2)) + 'px';
+  tip.style.top = r.top - tip.offsetHeight - 10 + 'px';
+}
+export function iniciarDescripcion() {
+  document.addEventListener('mousemove', alMover, { passive: true });
+}

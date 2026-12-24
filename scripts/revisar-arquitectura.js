@@ -2,6 +2,7 @@
 //   dominio      -> solo dominio, y sin navegador (DOM, Canvas, red ni guardado)
 //   datos        -> datos y dominio
 //   presentacion -> presentacion, datos y dominio
+//   viewmodel.js -> sin navegador, sin datos y sin vistas: recibe por parámetro cómo leer y guardar
 const fs = require('fs');
 const path = require('path');
 const acorn = require('acorn');
@@ -31,17 +32,21 @@ for (const archivo of archivos) {
     errores.push(`${archivo}: está fuera de dominio, datos y presentacion`);
     continue;
   }
+  const esViewModel = archivo.endsWith('/viewmodel.js');
   for (const nodo of arbol.body) {
     if (!nodo.source) continue;
     const destino = path.posix.join(path.posix.dirname(archivo), nodo.source.value);
     if (!archivos.includes(destino)) errores.push(`${archivo}: importa ${nodo.source.value}, que no existe`);
     else if (!PERMITIDO[capa].includes(destino.split('/')[0])) errores.push(`${archivo}: ${capa} no puede importar ${destino}`);
+    else if (esViewModel && /^datos\/|\/vista\.js$|^presentacion\/comun\//.test(destino))
+      errores.push(`${archivo}: un ViewModel no puede importar ${destino}`);
   }
   const globales = eslintScope.analyze(arbol, { ecmaVersion: 2022, sourceType: 'module' }).globalScope.through;
   for (const { identifier } of globales) {
     const n = identifier.name;
     if (capa === 'dominio' && !JS.includes(n))
       errores.push(`${archivo}:${identifier.loc.start.line}: el dominio no puede usar ${n}`);
+    if (esViewModel && !JS.includes(n)) errores.push(`${archivo}:${identifier.loc.start.line}: un ViewModel no puede usar ${n}`);
     if (capa === 'datos' && NAVEGADOR_EN_DATOS.includes(n) && !DOCUMENTO_PERMITIDO.includes(archivo))
       errores.push(`${archivo}:${identifier.loc.start.line}: datos no puede usar ${n}`);
   }

@@ -1,0 +1,116 @@
+import { JCD, MAXLV } from '../../../dominio/comun/constantes.js';
+import { ENER } from '../../../dominio/heroes/energia.js';
+import { RKI, RKMAX, abDmg, rkCap, rkPts } from '../../../dominio/heroes/habilidades.js';
+import { CURM } from '../../../dominio/mundos/mapa.js';
+import { ITEM } from '../../../dominio/objetos/catalogo.js';
+import { PAS } from '../../../dominio/objetos/cofres.js';
+import { POT } from '../../../dominio/objetos/pociones.js';
+import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
+import { SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { textoObjetivo } from './objetivo.js';
+
+// Prepara la barra de la partida. Recibe datos y devuelve datos: no toca la pantalla.
+const TECLAS = Object.keys(RKI);
+const DURACION_VIDA = 4, // segundos que dura cada poción, para llenar su botón
+  DURACION_FURIA = 12,
+  DESTELLO_HIELO = 8,
+  ESPACIOS_PASIVAS = 4;
+const pct = (n, total) => (n / total) * 100;
+const tope = (n) => Math.min(100, n);
+
+const companero = (st, nombre) => {
+  const j = leerJugador(st);
+  return {
+    nombre: String(nombre).slice(0, 16),
+    caido: j.caido,
+    vida: pct(j.vida, j.vidaMax),
+    nota: j.salio ? 'Salió' : j.caido ? `Caído ${Math.min(100, j.revivir * 4)}%` : 'Nv ' + j.nivel,
+  };
+};
+function habilidad(k, j, rol, espera, recarga) {
+  const rango = j.rangos[RKI[k]],
+    sinEnergia = (j.energia ?? 1e9) < ENER[rol].c[k],
+    dano = abDmg(rol, k, j.ataque + j.poder, j.nivel, rango || 1);
+  return {
+    k,
+    rango,
+    rangoMax: RKMAX[k],
+    dano: dano ? 'Daño ' + dano : '',
+    bloqueada: !rango || sinEnergia,
+    sinEnergia,
+    sePuedeSubir: rkPts(j.nivel, j.rangos) > 0 && rango < rkCap(j.nivel, k),
+    recarga: espera > 0 ? tope(pct(espera, recarga)) : 0,
+    texto: !rango ? (k === 'r' && j.nivel < 6 ? 'Nv 6' : '') : espera > 0 ? Math.ceil(espera) : '',
+  };
+}
+function efectos({ veneno, fuego, hielo, curacion, furia }) {
+  const s = Math.ceil;
+  return [
+    veneno.t > 0 && { id: 'veneno', texto: `☠ Veneno ×${veneno.cargas} −${veneno.dano} %/s · ${s(veneno.t)} s` },
+    fuego.t > 0 && { id: 'fuego', texto: `🔥 Fuego −${fuego.dano} %/s · ${s(fuego.t)} s` },
+    hielo.t > 0 && {
+      id: 'hielo',
+      texto: `❄ ${hielo.congelado ? '¡Congelado!' : 'Helado'} −${hielo.dano} %/s · ${s(hielo.t)} s`,
+    },
+    curacion > 0 && { id: 'curacion', texto: `Poción de vida ${s(curacion)} s` },
+    furia > 0 && { id: 'furia', texto: `Furia ${s(furia)} s` },
+  ].filter(Boolean);
+}
+// Una combinación ocupa los dos espacios de las pasivas que la formaron.
+function pasivas(p) {
+  if (!p) return null;
+  const evoluciones = p.evoluciones.map((e) => ({ e, ...SVE[e] })),
+    unidas = new Set(evoluciones.flatMap((E) => [E.a, E.b])),
+    sueltas = p.niveles.filter(([i]) => !unidas.has(i)).map(([i, nivel]) => ({ i, nivel, ...SVP[i] }));
+  return {
+    evoluciones,
+    sueltas,
+    libres: Math.max(0, ESPACIOS_PASIVAS - evoluciones.length * 2 - sueltas.length),
+  };
+}
+
+// yo: { rl, lo }   heroe: { y, cds, jcd }   recarga(k): segundos que tarda esa habilidad
+export function vistaBarra({ G, idx, heroe, yo, recarga }) {
+  const j = leerJugador(G.pl[idx]),
+    fx = j.efectos,
+    destello = (CURM.ice ? DESTELLO_HIELO : JCD) * (1 - j.recargaDestello / 100);
+  return {
+    equipo: G.ps.map((_, i) => companero(G.pl[i], G.nm[i])),
+    objetivo: textoObjetivo(G, idx, heroe.y),
+    nivel: 'Nv ' + j.nivel,
+    xp: { ancho: j.xp, texto: j.nivel >= MAXLV ? 'Máximo' : j.xp + ' %' },
+    vida: {
+      ancho: pct(j.vida, j.vidaMax),
+      escudo: tope(pct(j.escudo, j.vidaMax)),
+      texto: `${j.vida} / ${j.vidaMax}${j.escudo ? ' +' + j.escudo : ''}`,
+    },
+    energia: j.energiaMax
+      ? { ancho: tope(pct(j.energia, j.energiaMax)), texto: `${j.energia} / ${j.energiaMax}` }
+      : { ancho: 0, texto: 'usa vida' },
+    pociones: [fx.curacion / DURACION_VIDA, fx.energia ? 1 : 0, fx.furia / DURACION_FURIA].map((lleno, i) => ({
+      cantidad: j.pociones[i],
+      apagada: !j.pociones[i] || j.nivel < POT[i].lv,
+      lleno: tope(lleno * 100),
+    })),
+    habilidades: TECLAS.map((k) => habilidad(k, j, yo.rl, heroe.cds[k], recarga(k))),
+    destello: {
+      recarga: heroe.jcd > 0 ? pct(heroe.jcd, destello) : 0,
+      texto: heroe.jcd > 0 ? Math.ceil(heroe.jcd) : '',
+    },
+    efectos: efectos(fx),
+    pasivas: pasivas(j.pasivas),
+    tesoros: j.tesoros
+      .map((n, k) => (n && PAS[k] ? { k, veces: n, n: PAS[k][0], d: PAS[k][1], c: PAS[k][2] } : null))
+      .filter(Boolean),
+    objetos: yo.lo
+      .map((id) => ITEM[id])
+      .filter(Boolean)
+      .map((it) => ({ it, activo: j.nivel >= it.lv })),
+    estadisticas: [
+      { icono: 'oro', n: 'Oro de la misión', v: j.oro, c: '#ffd166' },
+      { icono: 'cri', n: 'Crítico', v: j.critico + '%', c: '#ff7a59' },
+      { icono: 'arm', n: 'Armadura', v: j.armadura, c: '#cbd5e1' },
+      { icono: 'res', n: 'Resistencia mágica', v: j.resistencia, c: '#a78bfa' },
+    ],
+  };
+}

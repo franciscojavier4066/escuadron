@@ -1,7 +1,6 @@
 import { avisar } from './avisos.js';
 import { usar } from './conexion/index.js';
 import { inst, prof } from './perfil-repositorio.js';
-import { ROLES } from '../dominio/heroes/heroes.js';
 import { defMap } from '../dominio/mundos/progreso.js';
 import { normRu } from '../dominio/objetos/runas.js';
 import { H } from '../dominio/partida/estado.js';
@@ -169,13 +168,10 @@ export function crearCodigo() {
   room0?.abrirSala?.(c);
   return c;
 }
-export function roster() {
-  return peers()
-    .map((p) => ({ peer: p.peer, s: p.sameTab ? me : p.presence }))
-    .filter((o) => o.s && o.s.rdy && ROLES[o.s.rl] && !o.s.mid)
-    .sort((a, b) => (+a.s.rt || 0) - (+b.s.rt || 0) || (a.peer < b.peer ? -1 : 1))
-    .slice(0, 5);
-}
+export const enSala = () =>
+  peers()
+    .filter((p) => p.kind !== 'agent')
+    .map((p) => ({ peer: p.peer, s: p.sameTab ? me : p.presence }));
 export function setHostG(v) {
   return (hostG = v);
 }
