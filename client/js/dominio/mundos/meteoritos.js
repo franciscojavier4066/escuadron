@@ -60,10 +60,10 @@ export const METEORITOS = [
 
 export const METEO = {
   prob: 0.35, // probabilidad de que caiga en una partida
-  aviso: 3.4, // segundos para salir del círculo
-  radio: 300, // zona del impacto
+  aviso: 3.8, // segundos para salir del círculo
+  radio: 360, // zona del impacto
   dano: [0.35, 0.42, 0.5, 0.58], // parte de la vida máxima, por dificultad
-  zona: 240, // suelo ardiente alrededor de la roca
+  zona: 290, // suelo ardiente alrededor de la roca
   quema: 0.02, // parte de la vida máxima por segundo dentro de esa zona
   cuerpo: 0.5, // los héroes cuerpo a cuerpo reciben esta parte: tienen que entrar para pegarle
   oleadas: [0.85, 0.65, 0.45, 0.25], // con qué vida de la roca sale cada grupo de monstruos
