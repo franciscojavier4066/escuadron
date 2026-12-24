@@ -29,8 +29,8 @@ const detalleHtml = (f) =>
 export function pintarInventario() {
   const { objetos, elegido, detalle } = vm.estado();
   $('inv').innerHTML = detalle
-    ? `<div class="igrid">${objetos.map((f) => casilla(f, elegido)).join('')}</div><p class="slotinfo" style="margin:0 0 6px">Toca un objeto para ver su detalle abajo; tócalo otra vez (o usa «Equipar») para ponértelo o quitártelo.</p>${detalleHtml(detalle)}`
-    : '<p class="empty">Aún no tienes objetos. Los monstruos los sueltan (los jefes siempre) y también puedes comprarlos.</p>';
+    ? `<div class="igrid">${objetos.map((f) => casilla(f, elegido)).join('')}</div><p class="slotinfo" style="margin:0 0 6px">Toca un objeto para ver qué hace. Tócalo otra vez para ponértelo o quitártelo.</p>${detalleHtml(detalle)}`
+    : '<p class="empty">Aún no tienes objetos. Los sueltan los monstruos y también se compran con oro.</p><button type="button" class="btn pri" data-ir="tienda">Ir a la tienda</button>';
 }
 export function iniciarInventario() {
   alPulsar('inv', {

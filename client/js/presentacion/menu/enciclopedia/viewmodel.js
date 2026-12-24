@@ -1,4 +1,5 @@
 const PESTANAS = [
+  ['jug', 'Cómo se juega'],
   ['obj', 'Objetos'],
   ['mej', 'Cómo evolucionan'],
   ['drag', 'Set de Dragón'],

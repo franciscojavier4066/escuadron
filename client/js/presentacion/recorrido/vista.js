@@ -38,7 +38,8 @@ export function pintarParada(v) {
     const el = document.querySelector(zona[0]),
       alto = el?.getBoundingClientRect().height || 0;
     // Lo que no cabe en pantalla se muestra desde su inicio.
-    if (el?.closest('#menu')) scrollBy(0, el.getBoundingClientRect().top - (alto > innerHeight * 0.5 ? 70 : innerHeight * 0.25));
+    if (el?.closest('#menu') && !el.closest('#barraMision'))
+      scrollBy(0, el.getBoundingClientRect().top - (alto > innerHeight * 0.5 ? 70 : innerHeight * 0.25));
   }
   acomodarRecorrido();
 }

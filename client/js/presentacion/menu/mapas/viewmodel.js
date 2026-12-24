@@ -27,17 +27,12 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
     const abierto = worldOpen(p, i),
       ganados = wpOf(p, i).filter((x) => x >= 0).length;
     return {
+      i,
       n: w.n,
       c: w.col,
       elegido: i === e.mundo,
       sePuede: e.puedoElegir && abierto,
-      nota: w.soon
-        ? 'Próximamente'
-        : !abierto
-          ? '🔒 Completa el mundo anterior'
-          : worldDone(p, i)
-            ? 'Completado ✓'
-            : `${ganados}/${w.maps.length} mapas`,
+      nota: !abierto ? '🔒 Gana el mundo anterior' : worldDone(p, i) ? 'Completado ✓' : `${ganados}/${w.maps.length} mapas`,
     };
   }
   function mapa(p, m, i, e) {
@@ -45,14 +40,15 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
       mejor = wpOf(p, e.mundo)[i],
       jefe = m.boss ? JEFES[m.bt] || JEFES.coloso : null;
     return {
-      n: `${i + 1}. ${m.n}`,
+      n: m.n,
       forma: m.lay,
       conJefe: !!m.boss,
       premio: jefe?.premio,
       elegido: i === e.mapa,
       sePuede: e.puedoElegir && abierto,
-      nota: abierto ? `${LENN[m.z]} · ${m.z} zonas · ${LAYN[m.lay]}` : '🔒 Gana el mapa anterior',
-      detalles: abierto ? [m.pvp && PVP, jefe?.texto].filter(Boolean) : [],
+      abierto,
+      nota: `${LENN[m.z]} · ${m.z} zonas · ${LAYN[m.lay]}`,
+      detalles: [m.pvp && PVP, jefe?.texto].filter(Boolean),
       ganado: DIF.map((d, k) => ({ n: d.n, c: mejor >= k ? d.col : '' })),
     };
   }
@@ -62,7 +58,8 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
         e = eleccion(leerSala());
       return {
         puedoElegir: e.puedoElegir,
-        mundos: WORLDS.map((w, i) => mundo(p, w, i, e)),
+        mundos: WORLDS.map((w, i) => (w.soon ? null : mundo(p, w, i, e))).filter(Boolean),
+        hayProximos: WORLDS.some((w) => w.soon),
         mapas: (WORLDS[e.mundo].maps || []).map((m, i) => mapa(p, m, i, e)),
       };
     },

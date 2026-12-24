@@ -12,7 +12,7 @@ import { crearEquipoVM } from './viewmodel.js';
 const vm = crearEquipoVM(perfil);
 
 const cabeceraHtml = ({ usados, espacios, otroEspacio }) =>
-  `<div class="dhead"><span>Piezas equipadas: <b>${usados}/${espacios}</b>${otroEspacio ? ' · ' : ''}</span>${otroEspacio ? `<button type="button" class="dbuy" data-bs="1" ${otroEspacio.sePuede ? '' : 'disabled'}>+1 espacio · ${otroEspacio.precio} oro</button>` : ''}</div><p class="slotinfo" style="margin:2px 0 8px">Cada pieza va en su casilla. Puedes llenar tantas casillas como espacios tengas (en partida se usan hasta 8 en Normal/Difícil y 10 en Experto/Diabólico).</p>`;
+  `<div class="dhead"><span>Piezas equipadas: <b>${usados}/${espacios}</b></span>${otroEspacio ? `<button type="button" class="dbuy" data-bs="1" ${otroEspacio.sePuede ? '' : 'disabled'}>+1 espacio · ${otroEspacio.precio} oro</button>` : ''}</div>`;
 
 const setHtml = (S) =>
   `<div class="eqtot" style="border-color:${S.c}88"><h4 style="color:${S.c}">${S.n} (${S.activas}/10 piezas activas)</h4>${S.bonos.map((b) => `<small style="color:${b.activo ? S.c : 'var(--mute)'}">${b.activo ? '✔' : '○'} ${b.piezas} piezas: ${b.texto}</small>`).join('')}</div>`;
@@ -23,8 +23,8 @@ const piezaHtml = (f) =>
 const estadisticasHtml = ({ piezas, totales, sets }) =>
   piezas.length
     ? sets.map(setHtml).join('') +
-      `<div class="eqtot"><h4>Total del equipo</h4><div>${totales.map((t) => `<span><b>+${t.valor}</b>${t.n}</span>`).join('')}</div><small>Cada objeto se activa al llegar a su nivel en la misión.</small></div><div class="eqlist">${piezas.map(piezaHtml).join('')}</div>`
-    : '<p class="slotinfo">Equipa objetos desde el inventario para ver sus estadísticas.</p>';
+      `<div class="eqtot"><h4>Total del equipo</h4><div>${totales.map((t) => `<span><b>+${t.valor}</b>${t.n}</span>`).join('')}</div><small>Cada objeto se activa al llegar a su nivel en la misión. En Normal y Difícil se usan hasta 8 piezas; en Experto y Diabólico, hasta 10.</small></div><div class="eqlist">${piezas.map(piezaHtml).join('')}</div>`
+    : '<p class="slotinfo">Cada pieza va en su casilla. Toca un objeto de la lista «Tus objetos» para ponértelo.</p>';
 
 export function pintarEquipo() {
   const s = vm.estado();
