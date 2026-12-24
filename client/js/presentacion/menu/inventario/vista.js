@@ -5,6 +5,10 @@ import { gemSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { mostrarMensaje } from '../mensaje.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
+import { irA } from '../pestanas/vista.js';
+import { TODO } from '../segmentos/filtro.js';
+import { segmentosHtml } from '../segmentos/html.js';
+import { verEnTienda } from '../tienda/vista.js';
 import { crearInventarioVM } from './viewmodel.js';
 
 const vm = crearInventarioVM(perfil);
@@ -26,14 +30,38 @@ export const extrasHtml = (f) =>
 const detalleHtml = (f) =>
   `<div class="item ${f.equipado ? 'eq' : ''}" style="--ic:${f.it.col}"><span class="gem">${itemSvg(f.it)}</span><span>${f.it.n}${f.mejora ? ` <b style="color:#fbbf24">+${f.mejora}</b>` : ''}${f.calidad ? ` <b style="color:${f.calidad.c}">${f.calidad.n}</b>` : ''}${f.set ? ` <b style="color:${f.set.c}">${f.set.q}</b><span class="settag" style="border-color:${f.set.c};color:${f.set.c}">${f.set.n}</span>` : ''}${f.rol ? `<span class="settag" style="${f.sirve ? '' : 'border-color:#64748b;color:#94a3b8'}">Solo ${f.rol}</span>` : ''}</span><button data-eq="${f.id}">${f.equipado ? 'Quitar' : 'Equipar'}</button><small><span class="lv">Nv ${f.it.lv}</span> · ${f.tipo} · ${f.it.d}${extrasHtml(f)}${huecoHtml(f.id, f.hueco)}</small></div>`;
 
+const grupoHtml = (g, elegido) =>
+  `<h4 class="segt">${g.n}</h4><div class="igrid">${g.objetos.map((f) => casilla(f, elegido)).join('')}</div>`;
+const IR_A_TIENDA = '<button type="button" class="btn sec" data-comprar="1">Ver en la tienda</button>';
+
 export function pintarInventario() {
-  const { objetos, elegido, detalle } = vm.estado();
-  $('inv').innerHTML = detalle
-    ? `<div class="igrid">${objetos.map((f) => casilla(f, elegido)).join('')}</div><p class="slotinfo" style="margin:0 0 6px">Toca un objeto para ver qué hace. Tócalo otra vez para ponértelo o quitártelo.</p>${detalleHtml(detalle)}`
-    : '<p class="empty">Aún no tienes objetos. Los sueltan los monstruos y también se compran con oro.</p><button type="button" class="btn pri" data-ir="tienda">Ir a la tienda</button>';
+  const s = vm.estado();
+  if (s.vacio) {
+    $('inv').innerHTML =
+      `<p class="empty">Aún no tienes objetos. Los sueltan los monstruos y también se compran con oro.</p>${IR_A_TIENDA}`;
+    return;
+  }
+  $('inv').innerHTML =
+    segmentosHtml(s.segmentos) +
+    (s.detalle
+      ? `${s.grupos.map((g) => grupoHtml(g, s.elegido)).join('')}<div class="idet"><p class="slotinfo">Toca un objeto para ver qué hace. Tócalo otra vez para ponértelo o quitártelo.</p>${detalleHtml(s.detalle)}</div>`
+      : `<p class="empty">No tienes ${s.segmento.n.toLowerCase()}.</p>${IR_A_TIENDA}`);
+}
+// Lo llaman las casillas vacías del héroe.
+export function verTipoEnInventario(tipo) {
+  vm.verTipo(tipo);
+  pintarInventario();
 }
 export function iniciarInventario() {
   alPulsar('inv', {
+    seg: (id) => {
+      vm.verSegmento(id);
+      pintarInventario();
+    },
+    comprar: () => {
+      verEnTienda(vm.estado().segmento?.id ?? TODO);
+      irA('tienda');
+    },
     sock: (id, b) => mostrarMensaje(vm.colocarPiedra(id, b.dataset.g)),
     unsock: (id) => vm.sacarPiedra(id),
     eq: (id) => mostrarMensaje(vm.alternar(id)),

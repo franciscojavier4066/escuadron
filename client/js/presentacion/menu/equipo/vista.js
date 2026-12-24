@@ -3,7 +3,7 @@ import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
 import { gemSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
-import { extrasHtml } from '../inventario/vista.js';
+import { extrasHtml, verTipoEnInventario } from '../inventario/vista.js';
 import { mostrarMensaje } from '../mensaje.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
 import { siluetaHtml } from './silueta.js';
@@ -31,6 +31,6 @@ export function pintarEquipo() {
   $('slots').innerHTML = cabeceraHtml(s) + siluetaHtml(s.casillas, s.heroe) + estadisticasHtml(s);
 }
 export function iniciarEquipo() {
-  alPulsar('slots', { bs: () => mostrarMensaje(vm.comprarEspacio()), un: (id) => vm.quitar(id) });
+  alPulsar('slots', { bs: () => mostrarMensaje(vm.comprarEspacio()), un: (id) => vm.quitar(id), hueco: verTipoEnInventario });
   alCambiarPerfil(pintarEquipo);
 }

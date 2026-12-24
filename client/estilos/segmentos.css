@@ -1,0 +1,64 @@
+/* Objetos por tipo: botones de filtro y título de cada grupo. */
+.segs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.segs button {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  font-size: 14px;
+  font-weight: 600;
+}
+.segs small {
+  color: var(--mute);
+  font-weight: 400;
+}
+.segs button.cero {
+  color: var(--mute);
+  opacity: 0.65;
+}
+.segs button[aria-pressed='true'] {
+  opacity: 1;
+  border-color: var(--acc);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--acc) 22%, var(--deep));
+}
+.segt {
+  margin: 0 0 6px;
+  color: var(--acc2);
+  font: 700 16px 'Chakra Petch';
+}
+.inv + .segt {
+  margin-top: 18px;
+}
+#gshop .segt {
+  margin: 10px 0 4px;
+  font-size: 14px;
+}
+/* El detalle del objeto elegido se queda a la vista, sobre la barra de la misión. */
+.idet {
+  position: sticky;
+  bottom: 68px;
+  padding: 8px 0 12px;
+  background: var(--panel);
+}
+.idet .slotinfo {
+  margin: 0 0 6px;
+}
+button.dc.emp {
+  cursor: pointer;
+}
+button.dc.emp:hover {
+  border-color: var(--acc2);
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  .idet {
+    position: static;
+  }
+}

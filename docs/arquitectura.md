@@ -57,6 +57,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Lo que ganas al terminar una misión | `dominio/perfil/recompensas.js` (la pantalla final en `presentacion/resumen/`) |
 | Las secciones del menú (Jugar, Héroe, Equipo…) | `presentacion/menu/pestanas/`; cada sección es un `data-pestana` en `index.html`, y un botón con `data-ir="…"` lleva a ella |
 | La barra de abajo y sus botones según la situación | `presentacion/menu/escuadron/` |
+| En qué grupo sale un objeto (Botas, Cascos, Escudos…) | `dominio/objetos/segmentos.js`; los botones de filtro en `presentacion/menu/segmentos/` |
 | Las runas recomendadas por rol | `dominio/objetos/runas-recomendadas.js` |
 | Cómo se ve un menú | su carpeta en `presentacion/menu/` |
 | La barra, tienda o inventario en partida | su carpeta en `presentacion/hud/` |
