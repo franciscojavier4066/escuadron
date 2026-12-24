@@ -1,0 +1,44 @@
+// Da nombre a los datos de un jugador que viajan por la red (los arma `snap` en resumen.js).
+const lista = (v, vacia) => (Array.isArray(v) ? v : vacia);
+
+export function leerJugador(st = []) {
+  const [vida, vidaMax, nivel, xp, escudo] = st,
+    fx = lista(st[27], []),
+    pasivas = st[38];
+  return {
+    vida,
+    vidaMax,
+    nivel,
+    xp,
+    escudo,
+    caido: !!st[6],
+    revivir: st[7],
+    oro: st[8],
+    critico: st[9],
+    armadura: st[10],
+    resistencia: st[11],
+    salio: !!st[15],
+    botin: lista(st[16], []),
+    recargaDestello: st[19],
+    tesoros: lista(st[20], []),
+    energia: st[21],
+    energiaMax: st[22],
+    rangos: st[24] || [0, 0, 0, 0],
+    pociones: st[25] || [0, 0, 0],
+    ataque: st[26] || 0,
+    poder: (st[34] || [])[2] || 0,
+    eliminados: +st[37] || 0,
+    efectos: {
+      curacion: fx[0] || 0,
+      furia: fx[1] || 0,
+      energia: !!fx[4],
+      veneno: { t: fx[2] || 0, cargas: fx[3], dano: fx[8] },
+      fuego: { t: fx[5] || 0, dano: fx[9] },
+      hielo: { t: fx[6] || 0, congelado: !!fx[7], dano: fx[10] },
+    },
+    // niveles: [[pasiva, nivel]…], evoluciones: [índice…], oferta: [pasiva…] o null, tiempo para elegir
+    pasivas: pasivas
+      ? { niveles: pasivas[0], evoluciones: pasivas[1] || [], oferta: lista(pasivas[2], null), tiempo: pasivas[3] }
+      : null,
+  };
+}

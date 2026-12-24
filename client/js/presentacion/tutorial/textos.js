@@ -1,5 +1,37 @@
 // Lo que dice cada paso. [Q] se muestra como tecla. `c` trae lo que cambia según el jugador:
 //   teclado, aprendida { tecla, nombre }, mejorables, definitiva, pociones, tiendaAbierta
+export const AYUDA = {
+  mover: (c) => ({
+    titulo: 'Muévete',
+    texto: c.teclado
+      ? 'Usa las flechas [←] [↑] [→] [↓]. Tu héroe es el del centro.'
+      : 'Da [clic derecho] en el suelo y tu héroe camina hasta ahí. No se mueve con las letras.',
+  }),
+  mejorar: (c) => ({
+    titulo: c.puntos === 1 ? 'Tienes 1 punto de habilidad' : `Tienes ${c.puntos} puntos de habilidad`,
+    texto: `Haz clic abajo en una habilidad que brilla, o mantén [Mayús] y pulsa ${c.mejorables}. Ganas 1 punto por nivel.`,
+  }),
+  atacar: (c) => ({
+    titulo: 'Ataca',
+    texto: c.teclado
+      ? 'Acércate a un monstruo y mantén [Espacio]. Apuntas solo al más cercano.'
+      : 'Pon el cursor sobre un monstruo y mantén [clic izquierdo].',
+  }),
+  usar: (c) => ({
+    titulo: 'Usa tu habilidad',
+    texto: `Pulsa la tecla de la habilidad que aprendiste, sin [Mayús]${c.teclado ? '' : ', apuntando con el cursor'}. Gasta energía y luego se recarga.`,
+  }),
+};
+export const CONTROLES = (c) => [
+  c.teclado ? 'Moverte: [←] [↑] [→] [↓]' : 'Moverte: [clic derecho] en el suelo',
+  c.teclado ? 'Atacar: mantén [Espacio]' : 'Atacar: mantén [clic izquierdo] sobre el enemigo',
+  'Subir una habilidad: clic en la que brilla, o [Mayús] + [Q] [W] [E] [R]',
+  'Usar una habilidad: [Q] [W] [E], y [R] desde el nivel 6',
+  `Destello para esquivar: [D]${c.teclado ? ', hacia donde caminas' : ', hacia el cursor'}`,
+  'Pociones: [1] [2] [3] · se compran en la tienda [T]',
+  'Inventario: [I] · combinaciones: [C] · menú: [Esc]',
+  `¿Prefieres ${c.teclado ? 'el ratón' : 'las flechas'}? Cámbialo en el botón [⚙]`,
+];
 export const TEXTOS = {
   mover: (c) => ({
     titulo: 'Muévete',
@@ -15,7 +47,7 @@ export const TEXTOS = {
   }),
   aprender: () => ({
     titulo: 'Aprende tu primera habilidad',
-    texto: 'Tienes 1 punto de habilidad. Mantén [Mayús] y pulsa [Q], o haz clic en el botón [+] que brilla sobre la habilidad.',
+    texto: 'Tienes 1 punto de habilidad. Mantén [Mayús] y pulsa [Q], o haz clic en una habilidad que brilla.',
   }),
   usar: (c) => ({
     titulo: 'Úsala',
@@ -30,7 +62,7 @@ export const TEXTOS = {
   }),
   mejorar: (c) => ({
     titulo: 'Cada nivel te da 1 punto',
-    texto: `Úsalo para aprender otra habilidad o mejorar una que ya tienes: [Mayús] + ${c.mejorables}, o el botón [+].`,
+    texto: `Úsalo para aprender otra habilidad o mejorar una que ya tienes: [Mayús] + ${c.mejorables}, o clic en la que brilla.`,
   }),
   destello: (c) => ({
     titulo: 'Esquiva con el destello',
@@ -48,7 +80,7 @@ export const TEXTOS = {
   }),
   aprenderR: () => ({
     titulo: 'Aprende tu definitiva',
-    texto: 'Te subimos al nivel 6. Ahora puedes aprender tu habilidad más fuerte: [Mayús] + [R], o su botón [+].',
+    texto: 'Te subimos al nivel 6. Ahora puedes aprender tu habilidad más fuerte: [Mayús] + [R], o clic en ella.',
   }),
   definitiva: (c) => ({
     titulo: 'Lanza la definitiva',
@@ -62,7 +94,7 @@ export const TEXTOS = {
       'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
       'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
       'Toca los «?» que sueltan los monstruos para ganar una pasiva. Con [C] ves cuáles se combinan.',
-      '[T] abre la tienda, [I] el inventario y [Esc] el menú.',
+      '[T] abre la tienda, [I] el inventario, [H] los controles y [Esc] el menú.',
     ],
   }),
 };

@@ -1,17 +1,12 @@
 import { rnd } from '../../dominio/comun/util.js';
 import { SVE, SVP } from '../../dominio/partida/pasivas-catalogo.js';
-import { $ } from '../comun/dom.js';
 import { toast } from '../comun/toast.js';
 import { bolt, pxb } from '../efectos/crear.js';
 import { PAL } from '../efectos/paletas.js';
-import { SVI } from '../graficos/iconos.js';
-import { pushAct } from '../partida/acciones.js';
 import { FX, G, idx, setShake } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
 
-let SVW = '',
-  SVLAST = null;
-export let SVO = null;
+let SVLAST = null;
 export function svEvents() {
   const ev = G.sev || [];
   const top = ev.reduce((a, e) => Math.max(a, e[0]), 0);
@@ -60,41 +55,4 @@ export function svEvents() {
     }
   }
   SVLAST = Math.max(SVLAST, top);
-}
-export function svChoose(n) {
-  if (!SVO || (!SVO[n] && SVO[n] !== 0)) return;
-  SVW = JSON.stringify(SVO);
-  pushAct('v' + n);
-  $('svc').style.display = 'none';
-  SVO = null;
-  sfx('ab');
-}
-export function svUi(st) {
-  const sv = st && st[38],
-    el = $('svc');
-  if (!el) return;
-  const of = sv && Array.isArray(sv[2]) ? sv[2] : null;
-  if (!of || JSON.stringify(of) === SVW) {
-    if (!of) SVW = '';
-    SVO = null;
-    el.style.display = 'none';
-    return;
-  }
-  SVO = of;
-  const lv = Object.fromEntries(sv[0]);
-  const h =
-    `<div class="svh">✦ Elige una pasiva <b>${Math.ceil(sv[3])} s</b><small>Mientras eliges recibes 50 % menos daño · teclas 1 2 3</small></div><div class="svr">` +
-    of
-      .map((i, n) => {
-        const P0 = SVP[i],
-          l = lv[i] | 0;
-        return `<button type="button" class="svk" data-sv="${n}" style="--c:${P0.c}"><kbd>${n + 1}</kbd>${SVI[i]}<b>${P0.n}</b><small class="svl">${l ? 'Nivel ' + (l + 1) : 'Nueva'}</small><small>${P0.d}</small></button>`;
-      })
-      .join('') +
-    '</div>';
-  if (el._h !== h) {
-    el._h = h;
-    el.innerHTML = h;
-  }
-  el.style.display = 'block';
 }

@@ -1,0 +1,260 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { normProf } from '../client/js/dominio/perfil/perfil.js';
+import { crearEnciclopediaVM } from '../client/js/presentacion/menu/enciclopedia/viewmodel.js';
+import { crearControlesVM } from '../client/js/presentacion/menu/controles/viewmodel.js';
+import { crearEquipoVM } from '../client/js/presentacion/menu/equipo/viewmodel.js';
+import { crearEscuadronVM } from '../client/js/presentacion/menu/escuadron/viewmodel.js';
+import { crearForjaVM } from '../client/js/presentacion/menu/forja/viewmodel.js';
+import { crearHeroeVM } from '../client/js/presentacion/menu/heroe/viewmodel.js';
+import { crearHerreroVM } from '../client/js/presentacion/menu/herrero/viewmodel.js';
+import { crearInventarioVM } from '../client/js/presentacion/menu/inventario/viewmodel.js';
+import { crearMapasVM } from '../client/js/presentacion/menu/mapas/viewmodel.js';
+import { crearMochilaVM } from '../client/js/presentacion/menu/mochila/viewmodel.js';
+import { crearRunasVM } from '../client/js/presentacion/menu/runas/viewmodel.js';
+import { crearSalaVM } from '../client/js/presentacion/menu/sala/viewmodel.js';
+import { crearTiendaVM } from '../client/js/presentacion/menu/tienda/viewmodel.js';
+import { siempre } from './ayudas.mjs';
+
+// Un perfil en memoria que cuenta cuántas veces se guardó.
+function conPerfil(datos) {
+  const p = normProf(datos),
+    puerto = { leer: () => p, guardar: () => puerto.guardados++, guardados: 0 };
+  return { p, puerto };
+}
+const enSala = (listos, yo = {}) => {
+  const s = {
+    yo: { rdy: 0, df: 0, wm: [0, 0], ...yo },
+    miId: 'yo',
+    listos,
+    codigo: '',
+    fuera: [],
+    enLinea: true,
+    sinSala: false,
+  };
+  return { leer: () => s, cambiar: (d) => Object.assign(s.yo, d), iniciarMision: (j) => (s.inicio = j), s };
+};
+const listo = (peer, mas = {}) => ({ peer, s: { nm: peer, rl: 'mago', df: 0, wm: [0, 0], ...mas } });
+
+test('tienda: comprar cobra una sola vez y desactiva el botón', () => {
+  const { p, puerto } = conPerfil({ gold: 1000 }),
+    vm = crearTiendaVM(puerto),
+    { it } = vm.estado().objetos[0];
+  assert.equal(vm.comprar(it.id), `Compraste ${it.n}.`);
+  assert.equal(p.gold, 1000 - it.p);
+  assert.match(vm.comprar(it.id), /solo puedes tener uno/);
+  assert.equal(p.gold, 1000 - it.p);
+  assert.equal(puerto.guardados, 1);
+  assert.deepEqual([vm.estado().objetos[0].sePuede, vm.estado().objetos[0].boton], [false, 'Ya lo tienes']);
+});
+
+test('tienda: sin oro no compra ni guarda', () => {
+  const { p, puerto } = conPerfil({ gold: 0 }),
+    vm = crearTiendaVM(puerto);
+  assert.equal(vm.comprar(vm.estado().objetos[0].it.id), '');
+  assert.deepEqual([p.items, puerto.guardados], [{}, 0]);
+});
+
+test('inventario: el primer toque muestra el detalle y el segundo equipa', () => {
+  const { p, puerto } = conPerfil({ items: { filo: 1, corona: 1 }, lo: [] }),
+    vm = crearInventarioVM(puerto),
+    otro = vm.estado().objetos[1].id;
+  vm.tocar(otro);
+  assert.deepEqual([vm.estado().detalle.id, p.lo], [otro, []]);
+  vm.tocar(otro);
+  assert.deepEqual(p.lo, [otro]);
+  assert.equal(vm.estado().detalle.equipado, true);
+});
+
+test('inventario: una pieza del mismo tipo se cambia y con los espacios llenos avisa', () => {
+  const { p, puerto } = conPerfil({
+      slots: 3,
+      items: { filo: 1, daga: 1, corona: 1, botas: 1, capa: 1 },
+      lo: ['filo', 'corona', 'botas'],
+    }),
+    vm = crearInventarioVM(puerto);
+  assert.match(vm.alternar('capa'), /espacios están llenos/);
+  assert.equal(puerto.guardados, 0);
+  assert.match(vm.alternar('daga'), /Solo puedes llevar un objeto de tipo arma/);
+  assert.deepEqual(p.lo, ['daga', 'corona', 'botas']);
+});
+
+test('inventario: poner y sacar una piedra no la pierde', () => {
+  const { p, puerto } = conPerfil({ items: { filo: 1 }, gm: { fu: 1 } }),
+    vm = crearInventarioVM(puerto);
+  assert.deepEqual(
+    vm.estado().detalle.hueco.libres.map((g) => g.k),
+    ['fu'],
+  );
+  vm.colocarPiedra('filo', 'fu');
+  assert.deepEqual([p.gm.fu, vm.estado().detalle.hueco.puesta.k], [0, 'fu']);
+  assert.equal(vm.colocarPiedra('filo', 'fu'), '');
+  vm.sacarPiedra('filo');
+  assert.deepEqual([p.gm.fu, p.sk], [1, {}]);
+});
+
+test('equipo: suma solo las piezas que sirven a tu héroe y cobra los espacios', () => {
+  const { p, puerto } = conPerfil({ role: 'mago', gold: 850, slots: 3, items: { filo: 1, despada: 1 }, lo: ['despada'] }),
+    vm = crearEquipoVM(puerto),
+    [pieza] = vm.estado().piezas;
+  assert.equal(pieza.sirve, false);
+  assert.deepEqual(vm.estado().totales, []);
+  assert.deepEqual(vm.estado().otroEspacio, { precio: 850, sePuede: true });
+  assert.equal(vm.comprarEspacio(), '');
+  assert.deepEqual([p.gold, p.slots], [0, 4]);
+  assert.match(vm.comprarEspacio(), /Necesitas 1105 de oro/);
+  assert.deepEqual([p.gold, p.slots], [0, 4]);
+});
+
+test('forja: cobra 10 escamas por pieza y avisa si faltan', () => {
+  const { p, puerto } = conPerfil({ esc: 12 }),
+    vm = crearForjaVM(puerto),
+    [a, b] = vm.estado().dragon.piezas.map((x) => x.it.id);
+  assert.match(vm.forjar(a), /^Forjaste .* con 10 escamas/);
+  assert.deepEqual([p.esc, p.items[a]], [2, 1]);
+  assert.match(vm.forjar(b), /Te faltan escamas/);
+  assert.equal(vm.forjar(a), '');
+  assert.equal(puerto.guardados, 1);
+});
+
+test('héroe: el nombre se recorta y nunca queda vacío', () => {
+  const { p, puerto } = conPerfil({}),
+    vm = crearHeroeVM(puerto);
+  vm.escribirNombre('   ');
+  vm.confirmarNombre();
+  assert.equal(p.name, 'Piloto');
+  vm.escribirNombre('x'.repeat(40));
+  assert.equal(p.name.length, 16);
+  vm.elegirHeroe('noexiste');
+  assert.equal(p.role, 'luchador');
+  vm.elegirRol('mago');
+  assert.equal(vm.estado().roles.find((r) => r.elegido).id, 'mago');
+});
+
+test('runas: cambiar de rama reinicia las filas; repetir la misma no', () => {
+  const { p, puerto } = conPerfil({ ru: { b: 1, s: [1, 1, 0, 1], f: ['fza', 'vida'] } }),
+    vm = crearRunasVM(puerto);
+  vm.elegirRama(1);
+  assert.deepEqual(p.ru.s, [1, 1, 0, 1]);
+  vm.elegirRama(2);
+  assert.deepEqual(p.ru, { b: 2, s: [0, 0, 0, 0], f: ['fza', 'vida'] });
+  vm.elegirRuna(3, 1);
+  vm.elegirBasico(0, 'vel');
+  assert.deepEqual(
+    [p.ru.s, p.ru.f],
+    [
+      [0, 0, 0, 1],
+      ['vel', 'vida'],
+    ],
+  );
+});
+
+test('escuadrón: solo el primero en estar listo elige e inicia', () => {
+  const sala = enSala([listo('otro', { df: 2 }), listo('yo')], { rdy: 1 }),
+    vm = crearEscuadronVM(sala),
+    s = vm.estado();
+  assert.deepEqual([s.puedeIniciar, s.dificultades[2].elegida, s.dificultades[0].sePuede], [false, true, false]);
+  assert.match(s.mensaje, /Esperando a que otro inicie/);
+  assert.match(s.mensaje, /Rol repetido/);
+  vm.iniciar();
+  assert.equal(sala.s.inicio, undefined);
+  sala.s.listos.shift();
+  vm.iniciar();
+  assert.equal(sala.s.inicio.length, 1);
+});
+
+test('escuadrón: tras la misión se ve a los compañeros y solo entra quien ya cerró su resumen', () => {
+  const sala = enSala([listo('yo'), listo('beto', { mid: 'm1' })], { rdy: 1 }),
+    vm = crearEscuadronVM(sala);
+  sala.s.codigo = 'ABCDE';
+  sala.s.fuera = [{ ...listo('caro', { rdy: 0, mid: 'm1' }), jugando: true }];
+  const s = vm.estado();
+  assert.deepEqual(
+    s.lugares.map((l) => l && [l.listo, l.enResumen]),
+    [[true, false], [true, true], [false, false], null, null],
+  );
+  assert.equal(s.lugares[2].heroe, 'En una misión');
+  assert.match(s.mensaje, /Falta que beto cierre su resumen/);
+  vm.iniciar();
+  assert.deepEqual(
+    sala.s.inicio.map((o) => o.peer),
+    ['yo'],
+  );
+});
+
+test('mapas: solo se abre lo ganado y al cambiar de mundo propone el mapa que falta', () => {
+  const { puerto } = conPerfil({ wp: { ceniza: [2, 0, -1, -1, -1] } }),
+    sala = enSala([]),
+    vm = crearMapasVM({ leer: puerto.leer, leerSala: sala.leer, cambiar: sala.cambiar });
+  assert.deepEqual(
+    vm.estado().mapas.map((m) => m.sePuede),
+    [true, true, true, false, false],
+  );
+  vm.elegirMundo(0);
+  assert.deepEqual(sala.s.yo.wm, [0, 2]);
+  assert.deepEqual(
+    vm.estado().mapas[0].ganado.map((d) => !!d.c),
+    [true, true, true, false],
+  );
+});
+
+test('mochila: solo sale en la torre y no pasa de sus espacios ni de lo que tienes', () => {
+  const { p, puerto } = conPerfil({ mat: [100, 3, 0, 0] }),
+    sala = enSala([], { wm: [4, 0] }),
+    vm = crearMochilaVM({ ...puerto, leerSala: sala.leer });
+  assert.equal(vm.estado().visible, true);
+  vm.cargar(1, 5);
+  assert.equal(p.bag[1], 3);
+  for (let i = 0; i < 30; i++) vm.cargar(0, 5);
+  assert.deepEqual([p.bag, vm.estado().usados], [[50, 3, 0, 0], 6]);
+  sala.s.yo.wm = [0, 0];
+  assert.equal(vm.estado().visible, false);
+});
+
+test('sala: limpia el código, rechaza los cortos y sale si la sala no existe', () => {
+  const s = { codigo: '', modo: 'p2p', hayRed: true, enMenu: true },
+    vm = crearSalaVM({ leer: () => s, crearCodigo: () => 'NUEVA', cambiarCodigo: (c) => (s.codigo = c) });
+  assert.match(vm.unirse('a-1'), /Escribe el código/);
+  assert.equal(vm.unirse(' ab-c12 '), '');
+  assert.deepEqual([s.codigo, vm.estado().pantalla], ['ABC12', 'dentro']);
+  assert.match(vm.problema('sin-ruta'), /no logran conectarse/);
+  assert.equal(s.codigo, 'ABC12');
+  assert.match(vm.problema('sin-sala'), /No encontré esa sala/);
+  assert.deepEqual([s.codigo, vm.estado().pantalla], ['', 'fuera']);
+  assert.equal(vm.problema(null), '');
+});
+
+test('herrero: gasta primero lo de la misión y al fallar baja un nivel', () => {
+  const { p, puerto } = conPerfil({ gold: 5000, items: { filo: 1 }, up: { filo: 2 }, mat: [5, 0, 0, 5], bag: [5, 0, 0, 5] }),
+    vm = crearHerreroVM({ ...puerto, leerMision: () => ({ mid: 'm1', materiales: [2, 0, 0, 2] }) });
+  assert.deepEqual(
+    vm.estado().materiales.map((m) => m.hay),
+    [7, 0, 0, 7],
+  );
+  siempre(0);
+  assert.deepEqual(vm.mejorar('filo'), { exito: true, nivel: 3 });
+  assert.deepEqual([p.gold, p.mat, vm.gastado('m1')], [4500, [4, 0, 0, 5], [2, 0, 0, 2]]);
+  siempre(0.99);
+  assert.equal(vm.mejorar('filo'), null); // +4 pide cristales de escarcha y no hay
+  assert.deepEqual(vm.gastado('otra'), [0, 0, 0, 0]);
+});
+
+test('controles: solo la primera vez pide seguir con el tutorial', () => {
+  const { p, puerto } = conPerfil({}),
+    vm = crearControlesVM(puerto);
+  vm.abrir(true);
+  assert.equal(vm.elegir('teclado').eraPrimeraVez, true);
+  vm.abrir(false);
+  assert.equal(vm.estado().titulo, 'Controles');
+  assert.equal(vm.elegir('raton').eraPrimeraVez, false);
+  assert.equal(p.ctl, 'raton');
+});
+
+test('enciclopedia: recuerda la última pestaña', () => {
+  const { puerto } = conPerfil({ items: { filo: 1 } }),
+    vm = crearEnciclopediaVM({ leer: puerto.leer, leerCombinaciones: () => [] });
+  vm.abrir('mon');
+  vm.abrir();
+  assert.equal(vm.estado().abierta, 'mon');
+  assert.deepEqual([vm.estado().tiene('filo'), vm.estado().tiene('daga')], [true, false]);
+});

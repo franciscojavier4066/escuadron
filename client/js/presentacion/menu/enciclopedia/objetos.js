@@ -1,0 +1,45 @@
+import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { DAFF, QC, QN, affTxt, rollAff } from '../../../dominio/objetos/calidad.js';
+import { ITEM, ITEMS, ROLN } from '../../../dominio/objetos/catalogo.js';
+import { SLOTMAX, SLOTP0, kindTxt } from '../../../dominio/objetos/equipo.js';
+import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
+import { SETS } from '../../../dominio/objetos/sets.js';
+import { gemSvg } from '../../graficos/iconos.js';
+import { itemSvg } from '../../graficos/objetos-iconos.js';
+import { dorado as W } from './dorado.js';
+
+export const objetos = (s) => {
+  return `<p class="in">Todos los objetos del juego. Los equipas en el Arsenal y se activan cuando llegas a su nivel dentro de la misión.</p><div class="eg">${[
+    ...ITEMS,
+  ]
+    .sort((a, b) => (a.set ? 1 : 0) - (b.set ? 1 : 0) || a.lv - b.lv)
+    .map(
+      (it) =>
+        `<div class="ei" style="--ic:${it.col}">${itemSvg(it, 34)}<div><b>${it.n}</b>${s.tiene(it.id) ? ' <small style="display:inline;color:#4ade80">· Lo tienes</small>' : ''}<small>Nivel ${it.lv} · ${kindTxt(it.id)} · ${it.d}${it.rol ? ' · solo ' + ROLN[it.rol] : ''}${DAFF[it.id] ? '<br><span style="color:' + SETS[it.set].c + '">Calidad ' + SETS[it.set].q + ': ' + rollAff(ITEMS.indexOf(it), 0, 0).x.map(affTxt).join(' · ') + '</span>' : ''}</small><small>${W(it.set === 'hielo' ? 'Dónde: Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles).' : it.set ? 'Dónde: Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas).' : 'Dónde: Tienda del Arsenal (' + it.p + ' oro) o lo sueltan monstruos y jefes.')}</small>${SOCK[it.id] ? '<small>Tiene hueco para una piedra de dragón.</small>' : ''}</div></div>`,
+    )
+    .join('')}</div>`;
+};
+
+export const calidades = () => {
+  return `<p class="in">Tus objetos evolucionan de calidad: Normal → Mejorado → Épico → Diabólico → Dragón o Hielo. Así suben:</p><h4>Calidades</h4><div class="eg">${QN.map(
+    (n, i) =>
+      `<div class="ei" style="--ic:${QC[i]}"><div><b style="color:${QC[i]}">${n || 'Normal'}</b><small>${['Solo las estadísticas del objeto.', '2 estadísticas extra al azar.', '3 o 4 estadísticas extra.', '4 estadísticas extra y una pasiva especial (quemar, escarcha, aura de regeneración, escudo automático o estandarte).'][i]}</small><small>${W(
+        'Cae en: ' +
+          DIF.filter((d) => d.q[i] > 0)
+            .map((d) => d.n)
+            .join(', '),
+      )}</small></div></div>`,
+  ).join(
+    '',
+  )}<div class="ei" style="--ic:#ff7a1a"><div><b style="color:#ff7a1a">Dragón (la mejor)</b><small>Solo las piezas del set de Dragón. El doble de estadísticas base, 4 extras siempre al máximo y los bonos del set.</small><small>${W('Sale del Dragón de la Catacumba o de la Forja de escamas.')}</small></div></div><div class="ei" style="--ic:#7dd3fc"><div><b style="color:#7dd3fc">Hielo (igual de alta)</b><small>Solo las piezas del set de Hielo. Mismo nivel que Dragón, con más defensa y velocidad de habilidades.</small><small>${W('Sale del Rey Troll de Escarcha o de la Forja de pieles.')}</small></div></div></div>
+<h4>Cómo mejorar</h4><ul class="steps"><li>Juega en una dificultad más alta: los objetos caen con mejor calidad.</li><li>Si te cae un objeto que ya tienes pero de mejor calidad, reemplaza al tuyo solo.</li><li>Si te cae repetido y no es mejor, recibes el 30 % de su precio en oro.</li><li>Compra más espacios de objetos en el Arsenal (el primero cuesta ${SLOTP0} oro y cada uno siguiente sale más caro, hasta ${SLOTMAX}).</li><li>Pon piedras de dragón en armas, escudos y armaduras (funcionan en nivel ${GEMLV}).</li><li>Completa el set de Dragón para sus bonos.</li><li>Gasta puntos de habilidad al subir de nivel (Mayús + Q, W, E o R).</li></ul>`;
+};
+
+export const piedras = (s) => {
+  return `<p class="in">Las piedras se ponen en el hueco de un objeto y lo mejoran. Solo funcionan cuando llegas a ${W('nivel ' + GEMLV)} en la misión.</p><div class="eg">${GK.map((k) => `<div class="ei" style="--ic:${GEMS[k].c}">${gemSvg(k, 34)}<div><b style="color:${GEMS[k].c}">${GEMS[k].n}</b> <small style="display:inline">· tienes ${s.piedras[k]}</small><small>${GEMS[k].d[0].toUpperCase() + GEMS[k].d.slice(1)}.</small></div></div>`).join('')}</div>
+<h4>Dónde se consiguen</h4><p>Las suelta el Dragón de la Catacumba: 35 % en Difícil, 50 % en Experto y 75 % en Diabólico, para cada jugador.</p><h4>Cómo se ponen</h4><ul class="steps"><li>En el Arsenal, busca un objeto con "Hueco para piedra".</li><li>Haz clic en la piedra que quieres poner. Una piedra por objeto.</li><li>Con "Quitar" la sacas y vuelve a tus piedras guardadas.</li><li>Dos piedras iguales en objetos distintos se suman.</li></ul><h4>Objetos con hueco</h4><p>${Object.keys(
+    SOCK,
+  )
+    .map((id) => ITEM[id].n + ' (' + SOCK[id] + ')')
+    .join(', ')}.</p>`;
+};

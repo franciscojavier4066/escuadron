@@ -4,7 +4,7 @@ import { snap } from '../dominio/partida/resumen.js';
 import { hostTick } from '../dominio/partida/simulacion.js';
 import { mode } from './comun/modo.js';
 import { drawMenuBg, drawWorld } from './dibujo/mundo.js';
-import { hud, hudT, setHudT } from './hud/hud.js';
+import { actualizarHud } from './hud/hud.js';
 import { clientTick } from './partida/actualizar.js';
 import { enterGame, findGame } from './partida/entrar.js';
 import { done } from './partida/estado.js';
@@ -30,11 +30,7 @@ export function loop(now) {
     if (mode === 'game') {
       drawWorld(t, dt);
       dibujarGuia(t);
-      if (setHudT(hudT + dt) > 0.1) {
-        setHudT(0);
-        hud();
-        actualizarTutorial();
-      }
+      if (actualizarHud(dt)) actualizarTutorial();
     }
   }
   musPick();

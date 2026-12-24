@@ -22,6 +22,11 @@ export const IPAS = {
   estandarte: ['Estandarte', 'Tú y aliados a menos de 350 px hacen 8 % más de daño.'],
 };
 const IPK = Object.keys(IPAS);
+// Calidad y semilla de un objeto del perfil: { q, sd }. Los normales se guardan como 1.
+export function calidadDe(p, id) {
+  const v = p.items[id];
+  return v && typeof v === 'object' ? { q: v.q | 0, sd: v.sd | 0 } : { q: 0, sd: 0 };
+}
 export const icode = (i, q, sd) => i + 100 * q + 1000 * sd,
   idec = (c) => ({ i: c % 100, q: Math.floor(c / 100) % 10, sd: Math.floor(c / 1000) });
 export const DAFF = {
