@@ -101,6 +101,8 @@ export function enterGame(g) {
     cds: { b: 0, q: 0, w: 0, e: 0, r: 0 },
     seq: 0,
     atk: false,
+    auto: false, // el golpe en curso lo empezó el básico automático
+    pausaAuto: 0,
     lvl: 1,
     res: false,
   });

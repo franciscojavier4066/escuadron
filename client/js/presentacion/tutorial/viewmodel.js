@@ -15,7 +15,7 @@ export function mejorables(nivel, rangos) {
 export const listaTeclas = (ks) => ks.map((k) => `[${k.toUpperCase()}]`).join(' ');
 
 // tu: [paso, avance, meta, x, y, cumplido] de la partida de práctica
-export function vistaTutorial({ tu, teclado, heroe, nivel, rangos, pociones, tiendaAbierta }) {
+export function vistaTutorial({ tu, teclado, auto, heroe, nivel, rangos, pociones, tiendaAbierta }) {
   const [i, avance, meta, , , cumplido] = tu,
     { id } = PASOS[i],
     habilidades = ROLES[heroe].ab,
@@ -26,6 +26,7 @@ export function vistaTutorial({ tu, teclado, heroe, nivel, rangos, pociones, tie
       lista = [],
     } = TEXTOS[id]({
       teclado,
+      auto,
       aprendida: { tecla: k.toUpperCase(), nombre: habilidades[k][0] },
       mejorables: listaTeclas(mejorables(nivel, rangos)),
       definitiva: habilidades.r[0],

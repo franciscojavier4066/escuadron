@@ -31,7 +31,7 @@ function pendiente(sabe, { nivel, rangos }) {
 }
 const base = { lista: [], progreso: null, contador: '', cumplido: false, fin: false, acciones: [] };
 
-export function vistaAyuda({ sabe, abierta, teclado, nivel, rangos, segundos }) {
+export function vistaAyuda({ sabe, abierta, teclado, auto, nivel, rangos, segundos }) {
   if (segundos < ENTRADA) return null;
   if (abierta)
     return {
@@ -40,7 +40,7 @@ export function vistaAyuda({ sabe, abierta, teclado, nivel, rangos, segundos }) 
       etiqueta: `Controles · modo ${teclado ? 'Teclado' : 'Ratón'}`,
       titulo: 'Cómo jugar',
       texto: '',
-      lista: CONTROLES({ teclado }),
+      lista: CONTROLES({ teclado, auto }),
       acciones: [{ id: 'ayuda', texto: 'Cerrar (H)' }],
     };
   const id = pendiente(sabe, { nivel, rangos });
@@ -58,7 +58,7 @@ export function vistaAyuda({ sabe, abierta, teclado, nivel, rangos, segundos }) 
     ...base,
     foco: id,
     etiqueta: 'Cómo jugar',
-    ...AYUDA[id]({ teclado, puntos: rkPts(nivel, rangos), mejorables: listaTeclas(mejorables(nivel, rangos)) }),
+    ...AYUDA[id]({ teclado, auto, puntos: rkPts(nivel, rangos), mejorables: listaTeclas(mejorables(nivel, rangos)) }),
     acciones: [{ id: 'ayuda', texto: 'Ver todos los controles (H)' }],
   };
 }

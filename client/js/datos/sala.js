@@ -16,6 +16,7 @@ export const me = {
   lo: prof.lo.slice(),
   lq: [],
   ru: normRu(prof.ru),
+  au: prof.auto,
   df: 0,
   wm: defMap(prof),
   mid: '',
@@ -41,6 +42,12 @@ export function syncMe() {
   });
   me.lg = me.lo.map((id) => (prof.sk || {})[id] || '');
   me.ru = normRu(prof.ru);
+  me.au = prof.auto;
+  push(true);
+}
+// Avisa al anfitrión si el básico automático está prendido, también a media partida.
+export function publicarAuto() {
+  me.au = prof.auto;
   push(true);
 }
 export function peers() {
@@ -84,6 +91,7 @@ export function push(force) {
       lq: me.lq,
       lg: me.lg || [],
       ru: me.ru,
+      au: me.au,
       df: me.df | 0,
       wm: me.wm,
       mid: me.mid,

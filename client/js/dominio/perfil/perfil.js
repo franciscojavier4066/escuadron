@@ -23,6 +23,7 @@ export const defProf = () => ({
   hist: [],
   tot: { m: 0, win: 0, k: 0, best: 0 },
   comb: [],
+  auto: 0,
   bk: {},
   ach: {},
   mat: [0, 0, 0, 0],
@@ -74,6 +75,7 @@ export function normProf(p) {
     Object.entries(p.sk && typeof p.sk === 'object' ? p.sk : {}).filter(([id, k]) => SOCK[id] && GEMS[k] && r.items[id]),
   );
   r.comb = normComb(p.comb);
+  r.auto = p.auto ? 1 : 0;
   r.lo = [...new Set(r.lo)].filter((id) => !!r.items[id]);
   r.bk = Object.fromEntries(BKK.map((k) => [k, Math.max(0, Math.round(+(p.bk || {})[k] || 0))]));
   r.ach = Object.fromEntries(

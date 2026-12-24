@@ -1,4 +1,5 @@
 import { prof, saveProf } from '../../../datos/perfil-repositorio.js';
+import { publicarAuto } from '../../../datos/sala.js';
 import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
 import { toast } from '../../comun/toast.js';
@@ -12,8 +13,10 @@ const vm = crearControlesVM({ leer: () => prof, guardar: saveProf });
 
 const opcionHtml = (m) =>
   `<button type="button" class="ach ${m.elegido ? 'ok' : ''}" data-ctl="${m.id}" style="text-align:left;cursor:pointer;flex-direction:column;align-items:flex-start;gap:4px"><b>${m.elegido ? '✔ ' : ''}${m.n}</b><small>${m.d}</small></button>`;
-const opcionesHtml = ({ modos }) =>
-  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div><p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · T tienda · I inventario · M música · F herrero · Esc menú.</p>`;
+const autoHtml = (a) =>
+  `<button type="button" class="ach ctlauto ${a.prendido ? 'ok' : ''}" data-auto="1" aria-pressed="${a.prendido}"><span><b>${a.n}</b><small>${a.d}</small></span><em>${a.prendido ? 'Sí' : 'No'}</em></button>`;
+const opcionesHtml = ({ modos, auto }) =>
+  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div>${autoHtml(auto)}<p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · T tienda · I inventario · M música · F herrero · Esc menú.</p>`;
 
 export function abrirControles(primeraVez = false) {
   vm.abrir(primeraVez);
@@ -44,7 +47,13 @@ function elegir(id) {
   $('encC').innerHTML = opcionesHtml(vm.estado());
   toast(aviso, 3);
 }
+function alternarAuto() {
+  const aviso = vm.alternarAuto();
+  publicarAuto();
+  $('encC').innerHTML = opcionesHtml(vm.estado());
+  toast(aviso, 3);
+}
 export function iniciarControles() {
   $('cfgBtn').addEventListener('click', () => abrirControles());
-  alPulsar('enc', { ctl: elegir });
+  alPulsar('enc', { ctl: elegir, auto: alternarAuto });
 }

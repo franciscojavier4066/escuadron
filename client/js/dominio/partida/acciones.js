@@ -23,6 +23,7 @@ export function hostActions(P, s) {
       mkIt(P);
     }
   }
+  P.auto = s.au ? 1 : 0; // con el básico automático, el alcance es más corto
   const acts = Array.isArray(s.act) ? s.act : [];
   for (const a of acts) {
     if (!Array.isArray(a)) continue;

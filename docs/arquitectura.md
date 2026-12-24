@@ -45,6 +45,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Quiero cambiar… | Archivo |
 |---|---|
 | Un héroe o sus habilidades | `dominio/heroes/` y `dominio/partida/habilidades.js` |
+| El alcance del ataque básico y a quién pega el automático | `dominio/heroes/basico.js` (cuándo pega solo: `presentacion/partida/automatico.js`) |
 | Un objeto, set o precio | `dominio/objetos/` (su icono en `presentacion/graficos/objetos-iconos.js`) |
 | Lo que un objeto pesa o la tenacidad que da según su calidad | `dominio/objetos/peso.js` y `tenacidad.js`, unidos en `segun-calidad.js` (la lentitud a un jugador se pone siempre con `frenar()` de `dominio/partida/estados-alterados.js`) |
 | Un monstruo o jefe | `dominio/mundos/monstruos.js`, `dominio/partida/jefes.js` (su figura en `presentacion/graficos/monstruos-sprites.js`) |

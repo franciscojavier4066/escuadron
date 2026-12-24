@@ -26,6 +26,7 @@ export function iniciarEntrada() {
       if (L.wu > 0) {
         L.wu = 0;
         L.cds.b = 0;
+        L.pausaAuto = 0.4; // que el automático no vuelva a detenerte enseguida
       }
       L.bs = 0;
       const w = mouseWorld();
