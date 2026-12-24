@@ -308,6 +308,7 @@ export function clientTick(dt, now) {
       49: ['¡Congelado!', '#bae6fd', 20],
       50: ['¡Helado!', '#7dd3fc', 16],
       51: [nombreMaterial(v), MATERIALES[Math.floor(v / 100)]?.c, 20],
+      54: ['¡' + (Object.values(MON)[v]?.n || 'Subjefe') + '!', '#fb7185', 24],
       52: ['¡Escudo de escarcha!', '#5eead4', 16],
       53: ['Escudo -' + v, '#5eead4', 14],
       19: ['-' + v, '#84cc16', 14],

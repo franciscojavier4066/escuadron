@@ -11,6 +11,7 @@ export const ARENA = {
   descanso: 4, // segundos entre oleadas
   juntos: 24, // monstruos vivos a la vez; los demás esperan su turno
   cofre: 0.6, // probabilidad de un cofre de oro al final
+  clima: 'nieve', // con qué se dibuja lo de afuera (presentacion/dibujo/terreno.js)
   jefe: 'S', // clave en MON del mini-jefe
 };
 export const oleadasDe = (A) => A.radios.length - 1;

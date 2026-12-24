@@ -12,3 +12,5 @@ export function grupoDe(tabla, zona, n) {
     return t;
   });
 }
+// Subjefe de una zona: el mapa tiene uno (`sub`) o una lista, uno por zona.
+export const subjefeDe = ({ sub }, zona) => (Array.isArray(sub) ? sub[Math.min(sub.length - 1, zona)] : sub) || 'S';

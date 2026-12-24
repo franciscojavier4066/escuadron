@@ -1,3 +1,4 @@
+import { PESTE } from './peste.js';
 import { ESQUIRLA, FRAGMENTO } from './materiales.js';
 
 export const WORLDS = [
@@ -14,7 +15,7 @@ export const WORLDS = [
       { n: 'Trono del Coloso', z: 5, lay: 'valle', boss: 1 },
     ],
   },
-  { id: 'espora', n: 'Bosque Espora', col: '#a3e635', soon: 1, nm: 6 },
+  PESTE,
   { id: 'cobre', n: 'Dunas de Cobre', col: '#f59e0b', soon: 1, nm: 6 },
   {
     id: 'glaciar',
@@ -157,6 +158,11 @@ export const LAYN = {
     caverna: 'Ventiscas',
     puente: 'Losas frágiles',
     camara: 'Arena cerrada',
+    charcas: 'Charcos tóxicos',
+    raices: 'Defensa',
+    esporas: 'Nubes de esporas',
+    nido: 'Arena de colmenas',
+    larva: 'Charcos tóxicos',
   },
   LENN = { 1: 'Oleadas', 3: 'Corto', 4: 'Medio', 5: 'Medio', 7: 'Largo' };
 export const CATA = { n: 'Catacumba del Dragón', z: 2, lay: 'catacumba' };

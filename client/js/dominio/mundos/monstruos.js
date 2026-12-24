@@ -1,5 +1,6 @@
 // `vuela`: pasa por encima de las rocas; los demás las saltan. `fly`: además huye un momento al recibir un golpe.
 const ROCA = { hp: 1000, sp: 0, r: 50, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 60, stat: 1, meteo: 1 },
+  SUBJEFE = { r: 42, dmg: 50, ty: 'f', rng: 100, cd: 1.9, xp: 220, boss: 1 },
   GUARDIAN = { r: 42, dmg: 40, rng: 90, cd: 1.8, xp: 180, boss: 1, guardian: 1 };
 export const MON = {
   r: { n: 'Rastrero', hp: 70, sp: 95, r: 16, dmg: 14, ty: 'f', rng: 30, cd: 1, xp: 12, col: '#ff6b6b' },
@@ -133,6 +134,41 @@ export const MON = {
   },
   Si: { n: 'Sierpe de Río Helado', hp: 170, sp: 0, r: 22, dmg: 24, ty: 'm', rng: 0, cd: 99, xp: 30, col: '#38bdf8' },
   Nu: { n: 'Guardián del Núcleo', hp: 3300, sp: 52, r: 46, dmg: 55, ty: 'f', rng: 80, cd: 1.8, xp: 260, col: '#38bdf8', boss: 1 },
+  // Cuenca de Peste (`mundo`; cómo pelean: partida/peste/jefes.js). llama: pide ayudantes · logro: su cuenta en Logros · mat: material del herrero
+  Pb: { n: 'Bomba de Bilis', ...SUBJEFE, mundo: 'peste', hp: 1550, sp: 52, r: 44, col: '#a3e635', llama: 1 },
+  Pv: { n: 'Verdugo de Savia', ...SUBJEFE, mundo: 'peste', hp: 1500, sp: 66, dmg: 54, col: '#f59e0b', llama: 1 },
+  Pn: { n: 'Nube Ambulante', ...SUBJEFE, mundo: 'peste', hp: 1300, sp: 70, dmg: 44, ty: 'm', col: '#d9f99d', vuela: 1, llama: 1 },
+  Pr: { n: 'Reina Zángano', ...SUBJEFE, mundo: 'peste', hp: 2900, sp: 78, dmg: 50, col: '#fbbf24', vuela: 1 },
+  PL: {
+    n: 'Larva madre',
+    ...SUBJEFE,
+    mundo: 'peste',
+    hp: 5600,
+    sp: 50,
+    r: 64,
+    dmg: 80,
+    rng: 130,
+    cd: 2,
+    xp: 550,
+    col: '#a3e635',
+    logro: 'PL',
+    mat: [2, [1, 1, 2, 2]],
+  },
+  Po: {
+    n: 'Brote de raíz',
+    hp: 170,
+    sp: 0,
+    r: 24,
+    dmg: 0,
+    ty: 'f',
+    rng: 0,
+    cd: 99,
+    xp: 14,
+    col: '#fb7185',
+    stat: 1,
+    mundo: 'peste',
+  },
+  Pc: { n: 'Colmena', hp: 420, sp: 0, r: 30, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 40, col: '#fbbf24', stat: 1, mundo: 'peste' },
   // Rocas de los meteoritos (`meteo`) y el enemigo especial que sale de cada una (`guardian`): ver meteoritos.js.
   Mb: { n: 'Meteorito de brasa', ...ROCA, col: '#ff7a1a' },
   Me: { n: 'Meteorito de escarcha', ...ROCA, col: '#7dd3fc' },

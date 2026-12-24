@@ -10,6 +10,7 @@ import { CHT, UPG } from '../../dominio/objetos/cofres.js';
 import { $ } from '../comun/dom.js';
 import { drawRockPx, envDeco, groundPat, lavaImg } from './escenario.js';
 import { dibujarSueloTerreno, dibujarTormenta, dibujarTormentaMinimapa, dibujarViento } from './terreno.js';
+import { dibujarNubes, dibujarSueloPeste } from './peste.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
@@ -85,6 +86,7 @@ export function drawWorld(t, dt) {
     cx.drawImage(d.im, Math.round(d.x), Math.round(d.y), d.im.width * 4, d.im.height * 4);
   }
   dibujarSueloTerreno(t);
+  if (G) dibujarSueloPeste(t);
   if (G)
     for (const o of mapOf(G.mid)) {
       if (o.x + o.r < camX - 20 || o.x - o.r > camX + W + 20 || o.y + o.r < camY - 20 || o.y - o.r > camY + H2 + 20) continue;
@@ -409,6 +411,7 @@ export function drawWorld(t, dt) {
   }
   if (G) dibujarCaida(G.me, t);
   dibujarTormenta(t);
+  if (G && L) dibujarNubes(p, t);
   if (marker && marker.t > 0) {
     marker.t -= dt;
     cx.strokeStyle = '#4ade80';

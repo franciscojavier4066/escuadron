@@ -3,9 +3,10 @@ import { CURM, WH, mapOf } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
 import { dmgMon, dmgPlayer } from './dano.js';
 import { pstats } from './estadisticas.js';
+import { dejarToxico } from './peste/charcos.js';
 import { alEsquivar, atraer } from './efectos-objetos.js';
 import { ht, setDK } from './estado.js';
-import { addCold, addFire, frenar } from './estados-alterados.js';
+import { addCold, addFire, addPoison, frenar } from './estados-alterados.js';
 import { dejarCharco } from './terreno/charcos.js';
 import { empujar } from './terreno/empujar.js';
 
@@ -60,6 +61,7 @@ export function pasoAreas(h, live, dt) {
   for (const a of h.aw) {
     a.t -= dt;
     if (a.t <= 0) {
+      if (a.toxico) dejarToxico(h, a.x, a.y, Math.min(80, Math.round(a.r * 0.75)));
       if (a.ally) {
         setDK('r');
         const S = pstats(a.own);
@@ -81,6 +83,7 @@ export function pasoAreas(h, live, dt) {
             if (a.sl) frenar(P, 2.5);
             if (a.fire || CURM.drag) addFire(P);
             if (a.sl) addCold(P);
+            if (a.ps) addPoison(P);
             if (a.emp) empujar(h, P, a.x, a.y, a.emp);
           }
     }

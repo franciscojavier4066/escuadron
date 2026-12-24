@@ -20,6 +20,15 @@ export const pD = (g, cx, cy, r, c, c2) => {
   for (let y = -r; y <= r; y++)
     for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.8) pP(g, cx + x, cy + y, c2 && x + y > r * 0.6 ? c2 : c);
 };
+// Línea que pasa por varios puntos [x, y].
+export const linea = (g, puntos, c) => {
+  for (let i = 1; i < puntos.length; i++) {
+    const [x0, y0] = puntos[i - 1],
+      [x1, y1] = puntos[i],
+      n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1;
+    for (let k = 0; k <= n; k++) pP(g, x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n, c);
+  }
+};
 export function pOut(g) {
   const W = g[0].length,
     Hh = g.length,

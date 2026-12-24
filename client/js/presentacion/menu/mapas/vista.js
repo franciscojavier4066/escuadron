@@ -11,6 +11,7 @@ const PREMIOS = {
   hielo: ' <span class="tag" style="border-color:#7dd3fc;color:#bae6fd">Set de Hielo</span>',
   herrero: ' <span class="tag" style="border-color:#e11d48;color:#fda4af">Herrero</span>',
   dragon: ' <span class="tag" style="border-color:#f97316;color:#fdba74">Portal al Dragón</span>',
+  peste: ' <span class="tag" style="border-color:#84cc16;color:#d9f99d">Corazón de brasa</span>',
 };
 const mundoHtml = (w) =>
   `<button type="button" class="wbtn" data-wd="${w.i}" style="--wc:${w.c}" aria-pressed="${w.elegido}" ${w.sePuede ? '' : 'disabled'}><b>${w.n}</b><small>${w.nota}</small></button>`;

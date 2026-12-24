@@ -87,7 +87,7 @@ export function drawMonster(v, t) {
       }
     }
     if (v.t === 'Si' && v.tl != null) avisoTiron(v.tl / 100, t);
-    if ((v.t === 'J' || v.t === 'A' || v.t === 'Nu' || D.guardian) && v.p2) {
+    if ((v.t === 'J' || v.t === 'A' || v.t === 'Nu' || D.guardian || (D.mundo && D.boss)) && v.p2) {
       cx.save();
       cx.globalAlpha = 0.35 + Math.sin(t * 8) * 0.15;
       cx.strokeStyle = '#ff1f3d';
@@ -115,7 +115,7 @@ export function drawMonster(v, t) {
     if (D.clon) cx.globalAlpha = 0.45 + 0.1 * Math.sin(t * 9);
     cx.drawImage(fr, -sz / 2, -sz / 2 - fy, sz, sz);
     cx.globalAlpha = 1;
-    if (v.t === 'P' || v.t === 'O' || v.t === 'Q' || D.meteo) {
+    if (v.t === 'P' || D.stat) {
       cx.font = '700 11px "Chakra Petch",sans-serif';
       cx.textAlign = 'center';
       cx.fillStyle = c;
