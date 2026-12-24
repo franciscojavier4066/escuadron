@@ -33,7 +33,7 @@ function pintar() {
   const s = vm.estado();
   abrirVentana(
     'Herrero',
-    `<p class="in">Mejora cualquier objeto hasta +9: cada nivel le da +7 % a todas sus estadísticas. Si falla, el objeto baja un nivel (nunca se rompe) y pierdes el oro y los materiales. Los cambios valen desde ya.</p><div class="smh"><span>Oro: <b>${s.oro}</b></span>${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="achg">${s.objetos.map(objetoHtml).join('')}</div>`,
+    `<p class="in">Mejora cualquier objeto hasta +9: cada nivel le da +7 % a todas sus estadísticas (la velocidad que quita no aumenta). Si falla, el objeto baja un nivel (nunca se rompe) y pierdes el oro y los materiales. Los cambios valen desde ya.</p><div class="smh"><span>Oro: <b>${s.oro}</b></span>${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="achg">${s.objetos.map(objetoHtml).join('')}</div>`,
   );
 }
 export function abrirHerrero() {
