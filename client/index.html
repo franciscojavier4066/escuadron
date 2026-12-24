@@ -167,7 +167,7 @@ input[type=text]{min-height:46px;border-radius:8px;border:1px solid var(--line);
      <div><b>Energía:</b> Q, W, E y R gastan energía (el tanque también un poco de vida). El ataque básico es gratis. La energía se recarga sola y crece con tu nivel.</div>
      <div><b>Tesoros:</b> hay cofres de bronce (fácil), plata (media) y oro (difícil). Al acercarte salen guardianes; derrótalos y quédate junto al cofre para abrirlo. Dan oro, objetos, curación, escudo temporal y pasivas que duran toda la misión. Si un aliado cae, una flecha te lleva a su círculo.</div>
      <div><b>Entorno:</b> las rocas grandes son sólidas: nadie las atraviesa y frenan los disparos enemigos. Las plantas curativas se rompen a golpes: curan a todo el equipo y un poco más a quien da el último golpe. Vuelven a crecer.</div>
-     <div><b>Kiting:</b> justo después de cada golpe, da clic derecho para moverte y cancelar el final de la animación. El siguiente ataque llega igual de rápido.</div>
+     <div><b>Kiteo:</b> el básico tiene una preparación corta en la que te detienes. Justo cuando sale el golpe o el proyectil, da clic derecho para moverte y cortar el final de la animación; el siguiente ataque llega igual de rápido. Si te mueves antes de que salga, cancelas el golpe. En modo Teclado, con flechas y Espacio presionados caminas solo entre golpes.</div>
      <div>Si alguien cae, todos los vivos se paran en su círculo 5 s para revivirlo.</div>
     </div>
    </div>
@@ -834,8 +834,8 @@ function bagHtml(){const used=prof.bag.reduce((a,n)=>a+Math.ceil(n/BAGST),0);ret
 const kbMode=()=>prof&&prof.ctl==='teclado';
 const KEYS=new Set();
 function cfgHtml(){const kb=kbMode(),opt=(v,t,d)=>`<button type="button" class="ach ${(kb?'teclado':'raton')===v?'ok':''}" data-ctl="${v}" style="text-align:left;cursor:pointer;flex-direction:column;align-items:flex-start;gap:4px"><b>${(kb?'teclado':'raton')===v?'✔ ':''}${t}</b><small>${d}</small></button>`;
- return `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">`+opt('raton','Ratón (estilo MOBA)','Clic derecho: moverte · Clic izquierdo: ataque básico · Q W E R: habilidades · D: destello hacia el cursor')+opt('teclado','Teclado (flechas)','Flechas: moverte · Espacio: ataque básico · Q W E R: habilidades · todo apunta solo al enemigo más cercano (sin usar el mouse) · D: destello hacia donde caminas')+`</div><p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · T tienda · I inventario · M música · F herrero · Esc menú.</p>`}
-function openCfg(){$('enc').querySelector('.ench b').textContent='Controles';$('encTabs').innerHTML='';$('encC').innerHTML=cfgHtml();$('encC').scrollTop=0;$('enc').style.display='flex'}
+ return `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">`+opt('raton','Ratón (estilo MOBA)','Clic derecho: moverte · Clic izquierdo: ataque básico (kiteo: da clic derecho justo cuando sale el golpe para moverte sin esperar) · Q W E R: habilidades · D: destello hacia el cursor')+opt('teclado','Teclado (flechas)','Flechas: moverte · Espacio: ataque básico (con flechas y Espacio presionados sigues caminando después de cada golpe) · Q W E R: habilidades · todo apunta solo al enemigo más cercano (sin usar el mouse) · D: destello hacia donde caminas')+`</div><p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · T tienda · I inventario · M música · F herrero · Esc menú.</p>`}
+function openCfg(first){$('enc').querySelector('.ench b').textContent=first?'¿Cómo quieres jugar?':'Controles';$('encTabs').innerHTML='';$('encC').innerHTML=(first?'<p class="in"><b>¡Bienvenido!</b> Antes de empezar elige tus controles. Si nunca has jugado un MOBA, te recomendamos <b>Teclado</b>.</p>':'')+cfgHtml();$('encC').scrollTop=0;$('enc').style.display='flex'}
 function setCtl(v){prof.ctl=v==='teclado'?'teclado':'raton';saveProf();KEYS.clear();if(L){L.mv=false;L.atk=false}const n=$('ctln');if(n)n.textContent=kbMode()?'Teclado':'Ratón';$('encC').innerHTML=cfgHtml();toast(kbMode()?'Controles: teclado. Flechas para moverte, Espacio para atacar, D para el destello':'Controles: ratón. Clic derecho para moverte, clic izquierdo para atacar, D para el destello',3)}
 function kbPt(rr){let best=null,bd=rr||750;for(const v of mvList()){if(v.t==='P')continue;const d=Math.hypot(v.x-L.x,v.y-L.y);if(d<bd){bd=d;best=v}}if(CURM.pvp&&G)G.ps.forEach((peer,i)=>{if(peer===myPeer||G.pl[i][6])return;const v=PV.get(peer);if(!v)return;const d=Math.hypot(v.x-L.x,v.y-L.y);if(d<bd){bd=d;best=v}});const f=L.face??-Math.PI/2;return best?{x:best.x,y:best.y}:{x:L.x+Math.cos(f)*220,y:L.y+Math.sin(f)*220}}
 function kbAim(){let best=null,bd=650;for(const v of mvList()){if(v.t==='P')continue;const d=Math.hypot(v.x-L.x,v.y-L.y);if(d<bd){bd=d;best=v}}if(CURM.pvp&&G)G.ps.forEach((peer,i)=>{if(peer===myPeer||G.pl[i][6])return;const v=PV.get(peer);if(!v)return;const d=Math.hypot(v.x-L.x,v.y-L.y);if(d<bd){bd=d;best=v}});return best?Math.atan2(best.y-L.y,best.x-L.x):(L.face??-Math.PI/2)}
@@ -1402,7 +1402,7 @@ function doAct(k){
  if(k!=='b'&&!(st[24]||[])[RKI[k]]){toast(k==='r'&&st[2]<6?'La definitiva se aprende en nivel 6':'Aprende esta habilidad primero: Mayús + '+k.toUpperCase()+' o el botón +',1.8);return}
  if(L.cds[k]>0)return;
  if(k!=='b'){const E=ENER[me.rl];if((st[21]??1e9)<E.c[k]){noEnergy(k,E.c[k],Math.floor(st[21]||0));return}if(E.h&&st[0]<=Math.round(st[1]*E.h[k])+1){toast('Vida insuficiente para la habilidad',1.2);return}}
- if(k==='b'){if(L.wu>0)return;L.mv=false;const cd=cdLocal('b');L.cds.b=cd;L.wu=L.wuM=Math.min(.22,cd*.3);L.bs=0;return}
+ if(k==='b'){if(L.wu>0)return;if(!kbMode())L.mv=false;const cd=cdLocal('b');L.cds.b=cd;L.wu=L.wuM=Math.min(.22,cd*.3);L.bs=0;return}
  sendAct(k);
 }
 function pushAct(k){L.seq++;me.act.push([L.seq,k,0,0]);if(me.act.length>8)me.act.shift();seenAct[myPeer]=L.seq;push(true)}
@@ -1535,7 +1535,7 @@ function clientTick(dt,now){
   if(kbMode()&&KEYS.size){const dx=(KEYS.has('ArrowRight')?1:0)-(KEYS.has('ArrowLeft')?1:0),dy=(KEYS.has('ArrowDown')?1:0)-(KEYS.has('ArrowUp')?1:0);if(dx||dy){const d=Math.hypot(dx,dy);L.face=Math.atan2(dy,dx);L.tx=clamp(L.x+dx/d*80,20,WW-20);L.ty=clamp(L.y+dy/d*80,20,WH-20);L.mv=true}}
   if(L.wu>0){L.wu-=dt;if(L.wu<=0){L.wu=0;if(kbMode())me.a=kbAim();sendAct('b');L.bs=Math.min(.3,cdLocal('b')*.4)}}else if(L.bs>0)L.bs-=dt;
   if(L.jt>0){L.jt-=dt;L.x+=L.jvx*dt;L.y+=L.jvy*dt;if(Math.random()<.8)PART.push({x:L.x,y:L.y,vx:0,vy:0,t:.3,m:.3,c:SLOTC[idx]})}
-  else if(L.mv&&!(L.wu>0)&&!(L.bs>0)&&!(st[14]&8192)){const dx=L.tx-L.x,dy=L.ty-L.y,d=Math.hypot(dx,dy),s=R.sp*(1+.12*((st[20]||[])[5]||0)+RUL.ms+((st[34]||[])[0]||0)/100)*((st[14]&128)?1.6:1)*((st[14]&256)?.7:1)*((st[14]&512)?1.1:1)*dt;if(d<=s){L.x=L.tx;L.y=L.ty;L.mv=false}else{L.x+=dx/d*s;L.y+=dy/d*s}}
+  else if(L.mv&&!(L.wu>0)&&!(L.bs>0&&!(kbMode()&&KEYS.size))&&!(st[14]&8192)){const dx=L.tx-L.x,dy=L.ty-L.y,d=Math.hypot(dx,dy),s=R.sp*(1+.12*((st[20]||[])[5]||0)+RUL.ms+((st[34]||[])[0]||0)/100)*((st[14]&128)?1.6:1)*((st[14]&256)?.7:1)*((st[14]&512)?1.1:1)*dt;if(d<=s){L.x=L.tx;L.y=L.ty;L.mv=false}else{L.x+=dx/d*s;L.y+=dy/d*s}}
   pushOut(L,16,G.mid);L.x=clamp(L.x,20,WW-20);L.y=Math.max(L.y,gateY(G.gz||0)+16);L.y=clamp(L.y,20,WH-20);
   const w=kbMode()?kbPt():mouseWorld();me.a=Math.atan2(w.y-L.y,w.x-L.x);
   if(L.atk&&L.cds.b<=0)doAct('b');
@@ -1846,7 +1846,7 @@ function titleImg(){const F={E:['11111','10000','10000','11110','10000','10000',
  // tilde de la O
  const io=txt.indexOf('O');q.fillStyle='#e8ecff';q.fillRect(1+io*cw+3,0,1,1);q.fillRect(1+io*cw+2,1,1,1);
  const big=document.createElement('canvas');big.width=W0+2;big.height=H0+2;const b=big.getContext('2d');b.fillStyle='#1a1020';for(const[dx,dy]of[[0,1],[2,1],[1,0],[1,2]])b.drawImage(c,dx,dy);b.globalCompositeOperation='source-in';b.fillRect(0,0,big.width,big.height);b.globalCompositeOperation='source-over';b.drawImage(c,1,1);return big.toDataURL()}
-function closeTitle(){if(!TITLE)return;audioOn();TITLE=0;$('title').style.display='none';$('menu').style.display='';sfx('lvl')}
+function closeTitle(){if(!TITLE)return;audioOn();TITLE=0;$('title').style.display='none';$('menu').style.display='';sfx('lvl');if(prof&&!prof.ctl)setTimeout(()=>openCfg(1),250)}
 function drawMenuBg(t){if(TITLE){drawTitleBg(t);return}
  cx.fillStyle='#060918';cx.fillRect(0,0,W,H2);
  let g=cx.createRadialGradient(W*.8,H2*.2,0,W*.8,H2*.2,Math.max(W,H2)*.6);g.addColorStop(0,'rgba(255,122,26,.18)');g.addColorStop(1,'rgba(255,122,26,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H2);
