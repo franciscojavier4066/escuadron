@@ -8,13 +8,14 @@ import { WORLDS } from '../../dominio/mundos/mundos.js';
 import { ITEM } from '../../dominio/objetos/catalogo.js';
 import { PAS } from '../../dominio/objetos/cofres.js';
 import { POT } from '../../dominio/objetos/pociones.js';
-import { SVE, SVP } from '../../dominio/partida/pasivas.js';
+import { SVE, SVP } from '../../dominio/partida/pasivas-catalogo.js';
 import { TWN } from '../../dominio/partida/torre.js';
 import { $, esc } from '../comun/dom.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { PASI, STI, SVEI, SVI } from '../graficos/iconos.js';
 import { itemSvg } from '../graficos/objetos-iconos.js';
 import { renderBag } from './bolsa.js';
+import { mostrarCombinaciones } from './combinaciones/vista.js';
 import { svUi } from './pasivas.js';
 import { renderGShop } from './tienda.js';
 import { cdLocal } from '../partida/actualizar.js';
@@ -204,6 +205,7 @@ export function hud() {
       $('stats').innerHTML = sh;
     }
     svUi(st);
+    mostrarCombinaciones(st);
     const sc = $('stc');
     if (sc) {
       const ch = [

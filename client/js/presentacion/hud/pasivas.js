@@ -1,5 +1,5 @@
 import { rnd } from '../../dominio/comun/util.js';
-import { SVE, SVP } from '../../dominio/partida/pasivas.js';
+import { SVE, SVP } from '../../dominio/partida/pasivas-catalogo.js';
 import { $ } from '../comun/dom.js';
 import { toast } from '../comun/toast.js';
 import { bolt, pxb } from '../efectos/crear.js';

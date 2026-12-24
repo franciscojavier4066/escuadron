@@ -5,6 +5,7 @@ import { POT } from '../../dominio/objetos/pociones.js';
 import { $ } from '../comun/dom.js';
 import { potSvg } from '../graficos/iconos.js';
 import { itemSvg } from '../graficos/objetos-iconos.js';
+import { cerrarCombinaciones } from './combinaciones/vista.js';
 import { G, idx } from '../partida/estado.js';
 
 let gsKey = '';
@@ -37,6 +38,9 @@ export function renderGShop(force) {
 export function toggleGShop() {
   const el = $('gshop');
   el.style.display = el.style.display === 'block' ? 'none' : 'block';
-  if (el.style.display === 'block') $('gbag').style.display = 'none';
+  if (el.style.display === 'block') {
+    $('gbag').style.display = 'none';
+    cerrarCombinaciones();
+  }
   renderGShop(true);
 }

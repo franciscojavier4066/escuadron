@@ -6,6 +6,7 @@ import { kindLo } from '../objetos/equipo.js';
 import { BAGMAX, BAGST } from '../objetos/mejora.js';
 import { GEMS, GK, SOCK } from '../objetos/piedras.js';
 import { normRu } from '../objetos/runas.js';
+import { normComb } from './combinaciones.js';
 import { ACHI, BKK } from './logros.js';
 
 export const defProf = () => ({
@@ -21,6 +22,7 @@ export const defProf = () => ({
   sk: {},
   hist: [],
   tot: { m: 0, win: 0, k: 0, best: 0 },
+  comb: [],
   bk: {},
   ach: {},
   mat: [0, 0, 0, 0],
@@ -71,6 +73,7 @@ export function normProf(p) {
   r.sk = Object.fromEntries(
     Object.entries(p.sk && typeof p.sk === 'object' ? p.sk : {}).filter(([id, k]) => SOCK[id] && GEMS[k] && r.items[id]),
   );
+  r.comb = normComb(p.comb);
   r.lo = [...new Set(r.lo)].filter((id) => !!r.items[id]);
   r.bk = Object.fromEntries(BKK.map((k) => [k, Math.max(0, Math.round(+(p.bk || {})[k] || 0))]));
   r.ach = Object.fromEntries(
