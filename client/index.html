@@ -463,6 +463,7 @@ function kindLo(lo){const seen=new Set();return lo.filter(id=>{const k=KIND[id];
 function equipLo(lo,id){const k=KIND[id],old=k?lo.find(x=>KIND[x]===k):null;return{lo:old?lo.map(x=>x===old?id:x):[...lo,id],old}}
 // dificultades: cnt enemigos, hp vida, dmg daño, gold oro, drop prob. de objeto, q pesos de calidad [normal, mejorado, épico, diabólico]
 const DIF=[{n:'Normal',sl:8,col:'#4ade80',cnt:1,hp:1,dmg:1,gold:1,drop:1,q:[1,0,0,0]},{n:'Difícil',sl:8,col:'#ffd166',cnt:1.25,hp:1.4,dmg:1.3,gold:1.4,drop:1.3,q:[.5,.5,0,0]},{n:'Experto',sl:10,col:'#fb923c',cnt:1.55,hp:1.9,dmg:1.6,gold:1.9,drop:1.6,q:[0,.5,.5,0]},{n:'Diabólico',sl:10,col:'#ff3b5c',cnt:1.9,hp:2.6,dmg:2,gold:2.5,drop:2,q:[0,0,.5,.5]}];
+for(const d of DIF){d.cnt*=1.05;d.hp*=1.05;d.dmg*=1.05}
 const POT=[{n:'Poción de vida',lv:1,p:60,col:'#4ade80',ic:'<path d="M9 2h6M10 2v5l-5 7a5 5 0 0 0 4 8h6a5 5 0 0 0 4-8l-5-7V2"/><path d="M12 12v6M9 15h6"/>',d:'Cura 40 % de tu vida en 4 s'},{n:'Poción de energía',lv:12,p:50,col:'#60a5fa',ic:'<path d="M9 2h6M10 2v5l-5 7a5 5 0 0 0 4 8h6a5 5 0 0 0 4-8l-5-7V2"/><path d="M13 11l-3 4h4l-3 4"/>',d:'Recupera 50 % de tu energía (Kael: cura 20 % de vida)'},{n:'Elixir de furia',lv:12,p:90,col:'#ff6b6b',ic:'<path d="M9 2h6M10 2v5l-5 7a5 5 0 0 0 4 8h6a5 5 0 0 0 4-8l-5-7V2"/><path d="M12 11c2 2 2 4 0 7-2-3-2-5 0-7z"/>',d:'+20 % de daño y de vel. de ataque por 12 s'}];
 const potSvg=(i,sz=22)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true" fill="none" stroke="${POT[i].col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${POT[i].ic}</svg>`;
 const SLOTMAX=10,SLOTP0=850;
@@ -987,7 +988,7 @@ function renderLobby(){
  else if(host)msg=`Esperando a que ${String(host.s.nm||'el anfitrión').slice(0,16)} inicie la misión.`;
  if(roomState!=='on'&&room===null&&roomState==='off')msg+=' Sin sala en línea: la misión será en solitario.';
  if(watching>0&&roomState==='on')msg+=` ${watching} más en la sala sin unirse.`;
- {const d=DIF[hdf];msg+=` Dificultad ${d.n}${hdf?`: ${Math.round(d.cnt*100-100)} % más monstruos, ${Math.round(d.hp*100-100)} % más vida, ${Math.round(d.dmg*100-100)} % más daño y ${Math.round(d.gold*100-100)} % más oro; objetos ${QN.slice(1).filter((_,k)=>d.q[k+1]>0).join(' y ')}.`:'.'}${canPick?'':' La elige el anfitrión.'}`}
+ {const d=DIF[hdf];msg+=` Dificultad ${d.n}${`: ${Math.round(d.cnt*100-100)} % más monstruos, ${Math.round(d.hp*100-100)} % más vida, ${Math.round(d.dmg*100-100)} % más daño${d.gold>1?` y ${Math.round(d.gold*100-100)} % más oro`:''}${hdf?`; objetos ${QN.slice(1).filter((_,k)=>d.q[k+1]>0).join(' y ')}`:''}.`}${canPick?'':' La elige el anfitrión.'}`}
  {const d=dupInfo(R.map(o=>o.s.rl));if(d.n>0)msg+=' ⚠ '+dupMsg(d)}
  $('lobbyMsg').textContent=msg;
 }
