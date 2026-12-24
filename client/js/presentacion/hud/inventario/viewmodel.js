@@ -1,6 +1,6 @@
 import { QC, QN, calidadDe, idec } from '../../../dominio/objetos/calidad.js';
 import { ITEMS } from '../../../dominio/objetos/catalogo.js';
-import { conPeso } from '../../../dominio/objetos/peso.js';
+import { segunCalidad } from '../../../dominio/objetos/segun-calidad.js';
 import { casillasEquipo } from '../../menu/equipo/viewmodel.js';
 
 const ESPACIOS = 16,
@@ -17,7 +17,7 @@ export function crearBolsaVM({ leer, leerMision }) {
         oro = nuevo || mejor ? 0 : Math.floor(it.p * PAGO_REPETIDO);
       if (nuevo || mejor) vistos.add(it.id);
       return {
-        it: conPeso(it, q),
+        it: segunCalidad(it, q),
         c: QC[q],
         nota: `${q ? QN[q] : 'Nv ' + it.lv} · ${nuevo ? 'Nuevo' : mejor ? 'Mejor' : `+${oro} oro`}`,
         oro,

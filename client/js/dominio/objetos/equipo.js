@@ -2,7 +2,7 @@ import { clamp } from '../comun/util.js';
 import { rollAff } from './calidad.js';
 import { ITEM, ITEMS, rolOk } from './catalogo.js';
 import { upS } from './mejora.js';
-import { conPeso } from './peso.js';
+import { segunCalidad } from './segun-calidad.js';
 import { GEMS } from './piedras.js';
 
 // solo un objeto de cada tipo equipado (pedido de Francisco): botas, casco, armadura y escudo
@@ -65,7 +65,7 @@ export function mkIt(P) {
         q = clamp((P.lq[k] || [])[0] | 0, 0, 3),
         sd = Math.max(0, (P.lq[k] || [])[1] | 0),
         A = rollAff(ITEMS.indexOf(B), q, sd),
-        s = upS(conPeso(B, q).s, (P.lq[k] || [])[2]);
+        s = upS(segunCalidad(B, q).s, (P.lq[k] || [])[2]);
       for (const [key, v] of A.x) s[key] = (s[key] || 0) + v;
       return { id, lv: B.lv, s, ps: A.ps, set: B.set, g: GEMS[(P.lg || [])[k]] ? P.lg[k] : '', off: !rolOk(B.rol, P.rl) };
     })

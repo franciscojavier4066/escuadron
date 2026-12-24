@@ -46,6 +46,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 |---|---|
 | Un héroe o sus habilidades | `dominio/heroes/` y `dominio/partida/habilidades.js` |
 | Un objeto, set o precio | `dominio/objetos/` (su icono en `presentacion/graficos/objetos-iconos.js`) |
+| Lo que un objeto pesa o la tenacidad que da según su calidad | `dominio/objetos/peso.js` y `tenacidad.js`, unidos en `segun-calidad.js` (la lentitud a un jugador se pone siempre con `frenar()` de `dominio/partida/estados-alterados.js`) |
 | Un monstruo o jefe | `dominio/mundos/monstruos.js`, `dominio/partida/jefes.js` (su figura en `presentacion/graficos/monstruos-sprites.js`) |
 | Un mapa o la dificultad | `dominio/mundos/` |
 | Cómo cruzan las rocas los monstruos | `dominio/partida/saltos.js` (quién vuela: `vuela` en `dominio/mundos/monstruos.js`) |

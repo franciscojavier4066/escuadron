@@ -6,7 +6,7 @@ import { WH, mapOf } from '../mundos/mapa.js';
 import { dmgPlayer } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { DK, ht, pst } from './estado.js';
-import { addCold, addFire, addPoison } from './estados-alterados.js';
+import { addCold, addFire, addPoison, frenar } from './estados-alterados.js';
 import { spawnMon } from './grupos.js';
 
 export const pvSpots = () => [
@@ -43,11 +43,11 @@ export function pvHit(m, amt, P, S) {
   const Q = m.pv;
   if (!P || Q === P || Q.dead || Q.left) return;
   if (m.stun > 0) {
-    Q.bf.lag = Math.max(Q.bf.lag || 0, Math.min(1.5, m.stun));
+    frenar(Q, Math.min(1.5, m.stun));
     m.stun = 0;
   }
   if (m.slow > 0) {
-    Q.bf.lag = Math.max(Q.bf.lag || 0, Math.min(2, m.slow));
+    frenar(Q, Math.min(2, m.slow));
     m.slow = 0;
   }
   const mg = CLS(P.rl) === 'soporte' || CLS(P.rl) === 'mago';

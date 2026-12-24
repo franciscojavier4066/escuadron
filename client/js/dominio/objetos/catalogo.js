@@ -1,5 +1,6 @@
 import { CLS } from '../heroes/heroes.js';
 import { PESO, PESO_SET } from './peso.js';
+import { TENACIDAD, TENACIDAD_SET } from './tenacidad.js';
 
 // Los cascos, armaduras y escudos pesan (peso.js); aquí llevan el peso de la calidad Normal o el de set.
 // Todas las botas dan velocidad, más o menos según para qué sirven (pedidos de Francisco).
@@ -24,7 +25,15 @@ export const ITEMS = [
     s: { ar: 40, ms: PESO[0] },
     d: '+40 de armadura y −1 % de velocidad de movimiento',
   },
-  { id: 'capa', n: 'Capa del vacío', lv: 7, p: 400, col: '#c4b5fd', s: { mr: 40 }, d: '+40 de resistencia mágica' },
+  {
+    id: 'capa',
+    n: 'Capa del vacío',
+    lv: 7,
+    p: 400,
+    col: '#c4b5fd',
+    s: { mr: 40, ten: TENACIDAD[0] },
+    d: '+40 de resistencia mágica y +10 % de tenacidad',
+  },
   { id: 'ojo', n: 'Ojo de halcón', lv: 9, p: 550, col: '#5eead4', s: { crit: 0.15 }, d: '+15 % de probabilidad de crítico' },
   { id: 'vamp', n: 'Colmillo vampírico', lv: 10, p: 650, col: '#f43f5e', s: { ls: 0.1 }, d: 'Recuperas 10 % del daño como vida' },
   {
@@ -337,8 +346,8 @@ ITEMS.push(
     lv: 9,
     p: 550,
     col: '#d6b98c',
-    s: { ms: 0.08, ar: 15 },
-    d: '+8 % de velocidad de movimiento y +15 de armadura',
+    s: { ms: 0.08, ar: 15, ten: TENACIDAD[0] },
+    d: '+8 % de velocidad de movimiento, +15 de armadura y +10 % de tenacidad',
   },
   {
     id: 'grimorio',
@@ -531,8 +540,8 @@ ITEMS.push(
     col: '#ef4444',
     set: 'dragon',
     nobuy: 1,
-    s: { mr: 45, hp: 220, ms: 0.03 },
-    d: '+45 de res. mágica, +220 de vida y +3 % de velocidad de movimiento',
+    s: { mr: 45, hp: 220, ms: 0.03, ten: TENACIDAD_SET },
+    d: '+45 de res. mágica, +220 de vida, +3 % de velocidad de movimiento y +30 % de tenacidad',
   },
   {
     id: 'dcinto',
@@ -564,8 +573,8 @@ ITEMS.push(
     col: '#7dd3fc',
     set: 'hielo',
     nobuy: 1,
-    s: { mr: 55, hp: 200, cdr: 0.03 },
-    d: '+55 de res. mágica, +200 de vida y +3 % de velocidad de habilidades',
+    s: { mr: 55, hp: 200, cdr: 0.03, ten: TENACIDAD_SET },
+    d: '+55 de res. mágica, +200 de vida, +3 % de velocidad de habilidades y +30 % de tenacidad',
   },
   {
     id: 'hcinto',
