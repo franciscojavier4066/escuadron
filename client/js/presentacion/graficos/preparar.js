@@ -1,11 +1,13 @@
 import { buildHeroSprites } from './heroes-sprites.js';
+import { buildMeteoSprites } from './meteoritos-sprites.js';
 import { buildMonSprites } from './monstruos-sprites.js';
 
-// Dibuja una sola vez los sprites de héroes y monstruos.
+// Dibuja una sola vez los sprites de héroes, monstruos y meteoritos.
 export function prepararSprites() {
   try {
     buildHeroSprites();
     buildMonSprites();
+    buildMeteoSprites();
   } catch (e) {
     console.error(e);
   }

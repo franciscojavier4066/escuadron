@@ -26,7 +26,8 @@ export function svEvt(k, x, y, a, b) {
   h.sev.push([h.sid, k, Math.round(x), Math.round(y), a == null ? 0 : Math.round(a), b == null ? 0 : Math.round(b)]);
   if (h.sev.length > 24) h.sev.shift();
 }
-export function svOffer(P) {
+// Pasivas que todavía puede aprender o subir de nivel.
+export function svLibres(P) {
   svI(P);
   const own = Object.keys(P.sv).length,
     c = [];
@@ -34,6 +35,10 @@ export function svOffer(P) {
     const l = P.sv[i] | 0;
     if (l ? l < 3 && !svEvo(P, i) : own < 4) c.push(i);
   }
+  return c;
+}
+export function svOffer(P) {
+  const c = svLibres(P);
   if (!c.length) {
     const g = 100 + 20 * P.lvl;
     P.gold += g;
@@ -74,14 +79,18 @@ export function svDrop(m) {
     mn = Math.min(...c.map(sc)),
     b = c.filter((P) => sc(P) === mn),
     w = b[Math.floor(Math.random() * b.length)];
+  svPara(w, m.x, m.y);
+}
+// Deja un «?» en el suelo para ese jugador.
+export function svPara(w, x, y) {
   w.svd = (w.svd | 0) + 1;
   const a = Math.random() * 6.283;
   soltar(H, {
     id: H.id++,
     t: '?',
     v: 0,
-    x: clamp(m.x + Math.cos(a) * 40, 20, WW - 20),
-    y: clamp(m.y + Math.sin(a) * 40, 20, WH - 20),
+    x: clamp(x + Math.cos(a) * 40, 20, WW - 20),
+    y: clamp(y + Math.sin(a) * 40, 20, WH - 20),
     life: 40,
     o: H.pl.indexOf(w),
   });

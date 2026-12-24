@@ -10,6 +10,7 @@ import { CHT, UPG } from '../../dominio/objetos/cofres.js';
 import { $ } from '../comun/dom.js';
 import { drawRockPx, envDeco, groundPat, lavaImg } from './escenario.js';
 import { drawPlayer } from './jugadores.js';
+import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
 import { drawMonster } from './monstruos.js';
 import { drawShipFx } from './nave.js';
 import { deadArrows, drawBoulder, drawChest, drawMeteor } from './objetos.js';
@@ -35,6 +36,9 @@ export function drawWorld(t, dt) {
     sx = rnd(-6, 6) * shake;
     sy = rnd(-6, 6) * shake;
   }
+  // Fuera del mapa no se dibuja nada: sin esto, los destellos se quedan pintados ahí.
+  cx.fillStyle = '#060918';
+  cx.fillRect(0, 0, W, H2);
   cx.save();
   cx.translate(-camX + sx, -camY + sy);
   cx.fillStyle = groundPat();
@@ -109,6 +113,7 @@ export function drawWorld(t, dt) {
       cx.fillStyle = c;
       cx.fillText('Revivir a ' + String(G.nm[i]).slice(0, 16), s[17], s[18] + 150);
     });
+    dibujarSueloMeteorito(G.me, t, dt);
     for (const a of G.aw) {
       if (a[6]) {
         drawMeteor(a, t);
@@ -394,6 +399,7 @@ export function drawWorld(t, dt) {
     cx.restore();
     cx.globalAlpha = 1;
   }
+  if (G) dibujarCaida(G.me, t);
   if (marker && marker.t > 0) {
     marker.t -= dt;
     cx.strokeStyle = '#4ade80';
@@ -523,6 +529,7 @@ export function drawWorld(t, dt) {
       cx.fillStyle = MON[v.t].plant ? '#4ade80' : MON[v.t].boss ? '#ff7a1a' : '#ff5a5f';
       cx.fillRect(mx + v.x * s - 1.5, my + v.y * s - 1.5, MON[v.t].boss ? 6 : 3, MON[v.t].boss ? 6 : 3);
     }
+    dibujarMeteoritoMinimapa(G.me, mx, my, s, t);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
       const col = CHT[c[1]].col;

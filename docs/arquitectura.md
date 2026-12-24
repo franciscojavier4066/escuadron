@@ -38,7 +38,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 
 ## Un paso de la partida
 
-`dominio/partida/simulacion.js` corre solo en la PC del anfitrión y llama a cada fase en orden: jugadores, revivir, nave, grupos, torre, cofres, pasivas, quemaduras, monstruos, proyectiles, áreas y botín.
+`dominio/partida/simulacion.js` corre solo en la PC del anfitrión y llama a cada fase en orden: jugadores, revivir, nave, grupos, meteorito, torre, cofres, pasivas, quemaduras, monstruos, proyectiles, áreas y botín.
 
 ## Dónde va cada cambio
 
@@ -48,6 +48,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Un objeto, set o precio | `dominio/objetos/` (su icono en `presentacion/graficos/objetos-iconos.js`) |
 | Lo que un objeto pesa o la tenacidad que da según su calidad | `dominio/objetos/peso.js` y `tenacidad.js`, unidos en `segun-calidad.js` (la lentitud a un jugador se pone siempre con `frenar()` de `dominio/partida/estados-alterados.js`) |
 | Un monstruo o jefe | `dominio/mundos/monstruos.js`, `dominio/partida/jefes.js` (su figura en `presentacion/graficos/monstruos-sprites.js`) |
+| El meteorito: probabilidad, daño, tipos y qué monstruos salen | `dominio/mundos/meteoritos.js` (fases en `dominio/partida/meteorito.js`, ataques en `meteorito-guardianes.js`, recompensa en `meteorito-botin.js`; se dibuja en `presentacion/dibujo/meteorito.js` y sus figuras en `presentacion/graficos/meteoritos-sprites.js`) |
 | Un mapa o la dificultad | `dominio/mundos/` |
 | Cómo cruzan las rocas los monstruos | `dominio/partida/saltos.js` (quién vuela: `vuela` en `dominio/mundos/monstruos.js`) |
 | Dónde queda lo que cae al suelo | `dominio/partida/suelo.js` |

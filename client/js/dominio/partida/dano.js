@@ -16,6 +16,7 @@ import { pvHit } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { DK, DOTF, FC, H, PVC, ht, pst, setDK } from './estado.js';
 import { addPoison, clearDots } from './estados-alterados.js';
+import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
 import { twSp } from './torre.js';
 import { soltar } from './suelo.js';
@@ -155,6 +156,11 @@ export function killMon(m, P) {
   if (P && P.rs) {
     if (P.rs.has('festin')) heal(P, pstats(P).maxhp * 0.03, false);
     if (P.rs.has('frenesi')) P.bf.fren = 3;
+  }
+  if (D.meteo) return;
+  if (D.guardian) {
+    botinGuardian(H, m);
+    return;
   }
   const drop = (t, v) => dropAt(H, t, v, m.x, m.y, 34);
   if (!D.plant && !m.pv && !m.quiet && (m.zb != null || Math.random() < 0.025)) svDrop(m);

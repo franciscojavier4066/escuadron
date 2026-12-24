@@ -18,6 +18,8 @@ export function sfx(type) {
       hit: [220, 90, 0.12, 0.07, 'square'],
       ab: [300, 900, 0.2, 0.06, 'sine'],
       lvl: [500, 1500, 0.35, 0.07, 'triangle'],
+      caida: [900, 70, 3.2, 0.05, 'sawtooth'],
+      impacto: [110, 24, 0.9, 0.16, 'sawtooth'],
       no: [200, 110, 0.14, 0.05, 'square'],
     }[type];
     o.type = P[4];
