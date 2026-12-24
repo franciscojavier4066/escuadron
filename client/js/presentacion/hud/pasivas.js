@@ -3,6 +3,7 @@ import { SVE, SVP } from '../../dominio/partida/pasivas-catalogo.js';
 import { toast } from '../comun/toast.js';
 import { bolt, pxb } from '../efectos/crear.js';
 import { eventoMeteorito } from '../efectos/meteorito.js';
+import { eventoObjeto } from '../efectos/objetos.js';
 import { PAL } from '../efectos/paletas.js';
 import { FX, G, idx, setShake } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
@@ -20,6 +21,7 @@ export function svEvents() {
     if (e[0] <= SVLAST) continue;
     const [, k, x, y, a, b] = e;
     if (k[0] === 'm') eventoMeteorito(k, x, y, a);
+    else if (k[0] === 'o') eventoObjeto(k, x, y, a, b);
     else if (k === 'b') {
       bolt(x + rnd(-30, 30), y - 260, x, y, '#fde047', 0.25);
     } else if (k === 'g') {

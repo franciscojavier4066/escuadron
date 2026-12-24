@@ -9,7 +9,7 @@ import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { crearEquipoVM } from '../client/js/presentacion/menu/equipo/viewmodel.js';
 import { jugador, partida } from './ayudas.mjs';
 
-const ESCUDOS = ['nucleo', 'egida', 'descudo', 'hescudo'],
+const ESCUDOS = ['nucleo', 'egida', 'descudo', 'hescudo', 'broquel'],
   pesa = (it) => ['casco', 'armadura'].includes(KIND[it.id]) || ESCUDOS.includes(it.id),
   velocidad = (lo, lq = []) => {
     const { P } = partida(jugador('tanque', { lo, lq }));

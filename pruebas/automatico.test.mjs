@@ -72,3 +72,10 @@ test('un cuerpo a cuerpo que huye de uno le pega al que tiene por delante', () =
   const delante = en(80);
   assert.equal(blancoAutomatico(heroe('luchador', { destino: { x: 300, y: 0 } }), [en(-40), delante]), delante);
 });
+
+test('con el Anillo de Horizonte el automático alcanza más lejos, solo a distancia', () => {
+  const alBorde = (rl) => en(alcanceBasico(rl, true) + 25);
+  assert.equal(blancoAutomatico(heroe('tirador'), [alBorde('tirador')]), null);
+  assert.ok(blancoAutomatico(heroe('tirador', { mas: 1.1 }), [alBorde('tirador')]));
+  assert.equal(blancoAutomatico(heroe('luchador', { mas: 1.1 }), [alBorde('luchador')]), null);
+});

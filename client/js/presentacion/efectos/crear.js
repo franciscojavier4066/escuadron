@@ -1,6 +1,7 @@
 import { rnd } from '../../dominio/comun/util.js';
 import { alcanceBasico } from '../../dominio/heroes/basico.js';
 import { CLS, ROLES } from '../../dominio/heroes/heroes.js';
+import { AREA_REDONDA, alcanceVisible, areaVisible } from '../../dominio/partida/efectos-objetos.js';
 import { chainTargets, meteorTargets } from '../../dominio/partida/habilidades.js';
 import { APAL, HPAL, PAL } from './paletas.js';
 import { SLOTC } from '../graficos/figuras.js';
@@ -63,13 +64,14 @@ export function spawnFx(i, rl, k, x, y, tx, ty, auto) {
     a = Math.atan2(ty - y, tx - x),
     R = ROLES[rl];
   if (!R) return;
+  const lejos = alcanceVisible((G?.eo || [])[i]);
   const ring = (px, py, r, c = col, fill = 0, t = 0.45) => FX.push({ k: 'ring', x: px, y: py, r, c, fill, t, m: t });
   if (k === 'b') {
     ANIM[i] = performance.now() / 1000;
     const ca = Math.cos(a),
       sa = Math.sin(a),
       cl = CLS(rl),
-      rng = alcanceBasico(rl, auto);
+      rng = alcanceBasico(rl, auto, lejos);
     if (cl === 'luchador') {
       FX.push({ k: 'axe', x, y, a, r: rng + 20, c: col, t: 0.32, m: 0.32 });
     } else if (R.melee) FX.push({ k: 'ring', x: x + ca * 34, y: y + sa * 34, r: 9, c: '#ffffff', fill: 0, t: 0.12, m: 0.12 });
@@ -174,8 +176,8 @@ export function spawnFx(i, rl, k, x, y, tx, ty, auto) {
       break;
     case 'tiradorq':
       FX.push(
-        { k: 'line', x, y, a, len: 680, w: 36, c: col, t: 0.3, m: 0.3 },
-        { k: 'proj', x, y, a, len: 680, sp: 'arrow', t: 0.25, m: 0.25 },
+        { k: 'line', x, y, a, len: 680 * lejos, w: 36, c: col, t: 0.3, m: 0.3 },
+        { k: 'proj', x, y, a, len: 680 * lejos, sp: 'arrow', t: 0.25, m: 0.25 },
       );
       break;
     case 'tiradorw':
@@ -243,10 +245,10 @@ export function spawnFx(i, rl, k, x, y, tx, ty, auto) {
       break;
     }
     case 'voltraq': {
-      const ex = x + Math.cos(a) * 720,
-        ey = y + Math.sin(a) * 720;
+      const ex = x + Math.cos(a) * 720 * lejos,
+        ey = y + Math.sin(a) * 720 * lejos;
       bolt(x, y, ex, ey, '#e0f2fe', 0.3);
-      FX.push({ k: 'line', x, y, a, len: 720, w: 28, c: '#7dd3fc', t: 0.25, m: 0.25 });
+      FX.push({ k: 'line', x, y, a, len: 720 * lejos, w: 28, c: '#7dd3fc', t: 0.25, m: 0.25 });
       break;
     }
     case 'voltraw': {
@@ -359,7 +361,7 @@ export function spawnFx(i, rl, k, x, y, tx, ty, auto) {
       break;
     }
     case 'sableq':
-      FX.push({ k: 'line', x, y, a, len: 900, w: 30, c: col, t: 0.3, m: 0.3 });
+      FX.push({ k: 'line', x, y, a, len: 900 * lejos, w: 30, c: col, t: 0.3, m: 0.3 });
       break;
     case 'sablew':
       FX.push({ k: 'aura', x, y, r: 24, t: 0.6, m: 0.6, pi: i, pal: PAL.steel });
@@ -407,9 +409,11 @@ export function pxb(x, y, pal, n, sp, life, o = {}) {
   }
 }
 function fxDress(i, rl, k, n0, x, y, a) {
-  const pal = PAL[APAL[rl + k] || HPAL[rl]] || PAL.fire;
+  const pal = PAL[APAL[rl + k] || HPAL[rl]] || PAL.fire,
+    grande = AREA_REDONDA.includes(rl + k) ? areaVisible((G?.eo || [])[i]) : 1;
   for (const f of FX.slice(n0)) {
     if (f.k === 'flash') continue;
+    if (f.r) f.r *= grande;
     f.pal = pal;
     if (f.k === 'ring') {
       if (f.fill) {

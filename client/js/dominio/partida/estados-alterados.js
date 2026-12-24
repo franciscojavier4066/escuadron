@@ -1,4 +1,6 @@
+import { maxEn } from '../heroes/energia.js';
 import { dmgPlayer } from './dano.js';
+import { alRomperEscudo, lentitudEnCharco, parteDeDescarga, parteDeVeneno } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, ht, setDOTF } from './estado.js';
 
@@ -30,10 +32,21 @@ export function addFire(Q, m) {
 }
 // Lo que dura un control sobre el jugador después de su tenacidad.
 const conTenacidad = (P, t) => t * (1 - pstats(P).ten);
-// Deja lento al jugador `t` segundos. El set de Hielo completo es inmune.
-export function frenar(P, t) {
+// Deja lento al jugador `t` segundos. El set de Hielo completo es inmune. `origen`: 'charco' si lo frena un charco.
+export function frenar(P, t, origen) {
   if (P.hset >= 10) return;
+  if (origen === 'charco') t *= lentitudEnCharco(P);
   P.bf.lag = Math.max(P.bf.lag || 0, conTenacidad(P, t));
+}
+// Quita esa parte de la energía máxima.
+export function descargar(P, parte) {
+  P.en = Math.max(0, (P.en || 0) - maxEn(P.rl, P.lvl) * parte * parteDeDescarga(P));
+}
+// Deja sin escudos.
+export function romperEscudos(P) {
+  const tenia = (P.sh || 0) + (P.tsh || 0) > 0;
+  P.sh = P.tsh = 0;
+  if (tenia) alRomperEscudo(P, pstats(P));
 }
 export function addCold(Q, m) {
   if (Q.dead || Q.left || Q.hset >= 10) return;
@@ -63,7 +76,7 @@ export function dotTick(P, dt) {
   P.dtt = 0;
   const mh = pstats(P).maxhp,
     dm = DOTM(),
-    a = P.psn > 0 ? mh * 0.012 * (P.vs || 1) * (P.vm || 1) * 0.5 : 0,
+    a = P.psn > 0 ? mh * 0.012 * (P.vs || 1) * (P.vm || 1) * parteDeVeneno(P) * 0.5 : 0,
     b = P.ft > 0 ? mh * 0.02 * (P.fm || 1) * 0.5 : 0,
     c = P.ct > 0 ? mh * 0.008 * (P.cm || 1) * 0.5 : 0,
     d = (a + b + c) * dm;

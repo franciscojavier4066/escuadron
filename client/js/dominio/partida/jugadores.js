@@ -6,6 +6,7 @@ import { inRiver } from '../mundos/rios.js';
 import { GEMLV } from '../objetos/piedras.js';
 import { hostActions } from './acciones.js';
 import { dmgMon, dmgPlayer, heal, revive } from './dano.js';
+import { activarEfectos } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { DK, ht, pst, setDK, setPVC } from './estado.js';
 import { dotTick, frenar } from './estados-alterados.js';
@@ -61,6 +62,7 @@ export function pasoJugador(h, P, dt) {
     }
   }
   P.ips = new Set((P.it || []).filter((x) => x.ps && x.lv <= P.lvl).map((x) => x.ps));
+  activarEfectos(P);
   P.dset = (P.it || []).filter((x) => x.set === 'dragon' && x.lv <= P.lvl).length;
   P.hset = (P.it || []).filter((x) => x.set === 'hielo' && x.lv <= P.lvl).length;
   {
