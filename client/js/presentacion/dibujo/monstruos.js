@@ -8,7 +8,8 @@ import { cx } from '../partida/lienzo.js';
 export function drawMonster(v, t) {
   const D = MON[v.t],
     r = D.r,
-    c = D.col;
+    c = D.col,
+    alto = v.alto || 0;
   cx.save();
   cx.translate(v.x, v.y);
   const SP = MSPR[v.t];
@@ -93,7 +94,7 @@ export function drawMonster(v, t) {
     if (!D.fly && !v.fl) {
       cx.fillStyle = '#00000050';
       cx.beginPath();
-      cx.ellipse(0, r * 0.85, r * 0.9, r * 0.3, 0, 0, 7);
+      cx.ellipse(0, r * 0.85, r * (0.9 - alto * 0.004), r * (0.3 - alto * 0.0015), 0, 0, 7);
       cx.fill();
     }
     const fr =
@@ -103,7 +104,7 @@ export function drawMonster(v, t) {
               Math.floor(t * (D.fly || v.fl ? 12 : v.t === 'D' || v.t === 'Y' ? 3 : 4) + (((v.x * 7) | 0) % 3)) % 2
             ],
       sz = r * ({ z: 2.9, J: 2.5, S: 2.6, P: 2.2, D: 2.9, Y: 2.9, w: 2.6, m: 2.9, k: 2.6, O: 2.6, Q: 2.6, A: 2.6 }[v.t] || 2.7),
-      fy = D.fly ? Math.sin(t * 6) * 3 : 0;
+      fy = D.vuela ? (D.fly ? 0 : 6) + Math.sin(t * 6) * 3 : alto;
     cx.imageSmoothingEnabled = false;
     cx.drawImage(fr, -sz / 2, -sz / 2 - fy, sz, sz);
     if (v.t === 'P' || v.t === 'O' || v.t === 'Q') {
@@ -328,6 +329,8 @@ export function drawMonster(v, t) {
     cx.fill();
   }
   cx.restore();
+  cx.save();
+  cx.translate(0, -alto);
   const bw = D.boss ? 120 : Math.max(28, r * 2);
   cx.fillStyle = '#24305e';
   cx.fillRect(v.x - bw / 2, v.y - r - 12, bw, 4);
@@ -347,4 +350,5 @@ export function drawMonster(v, t) {
     cx.arc(v.x, v.y, r + 6, 0, 7);
     cx.stroke();
   }
+  cx.restore();
 }

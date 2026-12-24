@@ -2,11 +2,13 @@ import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
 import { WH, gateY, pushOut } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
+import { tapado } from '../mundos/obstaculos.js';
 import { spawnPlant } from './botin.js';
 import { dmgPlayer, killMon } from './dano.js';
 import { pst } from './estado.js';
 import { addCold, addFire } from './estados-alterados.js';
 import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
+import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
 
 // Quemaduras y veneno sobre los monstruos.
 export function pasoQuemaduras(h, dt) {
@@ -39,6 +41,7 @@ function pasoMonstruo(h, m, live, dt) {
   m.taunt -= dt;
   m.cd -= dt;
   m.spc -= dt;
+  if (pasoSalto(m, dt)) return;
   if (m.stun > 0) return;
   if (MON[m.t].stat) return;
   const D = MON[m.t];
@@ -68,13 +71,7 @@ function pasoMonstruo(h, m, live, dt) {
   if (m.gd) {
     const c = h.ch.find((c) => c.id === m.gd);
     if (c && Math.hypot(T.x - c.x, T.y - c.y) > 560) {
-      const ex = c.x - m.x,
-        ey = c.y - m.y,
-        ed = Math.hypot(ex, ey) || 1;
-      if (ed > 60) {
-        m.x += (ex / ed) * m.sp * dt;
-        m.y += (ey / ed) * m.sp * dt;
-      }
+      if (Math.hypot(c.x - m.x, c.y - m.y) > 60) avanzar(h, m, c.x, c.y, m.sp, dt);
       m.hp = Math.min(m.mh, m.hp + m.mh * 0.1 * dt);
       return;
     }
@@ -84,15 +81,17 @@ function pasoMonstruo(h, m, live, dt) {
     dy = T.y - m.y,
     d = Math.hypot(dx, dy) || 1,
     sp = m.sp * (m.slow > 0 ? 0.5 : 1),
-    want = D.ranged || D.caster ? D.rng * 0.75 : m.r + 14;
+    // Con una roca en medio su disparo no llega: se acerca hasta tener tiro limpio.
+    sinTiro = D.ranged && tapado(m.x, m.y, T.x, T.y, h.mid),
+    want = sinTiro ? 0 : D.ranged || D.caster ? D.rng * 0.75 : m.r + 14;
   if (d > want) {
-    m.x += (dx / d) * sp * dt;
-    m.y += (dy / d) * sp * dt;
+    avanzar(h, m, T.x, T.y, sp, dt);
+    if (enSalto(m)) return;
   } else if (D.ranged && d < want * 0.6) {
     m.x -= (dx / d) * sp * 0.6 * dt;
     m.y -= (dy / d) * sp * 0.6 * dt;
   }
-  if (m.cd <= 0 && d < D.rng + m.r + 16) {
+  if (m.cd <= 0 && !sinTiro && d < D.rng + m.r + 16) {
     m.cd = D.cd;
     const el = D.boss || m.gd > 0 ? 1 : 0;
     if (D.ranged) h.ep.push({ x: m.x, y: m.y, vx: (dx / d) * 260, vy: (dy / d) * 260, t: 2.2, dmg: m.dmg, el, sl: D.sl ? 1 : 0 });
@@ -120,13 +119,14 @@ export function pasoMonstruos(h, live, dt) {
     }
   } else h.prt = 40;
 }
-// Que no se encimen ni atraviesen rocas o portones.
+// Que no se encimen ni atraviesen rocas o portones. Los que vuelan o van saltando sí pasan sobre las rocas.
 function separarMonstruos(h) {
   for (let i = 0; i < h.mons.length; i++)
     for (let j = i + 1; j < h.mons.length; j++) {
       const a = h.mons[i],
-        b = h.mons[j],
-        dx = b.x - a.x,
+        b = h.mons[j];
+      if (enSalto(a) || enSalto(b)) continue;
+      const dx = b.x - a.x,
         dy = b.y - a.y,
         d = Math.hypot(dx, dy) || 1,
         o = a.r + b.r - d;
@@ -145,7 +145,7 @@ function separarMonstruos(h) {
       m.y = m.py;
       continue;
     }
-    pushOut(m, m.r, h.mid);
+    if (!vuela(m) && !enSalto(m)) pushOut(m, m.r, h.mid);
     m.x = clamp(m.x, m.r, WW - m.r);
     m.y = clamp(m.y, Math.max(m.r, m.plant ? 0 : gateY(h.gz) + m.r), WH - m.r);
   }

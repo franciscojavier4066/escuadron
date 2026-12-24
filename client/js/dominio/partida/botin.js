@@ -10,6 +10,7 @@ import { heal } from './dano.js';
 import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
+import { soltar } from './suelo.js';
 
 export function spawnChests(h) {
   const ob = mapOf(h.mid);
@@ -107,7 +108,7 @@ export function dropAt(h, t, v, x, y, sp) {
     life: t === 'i' ? 75 : 30,
   };
   if (t === 'i') d.o = lootOwner(h);
-  h.dr.push(d);
+  soltar(h, d);
 }
 export function trimDr() {
   while (H.dr.length > 16) {

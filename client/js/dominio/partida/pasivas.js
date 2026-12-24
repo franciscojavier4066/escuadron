@@ -6,6 +6,7 @@ import { dmgMon, heal } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { DK, H, ht, setDK } from './estado.js';
 import { burnM, psnM } from './estados-alterados.js';
+import { soltar } from './suelo.js';
 import { SVE } from './pasivas-catalogo.js';
 
 const svEvo = (P, i) => !!P.se && P.se.some((e) => SVE[e].a === i || SVE[e].b === i);
@@ -75,7 +76,7 @@ export function svDrop(m) {
     w = b[Math.floor(Math.random() * b.length)];
   w.svd = (w.svd | 0) + 1;
   const a = Math.random() * 6.283;
-  H.dr.push({
+  soltar(H, {
     id: H.id++,
     t: '?',
     v: 0,
