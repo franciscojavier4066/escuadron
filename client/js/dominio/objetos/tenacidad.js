@@ -9,6 +9,6 @@ const TEXTO = /\+\d+ % de tenacidad/;
 // El objeto con la tenacidad de su calidad, en estadísticas y en descripción. Los que no la dan y los de set no cambian.
 export function conTenacidad(it, q) {
   if (!q || it.set || !it.s.ten) return it;
-  const ten = TENACIDAD[q];
+  const ten = TENACIDAD[q] + (it.tenMas || 0); // `tenMas`: lo que esa capa da de más
   return { ...it, s: { ...it.s, ten }, d: it.d.replace(TEXTO, `+${Math.round(ten * 100)} % de tenacidad`) };
 }

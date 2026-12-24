@@ -11,7 +11,7 @@ export function pasoCharcos(h, live, dt) {
   if (!h.hz?.length) return;
   for (const c of h.hz) {
     c.t -= dt;
-    for (const P of live) if (!P.j && !P.bd && Math.hypot(P.x - c.x, P.y - c.y) < c.r) frenar(P, 0.35);
+    for (const P of live) if (!P.j && !P.bd && Math.hypot(P.x - c.x, P.y - c.y) < c.r) frenar(P, 0.35, 'charco');
   }
   h.hz = h.hz.filter((c) => c.t > 0);
 }

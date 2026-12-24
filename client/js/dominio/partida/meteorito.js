@@ -1,6 +1,5 @@
 import { WW } from '../comun/constantes.js';
 import { clamp, rnd } from '../comun/util.js';
-import { maxEn } from '../heroes/energia.js';
 import { ROLES } from '../heroes/heroes.js';
 import { DIF } from '../mundos/dificultad.js';
 import { CURM, WH, gateY, pushOut } from '../mundos/mapa.js';
@@ -11,7 +10,7 @@ import { inRiver } from '../mundos/rios.js';
 import { dmgPlayer } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { setDOTF } from './estado.js';
-import { addCold, addFire, addPoison } from './estados-alterados.js';
+import { addCold, addFire, addPoison, descargar, romperEscudos } from './estados-alterados.js';
 import { vientoCerca } from './terreno/viento.js';
 import { spawnMon } from './grupos.js';
 import { svEvt } from './pasivas.js';
@@ -93,13 +92,13 @@ const EFECTO = {
   fuego: (P) => addFire(P),
   hielo: (P) => addCold(P),
   veneno: (P) => addPoison(P),
-  descarga: (P) => (P.en = Math.max(0, (P.en || 0) - maxEn(P.rl, P.lvl) * 0.5)),
+  descarga: (P) => descargar(P, 0.5),
 };
 function impacto(h, M, live) {
   const T = METEORITOS[M.tipo];
   for (const P of live) {
     if (P.dead || P.j || P.bd || P.bf.inv > 0 || Math.hypot(P.x - M.x, P.y - M.y) >= METEO.radio) continue;
-    if (T.efecto === 'sin-escudo') P.sh = P.tsh = 0;
+    if (T.efecto === 'sin-escudo') romperEscudos(P);
     dmgPlayer(P, pstats(P).maxhp * METEO.dano[h.df | 0], 't', 0);
     if (!P.dead) EFECTO[T.efecto]?.(P);
   }

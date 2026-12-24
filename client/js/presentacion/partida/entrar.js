@@ -130,7 +130,7 @@ export function enterGame(g) {
   $('menu').style.display = 'none';
   ['team', 'wave', 'bottom', 'toast'].forEach((i) => ($(i).style.display = i === 'bottom' ? 'grid' : 'block'));
   $('potbar').style.display = 'flex';
-  armarBarra({ heroe: me.rl, musica: MUS.on, teclado: kbMode() });
+  armarBarra({ heroe: me.rl, musica: MUS.on, teclado: kbMode(), auto: prof.auto });
   cerrarPaneles();
   if (!g.tu) toast(g.ps.length > 1 ? `Misión con ${g.ps.length} pilotos` : 'Misión en solitario', 2.5);
   push(true);

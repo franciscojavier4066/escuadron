@@ -24,7 +24,7 @@ test('todas las capas dan tenacidad según su calidad, lo dicen, y nada más la 
         assert.equal(x.s.ten, undefined, it.id);
         continue;
       }
-      const da = it.set ? 30 : [10, 15, 20, 25][q];
+      const da = it.set ? 30 : [10, 15, 20, 25][q] + (it.id === 'mantoe' ? 8 : 0);
       assert.equal(Math.round(x.s.ten * 100), da, it.id);
       assert.ok(x.d.includes(`+${da} % de tenacidad`), it.id);
     }

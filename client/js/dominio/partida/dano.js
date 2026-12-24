@@ -11,6 +11,15 @@ import { icode } from '../objetos/calidad.js';
 import { DSET, HSET, ITEMS } from '../objetos/catalogo.js';
 import { UPK } from '../objetos/cofres.js';
 import { dropAt, itemCode, trimDr } from './botin.js';
+import {
+  alAcertarBasico,
+  alEsquivar,
+  alRecibirCritico,
+  alRecibirGolpe,
+  parteDeVerdadero,
+  extraEnCharco,
+  poderDePocion,
+} from './efectos-objetos.js';
 import { pvHit } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { DK, DOTF, FC, H, PVC, ht, pst, setDK } from './estado.js';
@@ -24,17 +33,18 @@ import { twSp } from './torre.js';
 import { soltar } from './suelo.js';
 
 export function usePot(P, i) {
-  const S = pstats(P);
+  const S = pstats(P),
+    f = poderDePocion(P);
   if (i === 0) {
     clearDots(P);
     P.hot = 4;
-    P.hotv = S.maxhp * 0.1;
+    P.hotv = S.maxhp * 0.1 * f;
   } else if (i === 1) {
     P.enf = 1.2;
     const me2 = maxEn(P.rl, P.lvl);
-    if (me2 > 0) P.en = Math.min(me2, (P.en || 0) + me2 * 0.5);
-    else heal(P, S.maxhp * 0.2, 1);
-  } else P.bf.pot = 12;
+    if (me2 > 0) P.en = Math.min(me2, (P.en || 0) + me2 * 0.5 * f);
+    else heal(P, S.maxhp * 0.2 * f, 1);
+  } else P.bf.pot = 12 * f;
   ht(P.x, P.y - 46, i, 20);
 }
 export function heal(Q, amt, show) {
@@ -82,8 +92,10 @@ export function dmgMon(m, amt, P, S) {
   }
   if (P && H.pl.some((B) => !B.dead && !B.left && B.ips?.has('estandarte') && Math.hypot(B.x - P.x, B.y - P.y) < 350))
     amt *= 1.08;
+  if (P) amt *= extraEnCharco(P, m);
   if (m.pv) {
     pvHit(m, amt, P, S);
+    if (P && DK === 'b') alAcertarBasico(P, m, S);
     return;
   }
   if (P && DK === 'b' && P.ips) {
@@ -104,6 +116,7 @@ export function dmgMon(m, amt, P, S) {
     m.vd = S.atk * 0.12 * P.gs.ve;
     m.vp = P;
   }
+  if (P && DK === 'b') alAcertarBasico(P, m, S);
   if (P && P.rl === 'sable') amt *= 1 + Math.min(0.5, (Math.hypot(m.x - P.x, m.y - P.y) / 760) * 0.5);
   if (P && S && DK !== 'rf') {
     const mg = CLS(P.rl) === 'soporte' || CLS(P.rl) === 'mago',
@@ -280,7 +293,7 @@ export function killMon(m, P) {
   if (m.fin) botinMapa(H);
   if (D.boss) {
     drop('g', Math.round((120 + H.w * 10) * DIF[H.df | 0].gold));
-    drop('i', itemCode(true, m.fin ? CURM.tiros : 1));
+    drop('i', itemCode(true, { tiros: m.fin ? CURM.tiros : 1 }));
     drop(UPK[Math.floor(Math.random() * 5)]);
     drop(UPK[Math.floor(Math.random() * 5)]);
   } else {
@@ -291,17 +304,24 @@ export function killMon(m, P) {
   trimDr();
 }
 export function dmgPlayer(Q, amt, type, el, pk, fp) {
-  if (Q.dead || Q.left || (Q.j && !DOTF) || Q.bd || Q.bf.inv > 0) return;
+  if (Q.dead || Q.left || Q.bd || Q.bf.inv > 0) return;
+  if (Q.j && !DOTF) {
+    alEsquivar(Q);
+    return;
+  }
   const S = pstats(Q),
     def = type === 't' ? 0 : type === 'm' ? S.mr : S.ar;
   let cr = 0;
   if (el && Math.random() < 0.2) {
     cr = 1;
     amt *= 1.75;
+    alRecibirCritico(Q, S);
   }
   {
-    const tr = el && type !== 't' ? amt * 0.25 : 0;
-    amt = ((amt - tr) * 100) / (100 + Math.max(0, def)) + tr;
+    const tr = el && type !== 't' ? amt * 0.25 : 0,
+      // Lo verdadero que llega de golpe; veneno, fuego e hielo aparte.
+      fv = DOTF ? 1 : parteDeVerdadero(Q);
+    amt = (((amt - tr) * 100) / (100 + Math.max(0, def))) * (type === 't' ? fv : 1) + tr * fv;
   }
   if (
     !DOTF &&
@@ -316,9 +336,11 @@ export function dmgPlayer(Q, amt, type, el, pk, fp) {
   if (Q.rs?.has('muro')) amt *= 0.94;
   if (!DOTF && Q.rs?.has('esquiva') && Math.random() < 0.08) {
     ht(Q.x, Q.y - 30, 0, 15);
+    alEsquivar(Q);
     return;
   }
   amt = Math.round(amt);
+  const escudo = (Q.tsh || 0) + (Q.sh || 0);
   let a = amt;
   if (Q.tsh > 0) {
     const u = Math.min(Q.tsh, a);
@@ -332,6 +354,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp) {
   }
   Q.hp -= a;
   pst(Q).dt += amt;
+  alRecibirGolpe(Q, S, escudo, !DOTF);
   if (Q.hp < 1 && Q.bf.pact > 0) Q.hp = 1;
   if (!DOTF && Q.gs && Q.gs.rf && amt > 0) {
     let bm = null,

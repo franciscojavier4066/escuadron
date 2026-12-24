@@ -3,6 +3,7 @@ import { CURM, WH, mapOf } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
 import { dmgMon, dmgPlayer } from './dano.js';
 import { pstats } from './estadisticas.js';
+import { alEsquivar, atraer } from './efectos-objetos.js';
 import { ht, setDK } from './estado.js';
 import { addCold, addFire, frenar } from './estados-alterados.js';
 import { dejarCharco } from './terreno/charcos.js';
@@ -16,7 +17,11 @@ export function pasoProyectiles(h, live, dt) {
     p.t -= dt;
     if (p.big) {
       for (const P of live)
-        if (!P.j && !p.hit.includes(P) && Math.hypot(P.x - p.x, P.y - p.y) < 52) {
+        if (!p.hit.includes(P) && Math.hypot(P.x - p.x, P.y - p.y) < 52) {
+          if (P.j) {
+            alEsquivar(P);
+            continue;
+          }
           p.hit.push(P);
           dmgPlayer(P, pstats(P).maxhp * p.pct, 't', 0);
           frenar(P, 1.2);
@@ -26,7 +31,11 @@ export function pasoProyectiles(h, live, dt) {
     }
     if (mapOf(h.mid).some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r * 0.95)) p.t = 0;
     for (const P of live)
-      if (p.t > 0 && !P.j && Math.hypot(P.x - p.x, P.y - p.y) < 20) {
+      if (p.t > 0 && Math.hypot(P.x - p.x, P.y - p.y) < 20) {
+        if (P.j) {
+          alEsquivar(P);
+          continue;
+        }
         dmgPlayer(P, p.dmg, p.tr ? 't' : 'm', p.el, 0, p.ps);
         if (p.sl) frenar(P, 2);
         if (p.fire || CURM.drag) addFire(P);
@@ -59,6 +68,7 @@ export function pasoAreas(h, live, dt) {
             if (a.st) m.stun = Math.max(m.stun, a.st * (MON[m.t].boss ? 0.35 : 1));
             dmgMon(m, a.dmg, a.own, S);
           }
+        atraer(a.own, a.x, a.y, a.r);
       } else
         for (const P of live)
           if (Math.hypot(P.x - a.x, P.y - a.y) < a.r) {
