@@ -1,12 +1,15 @@
 // Sala en línea fuera de Claude. Ofrece la misma forma que la sala de Claude
 // (presence, peers, onPeers, onConnection, connected), así el juego no nota la diferencia.
+// Además tiene abrirSala(codigo) y onProblem(f), que la sala de Claude no ofrece.
 // El transporte (WebSocket o PeerJS) se recibe como función y habla con el objeto `red`.
 export const presenciaSegura = (p) => Object.freeze(p && typeof p === 'object' && !Array.isArray(p) ? p : {});
 
 export function crearSalaWeb(iniciarTransporte) {
   const peerFns = [],
-    connFns = [];
+    connFns = [],
+    probFns = [];
   let conn = false,
+    prob = null,
     snap = [],
     raf = 0;
 
@@ -35,6 +38,13 @@ export function crearSalaWeb(iniciarTransporte) {
     presencia: {},
     otros: new Map(),
     enviar() {},
+    abrirSala() {},
+    // Por qué no se logra entrar: 'sin-ruta', 'sin-senal', 'sin-sala', 'llena', o null si todo va bien.
+    problema(t) {
+      if (prob === t) return;
+      prob = t;
+      for (const f of probFns) f(t);
+    },
     refrescar() {
       if (!raf)
         raf = requestAnimationFrame(() => {
@@ -128,6 +138,12 @@ export function crearSalaWeb(iniciarTransporte) {
         const i = connFns.indexOf(f);
         if (i >= 0) connFns.splice(i, 1);
       };
+    },
+    onProblem(f) {
+      probFns.push(f);
+    },
+    abrirSala(codigo) {
+      red.abrirSala(codigo);
     },
     connected() {
       return conn;

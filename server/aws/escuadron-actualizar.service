@@ -1,0 +1,12 @@
+[Unit]
+Description=Publicar lo último de Escuadrón 5
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/escuadron.conf
+ExecStartPre=-/usr/local/bin/escuadron-nombre
+ExecStart=/usr/local/bin/escuadron-actualizar
+TimeoutStartSec=20min
+Nice=10
