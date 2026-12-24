@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { ITEM, ITEMS } from '../client/js/dominio/objetos/catalogo.js';
 import { KIND } from '../client/js/dominio/objetos/equipo.js';
 import { upS } from '../client/js/dominio/objetos/mejora.js';
+import { conPeso } from '../client/js/dominio/objetos/peso.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { crearEquipoVM } from '../client/js/presentacion/menu/equipo/viewmodel.js';
@@ -16,11 +17,15 @@ const ESCUDOS = ['nucleo', 'egida', 'descudo', 'hescudo'],
     return Math.round(pstats(P).ms * 100);
   };
 
-test('cascos, armaduras y escudos quitan 1 % de velocidad y lo dicen', () => {
-  for (const it of ITEMS.filter(pesa)) {
-    assert.equal(it.s.ms, -0.01, it.id);
-    assert.match(it.d, /−1 % de velocidad de movimiento/, it.id);
-  }
+test('cascos, armaduras y escudos quitan más velocidad cuanto mejor es su calidad, y lo dicen', () => {
+  for (const it of ITEMS.filter(pesa))
+    for (const q of [0, 1, 2, 3]) {
+      const quita = it.set ? 5 : q + 1,
+        x = conPeso(it, q);
+      assert.equal(Math.round(x.s.ms * 100), -quita, it.id);
+      assert.ok(x.d.includes(`−${quita} % de velocidad de movimiento`), it.id);
+    }
+  assert.equal(conPeso(ITEM.botasv, 3), ITEM.botasv);
 });
 
 test('todas las botas dan velocidad, cada una distinta, y su texto coincide', () => {
@@ -32,10 +37,18 @@ test('todas las botas dan velocidad, cada una distinta, y su texto coincide', ()
   assert.equal(new Set(botas.map((it) => it.s.ms)).size, botas.length);
 });
 
-test('en la partida el peso se suma y las botas lo compensan', () => {
-  assert.equal(velocidad(['dcasco', 'darmadura', 'descudo']), -3);
-  assert.equal(velocidad(['dcasco', 'darmadura', 'descudo', 'botasg']), 0);
-  assert.equal(velocidad(['dcasco', 'darmadura', 'descudo', 'dbotas']), 4);
+test('en la partida el peso se suma según la calidad y las botas lo compensan', () => {
+  const lo = ['corona', 'coraza', 'nucleo'];
+  assert.equal(velocidad(lo), -3);
+  assert.equal(
+    velocidad(
+      lo,
+      lo.map(() => [3, 7, 0]),
+    ),
+    -12,
+  );
+  assert.equal(velocidad(['dcasco', 'darmadura', 'descudo']), -15);
+  assert.equal(velocidad(['dcasco', 'darmadura', 'descudo', 'dbotas']), -8);
 });
 
 test('el herrero aumenta la velocidad de las botas pero no el peso', () => {
@@ -45,13 +58,14 @@ test('el herrero aumenta la velocidad de las botas pero no el peso', () => {
 });
 
 test('equipo: el total muestra la velocidad que se pierde y la oculta si queda en cero', () => {
-  const total = (lo) => {
-    const p = normProf({ role: 'tanque', slots: 10, items: Object.fromEntries(lo.map((id) => [id, 1])), lo });
+  const total = (lo, q = 0) => {
+    const p = normProf({ role: 'tanque', slots: 10, items: Object.fromEntries(lo.map((id) => [id, q ? { q, sd: 7 } : 1])), lo });
     return crearEquipoVM({ leer: () => p, guardar() {} })
       .estado()
       .totales.find((t) => t.n === 'Vel. de movimiento')?.valor;
   };
   assert.equal(total(['corona', 'coraza', 'nucleo']), '−3 %');
   assert.equal(total(['corona', 'coraza', 'nucleo', 'botasg']), undefined);
+  assert.equal(total(['corona', 'coraza', 'nucleo'], 2), '−9 %');
   assert.equal(total(['coraza', 'botasv']), '+11 %');
 });
