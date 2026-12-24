@@ -11,6 +11,7 @@ import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
 import { toast } from '../comun/toast.js';
 import { toggleBag } from '../hud/bolsa.js';
+import { alternarCombinaciones } from '../hud/combinaciones/vista.js';
 import { SVO, svChoose } from '../hud/pasivas.js';
 import { renderGShop, toggleGShop } from '../hud/tienda.js';
 import { openCfg } from '../menu/controles.js';
@@ -102,6 +103,10 @@ export function iniciarEntrada() {
       e.preventDefault();
       toggleBag();
     }
+    if (e.code === 'KeyC' && !e.repeat && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      alternarCombinaciones();
+    }
     if (e.code === 'KeyM' && !e.repeat) {
       e.preventDefault();
       musToggle();
@@ -158,6 +163,7 @@ export function iniciarEntrada() {
     if (b) drinkPot(+b.dataset.dp);
     if (e.target.closest('[data-gs]')) toggleGShop();
     if (e.target.closest('[data-gb]')) toggleBag();
+    if (e.target.closest('[data-gk]')) alternarCombinaciones();
     if (e.target.closest('[data-gm]')) musToggle();
     if (e.target.closest('[data-gc]')) openCfg();
   });

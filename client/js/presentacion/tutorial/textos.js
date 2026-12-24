@@ -61,7 +61,7 @@ export const TEXTOS = {
       'Cada vez que subas de nivel, gasta tu punto con [Mayús] + [Q] [W] [E] [R].',
       'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
       'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
-      'Toca los «?» que sueltan los monstruos para ganar una pasiva.',
+      'Toca los «?» que sueltan los monstruos para ganar una pasiva. Con [C] ves cuáles se combinan.',
       '[T] abre la tienda, [I] el inventario y [Esc] el menú.',
     ],
   }),

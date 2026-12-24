@@ -30,7 +30,8 @@ Las dependencias van solo hacia adentro: `presentacion` → `datos` → `dominio
 | Un objeto, set o precio | `dominio/objetos/` (su icono en `presentacion/graficos/objetos-iconos.js`) |
 | Un monstruo o jefe | `dominio/mundos/monstruos.js`, `dominio/partida/jefes.js` (su figura en `presentacion/graficos/monstruos-sprites.js`) |
 | Un mapa o la dificultad | `dominio/mundos/` |
-| Daño, botín o pasivas del «?» | `dominio/partida/` |
+| Daño, botín o pasivas del «?» | `dominio/partida/` (nombres y combinaciones en `pasivas-catalogo.js`) |
+| El diccionario de combinaciones | `presentacion/hud/combinaciones/` (ya usa MVVM) y `dominio/perfil/combinaciones.js` |
 | Un menú | `presentacion/menu/` |
 | La barra, tienda o inventario en partida | `presentacion/hud/` |
 | El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |

@@ -5,7 +5,7 @@ import { TEXTOS } from './textos.js';
 
 // Prepara lo que se muestra. No toca la pantalla: recibe datos y devuelve datos.
 const TECLAS = Object.keys(RKI);
-const SIN_APRENDER = 8; // segundos de misión antes de recordar que hay puntos
+const SIN_APRENDER = 4; // segundos de misión: justo al terminar la entrada en nave, antes de los primeros monstruos
 const MUCHOS_PUNTOS = 3;
 
 export const esNuevo = (perfil) => !perfil.tut && !perfil.tot.m;

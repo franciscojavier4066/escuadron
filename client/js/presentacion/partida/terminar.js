@@ -15,6 +15,7 @@ import { setMode } from '../comun/modo.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { gemSvg } from '../graficos/iconos.js';
 import { itemSvg } from '../graficos/objetos-iconos.js';
+import { cerrarCombinaciones } from '../hud/combinaciones/vista.js';
 import { SMU } from '../menu/herrero.js';
 import { renderMenu } from '../menu/menu.js';
 import { pintarPanel } from '../tutorial/vista.js';
@@ -177,6 +178,7 @@ export function toMenu() {
   }
   ['team', 'wave', 'bottom', 'toast', 'potbar', 'gshop', 'svc'].forEach((i) => ($(i).style.display = 'none'));
   pintarPanel(null);
+  cerrarCombinaciones();
   $('over').style.display = 'none';
   $('leave').style.display = 'none';
   $('menu').style.display = '';

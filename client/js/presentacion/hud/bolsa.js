@@ -4,6 +4,7 @@ import { QC, QN, idec } from '../../dominio/objetos/calidad.js';
 import { ITEMS } from '../../dominio/objetos/catalogo.js';
 import { $ } from '../comun/dom.js';
 import { itemSvg } from '../graficos/objetos-iconos.js';
+import { cerrarCombinaciones } from './combinaciones/vista.js';
 import { dollHtml } from '../menu/heroe.js';
 import { G, idx } from '../partida/estado.js';
 
@@ -11,7 +12,10 @@ let bagKey = '';
 export function toggleBag() {
   const el = $('gbag');
   el.style.display = el.style.display === 'block' ? 'none' : 'block';
-  if (el.style.display === 'block') $('gshop').style.display = 'none';
+  if (el.style.display === 'block') {
+    $('gshop').style.display = 'none';
+    cerrarCombinaciones();
+  }
   renderBag(true);
 }
 export function renderBag(force) {
