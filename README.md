@@ -4,8 +4,13 @@ Juego cooperativo en línea para hasta 5 jugadores, en el navegador. Pixel art, 
 
 ## Cómo está hecho
 
-- `client/index.html`: el juego completo (HTML, CSS y JavaScript en un solo archivo).
-- `client/net.js`: la conexión en línea. Habla por WebSocket con el servidor.
+El código sigue Clean Architecture: las dependencias van solo hacia adentro. Las reglas completas y dónde va cada cosa están en [docs/arquitectura.md](docs/arquitectura.md).
+
+- `client/index.html` y `client/estilos/`: la página y su apariencia.
+- `client/js/dominio/`: reglas de la partida y datos del juego. No conoce la red, el guardado ni la pantalla.
+- `client/js/datos/`: perfil, sala y conexión (Claude, WebSocket o PeerJS).
+- `client/js/presentacion/`: menús, barra de partida, controles, dibujo y sonido.
+- `client/js/principal.js`: une las tres capas y arranca el juego.
 - `server/server.js`: servidor Node.js. Sirve el juego y reparte la información de cada sala.
 - El perfil de cada jugador (oro, objetos, logros) se guarda en su navegador.
 
@@ -18,7 +23,14 @@ npm install
 npm start
 ```
 
-Abre http://localhost:8080 en dos ventanas para probar el multijugador.
+Abre http://localhost:8080 en dos ventanas para probar el multijugador. No hace falta construir nada para probar cambios: basta con recargar.
+
+| Comando | Para qué |
+|---|---|
+| `npm test` | Pruebas de daño, niveles, botín y partidas completas |
+| `npm run check` | Revisa que cada archivo respete su capa |
+| `npm run build` | Crea `dist/web/` (GitHub Pages y servidor) y `dist/claude/index.html` (artefacto de Claude, un solo archivo) |
+| `npm run format` | Da formato al código |
 
 ## Ramas
 

@@ -1,0 +1,152 @@
+import { WW } from '../comun/constantes.js';
+import { clamp } from '../comun/util.js';
+import { WH, gateY, pushOut } from '../mundos/mapa.js';
+import { MON } from '../mundos/monstruos.js';
+import { spawnPlant } from './botin.js';
+import { dmgPlayer, killMon } from './dano.js';
+import { pst } from './estado.js';
+import { addCold, addFire } from './estados-alterados.js';
+import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
+
+// Quemaduras y veneno sobre los monstruos.
+export function pasoQuemaduras(h, dt) {
+  for (const m of h.mons) {
+    if (m.pv) continue;
+    if (m.burn > 0 && m.hp > 0) {
+      m.burn -= dt;
+      m.hp -= m.bd * dt;
+      if (m.bp) pst(m.bp).t += m.bd * dt;
+      if (m.hp <= 0) killMon(m, m.bp && !m.bp.left ? m.bp : null);
+    }
+    if (m.vn > 0 && m.hp > 0 && !(m.fly > 0)) {
+      m.vn -= dt;
+      m.hp -= m.vd * dt;
+      if (m.vp) pst(m.vp).t += m.vd * dt;
+      if (m.hp <= 0) killMon(m, m.vp && !m.vp.left ? m.vp : null);
+    }
+  }
+}
+// Turno de un monstruo: elegir objetivo, moverse, atacar y, si es jefe, sus ataques propios.
+function pasoMonstruo(h, m, live, dt) {
+  if (m.hp <= 0 || m.pv) return;
+  if (m.plant) {
+    m.x = m.px;
+    m.y = m.py;
+    return;
+  }
+  m.stun -= dt;
+  m.slow -= dt;
+  m.taunt -= dt;
+  m.cd -= dt;
+  m.spc -= dt;
+  if (m.stun > 0) return;
+  if (MON[m.t].stat) return;
+  const D = MON[m.t];
+  let T = m.taunt > 0 && m.tp && !m.tp.dead && !m.tp.left && !m.tp.bd ? m.tp : null;
+  if (!T) {
+    let bd = 1e9;
+    for (const P of live) {
+      if (P.bd) continue;
+      const d = Math.hypot(P.x - m.x, P.y - m.y);
+      if (d < bd) {
+        bd = d;
+        T = P;
+      }
+    }
+  }
+  if (!T) return;
+  if (m.pvh && Math.hypot(T.x - m.x, T.y - m.y) > 620) return;
+  if (m.flee > 0) {
+    m.flee -= dt;
+    const ex = m.x - T.x,
+      ey = m.y - T.y,
+      ed = Math.hypot(ex, ey) || 1;
+    m.x += (ex / ed) * m.sp * dt;
+    m.y += (ey / ed) * m.sp * dt;
+    return;
+  }
+  if (m.gd) {
+    const c = h.ch.find((c) => c.id === m.gd);
+    if (c && Math.hypot(T.x - c.x, T.y - c.y) > 560) {
+      const ex = c.x - m.x,
+        ey = c.y - m.y,
+        ed = Math.hypot(ex, ey) || 1;
+      if (ed > 60) {
+        m.x += (ex / ed) * m.sp * dt;
+        m.y += (ey / ed) * m.sp * dt;
+      }
+      m.hp = Math.min(m.mh, m.hp + m.mh * 0.1 * dt);
+      return;
+    }
+  }
+  if (m.t === 'S' && pasoAcechador(h, m, T, live, dt)) return;
+  const dx = T.x - m.x,
+    dy = T.y - m.y,
+    d = Math.hypot(dx, dy) || 1,
+    sp = m.sp * (m.slow > 0 ? 0.5 : 1),
+    want = D.ranged || D.caster ? D.rng * 0.75 : m.r + 14;
+  if (d > want) {
+    m.x += (dx / d) * sp * dt;
+    m.y += (dy / d) * sp * dt;
+  } else if (D.ranged && d < want * 0.6) {
+    m.x -= (dx / d) * sp * 0.6 * dt;
+    m.y -= (dy / d) * sp * 0.6 * dt;
+  }
+  if (m.cd <= 0 && d < D.rng + m.r + 16) {
+    m.cd = D.cd;
+    const el = D.boss || m.gd > 0 ? 1 : 0;
+    if (D.ranged) h.ep.push({ x: m.x, y: m.y, vx: (dx / d) * 260, vy: (dy / d) * 260, t: 2.2, dmg: m.dmg, el, sl: D.sl ? 1 : 0 });
+    else if (D.caster) h.aw.push({ x: T.x, y: T.y, r: 85, t: 1.1, m: 1.1, dmg: m.dmg, el });
+    else if (m.t === 'J' || m.t === 'A') h.aw.push({ x: m.x, y: m.y, r: m.ph2 ? 230 : 180, t: 0.9, m: 0.9, dmg: m.dmg, el });
+    else {
+      dmgPlayer(T, m.dmg, 'f', el);
+      if (m.t === 'D' || m.t === 'w') addFire(T);
+      if (m.t === 'f' || m.t === 'Y') addCold(T);
+    }
+  }
+  if (D.boss) llamarAyudantes(h, m, dt);
+  if ((m.t === 'D' || m.t === 'Y') && pasoDragon(h, m, T, live, dt)) return;
+  if (m.t === 'A') pasoSenorDelAbismo(h, m, live, dt);
+  if (m.t === 'J') pasoColoso(h, m, live, dt);
+}
+export function pasoMonstruos(h, live, dt) {
+  for (const m of h.mons) pasoMonstruo(h, m, live, dt);
+  separarMonstruos(h);
+  if (h.mons.filter((m) => m.plant).length < 2) {
+    h.prt -= dt;
+    if (h.prt <= 0) {
+      h.prt = 40;
+      spawnPlant(h);
+    }
+  } else h.prt = 40;
+}
+// Que no se encimen ni atraviesen rocas o portones.
+function separarMonstruos(h) {
+  for (let i = 0; i < h.mons.length; i++)
+    for (let j = i + 1; j < h.mons.length; j++) {
+      const a = h.mons[i],
+        b = h.mons[j],
+        dx = b.x - a.x,
+        dy = b.y - a.y,
+        d = Math.hypot(dx, dy) || 1,
+        o = a.r + b.r - d;
+      if (o > 0) {
+        const px = ((dx / d) * o) / 2,
+          py = ((dy / d) * o) / 2;
+        a.x -= px;
+        a.y -= py;
+        b.x += px;
+        b.y += py;
+      }
+    }
+  for (const m of h.mons) {
+    if (m.plant) {
+      m.x = m.px;
+      m.y = m.py;
+      continue;
+    }
+    pushOut(m, m.r, h.mid);
+    m.x = clamp(m.x, m.r, WW - m.r);
+    m.y = clamp(m.y, Math.max(m.r, m.plant ? 0 : gateY(h.gz) + m.r), WH - m.r);
+  }
+}

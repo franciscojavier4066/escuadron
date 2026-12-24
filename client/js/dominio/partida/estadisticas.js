@@ -1,0 +1,44 @@
+import { clamp } from '../comun/util.js';
+import { ROLES } from '../heroes/heroes.js';
+import { ITEM } from '../objetos/catalogo.js';
+
+export function pstats(P) {
+  const R = ROLES[P.rl],
+    l = P.lvl,
+    act = (P.it || P.lo.map((id) => ({ lv: ITEM[id].lv, s: ITEM[id].s }))).filter((x) => x.lv <= l).map((x) => x.s),
+    sum = (k) => act.reduce((a, s) => a + (s[k] || 0), 0),
+    tk = P.bf.taunt > 0 ? 30 : 0,
+    pa = P.pa || [0, 0, 0, 0, 0, 0],
+    rs = P.rs || new Set(),
+    fr = P.fr || {},
+    h = (x) => (rs.has(x) ? 1 : 0);
+  const maxhp = Math.round(
+      (P.dset >= 3 ? 1.1 : 1) *
+        (1 + 0.08 * ((P.gs || {}).vi || 0)) *
+        (R.hp + R.hpL * (l - 1) + P.up.h * 60 + sum('hp') + 40 * (fr.vida || 0)) *
+        (1 + 0.06 * h('vital')),
+    ),
+    low = P.hp < maxhp * 0.3 ? 25 * h('ultimo') : 0,
+    mf = P.rl === 'kael' ? clamp(1 - P.hp / maxhp, 0, 1) : 0;
+  return {
+    maxhp,
+    atk:
+      (R.atk + R.atkL * (l - 1) + sum('atk')) *
+      (1 + sum('dmg') + 0.15 * pa[0] + 0.06 * h('brutal') + 0.03 * (fr.fza || 0)) *
+      (1 + 0.3 * mf) *
+      (1 + 0.08 * ((P.gs || {}).fu || 0)) *
+      (P.dset >= 3 ? 1.1 : 1),
+    ar: (R.ar + 4 * (l - 1) + P.up.a * 10 + sum('ar') + tk + 15 * pa[4] + 8 * h('gruesa') + low) * (P.hset >= 3 ? 1.12 : 1),
+    mr: (R.mr + 4 * (l - 1) + P.up.m * 10 + sum('mr') + tk + 15 * pa[4] + 8 * h('velo') + low) * (P.hset >= 3 ? 1.12 : 1),
+    crit: Math.min(1, R.crit + P.up.c * 0.04 + sum('crit') + 0.06 * h('agudo')),
+    maxsh: P.up.s * 40 + sum('sh') + 60 * h('coraza') + (P.rl === 'gorrak' ? Math.round(maxhp * 0.12) : 0),
+    cdr: Math.min(0.9, sum('cdr') + (P.hset >= 3 ? 0.1 : 0) + 0.1 * pa[3] + 0.06 * h('fluido')),
+    ls: sum('ls') + (P.dset >= 6 ? 0.08 : 0) + 0.08 * pa[2] + 0.05 * h('sed') + 0.1 * mf,
+    jump: Math.min(0.6, sum('jump') + 0.25 * h('salto') + 0.1 * h('brisa')),
+    ap: sum('ap') * (1 + sum('dmg')),
+    mpen: sum('mpen'),
+    apen: sum('apen'),
+    ms: Math.min(0.5, sum('ms')),
+    as: sum('as'),
+  };
+}

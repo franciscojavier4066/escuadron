@@ -1,0 +1,340 @@
+import { me, myPeer, presOf, push } from '../../datos/sala.js';
+import { WW } from '../../dominio/comun/constantes.js';
+import { clamp } from '../../dominio/comun/util.js';
+import { RKI } from '../../dominio/heroes/habilidades.js';
+import { ROLES } from '../../dominio/heroes/heroes.js';
+import { CURM, WH, gateY, pushOut } from '../../dominio/mundos/mapa.js';
+import { MON } from '../../dominio/mundos/monstruos.js';
+import { QC, QN, idec } from '../../dominio/objetos/calidad.js';
+import { ITEMS } from '../../dominio/objetos/catalogo.js';
+import { CHT, PAS, UPG, UPK } from '../../dominio/objetos/cofres.js';
+import { MATS } from '../../dominio/objetos/mejora.js';
+import { GEMS, GK } from '../../dominio/objetos/piedras.js';
+import { POT } from '../../dominio/objetos/pociones.js';
+import { $ } from '../comun/dom.js';
+import { setToastT, toast, toastT } from '../comun/toast.js';
+import { burst, spawnFx } from '../efectos/crear.js';
+import { SLOTC } from '../graficos/figuras.js';
+import { svEvents } from '../hud/pasivas.js';
+import { doAct, mouseWorld, sendAct } from './acciones.js';
+import { achLive, itemLive } from './avisos.js';
+import { KEYS, kbAim, kbMode, kbPt } from './controles.js';
+import { clientCata, findGame } from './entrar.js';
+import {
+  FX,
+  G,
+  L,
+  MV,
+  PART,
+  PDEAD,
+  PV,
+  RUL,
+  TXT,
+  idx,
+  introLock,
+  lastG,
+  maxHt,
+  seenAct,
+  setFX,
+  setG,
+  setIdx,
+  setLastG,
+  setMaxHt,
+  setPART,
+  setShake,
+  setTXT,
+} from './estado.js';
+import { finish } from './terminar.js';
+import { sfx } from '../sonido/efectos.js';
+
+export function cdLocal(k) {
+  const R = ROLES[me.rl],
+    st = G.pl[idx];
+  if (k === 'b')
+    return (
+      R.acd /
+      Math.min(
+        1.9,
+        (st[14] & 1 ? 1.3 : 1) *
+          (st[14] & 16 ? 1.6 : 1) *
+          (1 + 0.15 * ((st[20] || [])[1] || 0) + RUL.as) *
+          (st[14] & 64 ? 1.2 : 1) *
+          (st[14] & 2048 ? 1.2 : 1) *
+          (me.rl === 'luchador' ? 1 + 0.03 * (st[23] || 0) : 1) *
+          (1 + ((st[34] || [])[1] || 0) / 100),
+      )
+    );
+  return (1 - 0.05 * Math.max(0, ((st[24] || [])[RKI[k]] || 1) - 1)) * R.ab[k][1] * (1 - st[12] / 100);
+}
+export function posOf(i) {
+  const peer = G.ps[i];
+  if (peer === myPeer) return { x: L.x, y: L.y, a: me.a, j: me.j };
+  const s = presOf(peer);
+  const v = PV.get(peer);
+  return v || (s ? { x: +s.x || WW / 2, y: +s.y || WH / 2, a: +s.a || 0, j: s.j } : { x: WW / 2, y: WH / 2, a: 0, j: 0 });
+}
+export function clientTick(dt, now) {
+  const g = findGame();
+  if (g && g.cat && g.pm && g.pm === me.mid) clientCata(g);
+  if (g && g.mid === me.mid) {
+    setG(g);
+    setLastG(now);
+    setIdx(g.ps.indexOf(myPeer));
+  } else if (now - lastG > 6000) {
+    finish(G, 'Sin conexión con el anfitrión');
+    return;
+  }
+  if (idx < 0) return;
+  const st = G.pl[idx],
+    dead = st[6],
+    R = ROLES[me.rl];
+  G.pl.forEach((s, i) => {
+    const d = s[6] && !s[15];
+    if (d && !PDEAD[i] && i !== idx) {
+      toast(String(G.nm[i]).slice(0, 16) + ' cayó: sigue la flecha para revivirlo', 2.4);
+      sfx('hit');
+    }
+    PDEAD[i] = d;
+  });
+  if (st[2] > L.lvl) {
+    L.lvl = st[2];
+    toast('¡Nivel ' + st[2] + '!' + (st[2] === 6 ? ' Definitiva lista' : ''), 1.6);
+    sfx('lvl');
+  }
+  if (!dead && !introLock() && !(st[14] & 4096)) {
+    if (kbMode() && KEYS.size) {
+      const dx = (KEYS.has('ArrowRight') ? 1 : 0) - (KEYS.has('ArrowLeft') ? 1 : 0),
+        dy = (KEYS.has('ArrowDown') ? 1 : 0) - (KEYS.has('ArrowUp') ? 1 : 0);
+      if (dx || dy) {
+        const d = Math.hypot(dx, dy);
+        L.face = Math.atan2(dy, dx);
+        L.tx = clamp(L.x + (dx / d) * 80, 20, WW - 20);
+        L.ty = clamp(L.y + (dy / d) * 80, 20, WH - 20);
+        L.mv = true;
+      }
+    }
+    if (L.wu > 0) {
+      L.wu -= dt;
+      if (L.wu <= 0) {
+        L.wu = 0;
+        if (kbMode()) me.a = kbAim();
+        sendAct('b');
+        L.bs = Math.min(0.3, cdLocal('b') * 0.4);
+      }
+    } else if (L.bs > 0) L.bs -= dt;
+    if (L.jt > 0) {
+      L.jt -= dt;
+      L.x += L.jvx * dt;
+      L.y += L.jvy * dt;
+      if (Math.random() < 0.8) PART.push({ x: L.x, y: L.y, vx: 0, vy: 0, t: 0.3, m: 0.3, c: SLOTC[idx] });
+    } else if (L.mv && !(L.wu > 0) && !(L.bs > 0 && !(kbMode() && KEYS.size)) && !(st[14] & 8192)) {
+      const dx = L.tx - L.x,
+        dy = L.ty - L.y,
+        d = Math.hypot(dx, dy),
+        s =
+          R.sp *
+          (1 + 0.12 * ((st[20] || [])[5] || 0) + RUL.ms + ((st[34] || [])[0] || 0) / 100) *
+          (st[14] & 128 ? 1.6 : 1) *
+          (st[14] & 256 ? 0.7 : 1) *
+          (st[14] & 512 ? 1.1 : 1) *
+          dt;
+      if (d <= s) {
+        L.x = L.tx;
+        L.y = L.ty;
+        L.mv = false;
+      } else {
+        L.x += (dx / d) * s;
+        L.y += (dy / d) * s;
+      }
+    }
+    pushOut(L, 16, G.mid);
+    L.x = clamp(L.x, 20, WW - 20);
+    L.y = Math.max(L.y, gateY(G.gz || 0) + 16);
+    L.y = clamp(L.y, 20, WH - 20);
+    const w = kbMode() ? kbPt() : mouseWorld();
+    me.a = Math.atan2(w.y - L.y, w.x - L.x);
+    if (L.atk && L.cds.b <= 0) doAct('b');
+  } else {
+    L.mv = false;
+    L.jt = 0;
+    L.wu = 0;
+    L.bs = 0;
+  }
+  me.j = L.jt > 0 ? 1 : 0;
+  L.jcd -= dt;
+  for (const k in L.cds) L.cds[k] -= dt;
+  me.x = L.x;
+  me.y = L.y;
+  svEvents();
+  // otros pilotos: interpolación y acciones
+  G.ps.forEach((peer, i) => {
+    if (peer === myPeer) return;
+    const s = presOf(peer);
+    if (!s) return;
+    const tx = +s.x || 0,
+      ty = +s.y || 0;
+    let v = PV.get(peer);
+    if (!v) {
+      v = { x: tx, y: ty, a: +s.a || 0, j: 0 };
+      PV.set(peer, v);
+    }
+    const f = 1 - Math.exp(-dt * 14),
+      ox = v.x,
+      oy = v.y;
+    v.x += (tx - v.x) * f;
+    v.y += (ty - v.y) * f;
+    v.sp = Math.hypot(v.x - ox, v.y - oy) / Math.max(dt, 1e-3);
+    v.a = +s.a || 0;
+    v.j = s.j;
+    const acts = Array.isArray(s.act) ? s.act : [];
+    const top = acts.reduce((m, a) => Math.max(m, +a[0] || 0), 0);
+    if (seenAct[peer] === undefined) {
+      seenAct[peer] = top;
+      return;
+    }
+    for (const a of acts) {
+      if (Array.isArray(a) && +a[0] > seenAct[peer]) {
+        spawnFx(i, G.rl[i], a[1], v.x, v.y, +a[2], +a[3]);
+      }
+    }
+    seenAct[peer] = Math.max(seenAct[peer], top);
+  });
+  // monstruos interpolados
+  const ids = new Set();
+  for (const m of G.m) {
+    ids.add(m[0]);
+    let v = MV.get(m[0]);
+    if (!v) {
+      v = { x: m[2], y: m[3], t: m[1], hp: m[4] };
+      MV.set(m[0], v);
+    }
+    const f = 1 - Math.exp(-dt * 12);
+    v.x += (m[2] - v.x) * f;
+    v.y += (m[3] - v.y) * f;
+    v.hp = m[4];
+    v.st = m[5];
+    v.sl = m[6];
+    v.tl = m[7];
+    v.p2 = m[8];
+    v.fl = m[9];
+    v.br = m[10];
+  }
+  for (const [id, v] of MV)
+    if (!ids.has(id)) {
+      burst(v.x, v.y, MON[v.t].col, MON[v.t].boss ? 60 : 14, MON[v.t].boss ? 320 : 160);
+      if (MON[v.t].boss) setShake(0.5);
+      MV.delete(id);
+    }
+  // números flotantes
+  for (const h of G.ht) {
+    if (h[0] <= maxHt) continue;
+    setMaxHt(Math.max(maxHt, h[0]));
+    const [, x, y, v, k] = h;
+    const T = {
+      0: [String(v), '#e8ecff', 16],
+      1: [v + '!', '#ffd166', 22],
+      2: ['+' + v, '#4ade80', 16],
+      3: ['Nivel ' + v, '#c4b5fd', 20],
+      4: ['-' + v, '#ff6b6b', 15],
+      5: ['+' + v + ' oro', '#ffd166', 16],
+      6: [UPG[UPK[v]]?.[0] || '', UPG[UPK[v]]?.[1] || '#fff', 17],
+      7: [
+        (() => {
+          const d = idec(v);
+          return (ITEMS[d.i]?.n || 'Objeto') + (d.q ? ' ' + QN[d.q] : '');
+        })(),
+        QC[idec(v).q] !== '#e8ecff' ? QC[idec(v).q] : ITEMS[idec(v).i]?.col || '#fff',
+        20,
+      ],
+      8: ['¡Revivido!', '#4ade80', 22],
+      9: [(CHT[v]?.n || 'Cofre') + ' abierto', CHT[v]?.col || '#fff', 22],
+      10: [PAS[v] ? PAS[v][0] + ': ' + PAS[v][1] : '', PAS[v]?.[2] || '#fff', 17],
+      11: ['Escudo por ' + v + ' s', '#38bdf8', 17],
+      12: ['¡Guardianes!', '#ff5a5f', 20],
+      13: ['¡Curación para el equipo!', '#4ade80', 20],
+      14: ['¡Corazón de piedra!', '#38bdf8', 18],
+      15: ['Esquivado', '#e8ecff', 15],
+      16: ['Escudo automático', '#38bdf8', 16],
+      20: [POT[v]?.n || '', POT[v]?.col || '#fff', 17],
+      21: [v === 3 ? '¡El Dragón despierta!' : v === 2 ? '¡Acechador alfa!' : v ? '¡El Jefe!' : '¡Subjefe!', '#fb7185', 24],
+      28: ['¡Se abrió un portal a la Catacumba del Dragón!', '#f97316', 22],
+      29: ['¡Todos al portal!', '#f97316', 18],
+      30: ['¡El Dragón alza el vuelo!', '#ef4444', 24],
+      34: ['¡Armadura de hielo!', '#7dd3fc', 22],
+      35: ['+' + v + ' pieles de hielo', '#bae6fd', 20],
+      33: [(GEMS[GK[v]] || GEMS.rf).n + ' obtenida', (GEMS[GK[v]] || GEMS.rf).c, 20],
+      31: ['¡Renaces con el poder del Dragón!', '#ef4444', 22],
+      32: ['+' + v + ' escamas de dragón', '#f97316', 20],
+      26: ['¡A bordo!', '#4ade80', 18],
+      27: ['¡Llegan ayudantes! (oleada ' + v + ')', '#fb923c', 20],
+      25: ['¡El Jefe se enfurece!', '#ff1f3d', 26],
+      43: ['¡Héroe eliminado!', '#ff3b5c', 24],
+      44: ['¡Eliminación!', '#facc15', 22],
+      45: ['¡Te aplastó una roca!', '#f97316', 20],
+      37: ['+' + (v % 100) + ' ' + (MATS[Math.floor(v / 100)] || MATS[0]).n, (MATS[Math.floor(v / 100)] || MATS[0]).c, 20],
+      38: ['¡Llave obtenida! Se abre el paso', '#fde68a', 22],
+      39: ['¡Sello falso! Emboscada', '#ff3b5c', 24],
+      40: ['¡Furia final del Señor del Abismo!', '#ff1f3d', 26],
+      41: ['¡Llegó el herrero! Acércate y pulsa F', '#fbbf24', 24],
+      42: ['Piso superado', '#4ade80', 22],
+      36: ['¡Se enfurece! Embiste más seguido', '#ff1f3d', 22],
+      23: ['¡Paso abierto!', '#4ade80', 24],
+      24: ['¡Jefe derrotado! La nave viene por ustedes', '#ffd166', 24],
+      17: ['-' + v + ' ¡crítico!', '#ff3b5c', 21],
+      18: [v >= 3 ? '¡Veneno ×3!' : '¡Envenenado!', '#84cc16', 17],
+      46: ['-' + v, '#fb923c', 14],
+      47: ['-' + v, '#7dd3fc', 14],
+      48: ['¡Quemado!', '#fb923c', 17],
+      49: ['¡Congelado!', '#bae6fd', 20],
+      50: ['¡Helado!', '#7dd3fc', 16],
+      19: ['-' + v, '#84cc16', 14],
+    }[k];
+    if (k === 9) {
+      sfx('lvl');
+      toast((CHT[v]?.n || 'Cofre') + ' abierto', 1.8);
+    }
+    if (k === 10 && PAS[v]) toast('Pasiva de misión: ' + PAS[v][0] + ' (' + PAS[v][1] + ')', 2.6);
+    if (T) TXT.push({ x, y, s: T[0], c: T[1], z: T[2], t: 1, m: 1 });
+    if (k === 5 || k === 6 || k === 7) sfx('pick');
+    if (k === 4) sfx('hit');
+  }
+  FX.forEach((f) => {
+    f.t -= dt;
+    if (f.k === 'shot' || f.k === 'orb') {
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+    }
+  });
+  setFX(FX.filter((f) => f.t > 0));
+  PART.forEach((p) => {
+    if (p.g) p.vy += p.g * dt;
+    if (p.dr) {
+      const k = Math.max(0, 1 - p.dr * dt);
+      p.vx *= k;
+      p.vy *= k;
+    }
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.t -= dt;
+  });
+  setPART(PART.filter((p) => p.t > 0).slice(-500));
+  TXT.forEach((t) => {
+    t.y -= 30 * dt;
+    t.t -= dt;
+  });
+  setTXT(TXT.filter((t) => t.t > 0));
+  setToastT(toastT - dt);
+  if (toastT <= 0)
+    $('toast').textContent =
+      dead && CURM.pvp
+        ? 'Te eliminaron. Espera a que termine el enfrentamiento.'
+        : dead
+          ? G.ps.filter((_, i) => !G.pl[i][6] && !G.pl[i][15]).length
+            ? `Caíste. Tu equipo debe pararse en tu círculo: ${Math.min(100, st[7] * 4)} %`
+            : ''
+          : '';
+  achLive(st);
+  itemLive(st);
+  if (G.st === 'over') finish(G, (G.pw != null ? G.pw === myPeer : G.win) ? 'Victoria' : 'Derrota');
+  push(false);
+}

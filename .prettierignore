@@ -1,0 +1,5 @@
+client/index.html
+dist
+docs
+*.md
+package-lock.json
