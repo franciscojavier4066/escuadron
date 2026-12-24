@@ -1,5 +1,6 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
 import { me, myPeer, push, setHostG } from '../../datos/sala.js';
+import { PASOS } from '../../dominio/entrenamiento/pasos.js';
 import { crearEntrenamiento } from '../../dominio/partida/entrenamiento.js';
 import { setH } from '../../dominio/partida/estado.js';
 import { snap } from '../../dominio/partida/resumen.js';
@@ -11,26 +12,35 @@ import { kbMode } from '../partida/controles.js';
 import { G, idx } from '../partida/estado.js';
 import { toMenu } from '../partida/terminar.js';
 import { despertarAudio } from '../sonido/efectos.js';
+import { recorrerMenu, recorrerPartida, recorridoAbierto } from '../recorrido/recorrido.js';
 import { alternarAyuda, ayudaDeMision, darPorSabido } from './ayuda.js';
 import { cerrarOferta, pintarOferta, pintarPanel } from './vista.js';
 import { faltaTutorial, vistaTutorial } from './viewmodel.js';
 
+const FIN = PASOS.length - 1;
 // prof.tut: 'hecho' al completarlo, 'no' si prefirió saltarlo.
 function recordar(v) {
   if (prof.tut === v || prof.tut === 'hecho') return;
   prof.tut = v;
   saveProf();
 }
+let soloGuia = false; // práctica abierta desde la guía, solo para mirar la pantalla
 function empezar() {
+  abrirPractica(0);
+}
+function abrirPractica(paso) {
   if (mode !== 'menu') return;
+  soloGuia = paso === FIN;
   despertarAudio();
   toast('', 0); // que un aviso del menú no tape el primer paso
   me.rdy = 0;
-  setH(crearEntrenamiento({ peer: myPeer, s: me }));
+  setH(crearEntrenamiento({ peer: myPeer, s: me }, paso));
   setHostG(snap());
   push(true);
 }
+const guiaDelMenu = () => recorrerMenu({ id: 'partida', texto: 'Ver la pantalla de partida', hacer: () => abrirPractica(FIN) });
 const ACCIONES = {
+  barra: () => recorrerPartida(),
   ayuda: alternarAyuda,
   empezar() {
     cerrarOferta();
@@ -44,7 +54,13 @@ const ACCIONES = {
     recordar('no');
     toMenu();
   },
-  terminar: toMenu,
+  terminar() {
+    toMenu();
+    if (prof.guia) return;
+    prof.guia = 1; // la primera vez, el tutorial sigue con la guía del menú
+    saveProf();
+    guiaDelMenu();
+  },
   repetir() {
     toMenu();
     empezar();
@@ -68,6 +84,14 @@ export function actualizarTutorial() {
     pintarPanel(ayudaDeMision());
     return;
   }
+  if (recorridoAbierto()) {
+    pintarPanel(null);
+    return;
+  }
+  if (soloGuia) {
+    recorrerPartida(toMenu);
+    return;
+  }
   const st = G.pl[idx];
   const v = vistaTutorial({
     nivel: st[2],
@@ -85,6 +109,7 @@ export function actualizarTutorial() {
 }
 export function iniciarTutorial() {
   $('tutBtn').addEventListener('click', empezar);
+  $('recBtn').addEventListener('click', guiaDelMenu);
   addEventListener('keydown', (e) => {
     if (e.code === 'KeyH' && !e.repeat && !e.ctrlKey && !e.metaKey) alternarAyuda();
     if (e.code === 'Escape' && mode === 'menu') alCerrarVentana();

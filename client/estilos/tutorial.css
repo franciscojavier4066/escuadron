@@ -30,7 +30,7 @@
 #tuto li {
   margin: 5px 0;
 }
-#tuto kbd {
+:is(#tuto, #recTarjeta) kbd {
   display: inline-block;
   font: 700 14px 'Chakra Petch';
   color: #1a1020;
