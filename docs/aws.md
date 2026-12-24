@@ -18,8 +18,8 @@ git clone --depth 1 -b develop https://github.com/franciscojavier4066/escuadron.
 bash /root/escuadron/server/aws/instalar.sh
 ```
 
-3. Cuando `/health` ya responda, en **Networking** crea una **IP estática** y agrégala a la instancia, y abre el puerto **HTTPS 443** (el 80 ya viene abierto).
-4. El servidor queda en `https://IP-CON-GUIONES.sslip.io` (por ejemplo `https://3-80-1-2.sslip.io`). `/health` debe responder `ok`.
+3. En **Networking** abre el puerto **HTTPS 443** (el 80 ya viene abierto). En unos 3 minutos, `https://IP-CON-GUIONES.sslip.io/health` debe responder `ok` (por ejemplo `https://3-80-1-2.sslip.io/health`).
+4. Ahí mismo crea una **IP estática** y agrégala a la instancia, para que la dirección no cambie. El servidor toma el nombre nuevo en unos 2 minutos.
 5. Pon `wss://IP-CON-GUIONES.sslip.io/ws` en `E5_SERVIDOR`, dentro de `.github/workflows/pages.yml`.
 
 ## Publicación automática
