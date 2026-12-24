@@ -32,7 +32,8 @@ Las dependencias van solo hacia adentro: `presentacion` → `datos` → `dominio
 | Un mapa o la dificultad | `dominio/mundos/` |
 | Cómo cruzan las rocas los monstruos | `dominio/partida/saltos.js` (quién vuela: `vuela` en `dominio/mundos/monstruos.js`) |
 | Dónde queda lo que cae al suelo | `dominio/partida/suelo.js` |
-| Daño, botín o pasivas del «?» | `dominio/partida/` |
+| Daño, botín o pasivas del «?» | `dominio/partida/` (nombres y combinaciones en `pasivas-catalogo.js`) |
+| El diccionario de combinaciones | `presentacion/hud/combinaciones/` (ya usa MVVM) y `dominio/perfil/combinaciones.js` |
 | Un menú | `presentacion/menu/` |
 | La barra, tienda o inventario en partida | `presentacion/hud/` |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |

@@ -7,6 +7,7 @@ import { pstats } from './estadisticas.js';
 import { DK, H, ht, setDK } from './estado.js';
 import { burnM, psnM } from './estados-alterados.js';
 import { soltar } from './suelo.js';
+import { SVE } from './pasivas-catalogo.js';
 
 const svEvo = (P, i) => !!P.se && P.se.some((e) => SVE[e].a === i || SVE[e].b === i);
 export const svOn = (P, i) => (P.sv && P.sv[i] | 0 && !svEvo(P, i) ? SVL[P.sv[i]] : 0);
@@ -231,38 +232,4 @@ export function svWorld(h, dt) {
   }
   setDK(ok);
 }
-export const SVP = [
-  { n: 'Rastro tóxico', c: '#84cc16', d: 'Dejas charcos que envenenan a los enemigos que los pisan.' },
-  { n: 'Bola de fuego', c: '#ff7a1a', d: 'Lanza sola una bola de fuego al enemigo más cercano y lo quema.' },
-  { n: 'Fragmento de hielo', c: '#7dd3fc', d: 'Dispara hielo al enemigo más cercano: daña y ralentiza.' },
-  { n: 'Chispa loca', c: '#facc15', d: 'Caen rayos sobre enemigos al azar cerca de ti.' },
-  { n: 'Cuchillas orbitales', c: '#e2e8f0', d: 'Cuchillas que giran a tu alrededor y cortan a quien tocan.' },
-  { n: 'Espinas', c: '#a8a29e', d: 'Los enemigos pegados a ti reciben daño sin parar.' },
-  { n: 'Imán', c: '#f472b6', d: 'Recoges oro, mejoras y "?" desde más lejos y ganas más oro.' },
-  { n: 'Corazón', c: '#f43f5e', d: 'Regeneras vida cada segundo.' },
-];
-export const SVE = [
-  {
-    a: 1,
-    b: 0,
-    n: 'Peste ardiente',
-    c: '#a3e635',
-    d: 'Charcos de fuego verde más grandes que queman y envenenan; tus bolas de fuego dejan un charco al estallar.',
-  },
-  {
-    a: 2,
-    b: 3,
-    n: 'Tormenta glacial',
-    c: '#38bdf8',
-    d: 'Rayos de hielo sobre 5 enemigos: mucho daño, ralentizan y cada tercer rayo congela.',
-  },
-  {
-    a: 1,
-    b: 4,
-    n: 'Anillo solar',
-    c: '#fb923c',
-    d: 'Seis llamas giran a tu alrededor, más lejos y más rápido: cortan y queman.',
-  },
-  { a: 0, b: 5, n: 'Coraza venenosa', c: '#65a30d', d: 'Aura tóxica: quien se acerque recibe daño y queda envenenado.' },
-];
 const SVL = [0, 1, 1.5, 2.2];
