@@ -31,7 +31,7 @@ function noEnergy(k, need, have) {
   if (L) TXT.push({ x: L.x, y: L.y - 50, s: 'Sin energía', c: '#60a5fa', z: 16, t: 1, m: 1 });
   sfx('no');
 }
-export function doAct(k, auto = false) {
+export function doAct(k) {
   if (mode !== 'game' || !G || G.st !== 'play' || introLock() || G.pl[idx][14] & 4096) return;
   const st = G.pl[idx];
   if (st[6]) return;
@@ -58,8 +58,7 @@ export function doAct(k, auto = false) {
   }
   if (k === 'b') {
     if (L.wu > 0) return;
-    L.auto = auto;
-    if (!kbMode() && !auto) L.mv = false; // el automático no cancela a dónde vas
+    if (!kbMode()) L.mv = false;
     const cd = cdLocal('b');
     L.cds.b = cd;
     L.wu = L.wuM = Math.min(0.22, cd * 0.3);
@@ -67,6 +66,13 @@ export function doAct(k, auto = false) {
     return;
   }
   sendAct(k);
+}
+// Golpe del automático: sale al instante y no detiene al héroe, así que siempre le llega a quien eligió.
+export function basicoAutomatico(blanco) {
+  if (G.st !== 'play' || L.wu > 0) return;
+  L.cds.b = cdLocal('b');
+  L.mira = { ...blanco, t: 0.25 };
+  sendAct('b', blanco);
 }
 export function pushAct(k) {
   L.seq++;

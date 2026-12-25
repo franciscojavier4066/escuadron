@@ -34,7 +34,6 @@ function rumbo() {
 // A quién le pega solo el héroe en este momento, o null.
 export function blancoAuto() {
   if (!autoActivo() || L.jt > 0) return null;
-  const destino = L.mv ? { x: L.tx, y: L.ty } : null,
-    mas = alcanceVisible((G.eo || [])[idx]);
-  return blancoAutomatico({ rl: me.rl, x: L.x, y: L.y, destino, rumbo: rumbo(), mas }, enemigos());
+  const mas = alcanceVisible((G.eo || [])[idx]);
+  return blancoAutomatico({ rl: me.rl, x: L.x, y: L.y, rumbo: rumbo(), mas }, enemigos());
 }
