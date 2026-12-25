@@ -12,7 +12,12 @@ export function smCost(lv) {
     : null;
 }
 export const MATS = [
-  { id: 'nc', n: 'Núcleo de ceniza', c: '#fb923c', w: 'Coloso del vacío (Valle Ceniza); a veces los subjefes de Valle Ceniza' },
+  {
+    id: 'nc',
+    n: 'Núcleo de ceniza',
+    c: '#fb923c',
+    w: 'Coloso del vacío y último subjefe de los demás mapas de Valle Ceniza; a veces, otros subjefes de Valle Ceniza, Cuenca de Peste, Cumbre de Tormenta y Grieta del Vacío',
+  },
   {
     id: 'ce',
     n: 'Cristal de escarcha',

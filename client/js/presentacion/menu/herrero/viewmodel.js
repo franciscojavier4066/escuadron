@@ -1,7 +1,19 @@
 import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { kindTxt } from '../../../dominio/objetos/equipo.js';
 import { MATS, smCost } from '../../../dominio/objetos/mejora.js';
-import { alcanza, disponibles, mejorar, sinGastar } from '../../../dominio/perfil/herrero.js';
+import { alcanza, disponibles, faltaParaMejorar, fueraDeLaMochila, mejorar, sinGastar } from '../../../dominio/perfil/herrero.js';
+
+const unir = (partes) => partes.join(', ').replace(/, ([^,]*)$/, ' y $1');
+function textoFalta({ oro, materiales }) {
+  const partes = materiales.filter(([, n]) => n).map(([i, n]) => `${MATS[i].n} ×${n}`);
+  if (oro) partes.push(`${oro} de oro`);
+  return partes.length ? 'Te falta: ' + unir(partes) : '';
+}
+// Los materiales que piden las próximas mejoras y no alcanzan, con dónde conseguirlos.
+function porConseguir(objetos, fuera) {
+  const faltan = new Set(objetos.flatMap((o) => o.siguiente?.materiales.filter((m) => !m.alcanza).map((m) => m.i) ?? []));
+  return [...faltan].sort().map((i) => ({ i, n: MATS[i].n, donde: MATS[i].w, guardados: fuera[i] }));
+}
 
 // `leerMision` da { mid, materiales } de la partida actual, o null fuera de ella.
 export function crearHerreroVM({ leer, guardar, leerMision }) {
@@ -23,7 +35,10 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       equipado: p.lo.includes(it.id),
       siguiente: costo && {
         nivel: nivel + 1,
-        costo: `${Math.round(costo.p * 100)} % de éxito · ${costo.g} oro · ${costo.m.map(([i, n]) => n + ' ' + MATS[i].n.toLowerCase()).join(' · ')}`,
+        exito: Math.round(costo.p * 100),
+        oro: { pide: costo.g, alcanza: p.gold >= costo.g },
+        materiales: costo.m.map(([i, n]) => ({ i, n: MATS[i].n, pide: n, hay: hay[i], alcanza: hay[i] >= n })),
+        falta: textoFalta(faltaParaMejorar(p, costo, hay)),
         sePuede: alcanza(p, costo, hay),
       },
     };
@@ -32,14 +47,16 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
     estado() {
       const p = leer(),
         tomado = conseguido(),
-        hay = disponibles(p, gasto, tomado);
+        hay = disponibles(p, gasto, tomado),
+        objetos = ITEMS.filter((it) => p.items[it.id])
+          .sort((a, b) => p.lo.includes(b.id) - p.lo.includes(a.id) || b.lv - a.lv)
+          .map((it) => objeto(p, it, hay));
       return {
         mensaje,
         oro: p.gold,
         materiales: MATS.map((m, i) => ({ n: m.n, hay: hay[i] })),
-        objetos: ITEMS.filter((it) => p.items[it.id])
-          .sort((a, b) => p.lo.includes(b.id) - p.lo.includes(a.id) || b.lv - a.lv)
-          .map((it) => objeto(p, it, hay)),
+        porConseguir: porConseguir(objetos, fueraDeLaMochila(p, gasto)),
+        objetos,
       };
     },
     abrir: () => (mensaje = ''),

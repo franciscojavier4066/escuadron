@@ -824,6 +824,64 @@ input[type='text'] {
   color: #fde68a;
   margin: 4px 0 10px;
 }
+.smpide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 4px 0 8px;
+  font-size: 13px;
+}
+.smpide .si {
+  color: #86efac;
+}
+.smpide .no {
+  color: #fca5a5;
+}
+.smbtn {
+  padding: 6px 12px;
+}
+.smfalta {
+  margin: 0;
+  color: #fde68a;
+  font-size: 13px;
+  font-weight: 600;
+}
+.smdonde {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #f59e0b88;
+  border-radius: 12px;
+  background: #1c1407;
+}
+.smdonde h4 {
+  margin: 0 0 6px;
+  color: #fde68a;
+  font-size: 15px;
+}
+.smdonde > div {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+.smdonde svg {
+  flex: none;
+}
+.smdonde p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.smdonde b {
+  display: block;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+.smdonde em {
+  display: block;
+  color: #fde68a;
+  font-style: normal;
+}
 .bagbox {
   margin: 10px 0;
   padding: 10px;
@@ -911,6 +969,9 @@ input[type='text'] {
   flex-wrap: wrap;
   padding: 10px 18px;
   border-bottom: 1px solid #1e293b;
+}
+#enc .enct:empty {
+  display: none;
 }
 #enc .enct button {
   background: #111827;

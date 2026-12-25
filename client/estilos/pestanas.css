@@ -131,6 +131,9 @@
   line-height: 1.35;
   text-align: right;
 }
+#lobbyMsg .ojo {
+  color: #fde68a;
+}
 .acciones {
   display: flex;
   flex: none;
