@@ -15,15 +15,18 @@ const giro = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 // A quién pega el básico automático: el más cercano hacia donde apunta el jugador; si ahí no hay nadie, el más cercano.
 //   rumbo     ángulo al que apunta, o null si no apunta
+//   aMano     el jugador mantiene el ataque: también valen, si les apunta, los que decide él
 //   mas       lo que alargan los proyectiles sus objetos
 //   enemigos  [{ x, y, r, t, inv }]; `inv`: ahora mismo no recibe daño
-export function blancoAutomatico({ rl, x, y, rumbo = null, mas = 1 }, enemigos) {
+export function blancoAutomatico({ rl, x, y, rumbo = null, aMano = false, mas = 1 }, enemigos) {
   const alcance = alcanceBasico(rl, true, mas),
     alcanzables = enemigos
       .map((m) => ({ m, d: Math.hypot(m.x - x, m.y - y) }))
       // Más cerca que el límite del golpe: en línea, el enemigo se aleja mientras el aviso llega al anfitrión.
-      .filter(({ m, d }) => d <= alcance + Math.min(m.r / 2, m.r - MARGEN) && !m.inv && !SOLO_A_MANO.includes(m.t)),
-    apuntados = rumbo == null ? [] : alcanzables.filter(({ m }) => giro(Math.atan2(m.y - y, m.x - x), rumbo) < APUNTA),
+      .filter(({ m, d }) => d <= alcance + Math.min(m.r / 2, m.r - MARGEN) && !m.inv),
+    solos = alcanzables.filter(({ m }) => !SOLO_A_MANO.includes(m.t)),
+    apuntados =
+      rumbo == null ? [] : (aMano ? alcanzables : solos).filter(({ m }) => giro(Math.atan2(m.y - y, m.x - x), rumbo) < APUNTA),
     masCercano = (lista) => lista.reduce((a, b) => (a && a.d <= b.d ? a : b), null);
-  return (masCercano(apuntados) || masCercano(alcanzables))?.m ?? null;
+  return (masCercano(apuntados) || masCercano(solos))?.m ?? null;
 }

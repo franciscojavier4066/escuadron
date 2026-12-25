@@ -12,6 +12,15 @@ import { H, ht } from './estado.js';
 import { cast } from './habilidades.js';
 import { svPick } from './pasivas.js';
 
+// Ritmo del básico. En línea los golpes llegan a saltos: uno que se adelanta un poco no se pierde,
+// pero cuenta para el siguiente, así que nadie pega más rápido de lo que le toca.
+const ADELANTO = 0.4;
+function tocaBasico(P) {
+  const turno = P.turnoB ?? -99;
+  if (H.t < turno - ADELANTO) return false;
+  P.turnoB = Math.max(H.t, turno) + cdOf(P, 'b') * 0.8;
+  return true;
+}
 export function hostActions(P, s) {
   if (Array.isArray(s.lo)) {
     const lo = kindLo([...new Set(s.lo.filter((id) => ITEM[id]))]).slice(0, DIF[H.df | 0].sl),
@@ -58,7 +67,7 @@ export function hostActions(P, s) {
     }
     if (P.dead || P.left || !['b', 'q', 'w', 'e', 'r'].includes(k)) continue;
     if (k !== 'b' && !rkArr(P)[RKI[k]]) continue;
-    if (H.t - (P.cd[k] ?? -99) < cdOf(P, k) * 0.8) continue;
+    if (k === 'b' ? !tocaBasico(P) : H.t - (P.cd[k] ?? -99) < cdOf(P, k) * 0.8) continue;
     if (k !== 'b') {
       const ec = ENER[P.rl].c[k],
         hc = Math.round(hpCost(P.rl, k, pstats(P).maxhp) * parteDeCostoEnVida(P));
@@ -71,7 +80,9 @@ export function hostActions(P, s) {
       }
     }
     P.cd[k] = H.t;
-    cast(P, k, Number.isFinite(+a[2]) ? +a[2] : P.x, Number.isFinite(+a[3]) ? +a[3] : P.y);
+    const m = k === 'b' && P.auto ? H.mons.find((q) => q.id === a[4] && q.hp > 0 && q.pv !== P) : null;
+    if (m) cast(P, k, m.x, m.y, m);
+    else cast(P, k, Number.isFinite(+a[2]) ? +a[2] : P.x, Number.isFinite(+a[3]) ? +a[3] : P.y);
     if (P.rl === 'tempo' && k !== 'b') for (const o of ['q', 'w', 'e', 'r']) if (o !== k && P.cd[o] != null) P.cd[o] -= 1;
   }
 }

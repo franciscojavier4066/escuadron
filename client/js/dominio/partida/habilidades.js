@@ -83,7 +83,9 @@ export function chainTargets(ms, px, py, tx, ty) {
   }
   return out;
 }
-export function cast(P, k, tx, ty) {
+// `blanco`: a quién eligió el básico automático. En línea ya se movió un poco cuando llega el golpe: igual le pega.
+const RETRASO = 60;
+export function cast(P, k, tx, ty, blanco) {
   setDK(k);
   const R = ROLES[P.rl],
     S = pstats(P),
@@ -143,10 +145,12 @@ export function cast(P, k, tx, ty) {
       P.rafN--;
       bm += 0.6;
     }
-    if (R.melee) hitAll(cone(alcance, 0.9), bm, 0);
+    const elegido = blanco && Math.hypot(blanco.x - P.x, blanco.y - P.y) < alcance + blanco.r + RETRASO ? blanco : null,
+      enCono = cone(alcance, 0.9);
+    if (R.melee) hitAll((m) => m === elegido || enCono(m), bm, 0);
     else {
-      let best = null,
-        bu = 1e9;
+      let best = elegido,
+        bu = elegido ? Math.hypot(elegido.x - P.x, elegido.y - P.y) : 1e9;
       const t = line(alcance, 26);
       for (const m of H.mons)
         if (m.hp > 0 && t(m)) {

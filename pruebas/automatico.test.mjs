@@ -69,3 +69,47 @@ test('todo enemigo que elige le llega al anfitrión, aunque retroceda un poco an
     assert.equal(pega(rl, d + 15, 1, 'e'), true, rl);
   }
 });
+
+test('en línea, el golpe le llega al elegido aunque ya se haya movido', () => {
+  for (const rl of Object.keys(ROLES)) {
+    siempre(0.5);
+    const { h, P } = partida(jugador(rl));
+    h.mons = [];
+    spawnMon('m');
+    const m = Object.assign(h.mons[0], { x: P.x + ROLES[rl].rng * AUTO_ALCANCE + 40, y: P.y, hp: 1e6, mh: 1e6 });
+    // El invitado lo vio 50 px más abajo y más cerca.
+    hostActions(P, { au: 1, act: [[1, 'b', m.x - 45, m.y + 50, m.id]] });
+    assert.ok(m.hp < m.mh, rl);
+  }
+});
+
+test('los básicos que llegan juntos por la red no se pierden, pero no se pega más rápido', () => {
+  siempre(0.5);
+  const { h, P } = partida(jugador('tanque')),
+    cd = ROLES.tanque.acd,
+    dados = (tiempos) => {
+      let n = 0;
+      for (const t of tiempos) {
+        h.t = t;
+        const antes = P.cd.b;
+        P.cd.b = null;
+        hostActions(P, { au: 0, act: [[P.seq + 1, 'b', P.x + 50, P.y]] });
+        if (P.cd.b != null) n++;
+        else P.cd.b = antes;
+      }
+      return n;
+    };
+  // Cuatro golpes a su ritmo que llegan con hasta 0.25 s de diferencia.
+  assert.equal(dados([10, 10 + cd + 0.25, 10 + 2 * cd, 10 + 3 * cd + 0.2]), 4);
+  // Diez veces por segundo durante 9 s: no pasa del tope de siempre.
+  const n = dados(Array.from({ length: 90 }, (_, i) => 100 + i / 10));
+  assert.ok(n <= Math.ceil(9.4 / (cd * 0.8)) + 1, String(n));
+});
+
+test('manteniendo el ataque sí se puede elegir un sello o una planta al apuntarles', () => {
+  const planta = en(60, { t: 'P' }),
+    m = en(-70);
+  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: 0, aMano: true }), [planta, m]), planta);
+  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: 0 }), [planta, m]), m);
+  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: Math.PI / 2, aMano: true }), [planta, m]), m);
+});
