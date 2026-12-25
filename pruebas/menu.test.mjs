@@ -317,6 +317,49 @@ test('mochila: solo sale en la torre y no pasa de sus espacios ni de lo que tien
   assert.equal(vm.estado().visible, false);
 });
 
+test('mochila: avisa si el herrero no podrá mejorar nada y se llena sola', () => {
+  const { p, puerto } = conPerfil({ items: { filo: 1 }, mat: [90, 0, 0, 9] }),
+    sala = enSala([], { wm: [4, 0] }),
+    vm = crearMochilaVM({ ...puerto, leerSala: sala.leer });
+  assert.match(vm.estado().aviso.texto, /va vacía/);
+  vm.cargar(3, 5); // con solo fragmentos tampoco se puede mejorar
+  assert.match(vm.estado().aviso.texto, /no podrá mejorar nada/);
+  vm.llenar();
+  assert.deepEqual([p.bag, vm.estado().aviso, vm.estado().usados], [[50, 0, 0, 9], null, 6]);
+  p.mat = [0, 0, 0, 9];
+  assert.match(vm.estado().aviso.texto, /te falta Núcleo de ceniza.*Coloso del vacío/);
+  assert.equal(vm.estado().aviso.sePuedeLlenar, false);
+  sala.s.yo.wm = [0, 0];
+  assert.equal(vm.estado().aviso, null);
+});
+
+test('mochila: sin objetos, o con todos al máximo, no avisa', () => {
+  const sala = enSala([], { wm: [4, 0] }),
+    avisa = (datos) => crearMochilaVM({ ...conPerfil(datos).puerto, leerSala: sala.leer }).estado().aviso;
+  assert.equal(avisa({ items: {} }), null);
+  assert.equal(avisa({ items: { filo: 1 }, up: { filo: 9 } }), null);
+});
+
+test('herrero: dice qué falta, dónde se consigue y qué quedó fuera de la mochila', () => {
+  const { puerto } = conPerfil({ gold: 100, items: { filo: 1 }, mat: [4, 0, 0, 0] }),
+    vm = crearHerreroVM({ ...puerto, leerMision: () => ({ mid: 'm1', materiales: [0, 0, 0, 9] }) }),
+    s = vm.estado(),
+    { siguiente } = s.objetos[0];
+  assert.deepEqual([siguiente.sePuede, siguiente.falta], [false, 'Te falta: Núcleo de ceniza ×1 y 50 de oro']);
+  assert.deepEqual(
+    siguiente.materiales.map((m) => [m.hay, m.pide, m.alcanza]),
+    [
+      [0, 1, false],
+      [9, 1, true],
+    ],
+  );
+  assert.deepEqual(
+    s.porConseguir.map((m) => [m.i, m.guardados]),
+    [[0, 4]],
+  );
+  assert.match(s.porConseguir[0].donde, /Coloso del vacío/);
+});
+
 test('sala: limpia el código, rechaza los cortos y sale si la sala no existe', () => {
   const s = { codigo: '', modo: 'p2p', hayRed: true, enMenu: true },
     vm = crearSalaVM({ leer: () => s, crearCodigo: () => 'NUEVA', cambiarCodigo: (c) => (s.codigo = c) });

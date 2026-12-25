@@ -5,7 +5,7 @@ import { SLOTC } from '../../graficos/figuras.js';
 import { heroImg } from '../../graficos/heroes-sprites.js';
 import { despertarAudio } from '../../sonido/efectos.js';
 import { iniciarMapas, pintarMapas } from '../mapas/vista.js';
-import { iniciarMochila, pintarMochila } from '../mochila/vista.js';
+import { avisoMochila, iniciarMochila, pintarMochila } from '../mochila/vista.js';
 import { sala } from './estado-sala.js';
 import { crearEscuadronVM } from './viewmodel.js';
 
@@ -47,7 +47,8 @@ export function pintarEscuadron() {
   pintarBoton('readyBtn', s.botones.listo);
   pintarBoton('startBtn', s.botones.iniciar);
   $('readyBtn').classList.toggle('ok', !s.listo);
-  $('lobbyMsg').textContent = s.mensaje;
+  const mochila = avisoMochila();
+  pintarSiCambia('lobbyMsg', `${mochila ? `<b class="ojo">⚠ ${esc(mochila)}</b> ` : ''}${esc(s.mensaje)}`);
 }
 export function iniciarEscuadron() {
   iniciarMapas(pintarEscuadron);

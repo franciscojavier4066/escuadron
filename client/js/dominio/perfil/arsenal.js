@@ -84,3 +84,16 @@ export function cargarMochila(p, material, cuanto) {
   p.bag = bag;
   return true;
 }
+// Reparte los espacios por turnos, para que ningún material se quede fuera si hay muchos de otro.
+export function llenarMochila(p) {
+  const bag = p.mat.map(() => 0);
+  for (let espacio = 0, i = 0, sinCambio = 0; espacio < BAGMAX && sinCambio < bag.length; i = (i + 1) % bag.length) {
+    const cabe = Math.min(BAGST, p.mat[i] - bag[i]);
+    if (cabe > 0) {
+      bag[i] += cabe;
+      espacio++;
+      sinCambio = 0;
+    } else sinCambio++;
+  }
+  p.bag = bag;
+}
