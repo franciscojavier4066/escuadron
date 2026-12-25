@@ -1,5 +1,5 @@
 import { avisar } from './avisos.js';
-import { usar } from './conexion/index.js';
+import { MODO, usar } from './conexion/index.js';
 import { inst, prof } from './perfil-repositorio.js';
 import { defMap } from '../dominio/mundos/progreso.js';
 import { normRu } from '../dominio/objetos/runas.js';
@@ -62,11 +62,13 @@ export function presOf(peer) {
   const p = peers().find((q) => q.peer === peer);
   return p && p.presence;
 }
+// Lo más que ocupa la partida en cada envío. La sala de Claude acepta menos; con más espacio, los invitados ven más monstruos.
+const TOPE = MODO === 'claude' ? 3300 : 6000;
 function fitG(g) {
   if (!g) return null;
   const enc = new TextEncoder();
   let n = 0;
-  while (enc.encode(JSON.stringify(g)).length > 3300 && n < 12) {
+  while (enc.encode(JSON.stringify(g)).length > TOPE && n < 12) {
     n++;
     g.ht = g.ht.slice(-Math.max(2, g.ht.length - 3));
     g.ep = g.ep.slice(0, Math.max(6, g.ep.length - 4));

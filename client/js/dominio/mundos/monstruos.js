@@ -245,6 +245,21 @@ export const MON = {
   Gp: { n: 'Larva madre', ...GUARDIAN, hp: 1200, sp: 54, ty: 'f', col: '#a3e635' },
   Gt: { n: 'Heraldo del trueno', ...GUARDIAN, hp: 1000, sp: 74, ty: 'f', col: '#facc15', vuela: 1 },
   Gv: { n: 'Devorador del vacío', ...GUARDIAN, hp: 1100, sp: 64, ty: 'f', col: '#c084fc', vuela: 1 },
+  // Asedio de la Torre (asedio.js). enjambre: salen sin parar, así que no sueltan nada, no dan experiencia ni vida, y no empujan a los demás.
+  Di: {
+    n: 'Demonio menor',
+    hp: 26,
+    sp: 300,
+    r: 11,
+    dmg: 6,
+    ty: 'f',
+    rng: 20,
+    cd: 0.6,
+    xp: 0,
+    col: '#fb923c',
+    vuela: 1,
+    enjambre: 1,
+  },
 };
 export const ZTY = [
     ['r', 'r', 'e', 'z'],

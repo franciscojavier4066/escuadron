@@ -80,7 +80,7 @@ export function pasoAreas(h, live, dt) {
           if (Math.hypot(P.x - a.x, P.y - a.y) < a.r) {
             if (a.pct) {
               dmgPlayer(P, pstats(P).maxhp * a.pct, 't', 0);
-              if (a.met) addFire(P);
+              if (a.met && !P.j) addFire(P);
               if (a.desc) descargar(P, a.desc);
               continue;
             }

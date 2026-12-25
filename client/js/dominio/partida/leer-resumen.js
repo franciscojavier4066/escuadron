@@ -1,3 +1,12 @@
+// Los demonios del enjambre (los arma `infoEnjambre` en asedio.js), con la misma forma que los demás monstruos.
+export function leerEnjambre(en) {
+  const L = [];
+  for (let i = 0; i + 3 < (en?.length || 0); i += 4) {
+    const e = en[i + 3];
+    L.push([en[i], 'Di', en[i + 1], en[i + 2], e & 127, e & 128 ? 1 : 0, e & 256 ? 1 : 0, null, 0, 0, null]);
+  }
+  return L;
+}
 // Da nombre a los datos de un jugador que viajan por la red (los arma `snap` en resumen.js).
 const lista = (v, vacia) => (Array.isArray(v) ? v : vacia);
 

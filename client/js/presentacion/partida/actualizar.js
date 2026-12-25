@@ -12,9 +12,11 @@ import { CHT, PAS, UPG, UPK } from '../../dominio/objetos/cofres.js';
 import { MATS } from '../../dominio/objetos/mejora.js';
 import { GEMS, GK } from '../../dominio/objetos/piedras.js';
 import { POT } from '../../dominio/objetos/pociones.js';
+import { leerEnjambre } from '../../dominio/partida/leer-resumen.js';
 import { $ } from '../comun/dom.js';
 import { setToastT, toast, toastT } from '../comun/toast.js';
 import { burst, spawnFx } from '../efectos/crear.js';
+import { impactosDeLluvia } from '../efectos/lluvia-meteoritos.js';
 import { animarSalto } from '../efectos/salto-monstruos.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { svEvents } from '../hud/pasivas.js';
@@ -213,7 +215,7 @@ export function clientTick(dt, now) {
   });
   // monstruos interpolados
   const ids = new Set();
-  for (const m of G.m) {
+  for (const m of [...G.m, ...leerEnjambre(G.en)]) {
     ids.add(m[0]);
     let v = MV.get(m[0]);
     if (!v) {
@@ -239,6 +241,7 @@ export function clientTick(dt, now) {
       if (MON[v.t].boss) setShake(0.5);
       MV.delete(id);
     }
+  impactosDeLluvia();
   // números flotantes
   for (const h of G.ht) {
     if (h[0] <= maxHt) continue;

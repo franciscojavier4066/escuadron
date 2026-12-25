@@ -3,6 +3,7 @@ import { clamp, rnd } from '../comun/util.js';
 import { DIF } from '../mundos/dificultad.js';
 import { WH, ZH, ZN, pushOut } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
+import { sinEnjambre } from './asedio.js';
 import { ht } from './estado.js';
 import { spawnMon } from './grupos.js';
 
@@ -96,7 +97,7 @@ export function towerTick(h, live, dt) {
   if (z === 0 && al().length === 0) T.done = 1;
   if (z === 2) {
     T.sp = (T.sp ?? 1) - dt;
-    if (T.sp <= 0 && h.mons.length < 40) {
+    if (T.sp <= 0 && sinEnjambre(h).length < 40) {
       T.sp = 5;
       const n = h.pl.filter((P) => !P.left).length,
         P = live[Math.floor(Math.random() * live.length)];
@@ -119,7 +120,7 @@ export function towerTick(h, live, dt) {
       o.sum -= dt;
       if (o.sum <= 0) {
         o.sum = 7;
-        if (h.mons.length < 44) for (let i = 0; i < 2; i++) twSp(h, 'm', o.x + rnd(-70, 70), o.y + rnd(50, 90), z);
+        if (sinEnjambre(h).length < 44) for (let i = 0; i < 2; i++) twSp(h, 'm', o.x + rnd(-70, 70), o.y + rnd(50, 90), z);
       }
     }
     if (!al('O').length) T.done = 1;

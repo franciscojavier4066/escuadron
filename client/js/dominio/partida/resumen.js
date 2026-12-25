@@ -8,6 +8,7 @@ import { pstats } from './estadisticas.js';
 import { H, bmask, pst } from './estado.js';
 import { infoEntrenamiento } from './entrenamiento.js';
 import { DOTM } from './estados-alterados.js';
+import { infoEnjambre, sinEnjambre } from './asedio.js';
 import { infoArena } from './terreno/arena.js';
 import { infoCharcos } from './terreno/charcos.js';
 import { infoVacios } from './vacio/zonas.js';
@@ -131,21 +132,24 @@ export function snap() {
       .filter((c) => c.y > gateY(h.gz + 1) - 60)
       .slice(0, 8)
       .map((c) => [c.id, c.tr, Math.round(c.x), Math.round(c.y), c.s, Math.round((c.p / 1.5) * 100)]),
-    m: h.mons.slice(0, 32).map((m) => [
-      m.id,
-      m.t,
-      Math.round(m.x),
-      Math.round(m.y),
-      Math.max(1, Math.ceil((m.hp / m.mh) * 100)),
-      m.stun > 0 ? 1 : 0,
-      m.slow > 0 ? 1 : 0,
-      m.tel > 0 ? Math.round(m.ta * 100) : null,
-      m.ph2 ? 1 : 0,
-      m.fly > 0 || m.sub > 0 ? (m.sub > 0 && m.sub < 0.8 ? 2 : 1) : 0, // 2: está por asomar
-      m.brt > 0 ? Math.round(m.ta * 100) : null,
-      ...(enSalto(m) || m.esc > 0 ? [alturaSalto(m)] : []),
-      ...(m.esc > 0 ? [Math.ceil((m.esc / m.escM) * 100)] : []),
-    ]),
+    en: infoEnjambre(h),
+    m: sinEnjambre(h)
+      .slice(0, 32)
+      .map((m) => [
+        m.id,
+        m.t,
+        Math.round(m.x),
+        Math.round(m.y),
+        Math.max(1, Math.ceil((m.hp / m.mh) * 100)),
+        m.stun > 0 ? 1 : 0,
+        m.slow > 0 ? 1 : 0,
+        m.tel > 0 ? Math.round(m.ta * 100) : null,
+        m.ph2 ? 1 : 0,
+        m.fly > 0 || m.sub > 0 ? (m.sub > 0 && m.sub < 0.8 ? 2 : 1) : 0, // 2: está por asomar
+        m.brt > 0 ? Math.round(m.ta * 100) : null,
+        ...(enSalto(m) || m.esc > 0 ? [alturaSalto(m)] : []),
+        ...(m.esc > 0 ? [Math.ceil((m.esc / m.escM) * 100)] : []),
+      ]),
     ep: h.ep
       .slice(0, 24)
       .map((p) => [
@@ -157,7 +161,7 @@ export function snap() {
       ]),
     dr: h.dr.slice(-16).map((d) => [d.id, d.t, Math.round(d.x), Math.round(d.y), d.v, d.o ?? -1]),
     aw: h.aw
-      .slice(0, 16)
+      .slice(0, 24)
       .map((a) => [
         Math.round(a.x),
         Math.round(a.y),

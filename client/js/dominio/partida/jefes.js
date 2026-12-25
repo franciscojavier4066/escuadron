@@ -5,6 +5,7 @@ import { MON, ZTY } from '../mundos/monstruos.js';
 import { dmgPlayer } from './dano.js';
 import { H, ht } from './estado.js';
 import { addCold, addFire, frenar } from './estados-alterados.js';
+import { sinEnjambre } from './asedio.js';
 import { spawnMon } from './grupos.js';
 
 // Inteligencia de los jefes. Cada función devuelve true si el monstruo ya gastó su turno (embestir, volar, soplar).
@@ -231,7 +232,7 @@ export function pasoSenorDelAbismo(h, m, live, dt) {
   }
   if (m.ph2) {
     m.smt = (m.smt ?? 2) - dt;
-    if (m.smt <= 0 && h.mons.length < 40) {
+    if (m.smt <= 0 && sinEnjambre(h).length < 40) {
       m.smt = 9;
       for (let k = 0; k < 4; k++) {
         spawnMon('m');

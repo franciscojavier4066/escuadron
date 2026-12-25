@@ -1,4 +1,5 @@
 import { MON } from '../../../dominio/mundos/monstruos.js';
+import { ASEDIO } from '../../../dominio/mundos/asedio.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
 import { CATA, LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
@@ -14,6 +15,7 @@ const DONDE = {
   O: 'Torre del Abismo, piso 4. Invoca diablillos mientras siga en pie.',
   Q: 'Torre del Abismo, piso 5. Solo uno de los tres sellos es el verdadero; los falsos traen una emboscada.',
   A: 'Jefe de la Torre del Abismo. Tres fases: anillos de fuego, luego invoca diablillos y al final hace llover fuego. Al vencerlo aparece el herrero.',
+  Di: 'Torre del Abismo. Muy rápido y débil; salen sin parar en todos los pisos hasta que cae el Señor del Abismo. No suelta oro ni objetos.',
   r: 'Grupos de monstruos de todos los mapas.',
   e: 'Grupos de monstruos de todos los mapas. Ataca de lejos.',
   z: 'Grupos de monstruos de todos los mapas. Muy rápido y vuela.',
@@ -70,7 +72,7 @@ const meteoritos = () =>
     .replace(
       /, (\d+)$/,
       ' o $1',
-    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en las arenas de oleadas ni en la Catacumba del Dragón.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
+    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en las arenas de oleadas ni en la Catacumba del Dragón. En la Torre del Abismo son distintos: llueven meteoritos pequeños durante toda la subida, quitan ${ASEDIO.meteoritos.dano.map(pct).join(' / ')} % de tu vida según la dificultad, te dejan quemándote y no dan nada.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
 export const monstruos = () => {
   return `<p class="in">Todos los monstruos y dónde aparecen.</p><div class="eg">${Object.entries(MON)
     .filter(([, m]) => !m.meteo && !m.guardian)

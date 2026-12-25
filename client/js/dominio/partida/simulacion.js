@@ -1,4 +1,5 @@
 import { CURM, gateY } from '../mundos/mapa.js';
+import { pasoAsedio } from './asedio.js';
 import { pasoCofres } from './cofres.js';
 import { endHost } from './crear.js';
 import { pvShadows, pvTick } from './enfrentamiento.js';
@@ -55,7 +56,10 @@ export function hostTick(dt) {
   hordeTick(h, live, dt);
   pasoMeteorito(h, live, dt);
   pasoTerreno(h, live, dt);
-  if (CURM.tower) towerTick(h, live, dt);
+  if (CURM.tower) {
+    towerTick(h, live, dt);
+    pasoAsedio(h, live, dt);
+  }
   pasoCofres(h, live, dt);
   svWorld(h, dt);
   pasoQuemaduras(h, dt);
