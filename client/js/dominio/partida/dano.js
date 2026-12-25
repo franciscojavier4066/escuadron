@@ -141,8 +141,10 @@ export function dmgMon(m, amt, P, S) {
   m.hp -= amt;
   if (P) pst(P)[DK === 'rf' ? 't' : CLS(P.rl) === 'soporte' || CLS(P.rl) === 'mago' ? 'm' : 'f'] += amt;
   ht(m.x + rnd(-8, 8), m.y - m.r, amt, cr ? 1 : 0);
-  if (S.ls && P) heal(P, amt * S.ls, false);
-  if (P && DK !== 'b' && P.rs?.has('sifon')) heal(P, amt * 0.04, false);
+  // Del enjambre no se roba vida: con tantos demonios, serían una fuente de curación sin fin.
+  const cura = P && !MON[m.t].enjambre;
+  if (S.ls && cura) heal(P, amt * S.ls, false);
+  if (cura && DK !== 'b' && P.rs?.has('sifon')) heal(P, amt * 0.04, false);
   if (m.hp <= 0) killMon(m, P);
 }
 export function killMon(m, P) {
@@ -193,10 +195,10 @@ export function killMon(m, P) {
         }
   }
   if (P && P.rs) {
-    if (P.rs.has('festin')) heal(P, pstats(P).maxhp * 0.03, false);
+    if (P.rs.has('festin') && !D.enjambre) heal(P, pstats(P).maxhp * 0.03, false);
     if (P.rs.has('frenesi')) P.bf.fren = 3;
   }
-  if (D.meteo) return;
+  if (D.meteo || D.enjambre) return;
   alMorirJefe(H, m);
   if (D.guardian) {
     botinGuardian(H, m);

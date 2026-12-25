@@ -134,7 +134,7 @@ export const WORLDS = [
     n: 'Torre del Abismo',
     col: '#e11d48',
     req: 0,
-    d: 'Siete pisos, cada uno con un reto distinto. Arriba espera el Señor del Abismo y, al vencerlo, el herrero que mejora tus objetos hasta +9.',
+    d: 'Siete pisos, cada uno con un reto distinto, mientras salen demonios menores sin parar y llueven meteoritos. Arriba espera el Señor del Abismo y, al vencerlo, el herrero que mejora tus objetos hasta +9.',
     maps: [{ n: 'Torre del Abismo', z: 7, lay: 'torre', tower: 1, boss: 1, bt: 'A' }],
   },
   {

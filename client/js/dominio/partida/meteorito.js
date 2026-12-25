@@ -22,9 +22,10 @@ const JUNTOS = 450, // distancia para contar a dos héroes como grupo
   TOPE_MONSTRUOS = 40;
 
 // Al empezar se decide si caerá, cuál y en qué parte del recorrido. En Enfrentamiento ya caen los suyos,
+// en la Torre los del asedio (asedio.js),
 // y en la Cámara del Núcleo Helado taparía casi todo el círculo.
 export function sortearMeteorito() {
-  if (CURM.pvp || CURM.arena || Math.random() >= METEO.prob) return null;
+  if (CURM.pvp || CURM.tower || CURM.arena || Math.random() >= METEO.prob) return null;
   return { tipo: Math.floor(Math.random() * METEORITOS.length), fase: 'espera', y: WH * (1 - rnd(0.12, 0.7)) };
 }
 

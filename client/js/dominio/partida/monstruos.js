@@ -3,6 +3,7 @@ import { clamp } from '../comun/util.js';
 import { WH, gateY, pushOut } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
 import { tapado } from '../mundos/obstaculos.js';
+import { esEnjambre } from './asedio.js';
 import { spawnPlant } from './botin.js';
 import { dmgPlayer, killMon } from './dano.js';
 import { pst } from './estado.js';
@@ -138,12 +139,15 @@ function separarMonstruos(h) {
         d = Math.hypot(dx, dy) || 1,
         o = a.r + b.r - d;
       if (o > 0) {
-        const px = ((dx / d) * o) / 2,
-          py = ((dy / d) * o) / 2;
-        a.x -= px;
-        a.y -= py;
-        b.x += px;
-        b.y += py;
+        // Entre un demonio del enjambre y otro monstruo, solo se aparta el demonio.
+        const ea = esEnjambre(a),
+          pa = ea === esEnjambre(b) ? 0.5 : ea ? 1 : 0,
+          px = (dx / d) * o,
+          py = (dy / d) * o;
+        a.x -= px * pa;
+        a.y -= py * pa;
+        b.x += px * (1 - pa);
+        b.y += py * (1 - pa);
       }
     }
   for (const m of h.mons) {
