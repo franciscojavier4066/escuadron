@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server/server.js",
     "build": "node scripts/construir.js",
-    "check": "node --check server/server.js && node scripts/revisar-arquitectura.js",
+    "check": "for f in server/*.js; do node --check $f || exit 1; done && node scripts/revisar-arquitectura.js",
     "test": "node --test \"pruebas/*.test.mjs\"",
     "format": "prettier --write client scripts server pruebas"
   },

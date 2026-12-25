@@ -3,7 +3,7 @@ const PROBLEMAS = {
     'La sala existe, pero tu red y la del anfitrión no logran conectarse. Sigo intentando. Si no entra, prueben con otra red, por ejemplo compartiendo internet del celular.',
   'sin-senal': 'No hay respuesta del servicio que conecta a los jugadores. Sigo intentando; revisa tu internet.',
   'sin-sala': 'No encontré esa sala. Revisa el código y que tu amigo siga dentro de la sala.',
-  llena: 'Esa sala ya está llena (5 jugadores).',
+  llena: 'Esa sala ya está llena.',
 };
 // Con estos se vuelve a la pantalla de «Crear sala / Unirse».
 const SIN_ENTRADA = ['sin-sala', 'llena'];
@@ -37,7 +37,9 @@ export function crearSalaVM({ leer, crearCodigo, cambiarCodigo }) {
     },
     terminarBusqueda: () => (buscado = true),
     crear() {
-      if (leer().enMenu) cambiarCodigo(crearCodigo(), true);
+      if (!leer().enMenu) return;
+      aviso = '';
+      cambiarCodigo(crearCodigo(), true);
     },
     // Devuelve el motivo si el código no sirve.
     unirse(texto) {
@@ -47,6 +49,7 @@ export function crearSalaVM({ leer, crearCodigo, cambiarCodigo }) {
         .replace(/[^A-Z0-9]/g, '')
         .slice(0, MAX_CODIGO);
       if (c.length < MIN_CODIGO) return 'Escribe el código de la sala (5 letras o números).';
+      aviso = '';
       cambiarCodigo(c);
       return '';
     },
