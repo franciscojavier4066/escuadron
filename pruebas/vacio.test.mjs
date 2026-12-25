@@ -64,6 +64,11 @@ test('las grietas dejan libre la salida, no cierran el paso y no tocan rocas', (
   }
 });
 
+test('ninguna partida se queda con menos grietas de las que pide el mapa', () => {
+  enMapa(BORDE);
+  for (let n = 0; n < 1500; n++) assert.equal(grietas('mx' + n).length, CURM.grietas.porZona * ZN, 'mx' + n);
+});
+
 test('cruzar una grieta rompe el escudo y hiere; con el destello no pasa nada', () => {
   const { h, P, ir } = enMapa(BORDE);
   const p = grietas(h.mid)[0][2];

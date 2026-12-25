@@ -1,6 +1,7 @@
 import { WW } from '../../comun/constantes.js';
 import { srng } from '../../comun/util.js';
 import { CURM, WH, ZH, ZN, mapOf } from '../mapa.js';
+import { INTENTOS_TOTAL, separacion } from './separacion.js';
 
 // Grietas fijas del Vacío: líneas quebradas que rompen el escudo de quien las cruza.
 // Salen de la semilla de la misión, como las rocas: no viajan por la red.
@@ -11,15 +12,16 @@ export const GRIETAS = {
 export const GRUESO = 20; // a esta distancia de la línea ya la estás pisando
 const TRAMOS = 5,
   LARGO = 95,
-  SEPARADAS = 170;
+  SEPARADAS = 170,
+  JUNTAS = 110; // lo mínimo: todavía se pasa caminando entre dos
 let guardadas = { mid: null, lista: [] };
 
-const libre = (p, rocas, lista) =>
+const libre = (p, rocas, lista, lejos) =>
   p.x > 90 &&
   p.x < WW - 90 &&
   Math.hypot(p.x - WW / 2, p.y - (WH - 260)) > 380 &&
   !rocas.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r + 45) &&
-  !lista.some((g) => g.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < SEPARADAS));
+  !lista.some((g) => g.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < lejos));
 
 function crear(mid) {
   const R = srng(mid + 'grietas'),
@@ -28,9 +30,10 @@ function crear(mid) {
     lista = [];
   for (let z = 0; z < ZN; z++) {
     let puestas = 0;
-    for (let k = 0; k < 500 && puestas < CURM.grietas.porZona; k++) {
+    for (let k = 0; k < INTENTOS_TOTAL && puestas < CURM.grietas.porZona; k++) {
       const y0 = WH - (z + 1) * ZH + 170,
         y1 = WH - z * ZH - 170,
+        lejos = separacion(k, SEPARADAS, JUNTAS),
         rumbo = r(0, 6.283),
         g = [{ x: r(200, WW - 200), y: r(y0, y1) }];
       while (g.length <= TRAMOS) {
@@ -38,7 +41,7 @@ function crear(mid) {
           u = g[g.length - 1];
         g.push({ x: u.x + Math.cos(a) * LARGO, y: u.y + Math.sin(a) * LARGO });
       }
-      if (!g.every((p) => p.y > y0 && p.y < y1 && libre(p, rocas, lista))) continue;
+      if (!g.every((p) => p.y > y0 && p.y < y1 && libre(p, rocas, lista, lejos))) continue;
       lista.push(g);
       puestas++;
     }
