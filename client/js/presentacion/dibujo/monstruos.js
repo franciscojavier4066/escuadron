@@ -86,6 +86,15 @@ export function drawMonster(v, t) {
         cx.scale(1.35, 1.35);
       }
     }
+    // Los jefes de los mundos nuevos que se elevan: la sombra queda en el suelo.
+    if (D.mundo && v.fl) {
+      cx.fillStyle = '#00000066';
+      cx.beginPath();
+      cx.ellipse(0, r * 0.9, r * 1.2, r * 0.4, 0, 0, 7);
+      cx.fill();
+      cx.translate(0, -90 - Math.sin(t * 3) * 10);
+      cx.scale(1.25, 1.25);
+    }
     if (v.t === 'Si' && v.tl != null) avisoTiron(v.tl / 100, t);
     if ((v.t === 'J' || v.t === 'A' || v.t === 'Nu' || D.guardian || (D.mundo && D.boss)) && v.p2) {
       cx.save();

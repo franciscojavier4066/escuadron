@@ -11,6 +11,7 @@ const PREMIOS = {
   hielo: ' <span class="tag" style="border-color:#7dd3fc;color:#bae6fd">Set de Hielo</span>',
   herrero: ' <span class="tag" style="border-color:#e11d48;color:#fda4af">Herrero</span>',
   dragon: ' <span class="tag" style="border-color:#f97316;color:#fdba74">Portal al Dragón</span>',
+  tormenta: ' <span class="tag" style="border-color:#facc15;color:#fef08a">Cristal de escarcha</span>',
   peste: ' <span class="tag" style="border-color:#84cc16;color:#d9f99d">Corazón de brasa</span>',
 };
 const mundoHtml = (w) =>

@@ -5,7 +5,8 @@ import { spawnMon } from './grupos.js';
 
 // Ataques que comparten los enemigos especiales de los meteoritos, los subjefes y los jefes de los mundos.
 // Cada uno es una función (h, m, T, live): partida, monstruo, su objetivo y los héroes vivos.
-// `mas`: efectos extra (ps veneno, sl hielo, fire fuego, tr daño verdadero, el élite, toxico deja un charco).
+// `mas`: efectos extra (ps veneno, sl hielo, fire fuego, tr daño verdadero, el élite, toxico deja un charco,
+// desc quita energía, rayo cae como un rayo, emp empuja).
 export const area = (h, m, x, y, r, t, dano, mas) => h.aw.push({ x, y, r, t, m: t, dmg: m.dmg * dano, el: 0, ...mas });
 const bala = (h, m, a, v, dano, mas) =>
   h.ep.push({ x: m.x, y: m.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 2.6, dmg: m.dmg * dano, el: 0, ...mas });
@@ -54,9 +55,26 @@ export const relampago = (h, m, T) => {
   m.ir = { x, y, t: 0.9 };
 };
 
+// Se eleva `dura` segundos: arriba no recibe daño y repite `ataque` cada tanto. Al bajar golpea donde cae.
+export const vuelo = (dura, cada, ataque) => (h, m) => {
+  m.fly = dura;
+  m.cd = dura + 0.6;
+  m.vue = { sig: 0.3, cada, ataque };
+};
+function enVuelo(h, m, T, live, dt) {
+  m.fly -= dt;
+  m.vue.sig -= dt;
+  if (m.fly <= 0) area(h, m, m.x, m.y, 230, 1, 1, { el: 1 });
+  else if (m.vue.sig <= 0) {
+    m.vue.sig = m.vue.cada;
+    m.vue.ataque(h, m, T, live);
+  }
+}
+
 // Alterna los ataques de la lista; `cada` son los segundos entre uno y otro.
 // Por debajo de media vida se enfurece: ataca más seguido y suma los de `furia`.
 export function alternarAtaques(h, m, T, live, dt, { cada, lista, furia }) {
+  if (m.fly > 0) return enVuelo(h, m, T, live, dt);
   if (m.ir) {
     m.ir.t -= dt;
     if (m.ir.t <= 0) {

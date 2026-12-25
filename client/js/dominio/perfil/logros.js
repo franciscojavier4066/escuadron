@@ -1,4 +1,4 @@
-export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A', 'PL'];
+export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A', 'PL', 'TH'];
 export const ACH = [
   { id: 'k100', c: 'k', n: 100, g: 150, t: 'Cazador novato', i: '⚔️' },
   { id: 'k500', c: 'k', n: 500, g: 300, t: 'Cazador', i: '⚔️' },
@@ -21,6 +21,8 @@ export const ACH = [
   { id: 'A10', c: 'A', n: 10, g: 1500, t: 'Señor de la torre', i: '🗼' },
   { id: 'PL1', c: 'PL', n: 1, g: 400, t: 'Fumigador', i: '🐛' },
   { id: 'PL10', c: 'PL', n: 10, g: 1200, t: 'Antídoto viviente', i: '🐛' },
+  { id: 'TH1', c: 'TH', n: 1, g: 500, t: 'Pararrayos humano', i: '⚡' },
+  { id: 'TH10', c: 'TH', n: 10, g: 1400, t: 'Dueño de la tormenta', i: '⚡' },
   { id: 'g25', c: 'g', n: 25, g: 2000, t: 'Cazagigantes', i: '👑' },
   { id: 'w1', c: 'w', n: 1, g: 100, t: 'Primera victoria', i: '🏆' },
   { id: 'w10', c: 'w', n: 10, g: 400, t: 'Escuadrón probado', i: '🏆' },
@@ -38,6 +40,10 @@ export const ACHD = {
   A: (n) => (n > 1 ? `Derrota ${n} veces al Señor del Abismo.` : 'Derrota al Señor del Abismo en lo alto de la torre.'),
   PL: (n) =>
     n > 1 ? `Derrota ${n} veces a la Larva madre de la Cuenca de Peste.` : 'Derrota a la Larva madre de la Cuenca de Peste.',
+  TH: (n) =>
+    n > 1
+      ? `Derrota ${n} veces al Heraldo del trueno de la Cumbre de Tormenta.`
+      : 'Derrota al Heraldo del trueno de la Cumbre de Tormenta.',
   g: (n) => `Derrota ${n} jefes gigantes (Acechador final o el jefe de un mundo).`,
   w: (n) => (n > 1 ? `Gana ${n} misiones.` : 'Gana tu primera misión.'),
 };

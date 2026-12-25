@@ -6,4 +6,9 @@ export const FORMAS = {
   esporas: { paredes: 1, sueltas: 7 },
   nido: { abierta: 1 },
   larva: { sueltas: 6 },
+  cresta: { sueltas: 7 },
+  descarga: { sueltas: 11 },
+  canon: { paredes: 1, sueltas: 6 },
+  ciclon: { abierta: 1 },
+  pinaculo: { sueltas: 6 },
 };

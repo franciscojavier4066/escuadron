@@ -2,6 +2,7 @@ import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { CURM, ZH, ZN } from '../../../dominio/mundos/mapa.js';
 import { oleadasDe } from '../../../dominio/mundos/terreno/arena.js';
 import { vientoEn } from '../../../dominio/mundos/terreno/viento.js';
+import { descargaEn } from '../../../dominio/mundos/terreno/rayos.js';
 import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
 import { MON } from '../../../dominio/mundos/monstruos.js';
 import { WORLDS } from '../../../dominio/mundos/mundos.js';
@@ -58,10 +59,15 @@ function peligro(G) {
   if (CURM.rio) return 'Ríos helados: destello (8 s) · ';
   if (CURM.charcos) return 'Charcos tóxicos: no te quedes dentro · ';
   if (CURM.nubes) return 'Nubes de esporas: rodéalas · ';
+  if (CURM.pararrayos) return 'Pararrayos: sal del círculo antes del pulso · ';
+  const D = descargaEn(G.ht2 || 0);
+  if (D) return D.activa ? '¡Descarga! Pégate a una roca · ' : `Descarga en ${Math.ceil(D.falta)} s · `;
   if (CURM.liso) return 'Hielo liso: te deslizas · ';
   if (CURM.losas) return 'Losas agrietadas: no te quedes encima · ';
   const V = CURM.viento && vientoEn(G.mid, G.ht2 || 0);
   if (!V) return '';
+  if (CURM.viento.electrico)
+    return V.activa ? '¡Viento eléctrico! No toques las rocas · ' : `Viento en ${Math.ceil(V.falta)} s · `;
   return V.activa ? `¡Ventisca!${CURM.viento.refugios ? ' Ve a una fogata' : ''} · ` : `Ventisca en ${Math.ceil(V.falta)} s · `;
 }
 export function textoObjetivo(G, idx, y) {

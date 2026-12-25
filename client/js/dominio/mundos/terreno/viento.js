@@ -11,6 +11,7 @@ export const VIENTO = {
     monstruo: 45,
     vista: 330, // hasta dónde se ve bien mientras dura; 0 no la tapa
     refugios: 0, // 1 pone fogatas donde no empuja
+    electrico: 0, // 1: mientras sopla, tocar una roca da una descarga
     trae: '', // clave en MON del monstruo que llega con el viento
   },
   FOGATA = { radio: 170, energia: 1.25, porZona: 2 };
