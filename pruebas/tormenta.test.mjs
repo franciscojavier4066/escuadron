@@ -64,6 +64,16 @@ test('las torres no tocan rocas y dejan libre la salida', () => {
   }
 });
 
+test('ninguna partida se queda con menos torres de las que pide el mapa, y sus círculos no se tocan', () => {
+  enMapa(CRESTA);
+  for (let n = 0; n < 1500; n++) {
+    const torres = pararrayos('mx' + n);
+    assert.equal(torres.length, 9, 'mx' + n);
+    for (const a of torres)
+      for (const b of torres) assert.ok(a === b || Math.hypot(a.x - b.x, a.y - b.y) > 2 * CURM.pararrayos.radio, 'mx' + n);
+  }
+});
+
 test('el pulso de una torre avisa, y quita vida y energía solo dentro del círculo', () => {
   const { h, P, ir } = enMapa(CRESTA);
   const torre = pararrayos(h.mid)[0],
