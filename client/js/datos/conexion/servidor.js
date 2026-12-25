@@ -30,7 +30,8 @@ export function iniciarServidor(red) {
         red.miId = String(m.id);
         red.conectado(true);
         red.refrescar();
-      } else red.recibir(m);
+      } else if (m.t === 'full') red.problema('llena');
+      else red.recibir(m);
     };
     ws.onclose = () => {
       red.conectado(false);
@@ -41,5 +42,11 @@ export function iniciarServidor(red) {
     };
   };
   connect();
-  return () => {};
+  let codigo = '';
+  return () => {
+    const rc = red.presencia.rc || '';
+    if (rc === codigo) return;
+    codigo = rc;
+    red.problema(null);
+  };
 }

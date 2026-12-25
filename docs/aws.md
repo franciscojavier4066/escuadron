@@ -32,6 +32,20 @@ El servidor busca cambios en `develop` cada 2 minutos (`escuadron-actualizar.tim
 
 La página de GitHub se publica por su lado con cada cambio en `develop`.
 
+## Protecciones
+
+Un mensaje o una dirección mal hechos se ignoran: no tumban el servidor. Los topes están en `server/limites.js`:
+
+| Tope | Valor |
+|---|---|
+| Conexiones en total | 300 |
+| Conexiones a la vez desde una misma casa | 20 |
+| Conexiones nuevas por minuto desde una misma casa | 60 |
+| Personas por sala (5 juegan, el resto es margen para reconectarse) | 10 |
+| Mensajes por segundo de cada jugador (el juego manda 30) | 60 |
+
+`/jugando` solo responde dentro del servidor. En el firewall de Lightsail, la regla SSH puede dejarse solo para «Lightsail browser SSH»: el botón **Connect using SSH** sigue funcionando.
+
 ## Revisar o arreglar
 
 En Lightsail, botón **Connect using SSH**:
