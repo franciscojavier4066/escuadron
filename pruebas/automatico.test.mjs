@@ -2,16 +2,17 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { AUTO_ALCANCE, alcanceBasico, blancoAutomatico } from '../client/js/dominio/heroes/basico.js';
 import { ROLES } from '../client/js/dominio/heroes/heroes.js';
+import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { hostActions } from '../client/js/dominio/partida/acciones.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
 import { jugador, partida, siempre } from './ayudas.mjs';
 
 // Da un básico hacia la derecha contra un monstruo a `d` de distancia y dice si le pegó.
-function pega(rl, d, au) {
+function pega(rl, d, au, t = 'r') {
   siempre(0.5);
   const { h, P } = partida(jugador(rl));
   h.mons = [];
-  spawnMon('r');
+  spawnMon(t);
   const m = Object.assign(h.mons.at(-1), { x: P.x + d, y: P.y, hp: 1e6, mh: 1e6 });
   hostActions(P, { au, act: [[1, 'b', m.x, m.y]] });
   return m.hp < m.mh;
@@ -27,7 +28,7 @@ test('el anfitrión acorta el básico de todos los héroes solo con el automáti
   }
 });
 
-const heroe = (rl, mas = {}) => ({ rl, x: 0, y: 0, destino: null, ...mas });
+const heroe = (rl, mas = {}) => ({ rl, x: 0, y: 0, ...mas });
 const en = (x, mas = {}) => ({ x, y: 0, r: 16, t: 'r', ...mas });
 
 test('ataca al más cercano que alcanza y a nadie si están lejos', () => {
@@ -41,15 +42,6 @@ test('ataca al más cercano que alcanza y a nadie si están lejos', () => {
 test('no gasta plantas ni sellos: esos los decide el jugador', () => {
   const m = en(200);
   assert.equal(blancoAutomatico(heroe('mago'), [en(50, { t: 'P' }), en(60, { t: 'Q' }), m]), m);
-});
-
-test('un cuerpo a cuerpo que huye no se detiene; a distancia sí dispara al retirarse', () => {
-  const m = en(60),
-    huyendo = { destino: { x: -300, y: 0 } };
-  assert.equal(blancoAutomatico(heroe('luchador', huyendo), [m]), null);
-  assert.equal(blancoAutomatico(heroe('luchador', { destino: { x: 300, y: 0 } }), [m]), m);
-  assert.equal(blancoAutomatico(heroe('luchador'), [m]), m);
-  assert.equal(blancoAutomatico(heroe('tirador', huyendo), [m]), m);
 });
 
 test('da prioridad a quien está hacia donde se apunta, y si ahí no hay nadie sigue atacando al más cercano', () => {
@@ -68,14 +60,12 @@ test('no elige enemigos que ahora no reciben daño', () => {
   assert.equal(blancoAutomatico(heroe('mago'), [en(80, { inv: true })]), null);
 });
 
-test('un cuerpo a cuerpo que huye de uno le pega al que tiene por delante', () => {
-  const delante = en(80);
-  assert.equal(blancoAutomatico(heroe('luchador', { destino: { x: 300, y: 0 } }), [en(-40), delante]), delante);
-});
-
-test('con el Anillo de Horizonte el automático alcanza más lejos, solo a distancia', () => {
-  const alBorde = (rl) => en(alcanceBasico(rl, true) + 25);
-  assert.equal(blancoAutomatico(heroe('tirador'), [alBorde('tirador')]), null);
-  assert.ok(blancoAutomatico(heroe('tirador', { mas: 1.1 }), [alBorde('tirador')]));
-  assert.equal(blancoAutomatico(heroe('luchador', { mas: 1.1 }), [alBorde('luchador')]), null);
+test('todo enemigo que elige le llega al anfitrión, aunque retroceda un poco antes', () => {
+  for (const rl of Object.keys(ROLES)) {
+    const { r } = MON.e;
+    let d = 0;
+    while (blancoAutomatico(heroe(rl), [en(d + 1, { t: 'e', r })])) d++;
+    assert.ok(d > ROLES[rl].rng * AUTO_ALCANCE - 10, rl);
+    assert.equal(pega(rl, d + 15, 1, 'e'), true, rl);
+  }
 });
