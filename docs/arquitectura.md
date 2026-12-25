@@ -61,6 +61,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | La Grieta del Vacío: grietas, fisuras que jalan, zonas de vacío, anillos de proyectiles | mapas en `dominio/mundos/vacio.js`, ritmo y lugares en `dominio/mundos/terreno/` (`grietas.js`, `fisuras.js`, `anillos.js`), reglas en `dominio/partida/vacio/`, dibujo en `presentacion/dibujo/vacio.js` |
 | Un mundo nuevo | sus mapas en un archivo propio de `dominio/mundos/` que se agrega al final de `WORLDS`, sus rocas en `mundos/formas.js` y sus colores en `presentacion/graficos/ambientes.js` |
 | Los materiales que dan los mapas y cuántos hacen una piel | `dominio/mundos/materiales.js` |
+| Cómo bordea las rocas el héroe | `dominio/mundos/rodeo.js` (lo usa `presentacion/partida/terreno.js`) |
 | Cómo cruzan las rocas los monstruos | `dominio/partida/saltos.js` (quién vuela: `vuela` en `dominio/mundos/monstruos.js`) |
 | Dónde queda lo que cae al suelo | `dominio/partida/suelo.js` |
 | Daño, botín o pasivas del «?» | `dominio/partida/` (nombres y combinaciones en `pasivas-catalogo.js`) |

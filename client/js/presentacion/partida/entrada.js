@@ -1,6 +1,3 @@
-import { WW } from '../../dominio/comun/constantes.js';
-import { clamp } from '../../dominio/comun/util.js';
-import { WH } from '../../dominio/mundos/mapa.js';
 import { H } from '../../dominio/partida/estado.js';
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
@@ -14,6 +11,7 @@ import { doAct, drinkPot, jump, mouseWorld, upAct } from './acciones.js';
 import { KEYS, kbMode } from './controles.js';
 import { G, L, introLock, mouse, setMarker } from './estado.js';
 import { cv } from './lienzo.js';
+import { irA } from './terreno.js';
 import { musToggle } from '../sonido/musica.js';
 
 export function iniciarEntrada() {
@@ -28,10 +26,7 @@ export function iniciarEntrada() {
         L.cds.b = 0;
       }
       L.bs = 0;
-      const w = mouseWorld();
-      L.tx = clamp(w.x, 20, WW - 20);
-      L.ty = clamp(w.y, 20, WH - 20);
-      L.mv = true;
+      irA(mouseWorld());
       L.rdrag = true;
       setMarker({ x: L.tx, y: L.ty, t: 0.5 });
     }
@@ -49,12 +44,8 @@ export function iniciarEntrada() {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
     mouse.t = performance.now();
-    if (L && L.rdrag) {
-      const w = mouseWorld();
-      L.tx = clamp(w.x, 20, WW - 20);
-      L.ty = clamp(w.y, 20, WH - 20);
-      L.mv = true;
-    }
+    // Si soltó el botón fuera de la ventana, aquí se nota.
+    if (L && !(e.buttons & 2)) L.rdrag = false;
   });
   addEventListener('keydown', (e) => {
     if (mode !== 'game') return;

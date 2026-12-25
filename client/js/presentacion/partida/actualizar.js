@@ -48,7 +48,7 @@ import {
   setTXT,
 } from './estado.js';
 import { finish } from './terminar.js';
-import { arrastrar, caminar } from './terreno.js';
+import { arrastrar, caminar, irA } from './terreno.js';
 import { sfx } from '../sonido/efectos.js';
 
 // «+3 Esquirlas Glaciales», de un número que trae cuál es (centenas) y cuántos.
@@ -123,6 +123,8 @@ export function clientTick(dt, now) {
         L.mv = true;
       }
     }
+    // Con el clic derecho sostenido sigue al cursor aunque el mouse no se mueva, también después de un salto.
+    if (L.rdrag && !(L.jt > 0)) irA(mouseWorld());
     if (L.wu > 0) {
       L.wu -= dt;
       if (L.wu <= 0) {
@@ -156,9 +158,9 @@ export function clientTick(dt, now) {
     const w = kbMode() ? kbPt() : mouseWorld();
     me.a = Math.atan2(w.y - L.y, w.x - L.x);
     if (L.cds.b <= 0) {
-      const blanco = !L.atk && blancoAuto();
-      if (L.atk) doAct('b');
-      else if (blanco) basicoAutomatico(blanco);
+      const blanco = blancoAuto();
+      if (blanco) basicoAutomatico(blanco);
+      else if (L.atk) doAct('b');
     }
     if (L.mira?.t > 0) {
       L.mira.t -= dt;

@@ -9,6 +9,7 @@ import { mode } from '../comun/modo.js';
 import { toast } from '../comun/toast.js';
 import { spawnFx } from '../efectos/crear.js';
 import { cdLocal } from './actualizar.js';
+import { autoActivo } from './automatico.js';
 import { kbMode, kbPt } from './controles.js';
 import { G, L, TXT, camX, camY, idx, introLock, mouse, seenAct } from './estado.js';
 import { sfx } from '../sonido/efectos.js';
@@ -57,6 +58,7 @@ export function doAct(k) {
     }
   }
   if (k === 'b') {
+    if (autoActivo()) return; // lo da el automático, sin detener al héroe ni pegar al aire
     if (L.wu > 0) return;
     if (!kbMode()) L.mv = false;
     const cd = cdLocal('b');
@@ -139,7 +141,7 @@ export function sendAct(k, blanco) {
     L.bs = 0;
   }
   L.seq++;
-  me.act.push([L.seq, k, Math.round(w.x), Math.round(w.y)]);
+  me.act.push([L.seq, k, Math.round(w.x), Math.round(w.y), ...(blanco ? [blanco.id] : [])]);
   if (me.act.length > 8) me.act.shift();
   seenAct[myPeer] = L.seq;
   spawnFx(idx, me.rl, k, L.x, L.y, w.x, w.y, me.au);

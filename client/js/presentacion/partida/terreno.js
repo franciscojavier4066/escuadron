@@ -2,7 +2,8 @@ import { WW } from '../../dominio/comun/constantes.js';
 import { clamp } from '../../dominio/comun/util.js';
 import { AGARRE, enLiso, resbalar } from '../../dominio/mundos/terreno/lisas.js';
 import { enFogata, vientoEn } from '../../dominio/mundos/terreno/viento.js';
-import { CURM, WH } from '../../dominio/mundos/mapa.js';
+import { CURM, WH, pushOut } from '../../dominio/mundos/mapa.js';
+import { rumboLibre } from '../../dominio/mundos/rodeo.js';
 import { G, L, idx } from './estado.js';
 
 // Cómo mueve el suelo a mi héroe: hielo liso, charcos, viento y empujones. Los demás jugadores ya llegan movidos.
@@ -15,14 +16,23 @@ function agarre() {
   if (charco && !(G.pl[idx][31] >= SET_COMPLETO)) return AGARRE.charco;
   return CURM.liso && enLiso(G.mid, L.x, L.y) ? AGARRE.liso : AGARRE.normal;
 }
+// Manda a mi héroe a ese punto; si cae dentro de una roca, a su orilla.
+export function irA(p) {
+  const q = { x: clamp(p.x, 20, WW - 20), y: clamp(p.y, 20, WH - 20) };
+  pushOut(q, 16, G.mid);
+  L.tx = clamp(q.x, 20, WW - 20);
+  L.ty = clamp(q.y, 20, WH - 20);
+  L.mv = true;
+}
 // Camina hacia el destino a `rapidez` px por segundo, o se detiene si es 0.
 export function caminar(rapidez, dt) {
   const a = agarre(),
     dx = L.tx - L.x,
     dy = L.ty - L.y,
     d = Math.hypot(dx, dy) || 1e-6,
-    vx = rapidez ? (dx / d) * rapidez : 0,
-    vy = rapidez ? (dy / d) * rapidez : 0;
+    [ux, uy] = rapidez ? rumboLibre(L, L.tx, L.ty, G.mid) : [0, 0],
+    vx = ux * rapidez,
+    vy = uy * rapidez;
   if (a === AGARRE.normal) {
     L.vx = vx;
     L.vy = vy;
