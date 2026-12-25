@@ -10,6 +10,7 @@ import { H, ht } from './estado.js';
 import { meteoritoOcupado } from './meteorito.js';
 import { svEvt } from './pasivas.js';
 import { brotar } from './peste/brotes.js';
+import { fisurasRotas } from './vacio/fisuras.js';
 import { avanceSemilla, juntoASemilla } from './peste/semilla.js';
 
 export function makePacks(h) {
@@ -28,7 +29,7 @@ export function makePacks(h) {
   for (let z = 0; z < ZN; z++) {
     const y0 = WH - (z + 1) * ZH,
       y1 = WH - z * ZH;
-    for (let k = 0; k < (CURM.semilla ? 5 : 8); k++) {
+    for (let k = 0; k < (CURM.semilla || CURM.fisuras ? 5 : 8); k++) {
       let x,
         y,
         t = 0;
@@ -54,6 +55,7 @@ export function makePacks(h) {
 }
 export function zoneInfo(h, z) {
   if (h.semillas) return avanceSemilla(h, z);
+  if (CURM.fisuras) return fisurasRotas(h, z);
   const ps = h.pk.filter((p) => p.z === z && !p.sub && !p.boss);
   return [ps.filter((p) => p.s).length, Math.ceil(ps.length * 0.6)];
 }

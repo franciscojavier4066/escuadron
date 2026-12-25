@@ -20,7 +20,12 @@ export const MATS = [
     w: 'Rey Troll de Escarcha (Glaciar Eco); siempre el último Acechador de sus mapas y a veces los subjefes; Heraldo del trueno (Cumbre de Tormenta)',
   },
   { id: 'cb', n: 'Corazón de brasa', c: '#ef4444', w: 'Dragón de la Catacumba y Larva madre (Cuenca de Peste)' },
-  { id: 'fa', n: 'Fragmento del abismo', c: '#e11d48', w: 'Cada piso de la Torre del Abismo y el Señor del Abismo' },
+  {
+    id: 'fa',
+    n: 'Fragmento del abismo',
+    c: '#e11d48',
+    w: 'Cada piso de la Torre del Abismo, el Señor del Abismo y el Devorador del vacío (Grieta del Vacío)',
+  },
 ];
 // herrero: [éxito, oro, [material, cantidad], fragmentos del abismo] para llegar a cada nivel
 export const UPC = [

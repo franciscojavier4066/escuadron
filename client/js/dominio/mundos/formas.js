@@ -11,4 +11,9 @@ export const FORMAS = {
   canon: { paredes: 1, sueltas: 6 },
   ciclon: { abierta: 1 },
   pinaculo: { sueltas: 6 },
+  borde: { sueltas: 6 },
+  astral: { sueltas: 7 },
+  sineco: { paredes: 1, sueltas: 5 },
+  anillo: { abierta: 1 },
+  nucleo: { sueltas: 5 },
 };

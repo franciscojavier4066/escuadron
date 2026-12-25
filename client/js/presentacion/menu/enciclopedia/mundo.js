@@ -4,12 +4,13 @@ import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
 import { CATA, LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
 import { mapThumb } from '../../dibujo/escenario.js';
 import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
+import { MATS } from '../../../dominio/objetos/mejora.js';
 import { monImg } from '../../graficos/monstruos-sprites.js';
 import { dorado as W } from './dorado.js';
 
 const DONDE = {
-  m: 'Torre del Abismo y meteorito del vacío. Muy rápido y explota al morir: aléjate.',
-  k: 'Torre del Abismo y meteorito del vacío. Su escudo le quita la mitad del daño; al aturdirlo se rompe 4 s.',
+  m: 'Torre del Abismo, Grieta del Vacío y meteorito del vacío. Muy rápido y explota al morir: aléjate.',
+  k: 'Torre del Abismo, Núcleo del Devorador y meteorito del vacío. Su escudo le quita la mitad del daño; al aturdirlo se rompe 4 s.',
   O: 'Torre del Abismo, piso 4. Invoca diablillos mientras siga en pie.',
   Q: 'Torre del Abismo, piso 5. Solo uno de los tres sellos es el verdadero; los falsos traen una emboscada.',
   A: 'Jefe de la Torre del Abismo. Tres fases: anillos de fuego, luego invoca diablillos y al final hace llover fuego. Al vencerlo aparece el herrero.',
@@ -44,6 +45,12 @@ const DONDE = {
   Ta: 'Subjefe del Cañón Estático. Su círculo te empuja lejos: cuidado con las rocas cuando sopla el viento.',
   To: 'Mini-jefe del Ojo del Ciclón. Salta de un círculo marcado a otro y suelta anillos de chispas. Vuela.',
   TH: 'Jefe de la Cumbre de Tormenta. Se eleva 3 s (ahí no recibe daño) y hace caer rayos sobre cada héroe; al bajar golpea donde cae.',
+  Vf: 'Subjefe del Borde Fracturado y del Núcleo. Abre una fila de grietas que rompe tu escudo y aparece en el círculo marcado. Vuela.',
+  Va: 'Subjefe de la Fisura Astral y del Núcleo. Te jala hacia él y luego golpea a su alrededor: corre en cuanto te jale.',
+  Ve: 'Subjefe del Pasillo Sin Eco. Sus gritos dejan zonas de vacío que frenan y hieren.',
+  Vs: 'Mini-jefe del Anillo de Gravedad. Jala, deja zonas de vacío y llama diablillos. Vuela.',
+  VD: 'Jefe de la Grieta del Vacío. Jala, suelta anillos de daño verdadero y se eleva 3 s (ahí no recibe daño) mientras llena el suelo de vacío.',
+  Vg: 'Fisura Astral. Cada 2.6 s jala hacia su centro a quien esté en su aro. Rompe las 3 de cada zona para que salga el subjefe.',
   Po: 'Raíz Podrida. Cura a los monstruos dentro de su aro rojo. Rómpelo primero.',
   Pc: 'Nido de Zumbadores. Suelta 2 zumbadores cada 6 s y la oleada no termina mientras siga en pie.',
   Gb: 'Pisotón de fuego y brasas que caen sobre cada héroe.',
@@ -80,10 +87,13 @@ const jefeDe = (m) => {
 };
 const premioDe = (m) => {
   if (!m.oro) return '';
+  const delJefe = MON[m.bt]?.mat;
   const material = m.mat
     ? `, y desde Difícil ${m.mat[1]} a ${m.mat[2]} ${MATERIALES[m.mat[0]].varios} (en Diabólico siempre ${m.mat[2]})`
     : m.bt !== 'Y'
-      ? ''
+      ? delJefe
+        ? ` y ${MATS[delJefe[0]].n} para el herrero`
+        : ''
       : ', pieles de hielo y, desde Difícil, piezas del set de Hielo';
   return `Al ganar: ${m.oro[0]} a ${m.oro[1]} de oro extra en Normal${material}.`;
 };

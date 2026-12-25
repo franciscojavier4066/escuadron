@@ -12,6 +12,7 @@ import { drawRockPx, envDeco, groundPat, lavaImg } from './escenario.js';
 import { dibujarSueloTerreno, dibujarTormenta, dibujarTormentaMinimapa, dibujarViento } from './terreno.js';
 import { dibujarNubes, dibujarSueloPeste } from './peste.js';
 import { dibujarSueloTormenta } from './tormenta.js';
+import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
@@ -89,6 +90,7 @@ export function drawWorld(t, dt) {
   dibujarSueloTerreno(t);
   if (G) dibujarSueloPeste(t);
   if (G) dibujarSueloTormenta(t);
+  if (G) dibujarSueloVacio(t);
   if (G)
     for (const o of mapOf(G.mid)) {
       if (o.x + o.r < camX - 20 || o.x - o.r > camX + W + 20 || o.y + o.r < camY - 20 || o.y - o.r > camY + H2 + 20) continue;
@@ -276,6 +278,10 @@ export function drawWorld(t, dt) {
     for (const e of G.ep) {
       if (e[3]) {
         drawBoulder(e[0], e[1], t);
+        continue;
+      }
+      if (e[4] === 'v') {
+        dibujarProyectilVacio(e, t);
         continue;
       }
       if (e[4]) {
@@ -541,8 +547,13 @@ export function drawWorld(t, dt) {
       cx.stroke();
     }
     for (const v of MV.values()) {
-      cx.fillStyle = MON[v.t].plant ? '#4ade80' : MON[v.t].boss ? '#ff7a1a' : '#ff5a5f';
-      cx.fillRect(mx + v.x * s - 1.5, my + v.y * s - 1.5, MON[v.t].boss ? 6 : 3, MON[v.t].boss ? 6 : 3);
+      cx.fillStyle = MON[v.t].plant ? '#4ade80' : MON[v.t].boss ? '#ff7a1a' : v.t === 'Vg' ? '#f0abfc' : '#ff5a5f';
+      cx.fillRect(
+        mx + v.x * s - 1.5,
+        my + v.y * s - 1.5,
+        MON[v.t].boss || v.t === 'Vg' ? 6 : 3,
+        MON[v.t].boss || v.t === 'Vg' ? 6 : 3,
+      );
     }
     dibujarMeteoritoMinimapa(G.me, mx, my, s, t);
     dibujarTormentaMinimapa(mx, my, s);

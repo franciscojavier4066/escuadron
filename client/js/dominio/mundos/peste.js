@@ -92,7 +92,7 @@ export const PESTE = {
       bt: 'PL',
       fza: [1, 1],
       oro: [500, 700],
-      d: 'Los charcos vuelven y la Larva madre deja más. Al vencerla da Corazón de brasa para el herrero',
+      d: 'Vuelven los charcos tóxicos y al fondo espera la Larva madre',
     },
   ],
 };

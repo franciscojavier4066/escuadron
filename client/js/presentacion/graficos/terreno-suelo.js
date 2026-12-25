@@ -34,9 +34,22 @@ export function lisaImg(z) {
   }
   return (z.im = c);
 }
-// Una losa del Puente: 'firme', 'fragil' (con grietas) o 'agua' (rota).
-export function losaImg(tipo, f) {
-  const k = 'losa' + tipo + f;
+// Colores de las losas: [borde, firme, luz, sombra, mota] y lo mismo para la frágil; `raja` es su grieta.
+const LOSAS = {
+  agua: {
+    firme: ['#0e2238', '#3f5f80', '#6488a8', '#2b4460', '#4d7092'],
+    fragil: ['#0e2238', '#7fa9c9', '#d3ecfb', '#4f7898', '#96bdda'],
+    raja: '#0e2f57',
+  },
+  vacio: {
+    firme: ['#0a0716', '#3b3856', '#5a5680', '#26243a', '#47446a'],
+    fragil: ['#0a0716', '#8d86b5', '#ddd6fe', '#5a5480', '#a49dcb'],
+    raja: '#c026d3',
+  },
+};
+// Una losa: 'firme', 'fragil' (con grietas) o rota ('agua' o 'vacio', según el `hueco` del mapa).
+export function losaImg(tipo, f, hueco = 'agua') {
+  const k = 'losa' + tipo + f + hueco;
   if (HECHAS[k]) return HECHAS[k];
   const g = pxGrid(30),
     R = srng('losa' + tipo);
@@ -51,13 +64,18 @@ export function losaImg(tipo, f) {
       [18, 22],
     ])
       pR(g, x + f * 2, y, x + 5 + f * 2, y, '#7dc4f4');
+  } else if (tipo === 'vacio') {
+    pR(g, 0, 0, 29, 29, '#4c1d95');
+    pR(g, 2, 2, 27, 27, '#05020d');
+    for (let i = 0; i < 9; i++) pP(g, 3 + R() * 23, 3 + R() * 23, (i + f) % 3 ? '#a78bfa' : '#ffffff');
   } else {
-    pR(g, 0, 0, 29, 29, '#0e2238');
-    pR(g, 1, 1, 28, 28, tipo === 'firme' ? '#3f5f80' : '#7fa9c9');
-    pR(g, 1, 1, 28, 1, tipo === 'firme' ? '#6488a8' : '#d3ecfb');
-    pR(g, 1, 1, 1, 28, tipo === 'firme' ? '#6488a8' : '#d3ecfb');
-    pR(g, 2, 28, 28, 28, tipo === 'firme' ? '#2b4460' : '#4f7898');
-    for (let i = 0; i < 16; i++) pP(g, 2 + R() * 25, 2 + R() * 25, tipo === 'firme' ? '#4d7092' : '#96bdda');
+    const [borde, base, luz, sombra, mota] = LOSAS[hueco][tipo];
+    pR(g, 0, 0, 29, 29, borde);
+    pR(g, 1, 1, 28, 28, base);
+    pR(g, 1, 1, 28, 1, luz);
+    pR(g, 1, 1, 1, 28, luz);
+    pR(g, 2, 28, 28, 28, sombra);
+    for (let i = 0; i < 16; i++) pP(g, 2 + R() * 25, 2 + R() * 25, mota);
     if (tipo === 'fragil')
       for (const camino of [
         [
@@ -91,7 +109,7 @@ export function losaImg(tipo, f) {
               g,
               camino[i - 1][0] + ((camino[i][0] - camino[i - 1][0]) * s) / 6,
               camino[i - 1][1] + ((camino[i][1] - camino[i - 1][1]) * s) / 6,
-              '#0e2f57',
+              LOSAS[hueco].raja,
             );
   }
   return (HECHAS[k] = pCanvas(g));

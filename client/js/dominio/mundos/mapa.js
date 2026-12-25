@@ -6,6 +6,8 @@ import { ARENA, centroArena } from './terreno/arena.js';
 import { FORMAS } from './formas.js';
 import { CHARCOS } from './terreno/charcos.js';
 import { PARARRAYOS } from './terreno/pararrayos.js';
+import { ANILLOS } from './terreno/anillos.js';
+import { GRIETAS } from './terreno/grietas.js';
 import { RAYOS } from './terreno/rayos.js';
 import { NUBES } from './terreno/nubes.js';
 import { LOSAS, cercaDeFranja } from './terreno/losas.js';
@@ -52,6 +54,9 @@ export function setMap(w, m) {
     nubes: D.nubes ? { ...NUBES, ...D.nubes } : null,
     pararrayos: D.pararrayos ? { ...PARARRAYOS, ...D.pararrayos } : null,
     rayos: D.rayos ? { ...RAYOS, ...D.rayos } : null,
+    grietas: D.grietas ? { ...GRIETAS, ...D.grietas } : null,
+    anillos: D.anillos ? { ...ANILLOS, ...D.anillos } : null,
+    fisuras: D.fisuras || 0, // cuántas hay que romper en cada zona
     brotes: D.brotes ? 1 : 0,
     semilla: D.semilla ? 1 : 0,
     colmenas: D.colmenas || null, // cuántas en cada oleada de su arena
@@ -175,7 +180,9 @@ function makeMap(mid) {
     for (let k = 0; k < ZN * 600 && ob.length < total; k++) {
       const x = r(F.paredes ? 300 : 150, WW - (F.paredes ? 300 : 150)),
         y = r(150, WH - 150);
-      if (!F.abierta || Math.hypot(x - c.x, y - c.y) > 620) add(x, y, r(42, 82));
+      if (F.abierta && Math.hypot(x - c.x, y - c.y) <= 620) continue;
+      const rr = r(42, 82);
+      if (!cercaDeFranja(y, rr + 50)) add(x, y, rr);
     }
   } else if (lay === 'arena') {
     const sp = pvSpots();

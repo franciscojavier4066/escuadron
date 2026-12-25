@@ -11,6 +11,10 @@ import { pasoSemilla } from '../peste/semilla.js';
 import { pasoCanon } from '../tormenta/canon.js';
 import { pasoPararrayos } from '../tormenta/pararrayos.js';
 import { pasoRayos } from '../tormenta/rayos.js';
+import { pasoAnillos } from '../vacio/anillos.js';
+import { pasoFisuras } from '../vacio/fisuras.js';
+import { pasoGrietas } from '../vacio/grietas.js';
+import { pasoVacios } from '../vacio/zonas.js';
 
 // Los peligros del terreno en un paso de la partida. Cada uno solo actúa en su mapa.
 export function pasoTerreno(h, live, dt) {
@@ -27,4 +31,8 @@ export function pasoTerreno(h, live, dt) {
   pasoPararrayos(h, live, dt);
   pasoRayos(h, live, dt);
   pasoCanon(h, live, dt);
+  pasoGrietas(h, live, dt);
+  pasoFisuras(h, live);
+  pasoAnillos(h);
+  pasoVacios(h, live, dt);
 }
