@@ -1,4 +1,5 @@
 import { MON } from '../../../dominio/mundos/monstruos.js';
+import { HORDAS } from '../../../dominio/mundos/hordas.js';
 import { ASEDIO } from '../../../dominio/mundos/asedio.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
@@ -14,7 +15,16 @@ const DONDE = {
   k: 'Torre del Abismo, Núcleo del Devorador y meteorito del vacío. Su escudo le quita la mitad del daño; al aturdirlo se rompe 4 s.',
   O: 'Torre del Abismo, piso 4. Invoca diablillos mientras siga en pie.',
   A: 'Jefe de la Torre del Abismo. Tres fases: anillos de fuego, luego invoca diablillos y al final hace llover fuego. Al vencerlo aparece el herrero.',
-  Di: 'Torre del Abismo. Muy rápido y débil; salen sin parar en todos los pisos hasta que cae el Señor del Abismo, y en el piso 5 rodean a quien lleva un sello. No suelta oro ni objetos.',
+  Di: 'Torre del Abismo, donde salen sin parar en todos los pisos y en el 5 rodean a quien lleva un sello, y hordas de la Grieta del Vacío y la Catacumba. Muy rápido y débil.',
+  Eq: 'Hordas de Valle Ceniza, Cuenca de Peste, Cumbre de Tormenta y la Catacumba.',
+  Ea: 'Hordas de casi todos los mundos. Dispara de lejos; nunca hay más de 3 a la vez.',
+  Eg: 'Hordas al final de los mapas. Lento, pero aguanta mucho más que los demás.',
+  Eh: 'Hordas de Glaciar Eco.',
+  Mu: 'Hordas de casi todos los mundos. El más rápido y el más débil; vuela sobre las rocas.',
+  Ar: 'Hordas de Valle Ceniza y Cuenca de Peste. Rápida y débil.',
+  Es: 'Hordas de Valle Ceniza, Cuenca de Peste y Cumbre de Tormenta. Lento y con mucha vida.',
+  Dc: 'Hordas de Cumbre de Tormenta, Grieta del Vacío y la Catacumba. Pega fuerte y corre.',
+  An: 'Hordas de Glaciar Eco y Grieta del Vacío. Su daño es mágico y vuela sobre las rocas.',
   r: 'Grupos de monstruos de todos los mapas.',
   e: 'Grupos de monstruos de todos los mapas. Ataca de lejos.',
   z: 'Grupos de monstruos de todos los mapas. Muy rápido y vuela.',
@@ -60,6 +70,10 @@ const DONDE = {
   Gt: 'Marca el suelo donde estás y aparece ahí; también lanza rayos sobre cada héroe. Vuela.',
   Gv: 'Anillos de proyectiles de daño verdadero y zonas de vacío. Vuela.',
 };
+const hordas = () => {
+  const [a, b, c] = HORDAS.pasivas;
+  return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento, y la Torre del Abismo tiene su propio asedio.</p>`;
+};
 const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>
   `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ' · 20 % crítico, parte de su daño es verdadero' : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
@@ -78,7 +92,7 @@ export const monstruos = () => {
     .map(tarjeta)
     .join(
       '',
-    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona.</p>${meteoritos()}`;
+    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona.</p>${hordas()}${meteoritos()}`;
 };
 
 const jefeDe = (m) => {

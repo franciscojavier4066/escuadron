@@ -1,6 +1,7 @@
 import { UPK } from '../objetos/cofres.js';
 import { bagGive } from './botin.js';
 import { ht } from './estado.js';
+import { IMAN_ORO } from './pasivas-catalogo.js';
 import { svI, svOffer, svR } from './pasivas.js';
 
 // Recoger lo que hay en el suelo: oro, mejoras, objetos con dueño y pasivas del ?.
@@ -30,7 +31,7 @@ export function pasoBotin(h, live, dt) {
           continue;
         }
         if (d.t === 'g') {
-          const g = Math.round(d.v * (P.rs?.has('oro') ? 1.15 : 1) * (1 + 0.1 * ((P.sv || {})[6] | 0)));
+          const g = Math.round(d.v * (P.rs?.has('oro') ? 1.15 : 1) * (1 + IMAN_ORO * ((P.sv || {})[6] | 0)));
           P.gold += g;
           ht(P.x, P.y - 30, g, 5);
         } else {

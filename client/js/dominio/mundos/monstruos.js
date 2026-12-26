@@ -2,6 +2,7 @@
 const ROCA = { hp: 1000, sp: 0, r: 50, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 60, stat: 1, meteo: 1 },
   SUBJEFE = { r: 42, dmg: 50, ty: 'f', rng: 100, cd: 1.9, xp: 220, boss: 1 },
   GUARDIAN = { r: 42, dmg: 40, rng: 90, cd: 1.8, xp: 180, boss: 1, guardian: 1 };
+const HORDA = { ty: 'f', rng: 22, cd: 1, xp: 2, enjambre: 1 };
 export const MON = {
   r: { n: 'Rastrero', hp: 70, sp: 95, r: 16, dmg: 14, ty: 'f', rng: 30, cd: 1, xp: 12, col: '#ff6b6b' },
   e: { n: 'Escupidor', hp: 55, sp: 80, r: 15, dmg: 18, ty: 'm', rng: 320, cd: 1.8, xp: 14, col: '#c77dff', ranged: 1 },
@@ -244,9 +245,11 @@ export const MON = {
   Gp: { n: 'Larva madre', ...GUARDIAN, hp: 1200, sp: 54, ty: 'f', col: '#a3e635' },
   Gt: { n: 'Heraldo del trueno', ...GUARDIAN, hp: 1000, sp: 74, ty: 'f', col: '#facc15', vuela: 1 },
   Gv: { n: 'Devorador del vacío', ...GUARDIAN, hp: 1100, sp: 64, ty: 'f', col: '#c084fc', vuela: 1 },
-  // Asedio de la Torre (asedio.js). enjambre: salen sin parar, así que no sueltan nada, no dan experiencia ni vida, y no empujan a los demás.
+  // enjambre: salen sin parar, así que no dan oro, objetos ni vida, y no empujan a los demás.
+  // El demonio menor es del asedio de la Torre (asedio.js) y de algunas hordas.
   Di: {
     n: 'Demonio menor',
+    varios: 'demonios menores',
     hp: 26,
     sp: 300,
     r: 11,
@@ -259,7 +262,42 @@ export const MON = {
     vuela: 1,
     enjambre: 1,
   },
+  // Hordas de las misiones (hordas.js). varios: cómo se anuncian cuando llegan muchos · tope: cuántos puede haber a la vez
+  Eq: { n: 'Esqueleto', varios: 'esqueletos', ...HORDA, hp: 32, sp: 105, r: 14, dmg: 6, col: '#e7e5d8' },
+  Ea: {
+    n: 'Esqueleto arquero',
+    varios: 'esqueletos arqueros',
+    ...HORDA,
+    hp: 24,
+    sp: 80,
+    r: 14,
+    dmg: 6,
+    rng: 300,
+    cd: 2.8,
+    col: '#d6b98c',
+    ranged: 1,
+    tope: 3,
+  },
+  Eg: {
+    n: 'Esqueleto guerrero',
+    varios: 'esqueletos guerreros',
+    ...HORDA,
+    hp: 85,
+    sp: 78,
+    r: 17,
+    dmg: 10,
+    cd: 1.3,
+    col: '#94a3b8',
+  },
+  Eh: { n: 'Esqueleto helado', varios: 'esqueletos helados', ...HORDA, hp: 36, sp: 112, r: 14, dmg: 6, col: '#7dd3fc' },
+  Mu: { n: 'Murciélago', varios: 'murciélagos', ...HORDA, hp: 14, sp: 215, r: 11, dmg: 4, cd: 0.8, col: '#a78bfa', vuela: 1 },
+  Ar: { n: 'Araña veloz', varios: 'arañas', ...HORDA, hp: 22, sp: 165, r: 12, dmg: 5, cd: 0.9, col: '#f472b6' },
+  Es: { n: 'Escarabajo acorazado', varios: 'escarabajos', ...HORDA, hp: 70, sp: 72, r: 15, dmg: 8, cd: 1.3, col: '#34d399' },
+  Dc: { n: 'Demonio del tridente', varios: 'demonios', ...HORDA, hp: 60, sp: 122, r: 16, dmg: 9, cd: 1.2, col: '#ef4444' },
+  An: { n: 'Ánima errante', varios: 'ánimas', ...HORDA, hp: 28, sp: 128, r: 13, dmg: 6, ty: 'm', col: '#c4b5fd', vuela: 1 },
 };
+// Los que viajan aparte por la red, donde el tipo es su lugar en esta lista.
+export const ENJAMBRE = Object.keys(MON).filter((t) => MON[t].enjambre);
 export const ZTY = [
     ['r', 'r', 'e', 'z'],
     ['r', 'e', 'b', 'z'],

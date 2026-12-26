@@ -2,7 +2,8 @@ import { WW } from '../comun/constantes.js';
 import { clamp, rnd } from '../comun/util.js';
 import { WH, ZH, gateY, pushOut } from '../mundos/mapa.js';
 import { SELLOS } from '../mundos/sellos.js';
-import { esEnjambre, topeDemonios } from './asedio.js';
+import { topeDemonios } from './asedio.js';
+import { esEnjambre } from './enjambre.js';
 import { ht } from './estado.js';
 import { spawnMon } from './grupos.js';
 

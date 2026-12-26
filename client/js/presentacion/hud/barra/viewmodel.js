@@ -6,14 +6,13 @@ import { ITEM } from '../../../dominio/objetos/catalogo.js';
 import { PAS } from '../../../dominio/objetos/cofres.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
-import { SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { ESPACIOS_PASIVAS, SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
 import { textoObjetivo } from './objetivo.js';
 
 // Prepara la barra de la partida. Recibe datos y devuelve datos: no toca la pantalla.
 const TECLAS = Object.keys(RKI);
 const DURACION_VIDA = 4, // segundos que dura cada poción, para llenar su botón
-  DURACION_FURIA = 12,
-  ESPACIOS_PASIVAS = 4;
+  DURACION_FURIA = 12;
 const pct = (n, total) => (n / total) * 100;
 const tope = (n) => Math.min(100, n);
 

@@ -10,6 +10,7 @@ import { GEMS, GK, SOCK } from '../objetos/piedras.js';
 import { normRu } from '../objetos/runas.js';
 import { normComb } from './combinaciones.js';
 import { ACHI, BKK } from './logros.js';
+import { normPas, normPasl } from './pasivas.js';
 
 export const defProf = () => ({
   v: 2,
@@ -25,6 +26,8 @@ export const defProf = () => ({
   hist: [],
   tot: { m: 0, win: 0, k: 0, best: 0 },
   comb: [],
+  pas: {},
+  pasl: [],
   auto: 0,
   bk: {},
   ach: {},
@@ -78,6 +81,8 @@ export function normProf(p) {
     Object.entries(p.sk && typeof p.sk === 'object' ? p.sk : {}).filter(([id, k]) => SOCK[id] && GEMS[k] && r.items[id]),
   );
   r.comb = normComb(p.comb);
+  r.pas = normPas(p.pas);
+  r.pasl = normPasl(p.pasl, r.pas);
   r.auto = p.auto ? 1 : 0;
   r.lo = [...new Set(r.lo)].filter((id) => !!r.items[id]);
   r.bk = Object.fromEntries(BKK.map((k) => [k, Math.max(0, Math.round(+(p.bk || {})[k] || 0))]));

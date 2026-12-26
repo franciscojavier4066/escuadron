@@ -13,6 +13,7 @@ import { H } from './estado.js';
 import { makePacks } from './grupos.js';
 import { sortearMeteorito } from './meteorito.js';
 import { sembrar } from './peste/semilla.js';
+import { empezarConPasivas } from './pasivas.js';
 import { puertos } from './puertos.js';
 import { snap } from './resumen.js';
 
@@ -61,6 +62,7 @@ export function newHost(R) {
     P.fr = RS.f;
     mkIt(P);
     P.ips = new Set();
+    empezarConPasivas(P, r.s.pas);
     P.hp = pstats(P).maxhp;
     P.en = maxEn(P.rl, 1);
     return P;

@@ -1,8 +1,10 @@
+import { ajustarEnvio } from './ajustar-envio.js';
 import { avisar } from './avisos.js';
 import { MODO, usar } from './conexion/index.js';
 import { inst, prof } from './perfil-repositorio.js';
 import { defMap } from '../dominio/mundos/progreso.js';
 import { normRu } from '../dominio/objetos/runas.js';
+import { pasivasDeMision } from '../dominio/perfil/pasivas.js';
 import { H } from '../dominio/partida/estado.js';
 
 export let room = null,
@@ -16,6 +18,7 @@ export const me = {
   lo: prof.lo.slice(),
   lq: [],
   ru: normRu(prof.ru),
+  pas: pasivasDeMision(prof),
   au: prof.auto,
   df: 0,
   wm: defMap(prof),
@@ -42,6 +45,7 @@ export function syncMe() {
   });
   me.lg = me.lo.map((id) => (prof.sk || {})[id] || '');
   me.ru = normRu(prof.ru);
+  me.pas = pasivasDeMision(prof);
   me.au = prof.auto;
   push(true);
 }
@@ -64,19 +68,6 @@ export function presOf(peer) {
 }
 // Lo más que ocupa la partida en cada envío. La sala de Claude acepta menos; con más espacio, los invitados ven más monstruos.
 const TOPE = MODO === 'claude' ? 3300 : 6000;
-function fitG(g) {
-  if (!g) return null;
-  const enc = new TextEncoder();
-  let n = 0;
-  while (enc.encode(JSON.stringify(g)).length > TOPE && n < 12) {
-    n++;
-    g.ht = g.ht.slice(-Math.max(2, g.ht.length - 3));
-    g.ep = g.ep.slice(0, Math.max(6, g.ep.length - 4));
-    g.dr = g.dr.slice(-Math.max(4, g.dr.length - 3));
-    g.m = g.m.slice(0, Math.max(14, g.m.length - 3));
-  }
-  return g;
-}
 export function push(force) {
   if (!room) return;
   const now = performance.now();
@@ -93,6 +84,7 @@ export function push(force) {
       lq: me.lq,
       lg: me.lg || [],
       ru: me.ru,
+      pas: me.pas,
       au: me.au,
       df: me.df | 0,
       wm: me.wm,
@@ -102,7 +94,7 @@ export function push(force) {
       a: Math.round(me.a * 100) / 100,
       j: me.j,
       act: me.act,
-      g: hostG ? fitG(JSON.parse(JSON.stringify(hostG))) : null,
+      g: hostG ? ajustarEnvio(JSON.parse(JSON.stringify(hostG)), TOPE) : null,
     })
     .catch(() => {});
 }

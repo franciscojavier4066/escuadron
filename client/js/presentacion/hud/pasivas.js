@@ -1,4 +1,5 @@
 import { rnd } from '../../dominio/comun/util.js';
+import { ENJAMBRE, MON } from '../../dominio/mundos/monstruos.js';
 import { SVE, SVP } from '../../dominio/partida/pasivas-catalogo.js';
 import { toast } from '../comun/toast.js';
 import { bolt, pxb } from '../efectos/crear.js';
@@ -8,6 +9,7 @@ import { eventoVacio } from '../efectos/vacio.js';
 import { eventoTormenta } from '../efectos/tormenta.js';
 import { eventoMeteorito } from '../efectos/meteorito.js';
 import { eventoObjeto } from '../efectos/objetos.js';
+import { eventoPasiva } from '../efectos/pasivas.js';
 import { PAL } from '../efectos/paletas.js';
 import { FX, G, idx, setShake } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
@@ -30,6 +32,7 @@ export function svEvents() {
     else if (k[0] === 't') eventoTormenta(k, x, y);
     else if (k[0] === 'x') eventoTerreno(k, x, y, a, b);
     else if (k[0] === 'o') eventoObjeto(k, x, y, a, b);
+    else if (k[0] === 's') eventoPasiva(k, x, y, a, b);
     else if (k === 'b') {
       bolt(x + rnd(-30, 30), y - 260, x, y, '#fde047', 0.25);
     } else if (k === 'g') {
@@ -53,6 +56,10 @@ export function svEvents() {
       setShake(0.5);
       FX.push({ k: 'wave', x, y, r: 600, t: 0.8, m: 0.8, pal: PAL.blood });
       toast(`¡${a} enemigos te rodean!`, 1.8);
+    } else if (k === 'hg') {
+      toast(`☠ ¡Horda de ${MON[ENJAMBRE[a]].varios}!`, 2);
+      sfx('hit');
+      setShake(0.25);
     } else if (k === 'e') {
       const E0 = SVE[b];
       if (a === idx && E0) {

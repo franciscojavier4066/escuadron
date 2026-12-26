@@ -27,6 +27,7 @@ import { addPoison, clearDots } from './estados-alterados.js';
 import { orilla } from './terreno/agua.js';
 import { botinMapa } from './botin-mapa.js';
 import { explotaClon } from './glaciar/enemigos.js';
+import { alCaerDeHorda } from './hordas.js';
 import { alMorirJefe } from './jefes-mundos.js';
 import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
@@ -140,7 +141,7 @@ export function dmgMon(m, amt, P, S) {
   m.hp -= amt;
   if (P) pst(P)[DK === 'rf' ? 't' : CLS(P.rl) === 'soporte' || CLS(P.rl) === 'mago' ? 'm' : 'f'] += amt;
   ht(m.x + rnd(-8, 8), m.y - m.r, amt, cr ? 1 : 0);
-  // Del enjambre no se roba vida: con tantos demonios, serían una fuente de curación sin fin.
+  // Del enjambre no se roba vida: con tantos monstruos, serían una fuente de curación sin fin.
   const cura = P && !MON[m.t].enjambre;
   if (S.ls && cura) heal(P, amt * S.ls, false);
   if (cura && DK !== 'b' && P.rs?.has('sifon')) heal(P, amt * 0.04, false);
@@ -197,6 +198,7 @@ export function killMon(m, P) {
     if (P.rs.has('festin') && !D.enjambre) heal(P, pstats(P).maxhp * 0.03, false);
     if (P.rs.has('frenesi')) P.bf.fren = 3;
   }
+  if (D.enjambre) alCaerDeHorda(H, m);
   if (D.meteo || D.enjambre) return;
   alMorirJefe(H, m);
   if (D.guardian) {
