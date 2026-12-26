@@ -1,13 +1,37 @@
-// Pasivas del «?» y sus combinaciones. El orden es el que viaja por la red; `id` es lo que se guarda en el perfil.
+// Dentro de la partida se llevan hasta 4 y con el «?» suben hasta el nivel III. Los niveles IV y V solo se compran en el menú.
+export const ESPACIOS_PASIVAS = 4,
+  PASIVAS_LLEVAR = 2, // compradas con las que se empieza la misión
+  NIVEL_PARTIDA = 3,
+  NIVEL_MAXIMO = 5,
+  ROMANO = ['', 'I', 'II', 'III', 'IV', 'V'];
+// Fuerza de cada nivel: multiplica el daño, la curación o el escudo de la pasiva.
+export const FUERZA = [0, 1, 1.5, 2.2, 2.5, 2.8];
+// Oro extra que da cada nivel del Imán.
+export const IMAN_ORO = 0.1;
+// Pasivas del «?» y sus combinaciones. El orden es el que viaja por la red; `id` es lo que se guarda en el perfil. Las nuevas van al final.
 export const SVP = [
-  { n: 'Rastro tóxico', c: '#84cc16', d: 'Dejas charcos que envenenan a los enemigos que los pisan.' },
-  { n: 'Bola de fuego', c: '#ff7a1a', d: 'Lanza sola una bola de fuego al enemigo más cercano y lo quema.' },
-  { n: 'Fragmento de hielo', c: '#7dd3fc', d: 'Dispara hielo al enemigo más cercano: daña y ralentiza.' },
-  { n: 'Chispa loca', c: '#facc15', d: 'Caen rayos sobre enemigos al azar cerca de ti.' },
-  { n: 'Cuchillas orbitales', c: '#e2e8f0', d: 'Cuchillas que giran a tu alrededor y cortan a quien tocan.' },
-  { n: 'Espinas', c: '#a8a29e', d: 'Los enemigos pegados a ti reciben daño sin parar.' },
-  { n: 'Imán', c: '#f472b6', d: 'Recoges oro, mejoras y "?" desde más lejos y ganas más oro.' },
-  { n: 'Corazón', c: '#f43f5e', d: 'Regeneras vida cada segundo.' },
+  { id: 'rastro', n: 'Rastro tóxico', c: '#84cc16', d: 'Dejas charcos que envenenan a los enemigos que los pisan.' },
+  { id: 'bola', n: 'Bola de fuego', c: '#ff7a1a', d: 'Lanza sola una bola de fuego al enemigo más cercano y lo quema.' },
+  { id: 'hielo', n: 'Fragmento de hielo', c: '#7dd3fc', d: 'Dispara hielo al enemigo más cercano: daña y ralentiza.' },
+  { id: 'chispa', n: 'Chispa loca', c: '#facc15', d: 'Caen rayos sobre enemigos al azar cerca de ti.' },
+  { id: 'cuchillas', n: 'Cuchillas orbitales', c: '#e2e8f0', d: 'Cuchillas que giran a tu alrededor y cortan a quien tocan.' },
+  { id: 'espinas', n: 'Espinas', c: '#a8a29e', d: 'Los enemigos pegados a ti reciben daño sin parar.' },
+  { id: 'iman', n: 'Imán', c: '#f472b6', d: 'Recoges oro, mejoras y "?" desde más lejos y ganas más oro.' },
+  { id: 'corazon', n: 'Corazón', c: '#f43f5e', d: 'Regeneras vida cada segundo.' },
+  {
+    id: 'onda',
+    n: 'Onda de choque',
+    c: '#c084fc',
+    d: 'Una onda sale de ti, golpea a todos los que te rodean y los aturde un instante.',
+  },
+  {
+    id: 'estrella',
+    n: 'Estrella fugaz',
+    c: '#fde68a',
+    d: 'Cae una estrella donde hay más enemigos juntos y daña a todo el grupo.',
+  },
+  { id: 'drenaje', n: 'Drenaje vital', c: '#ef4444', d: 'Absorbes vida de los 3 enemigos más cercanos: los dañas y te curas.' },
+  { id: 'luz', n: 'Escudo de luz', c: '#60a5fa', d: 'Cada 9 segundos te cubre un escudo que absorbe daño.' },
 ];
 export const SVE = [
   {

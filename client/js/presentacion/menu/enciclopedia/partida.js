@@ -1,7 +1,7 @@
 import { CHT } from '../../../dominio/objetos/cofres.js';
 import { MATS, UPC } from '../../../dominio/objetos/mejora.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
-import { SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { PASIVAS_LLEVAR, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
 import { chestImg } from '../../dibujo/objetos.js';
 import { SVI, matSvg, potSvg } from '../../graficos/iconos.js';
 import { filasHtml } from '../../hud/combinaciones/filas.js';
@@ -19,12 +19,12 @@ export const herrero = (s) => {
 
 export const pasivas = (s) => {
   return (
-    `<p class="in">Los monstruos a veces sueltan un <b>?</b> (2.5 %; los subjefes siempre). Cada ? tiene dueño, como el botín. Al tocarlo eliges 1 de 3 pasivas en 5 s (teclas 1 2 3 o clic); la partida sigue y recibes 50 % menos daño mientras eliges. Llevas hasta 4 pasivas; si repites una, sube de nivel (I, II, III). Solo existen dentro de la partida: no se compran y se pierden al terminar la misión.</p><div class="achg">` +
+    `<p class="in">Los monstruos a veces sueltan un <b>?</b> (2.5 %; los subjefes siempre). Cada ? tiene dueño, como el botín. Al tocarlo eliges 1 de 3 pasivas en 5 s (teclas 1 2 3 o clic); la partida sigue y recibes 50 % menos daño mientras eliges. Llevas hasta 4 pasivas; si repites una, sube de nivel (I, II, III). Las que recoges se pierden al terminar la misión. En la sección Pasivas del menú las compras con oro para siempre, las subes hasta el nivel V y eliges ${PASIVAS_LLEVAR} para empezar cada misión con ellas.</p><div class="achg">` +
     SVP.map(
       (P0, i) =>
         `<div class="ach" style="border-color:${P0.c}"><span style="width:34px;height:34px;display:inline-block">${SVI[i]}</span><div><b style="color:${P0.c}">${P0.n}</b><small>${P0.d}</small></div></div>`,
     ).join('') +
-    `</div><h4>Combinaciones</h4><p class="in">Hay parejas de pasivas que, con las dos en nivel III, se unen en una más fuerte. Se revelan aquí y en la partida (tecla C) cuando las consigues.</p>${filasHtml(s.combinaciones)}`
+    `</div><h4>Combinaciones</h4><p class="in">Hay parejas de pasivas que, con las dos en nivel III o más, se unen en una más fuerte. Se revelan aquí y en la partida (tecla C) cuando las consigues.</p>${filasHtml(s.combinaciones)}`
   );
 };
 

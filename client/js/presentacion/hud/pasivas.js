@@ -8,6 +8,7 @@ import { eventoVacio } from '../efectos/vacio.js';
 import { eventoTormenta } from '../efectos/tormenta.js';
 import { eventoMeteorito } from '../efectos/meteorito.js';
 import { eventoObjeto } from '../efectos/objetos.js';
+import { eventoPasiva } from '../efectos/pasivas.js';
 import { PAL } from '../efectos/paletas.js';
 import { FX, G, idx, setShake } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
@@ -30,6 +31,7 @@ export function svEvents() {
     else if (k[0] === 't') eventoTormenta(k, x, y);
     else if (k[0] === 'x') eventoTerreno(k, x, y, a, b);
     else if (k[0] === 'o') eventoObjeto(k, x, y, a, b);
+    else if (k[0] === 's') eventoPasiva(k, x, y, a, b);
     else if (k === 'b') {
       bolt(x + rnd(-30, 30), y - 260, x, y, '#fde047', 0.25);
     } else if (k === 'g') {
