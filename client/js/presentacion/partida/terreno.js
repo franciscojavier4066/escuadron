@@ -1,5 +1,6 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { clamp } from '../../dominio/comun/util.js';
+import { encerrar } from '../../dominio/mundos/terreno/jaulas.js';
 import { AGARRE, enLiso, resbalar } from '../../dominio/mundos/terreno/lisas.js';
 import { enFogata, vientoEn } from '../../dominio/mundos/terreno/viento.js';
 import { CURM, WH, pushOut } from '../../dominio/mundos/mapa.js';
@@ -50,6 +51,12 @@ export function caminar(rapidez, dt) {
   }
   L.x += L.vx * dt;
   L.y += L.vy * dt;
+}
+// Una jaula cerrada no se cruza caminando ni empujado; con el destello sí. `antes`: dónde estaba al empezar el paso.
+export function respetarJaula(antes) {
+  if (!G.ja?.[3]) return;
+  const [x, y, r] = G.ja;
+  if (encerrar({ x, y, r }, antes, L)) L.ex = L.ey = 0;
 }
 // Recorre al héroe `fuerza` píxeles lejos de (x, y); negativa, hacia ahí.
 export function recibirEmpujon(x, y, fuerza) {

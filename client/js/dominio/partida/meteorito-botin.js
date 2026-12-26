@@ -4,7 +4,7 @@ import { svLibres, svPara } from './pasivas.js';
 
 // El enemigo especial no da oro: deja a cada jugador una pasiva «?» o un objeto, mitad y mitad.
 // Quien ya no puede aprender pasivas recibe siempre el objeto (su «?» se volvería oro).
-// El objeto puede ser de los propios del mundo de su meteorito (peste, tormenta o vacío).
+// El objeto puede ser de los propios del mundo de su meteorito (peste, tormenta, vacío o Bastión Carmesí).
 export function botinGuardian(h, m) {
   const mundo = METEORITOS.find((T) => T.guardian === m.t)?.id;
   h.pl.forEach((P, i) => {

@@ -48,9 +48,9 @@ const basico = (m, P) => {
   perdio = (m) => m.mh - m.hp,
   eventos = (h, k) => (h.sev || []).filter((e) => e[1] === k).length;
 
-test('hay uno nuevo por cada tipo de la tienda, con su mundo, y no se venden', () => {
+test('hay al menos uno nuevo por cada tipo de la tienda, con su mundo, y no se venden', () => {
   assert.deepEqual(new Set(IDS.map(segmentoDe)), new Set(SEGMENTOS.map((s) => s.id)));
-  assert.equal(IDS.length, 11);
+  assert.equal(IDS.length, 14);
   for (const it of OBJETOS_DE_MUNDO) {
     assert.ok(ORIGEN[it.mundo] && METEORITOS.some((T) => T.id === it.mundo), it.id);
     assert.ok(EFECTO[it.id], it.id);
@@ -66,7 +66,7 @@ test('un héroe lleva 10: escudo y orbe comparten la mano secundaria', () => {
 test('los objetos caben en el código de red y los de antes conservan su lugar', () => {
   assert.ok(ITEMS.length <= 100);
   assert.deepEqual(
-    ITEMS.slice(-11).map((it) => it.id),
+    ITEMS.slice(-14).map((it) => it.id),
     IDS,
   );
   const i = ITEMS.indexOf(ITEM.relicario);

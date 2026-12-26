@@ -45,6 +45,11 @@ const TIPOS = {
     ['An', 'Dc', 'Di'],
     ['An', 'Dc', 'Eg', 'Di'],
   ],
+  carmesi: [
+    ['Xm', 'Xm', 'Eq'],
+    ['Xm', 'Dc', 'Xm', 'Ea'],
+    ['Xm', 'Dc', 'Di', 'Eg'],
+  ],
   catacumba: [
     ['Eq', 'Dc', 'Ea'],
     ['Dc', 'Eg', 'Di', 'Ea'],

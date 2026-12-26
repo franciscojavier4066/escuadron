@@ -100,11 +100,12 @@ function pasoMonstruo(h, m, live, dt) {
   if (m.cd <= 0 && !sinTiro && !D.propio && d < D.rng + m.r + 16) {
     m.cd = D.cd;
     const el = D.boss || m.gd > 0 ? 1 : 0;
-    if (D.ranged) h.ep.push({ x: m.x, y: m.y, vx: (dx / d) * 260, vy: (dy / d) * 260, t: 2.2, dmg: m.dmg, el, sl: D.sl ? 1 : 0 });
-    else if (D.caster) h.aw.push({ x: T.x, y: T.y, r: 85, t: 1.1, m: 1.1, dmg: m.dmg, el });
+    if (D.ranged)
+      h.ep.push({ x: m.x, y: m.y, vx: (dx / d) * 260, vy: (dy / d) * 260, t: 2.2, dmg: m.dmg, el, sl: D.sl ? 1 : 0, de: m });
+    else if (D.caster) h.aw.push({ x: T.x, y: T.y, r: 85, t: 1.1, m: 1.1, dmg: m.dmg, el, de: m });
     else if (m.t === 'J' || m.t === 'A') h.aw.push({ x: m.x, y: m.y, r: m.ph2 ? 230 : 180, t: 0.9, m: 0.9, dmg: m.dmg, el });
     else {
-      dmgPlayer(T, m.dmg, 'f', el);
+      dmgPlayer(T, m.dmg, 'f', el, 0, 0, { de: m });
       if (m.t === 'D' || m.t === 'w') addFire(T);
       if (m.t === 'f' || m.t === 'Y') addCold(T);
     }

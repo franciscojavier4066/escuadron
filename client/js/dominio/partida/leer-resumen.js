@@ -46,6 +46,8 @@ export function leerJugador(st = []) {
       veneno: { t: fx[2] || 0, cargas: fx[3], dano: fx[8] },
       fuego: { t: fx[5] || 0, dano: fx[9] },
       hielo: { t: fx[6] || 0, congelado: !!fx[7], dano: fx[10] },
+      marca: fx[11] || 0,
+      sello: fx[12] || 0,
     },
     // niveles: [[pasiva, nivel]…], evoluciones: [índice…], oferta: [pasiva…] o null, tiempo para elegir (0: sin límite), turno: número de la oferta
     pasivas: pasivas

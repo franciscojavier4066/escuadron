@@ -683,6 +683,43 @@
   text-align: center;
   text-shadow: 0 2px 8px #000;
 }
+#registro {
+  left: 10px;
+  bottom: 12px;
+  width: min(300px, calc(50vw - 370px));
+}
+#registro p {
+  margin: 4px 0 0;
+  padding: 5px 9px;
+  border-left: 3px solid var(--c, var(--line));
+  border-radius: 6px;
+  background: #0d1330d9;
+  font-size: 12px;
+  line-height: 1.35;
+  transition: opacity 0.8s;
+}
+#registro b {
+  color: var(--c);
+}
+#registro .robo {
+  --c: #fb7185;
+}
+#registro .espinas {
+  --c: #6ee7b7;
+}
+#registro .peligro {
+  --c: #fde047;
+}
+#registro .fin {
+  opacity: 0;
+}
+/* Si no cabe junto a la barra de abajo, va encima de ella. */
+@media (max-width: 1240px) {
+  #registro {
+    width: 270px;
+    bottom: 250px;
+  }
+}
 .ov {
   position: fixed;
   inset: 0;

@@ -1,0 +1,40 @@
+import { SELLO } from '../../../dominio/mundos/robo.js';
+
+// Mensajes del robo de vida, tal como los pidió Francisco.
+const pct = (v) => Math.round(v * 100);
+export const deRobo = ({ enemigo, vida, jugador }) => ({
+  clase: 'robo',
+  clave: 'robo' + enemigo + jugador,
+  titulo: 'Robo de vida',
+  texto: `${enemigo} drenó ${vida} HP a ${jugador}.`,
+});
+export const deEspinas = ({ reflejo, bloqueo, jugador }) => {
+  const partes = jugador
+    ? [reflejo && `reflejó ${reflejo} de daño`, bloqueo && `bloqueó el ${bloqueo}% del robo de vida`]
+    : [reflejo && `Reflejaste ${reflejo} de daño`, bloqueo && `${reflejo ? 'b' : 'B'}loqueaste el ${bloqueo}% del robo de vida`];
+  return {
+    clase: 'espinas',
+    clave: 'espinas' + (jugador || ''),
+    titulo: 'Espinas',
+    texto: `${jugador ? jugador + ' ' : ''}${partes.filter(Boolean).join(' y ')}.`,
+  };
+};
+export const GOLEM = {
+  clase: 'peligro',
+  importante: true,
+  titulo: 'Gólem Carmesí',
+  texto: 'Vínculo de sangre activo — prioriza romperlo para frenar el robo de vida.',
+};
+export const GOLEM_ROTO = { clase: 'espinas', titulo: 'Gólem Carmesí', texto: 'Vínculo de sangre roto.' };
+export const METEORITO = {
+  clase: 'peligro',
+  importante: true,
+  titulo: 'Meteorito de Sangre',
+  texto: '¡Impacto! Zona de drenaje activa: rompe la roca para cortar la curación.',
+};
+export const METEORITO_ROTO = {
+  clase: 'espinas',
+  importante: true,
+  titulo: 'Meteorito de Sangre',
+  texto: `Roca rota. Sello de eclipse por ${SELLO.dura} s: te roban ${pct(SELLO.freno)}% menos de vida y tú robas ${pct(SELLO.robo)}%.`,
+};

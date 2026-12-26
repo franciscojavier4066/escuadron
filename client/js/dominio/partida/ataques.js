@@ -7,10 +7,10 @@ import { spawnMon } from './grupos.js';
 // Cada uno es una función (h, m, T, live): partida, monstruo, su objetivo y los héroes vivos.
 // `mas`: efectos extra (ps veneno, sl hielo, fire fuego, tr daño verdadero, el élite, toxico deja un charco,
 // desc quita energía, rayo cae como un rayo, emp empuja,
-// rompe quita el escudo, vacio deja una zona de vacío, tipo con qué se dibuja el proyectil).
-export const area = (h, m, x, y, r, t, dano, mas) => h.aw.push({ x, y, r, t, m: t, dmg: m.dmg * dano, el: 0, ...mas });
+// rompe quita el escudo, marca deja la marca sangrienta, vamp roba más vida, vacio deja una zona de vacío, tipo con qué se dibuja el proyectil).
+export const area = (h, m, x, y, r, t, dano, mas) => h.aw.push({ x, y, r, t, m: t, dmg: m.dmg * dano, el: 0, de: m, ...mas });
 const bala = (h, m, a, v, dano, mas) =>
-  h.ep.push({ x: m.x, y: m.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 2.6, dmg: m.dmg * dano, el: 0, ...mas });
+  h.ep.push({ x: m.x, y: m.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 2.6, dmg: m.dmg * dano, el: 0, de: m, ...mas });
 
 // Golpe alrededor suyo.
 export const pisoton =

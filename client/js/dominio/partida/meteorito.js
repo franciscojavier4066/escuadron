@@ -12,6 +12,8 @@ import { pstats } from './estadisticas.js';
 import { setDOTF } from './estado.js';
 import { addCold, addFire, addPoison, descargar, romperEscudos } from './estados-alterados.js';
 import { vientoCerca } from './terreno/viento.js';
+import { anotarRobo } from './carmesi/avisos.js';
+import { curarMonstruo, frenoDeRobo, marcar, masHerido, sellar } from './carmesi/robo.js';
 import { sinEnjambre } from './enjambre.js';
 import { spawnMon } from './grupos.js';
 import { svEvt } from './pasivas.js';
@@ -95,6 +97,7 @@ const EFECTO = {
   hielo: (P) => addCold(P),
   veneno: (P) => addPoison(P),
   descarga: (P) => descargar(P, 0.5),
+  marca: (P) => marcar(P, 8),
 };
 function impacto(h, M, live) {
   const T = METEORITOS[M.tipo];
@@ -105,16 +108,24 @@ function impacto(h, M, live) {
     if (!P.dead) EFECTO[T.efecto]?.(P);
   }
 }
+// En el cráter del Meteorito de sangre, lo que pierde un héroe lo gana el enemigo más herido de la zona.
+function drenar(h, M, P, vida) {
+  const m = masHerido(h, M.x, M.y, METEO.zona + 80);
+  if (m) anotarRobo(h, M.m, P, curarMonstruo(m, vida * METEO.drena * (1 - frenoDeRobo(P))));
+}
 // El suelo alrededor de la roca quema a quien se queda, como los ríos helados.
-function sueloArdiente(M, live, dt) {
+function sueloArdiente(h, M, live, dt) {
   M.tic = (M.tic || 0) - dt;
   if (M.tic > 0) return;
   M.tic = 0.5;
   setDOTF(1);
   try {
     for (const P of live)
-      if (!P.dead && !P.j && !P.bd && Math.hypot(P.x - M.x, P.y - M.y) < METEO.zona)
+      if (!P.dead && !P.j && !P.bd && Math.hypot(P.x - M.x, P.y - M.y) < METEO.zona) {
+        const antes = P.hp;
         dmgPlayer(P, pstats(P).maxhp * METEO.quema * 0.5 * (ROLES[P.rl].melee ? METEO.cuerpo : 1), 't', 0, 46);
+        if (METEORITOS[M.tipo].drena) drenar(h, M, P, antes - P.hp);
+      }
   } finally {
     setDOTF(0);
   }
@@ -150,10 +161,11 @@ export function pasoMeteorito(h, live, dt) {
   } else if (M.fase === 'roca') {
     if (M.m.hp <= 0) {
       Object.assign(M, { fase: 'abre', t: 1.4 });
+      if (T.sello) live.forEach(sellar);
       svEvt('mr', M.x, M.y, M.tipo, 0);
       return;
     }
-    sueloArdiente(M, live, dt);
+    sueloArdiente(h, M, live, dt);
     if (M.m.hp < M.m.mh * 0.5) M.m.ph2 = 1;
     M.esp -= dt;
     if (M.esp <= 0 && M.m.hp < M.m.mh * METEO.oleadas[M.oleada]) {

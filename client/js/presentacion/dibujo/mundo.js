@@ -13,6 +13,7 @@ import { dibujarSueloTerreno, dibujarTormenta, dibujarTormentaMinimapa, dibujarV
 import { dibujarNubes, dibujarSueloPeste } from './peste.js';
 import { dibujarSueloTormenta } from './tormenta.js';
 import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
+import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
@@ -21,6 +22,7 @@ import { drawMonster } from './monstruos.js';
 import { drawShipFx } from './nave.js';
 import { deadArrows, drawBoulder, drawChest, drawMeteor } from './objetos.js';
 import { PXC, PXQ, drawFXpx } from '../efectos/dibujar.js';
+import { avisoDeSuelo } from '../graficos/ambientes.js';
 import { SLOTC, drawFig } from '../graficos/figuras.js';
 import { drawHeroSpr } from '../graficos/heroes-sprites.js';
 import { IIMG } from '../graficos/objetos-iconos.js';
@@ -30,6 +32,8 @@ import { FX, G, L, MV, PART, TXT, camX, camY, idx, marker, setCamX, setCamY, set
 import { H2, W, cx } from '../partida/lienzo.js';
 import { FOG, reveal } from '../partida/niebla.js';
 
+// Lo que conviene encontrar en el minimapa: fisuras, altares y gólems.
+const GRANDES = { Vg: '#f0abfc', Xt: '#fde047', Xg: '#fb7185' };
 const CPAD = { t: 90, b: 220 };
 export function drawWorld(t, dt) {
   const p = L ? { x: L.x, y: L.y } : { x: WW / 2, y: WH / 2 };
@@ -92,6 +96,7 @@ export function drawWorld(t, dt) {
   if (G) dibujarSueloPeste(t);
   if (G) dibujarSueloTormenta(t);
   if (G) dibujarSueloVacio(t);
+  if (G) dibujarSueloCarmesi(t);
   if (G)
     for (const o of mapOf(G.mid)) {
       if (o.x + o.r < camX - 20 || o.x - o.r > camX + W + 20 || o.y + o.r < camY - 20 || o.y - o.r > camY + H2 + 20) continue;
@@ -131,9 +136,10 @@ export function drawWorld(t, dt) {
         continue;
       }
       const al = a[4],
-        // Sobre el hielo, un aviso celeste no se distingue: ahí todos van en rojo.
-        c = al ? '#ff7a1a' : a[5] && !CURM.ice ? '#7dd3fc' : '#ff3b5c';
-      cx.fillStyle = c + (CURM.ice ? '40' : '22');
+        // Sobre el hielo, un aviso celeste no se distingue: ahí todos van en rojo. En un suelo rojo van en amarillo.
+        propio = avisoDeSuelo(CURM.lay),
+        c = al ? '#ff7a1a' : a[5] && !CURM.ice ? '#7dd3fc' : propio || '#ff3b5c';
+      cx.fillStyle = c + (CURM.ice || propio ? '40' : '22');
       cx.strokeStyle = c;
       cx.lineWidth = 2;
       cx.beginPath();
@@ -520,6 +526,7 @@ export function drawWorld(t, dt) {
       cx.globalAlpha = 1;
     }
   dibujarViento(t, dt);
+  if (G) dibujarEclipse(t);
   // minimapa
   if (G) {
     const { x: mx, y: my, w: mw, h: mh } = medidasMinimapa(W, H2),
@@ -551,12 +558,12 @@ export function drawWorld(t, dt) {
       cx.stroke();
     }
     for (const v of MV.values()) {
-      cx.fillStyle = MON[v.t].plant ? '#4ade80' : MON[v.t].boss ? '#ff7a1a' : v.t === 'Vg' ? '#f0abfc' : '#ff5a5f';
+      cx.fillStyle = MON[v.t].plant ? '#4ade80' : MON[v.t].boss ? '#ff7a1a' : GRANDES[v.t] || '#ff5a5f';
       cx.fillRect(
         mx + v.x * s - 1.5,
         my + v.y * s - 1.5,
-        MON[v.t].boss || v.t === 'Vg' ? 6 : 3,
-        MON[v.t].boss || v.t === 'Vg' ? 6 : 3,
+        MON[v.t].boss || GRANDES[v.t] ? 6 : 3,
+        MON[v.t].boss || GRANDES[v.t] ? 6 : 3,
       );
     }
     dibujarMeteoritoMinimapa(G.me, mx, my, s, t);

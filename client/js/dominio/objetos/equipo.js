@@ -9,8 +9,8 @@ import { GEMS } from './piedras.js';
 export const KIND = {};
 {
   const K = {
-    casco: 'dcasco hcasco sombrero corona yelmot',
-    armadura: 'coraza malla muralla darmadura harmadura corazav',
+    casco: 'dcasco hcasco sombrero corona yelmot yelmop',
+    armadura: 'coraza malla muralla darmadura harmadura corazav cotaesp',
     botas: 'botas botasg botasm botash botasv botasa dbotas hbotas botasesp',
     capa: 'capa capav dcapa hcapa mantoe',
     cinturon: 'cintog cintoa cintot dcinto hcinto fajal',
@@ -18,7 +18,7 @@ export const KIND = {};
     anillo: 'anillo anillof anillos anillov danillo hanillo anilloh',
     amuleto: 'amuleto talisman ojo vamp corazon pluma reliquia lente damuleto hamuleto relicario',
     arma: 'filo daga hacha serrada lanza espadon eclipse varita cetro baston despada hespada dballesta hballesta dbaculo hbaculo dmaza hmaza filop',
-    mano: 'nucleo egida descudo hescudo tomo grimorio orbe dorbe horbe broquel orbes',
+    mano: 'nucleo egida descudo hescudo tomo grimorio orbe dorbe horbe broquel orbes rodelao',
   };
   for (const k in K) for (const id of K[k].split(' ')) KIND[id] = k;
 }

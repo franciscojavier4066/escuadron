@@ -1,6 +1,7 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { CURM, ZH, ZN } from '../../../dominio/mundos/mapa.js';
 import { oleadasDe } from '../../../dominio/mundos/terreno/arena.js';
+import { eclipseEn } from '../../../dominio/mundos/terreno/eclipse.js';
 import { vientoEn } from '../../../dominio/mundos/terreno/viento.js';
 import { descargaEn } from '../../../dominio/mundos/terreno/rayos.js';
 import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
@@ -62,6 +63,12 @@ function camara([ola, quedan, , descanso, falta]) {
 }
 // Lo que hay que cuidar en cada mapa.
 function peligro(G) {
+  const E = eclipseEn(G.ht2 || 0);
+  if (E) return E.activa ? '¡Eclipse! Te roban más vida · ' : `Eclipse en ${Math.ceil(E.falta)} s · `;
+  if (CURM.altares) return 'Rompe los altares · ';
+  if (CURM.ataudes) return 'Ataúdes: rómpelos de lejos · ';
+  if (CURM.pozas) return 'Sal de las pozas · ';
+  if (CURM.jaulas) return G.ja ? '¡Jaula! Sal del círculo · ' : 'Jaulas: guarda el destello · ';
   if (CURM.rio) return 'Ríos helados: destello (8 s) · ';
   if (CURM.charcos) return 'Charcos tóxicos: no te quedes dentro · ';
   if (CURM.nubes) return 'Nubes de esporas: rodéalas · ';

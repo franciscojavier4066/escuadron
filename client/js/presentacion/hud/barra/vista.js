@@ -8,6 +8,8 @@ const EFECTOS = {
   veneno: 'color:#a3e635;border-color:#84cc16',
   fuego: 'color:#fdba74;border-color:#f97316',
   hielo: 'color:#bae6fd;border-color:#38bdf8',
+  marca: 'color:#fecdd3;border-color:#e11d48',
+  sello: 'color:#a7f3d0;border-color:#34d399',
   curacion: 'color:#4ade80;border-color:#4ade80',
   furia: 'color:#ff6b6b;border-color:#ff6b6b',
 };

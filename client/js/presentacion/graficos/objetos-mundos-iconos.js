@@ -1,6 +1,7 @@
 import { pD, pP, pR } from './pixel.js';
 
-// Figuras de los objetos con efecto propio (16 × 16, sin contorno). Peste: verdes; tormenta: azul y amarillo; vacío: morados.
+// Figuras de los objetos con efecto propio (16 × 16, sin contorno). Peste: verdes; tormenta: azul y amarillo; vacío: morados;
+// Bastión Carmesí: rojos y obsidiana.
 const puntos = (g, c, lista) => lista.forEach(([x, y]) => pP(g, x, y, c));
 
 export const ICONOS_DE_MUNDO = {
@@ -111,6 +112,60 @@ export const ICONOS_DE_MUNDO = {
       [3, 2],
       [13, 13],
     ]);
+  },
+  // Peto negro cubierto de espinas rojas.
+  cotaesp(g) {
+    pR(g, 4, 4, 11, 13, '#3f1220');
+    pR(g, 10, 4, 11, 13, '#240a13');
+    pR(g, 2, 3, 5, 5, '#9f1239');
+    pR(g, 10, 3, 13, 5, '#7f1130');
+    pR(g, 7, 3, 8, 4, null);
+    for (const y of [6, 9, 12]) {
+      pR(g, 5, y, 10, y, '#be123c');
+      puntos(g, '#ffe4e6', [
+        [3, y],
+        [6, y - 1],
+        [9, y - 1],
+        [12, y],
+      ]);
+    }
+    puntos(g, '#fda4af', [
+      [1, 1],
+      [2, 2],
+      [14, 1],
+      [13, 2],
+      [1, 5],
+      [14, 5],
+    ]);
+  },
+  // Yelmo de hierro cerrado, con rendija en cruz y puntas.
+  yelmop(g) {
+    pR(g, 4, 3, 11, 13, '#94a3b8');
+    pR(g, 10, 3, 11, 13, '#475569');
+    pR(g, 5, 2, 10, 2, '#e2e8f0');
+    pR(g, 5, 7, 10, 7, '#150a12');
+    pR(g, 7, 5, 8, 11, '#150a12');
+    pP(g, 5, 7, '#fb7185');
+    pP(g, 10, 7, '#fb7185');
+    pR(g, 4, 13, 11, 13, '#9f1239');
+    for (const x of [5, 8, 10]) pP(g, x, 1, '#e11d48');
+    pP(g, 8, 0, '#fda4af');
+    pR(g, 2, 8, 3, 9, '#e11d48');
+    pR(g, 12, 8, 13, 9, '#9f1239');
+  },
+  // Escudo redondo de obsidiana con un eclipse.
+  rodelao(g) {
+    pD(g, 8, 8, 6, '#4b4b5c', '#26262f');
+    pD(g, 8, 8, 5, '#26262f', '#150a12');
+    pD(g, 8, 8, 3, '#fb7185', '#be123c');
+    pD(g, 7, 7, 2, '#150a12');
+    puntos(g, '#cbd5e1', [
+      [8, 2],
+      [2, 8],
+      [14, 8],
+      [8, 14],
+    ]);
+    pP(g, 4, 4, '#94a3b8');
   },
   // Capa rota por abajo, con ondas de eco.
   mantoe(g) {

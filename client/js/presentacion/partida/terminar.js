@@ -59,7 +59,7 @@ export function toMenu() {
     setH(null);
     setHostG(null);
   }
-  ['team', 'wave', 'bottom', 'toast', 'potbar', 'svc'].forEach((i) => ($(i).style.display = 'none'));
+  ['team', 'wave', 'bottom', 'toast', 'potbar', 'svc', 'registro'].forEach((i) => ($(i).style.display = 'none'));
   pintarPanel(null);
   cerrarPaneles();
   $('over').style.display = 'none';

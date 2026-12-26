@@ -8,6 +8,12 @@ import { pasoToxicos } from '../peste/charcos.js';
 import { pasoColmenas } from '../peste/colmenas.js';
 import { pasoNubes } from '../peste/nubes.js';
 import { pasoSemilla } from '../peste/semilla.js';
+import { pasoAltares } from '../carmesi/altares.js';
+import { pasoAtaudes } from '../carmesi/ataudes.js';
+import { pasoAvisosRobo } from '../carmesi/avisos.js';
+import { pasoJaulas } from '../carmesi/jaulas.js';
+import { pasoPozas } from '../carmesi/pozas.js';
+import { pasoVinculo } from '../carmesi/vinculo.js';
 import { pasoCanon } from '../tormenta/canon.js';
 import { pasoPararrayos } from '../tormenta/pararrayos.js';
 import { pasoRayos } from '../tormenta/rayos.js';
@@ -35,4 +41,10 @@ export function pasoTerreno(h, live, dt) {
   pasoFisuras(h, live);
   pasoAnillos(h);
   pasoVacios(h, live, dt);
+  pasoAltares(h);
+  pasoAtaudes(h, live, dt);
+  pasoPozas(h, live, dt);
+  pasoJaulas(h, live, dt);
+  pasoVinculo(h, live);
+  pasoAvisosRobo(h, dt);
 }

@@ -26,6 +26,11 @@ const JEFES = {
     texto:
       'El Devorador del vacío jala, suelta anillos de daño verdadero y se eleva mientras deja zonas de vacío; bajo media vida ataca más seguido. Da Fragmento del abismo para el herrero.',
   },
+  XS: {
+    premio: 'carmesi',
+    texto:
+      'El Señor de la Sangre drena a todo el que esté en su círculo y sirve cálices que lo curan: rómpelos. Bajo media vida ataca más seguido. Da Corazón de brasa para el herrero.',
+  },
   A: {
     premio: 'herrero',
     texto:

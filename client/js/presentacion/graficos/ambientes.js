@@ -52,9 +52,34 @@ Object.assign(AMBIENTES, {
 for (const k of ['borde', 'astral', 'sineco', 'anillo', 'nucleo']) Object.assign(AMBIENTES[k], { roca: RESTO, deco: DECO_RESTO });
 for (const k of ['charcas', 'raices', 'esporas', 'nido', 'larva'])
   Object.assign(AMBIENTES[k], { roca: PANTANO, deco: DECO_PANTANO });
+// Piedra gótica vino y gris. `aviso`: color de las zonas de peligro, porque el rojo de siempre no se distingue aquí.
+const GOTICO = ['#0c060a', '#2c2229', '#473840', '#6b5861', '#a89aa1'],
+  DECO_GOTICO = [
+    ['skull', 'skull'],
+    ['bone', 'bone'],
+    ['peb', 'losa'],
+    ['cry', 'rubi'],
+  ];
+Object.assign(AMBIENTES, {
+  cripta: { suelo: { b: ['#21161d', '#261a22', '#1d1319'], sp: ['#382731', '#46303d'], dk: '#0f080c', em: '#fb7185', slab: 1 } },
+  claustro: {
+    suelo: { b: ['#1f1a2b', '#241e32', '#1b1625'], sp: ['#352c49', '#43385b'], dk: '#0e0b15', em: '#e879f9', slab: 1 },
+  },
+  azufre: { suelo: { b: ['#2a1712', '#301b15', '#24130f'], sp: ['#4a2a1e', '#5c3424'], dk: '#140a07', em: '#fde047' } },
+  cadenas: { suelo: { b: ['#22202a', '#272530', '#1d1b24'], sp: ['#3a3746', '#494558'], dk: '#100f15', em: '#fda4af', slab: 1 } },
+  catedral: {
+    suelo: { b: ['#2a0f1a', '#30121e', '#240c16'], sp: ['#4a1b2d', '#5e2238'], dk: '#13060b', em: '#fecdd3', slab: 1 },
+  },
+});
+for (const k of ['cripta', 'claustro', 'azufre', 'cadenas', 'catedral'])
+  Object.assign(AMBIENTES[k], { roca: GOTICO, deco: DECO_GOTICO, aviso: '#fde047' });
+// Con qué color se avisa el peligro en ese suelo, si no es el rojo de siempre.
+export const avisoDeSuelo = (lay) => AMBIENTES[lay]?.aviso;
 export const PALETAS_DECO = {
   moho: { a: '#5f7f34' },
   pizarra: { a: '#0d1019', b: '#454e66', c: '#7c88a6' },
   topacio: { a: '#1a1405', b: '#ca8a04', c: '#fef08a' },
+  losa: { a: '#0c060a', b: '#473840', c: '#7c6770' },
+  rubi: { a: '#1a0509', b: '#9f1239', c: '#fda4af' },
   hongo: { a: '#1a0f16', b: '#9d3b6f', c: '#fbcfe8' },
 };

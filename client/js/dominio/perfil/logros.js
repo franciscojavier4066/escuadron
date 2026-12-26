@@ -1,4 +1,4 @@
-export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A', 'PL', 'TH', 'VD'];
+export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A', 'PL', 'TH', 'VD', 'XS'];
 export const ACH = [
   { id: 'k100', c: 'k', n: 100, g: 150, t: 'Cazador novato', i: '⚔️' },
   { id: 'k500', c: 'k', n: 500, g: 300, t: 'Cazador', i: '⚔️' },
@@ -25,6 +25,8 @@ export const ACH = [
   { id: 'TH10', c: 'TH', n: 10, g: 1400, t: 'Dueño de la tormenta', i: '⚡' },
   { id: 'VD1', c: 'VD', n: 1, g: 600, t: 'Al otro lado', i: '🕳' },
   { id: 'VD10', c: 'VD', n: 10, g: 1600, t: 'Vacío vencido', i: '🕳' },
+  { id: 'XS1', c: 'XS', n: 1, g: 700, t: 'Sangre fría', i: '🩸' },
+  { id: 'XS10', c: 'XS', n: 10, g: 1800, t: 'Fin del linaje', i: '🩸' },
   { id: 'g25', c: 'g', n: 25, g: 2000, t: 'Cazagigantes', i: '👑' },
   { id: 'w1', c: 'w', n: 1, g: 100, t: 'Primera victoria', i: '🏆' },
   { id: 'w10', c: 'w', n: 10, g: 400, t: 'Escuadrón probado', i: '🏆' },
@@ -50,6 +52,10 @@ export const ACHD = {
     n > 1
       ? `Derrota ${n} veces al Devorador del vacío de la Grieta del Vacío.`
       : 'Derrota al Devorador del vacío de la Grieta del Vacío.',
+  XS: (n) =>
+    n > 1
+      ? `Derrota ${n} veces al Señor de la Sangre del Bastión Carmesí.`
+      : 'Derrota al Señor de la Sangre del Bastión Carmesí.',
   g: (n) => `Derrota ${n} jefes gigantes (Acechador final o el jefe de un mundo).`,
   w: (n) => (n > 1 ? `Gana ${n} misiones.` : 'Gana tu primera misión.'),
 };
