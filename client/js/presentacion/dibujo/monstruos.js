@@ -118,7 +118,7 @@ export function drawMonster(v, t) {
           : ((v.p2 && MSPR[v.t + '2']) || SP)[
               Math.floor(t * (D.fly || v.fl ? 12 : v.t === 'D' || v.t === 'Y' || D.meteo ? 3 : 4) + (((v.x * 7) | 0) % 3)) % 2
             ],
-      sz = r * ({ z: 2.9, J: 2.5, S: 2.6, P: 2.2, D: 2.9, Y: 2.9, w: 2.6, m: 2.9, k: 2.6, O: 2.6, Q: 2.6, A: 2.6 }[v.t] || 2.7),
+      sz = r * ({ z: 2.9, J: 2.5, S: 2.6, P: 2.2, D: 2.9, Y: 2.9, w: 2.6, m: 2.9, k: 2.6, O: 2.6, A: 2.6 }[v.t] || 2.7),
       fy = D.vuela ? (D.fly ? 0 : 6) + Math.sin(t * 6) * 3 : alto;
     cx.imageSmoothingEnabled = false;
     if (D.clon) cx.globalAlpha = 0.45 + 0.1 * Math.sin(t * 9);

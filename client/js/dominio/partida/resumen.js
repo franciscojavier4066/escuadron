@@ -19,6 +19,7 @@ import { infoToxicos } from './peste/charcos.js';
 import { infoSemilla } from './peste/semilla.js';
 import { svOn } from './pasivas.js';
 import { alturaSalto, enSalto } from './saltos.js';
+import { infoSellos } from './sellos.js';
 import { twInfo } from './torre.js';
 import { BKK } from '../perfil/logros.js';
 
@@ -36,6 +37,7 @@ export function snap() {
     zp: h.pk ? zoneInfo(h, Math.min(h.gz || 0, ZN - 1)) : null,
     wt: h.ex ? 1 : 0,
     tw: twInfo(h),
+    se: infoSellos(h),
     me: infoMeteorito(h),
     ls: infoLosas(h),
     hz: infoCharcos(h),

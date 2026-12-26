@@ -37,23 +37,6 @@ function pObel(f) {
     pP(g, x, y + (f ? -1 : 0), E);
   return pOut(g);
 }
-function pSeal(f) {
-  const g = pxGrid(32),
-    R0 = '#701a75',
-    R1 = '#a21caf',
-    R2 = f ? '#fdf4ff' : '#f0abfc';
-  pD(g, 16, 17, 11, '#2e1065', '#1e0b3a');
-  pD(g, 16, 17, 9, R0);
-  pD(g, 16, 17, 7, '#3b0764');
-  for (let k = 0; k < 8; k++) {
-    const a = (k / 8) * 6.283 + (f ? 0.2 : 0);
-    pP(g, 16 + Math.round(Math.cos(a) * 8), 17 + Math.round(Math.sin(a) * 8), R2);
-  }
-  pR(g, 15, 11, 16, 23, R1);
-  pR(g, 10, 16, 21, 17, R1);
-  pD(g, 16, 17, 2, R2);
-  return pOut(g);
-}
 export function iceRe(g) {
   const P = ['#0b2340', '#1e4f7a', '#3b82c4', '#7dd3fc', '#e0f2fe'];
   return g.map((r) =>
@@ -195,7 +178,6 @@ function pMon(t, f) {
   if (t === 'k') return abyRe(pMon('b', f));
   if (t === 'A') return abyRe(pMon('J', f ? 2 : 0));
   if (t === 'O') return pObel(f);
-  if (t === 'Q') return pSeal(f);
   if (t === 'f') return iceRe(pMon('r', f));
   if (t === 'r') {
     g = pxGrid(18);
@@ -387,7 +369,7 @@ function pMon(t, f) {
 }
 export const MSPR = {};
 export function buildMonSprites() {
-  for (const t of ['r', 'e', 'b', 'h', 'z', 'S', 'J', 'P', 'D', 'w', 'Y', 'i', 'f', 'm', 'k', 'O', 'Q', 'A']) {
+  for (const t of ['r', 'e', 'b', 'h', 'z', 'S', 'J', 'P', 'D', 'w', 'Y', 'i', 'f', 'm', 'k', 'O', 'A']) {
     MSPR[t] =
       t === 'D' || t === 'Y'
         ? [pCanvas(pMon(t, 0)), pCanvas(pMon(t, 1)), pCanvas(pMon(t, 2))]

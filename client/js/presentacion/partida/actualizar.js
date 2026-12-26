@@ -308,12 +308,16 @@ export function clientTick(dt, now) {
       54: ['¡' + (Object.values(MON)[v]?.n || 'Subjefe') + '!', '#fb7185', 24],
       52: ['¡Escudo de escarcha!', '#5eead4', 16],
       53: ['Escudo -' + v, '#5eead4', 14],
+      60: ['¡Llevas un sello! Corre al altar', '#f0abfc', 22],
+      61: ['Sello en el altar: ' + Math.floor(v / 10) + '/' + (v % 10), '#4ade80', 24],
+      62: ['¡Se cayó el sello!', '#ff3b5c', 22],
       19: ['-' + v, '#84cc16', 14],
     }[k];
     if (k === 9) {
       sfx('lvl');
       toast((CHT[v]?.n || 'Cofre') + ' abierto', 1.8);
     }
+    if (k === 60 || k === 61) sfx(k === 61 ? 'lvl' : 'pick');
     if (k === 10 && PAS[v]) toast('Pasiva de misión: ' + PAS[v][0] + ' (' + PAS[v][1] + ')', 2.6);
     if (T) TXT.push({ x, y, s: T[0], c: T[1], z: T[2], t: 1, m: 1 });
     if (k === 5 || k === 6 || k === 7) sfx('pick');

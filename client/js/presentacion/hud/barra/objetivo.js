@@ -19,7 +19,12 @@ function enfrentamiento(G, idx) {
     vivos = jugadores.filter((j) => !j.caido && !j.salio).length;
   return `Enfrentamiento · Quedan ${vivos} héroes · Eliminaste a ${jugadores[idx].eliminados} · El último en pie gana`;
 }
-function pisoTorre([piso, tipo, quedan]) {
+function retoSellos(puestos, sellos, idx) {
+  const mio = sellos.find((s) => s[2] === idx);
+  if (!mio) return `lleva los sellos al altar (${puestos}/${sellos.length})`;
+  return mio[3] ? `aguanta en el altar: ${mio[3]} %` : '¡llevas un sello! Corre al altar, te persiguen';
+}
+function pisoTorre([piso, tipo, quedan], sellos = [], idx) {
   const titulo = `Piso ${piso + 1}/7 · ${TWN[tipo] || ''}`;
   if (quedan < 0) return titulo + ': avanza para empezar';
   const retos = [
@@ -27,7 +32,7 @@ function pisoTorre([piso, tipo, quedan]) {
     'derrota al Caballero que lleva la llave',
     `aguanta ${quedan} s`,
     `quedan ${quedan} obeliscos en pie`,
-    'rompe uno: los falsos traen emboscada',
+    retoSellos(quedan, sellos, idx),
     `sepáralos, juntos se curan (quedan ${quedan})`,
     'derrótalo para que aparezca el herrero',
   ];
@@ -77,7 +82,7 @@ export function textoObjetivo(G, idx, y) {
   if (G.tu) return 'Tutorial';
   const dificultad = G.df ? DIF[G.df].n + ' · ' : '';
   if (CURM.pvp) return dificultad + enfrentamiento(G, idx);
-  if (CURM.tower && G.tw && !G.wt) return dificultad + pisoTorre(G.tw);
+  if (CURM.tower && G.tw && !G.wt) return dificultad + pisoTorre(G.tw, G.se?.[2], idx);
   if (G.cam && !G.wt) return dificultad + camara(G.cam);
   const zona = Math.min(ZN, Math.max(1, ZN - Math.floor(y / ZH)));
   return dificultad + peligro(G) + (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) + tarea(G);

@@ -41,7 +41,7 @@ test('ataca al más cercano que alcanza y a nadie si están lejos', () => {
 
 test('no gasta plantas ni sellos: esos los decide el jugador', () => {
   const m = en(200);
-  assert.equal(blancoAutomatico(heroe('mago'), [en(50, { t: 'P' }), en(60, { t: 'Q' }), m]), m);
+  assert.equal(blancoAutomatico(heroe('mago'), [en(50, { t: 'P' }), en(60, { t: 'Cl' }), m]), m);
 });
 
 test('da prioridad a quien está hacia donde se apunta, y si ahí no hay nadie sigue atacando al más cercano', () => {

@@ -59,7 +59,6 @@ export const MON = {
   m: { n: 'Diablillo', hp: 60, sp: 185, r: 13, dmg: 12, ty: 'm', rng: 24, cd: 0.8, xp: 12, col: '#f43f5e', vuela: 1 },
   k: { n: 'Caballero del abismo', hp: 360, sp: 70, r: 26, dmg: 40, ty: 'f', rng: 44, cd: 1.5, xp: 50, col: '#a855f7' },
   O: { n: 'Obelisco', hp: 900, sp: 0, r: 30, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 60, col: '#d946ef', stat: 1 },
-  Q: { n: 'Sello', hp: 520, sp: 0, r: 26, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 40, col: '#f0abfc', stat: 1 },
   A: { n: 'Señor del Abismo', hp: 6500, sp: 58, r: 66, dmg: 100, ty: 'm', rng: 140, cd: 2, xp: 700, col: '#e11d48', boss: 1 },
   // Glaciar Eco (cómo pelean: partida/glaciar/enemigos.js)
   Cr: { n: 'Cristalino Errante', hp: 48, sp: 265, r: 14, dmg: 13, ty: 'f', rng: 20, cd: 0.9, xp: 11, col: '#67e8f9' },

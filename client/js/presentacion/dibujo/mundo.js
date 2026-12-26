@@ -14,6 +14,7 @@ import { dibujarNubes, dibujarSueloPeste } from './peste.js';
 import { dibujarSueloTormenta } from './tormenta.js';
 import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { drawPlayer } from './jugadores.js';
+import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
 import { drawMonster } from './monstruos.js';
@@ -122,6 +123,7 @@ export function drawWorld(t, dt) {
       cx.fillStyle = c;
       cx.fillText('Revivir a ' + String(G.nm[i]).slice(0, 16), s[17], s[18] + 150);
     });
+    dibujarSueloSellos(t);
     dibujarSueloMeteorito(G.me, t, dt);
     for (const a of G.aw) {
       if (a[6]) {
@@ -298,6 +300,7 @@ export function drawWorld(t, dt) {
     }
     cx.shadowBlur = 0;
     G.ps.forEach((_, i) => drawPlayer(i, posOf(i), t));
+    dibujarSellosLlevados(t);
     for (const p of G.sp || []) {
       const c = p[2] === 1 ? '#7dd3fc' : p[2] === 3 ? '#a3e635' : '#ff7a1a';
       cx.save();
@@ -450,7 +453,8 @@ export function drawWorld(t, dt) {
         cx.fillStyle = '#ff8a8f';
         cx.font = '700 18px "Chakra Petch",sans-serif';
         cx.textAlign = 'center';
-        for (let x = 300; x < WW; x += 600) cx.fillText('Paso bloqueado · derrota al subjefe', x, y + 28);
+        for (let x = 300; x < WW; x += 600)
+          cx.fillText(CURM.tower ? 'Paso bloqueado · supera el reto del piso' : 'Paso bloqueado · derrota al subjefe', x, y + 28);
       }
     }
     const c0 = Math.max(0, Math.floor(camX / FCELL)),
@@ -557,6 +561,7 @@ export function drawWorld(t, dt) {
     }
     dibujarMeteoritoMinimapa(G.me, mx, my, s, t);
     dibujarTormentaMinimapa(mx, my, s);
+    dibujarSellosMinimapa(mx, my, s, t);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
       const col = CHT[c[1]].col;
