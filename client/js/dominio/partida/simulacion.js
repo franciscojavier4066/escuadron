@@ -7,6 +7,7 @@ import { pasoEntrenamiento } from './entrenamiento.js';
 import { H } from './estado.js';
 import { pasoTerreno } from './terreno/terreno.js';
 import { hordeTick, wakePacks } from './grupos.js';
+import { pasoHordas } from './hordas.js';
 import { pasoJugador, pasoRevivir } from './jugadores.js';
 import { pasoMeteorito } from './meteorito.js';
 import { pasoMonstruos, pasoQuemaduras } from './monstruos.js';
@@ -54,6 +55,7 @@ export function hostTick(dt) {
   }
   wakePacks(h, live);
   hordeTick(h, live, dt);
+  pasoHordas(h, live, dt);
   pasoMeteorito(h, live, dt);
   pasoTerreno(h, live, dt);
   if (CURM.tower) {

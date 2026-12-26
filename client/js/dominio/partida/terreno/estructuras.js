@@ -3,6 +3,7 @@ import { clamp } from '../../comun/util.js';
 import { WH } from '../../mundos/mapa.js';
 import { MON } from '../../mundos/monstruos.js';
 import { alcanzable, tocaRoca } from '../../mundos/obstaculos.js';
+import { sinEnjambre } from '../enjambre.js';
 import { dejarFijo, spawnMon } from '../grupos.js';
 
 const TOPE = 40; // con tantos monstruos en pie ya no se llama a más
@@ -21,7 +22,7 @@ export function ponerFijo(h, t, x, y) {
 }
 // Llama a `n` monstruos alrededor de un punto.
 export function llamarEn(h, t, n, x, y, radio) {
-  for (let k = 0; k < n && h.mons.length < TOPE; k++) {
+  for (let k = 0; k < n && sinEnjambre(h).length < TOPE; k++) {
     spawnMon(t);
     const m = h.mons[h.mons.length - 1],
       a = (k / n) * 6.283 + h.t;

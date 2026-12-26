@@ -3,8 +3,9 @@ import { test } from 'node:test';
 import { ASEDIO } from '../client/js/dominio/mundos/asedio.js';
 import { WH } from '../client/js/dominio/mundos/mapa.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
-import { esEnjambre, infoEnjambre, pasoAsedio, sinEnjambre, topeDemonios } from '../client/js/dominio/partida/asedio.js';
+import { pasoAsedio, topeDemonios } from '../client/js/dominio/partida/asedio.js';
 import { dmgMon, killMon } from '../client/js/dominio/partida/dano.js';
+import { esEnjambre, infoEnjambre, sinEnjambre } from '../client/js/dominio/partida/enjambre.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
 import { leerEnjambre } from '../client/js/dominio/partida/leer-resumen.js';
@@ -46,7 +47,7 @@ test('fuera de la Torre no hay asedio', () => {
     P.hp = 1e6;
     hostTick(0.05);
   }
-  assert.ok(!h.mons.some(esEnjambre) && !h.asedio);
+  assert.ok(!h.asedio && h.aw.every((a) => !a.met));
 });
 
 test('en la Torre no cae el meteorito con recompensa', () => {
@@ -126,7 +127,10 @@ test('por la red viajan todos los demonios, aparte de los demás monstruos', () 
   assert.equal(g.m.length, 32);
   assert.ok(g.m.every((x) => x[1] === 'k'));
   assert.equal(L.length, topeDemonios(h));
-  assert.deepEqual(L[0], [m.id, 'Di', Math.round(m.x), Math.round(m.y), 50, 1, 1, null, 0, 0, null]);
+  assert.deepEqual(
+    L.find((x) => x[0] === m.id),
+    [m.id, 'Di', Math.round(m.x), Math.round(m.y), 50, 1, 1, null, 0, 0, null],
+  );
   assert.ok(JSON.stringify(g.en).length < 500);
   assert.equal(infoEnjambre({ mons: sinEnjambre(h) }).length, 0);
   assert.deepEqual(leerEnjambre(undefined), []);

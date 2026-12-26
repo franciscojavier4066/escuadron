@@ -5,7 +5,7 @@ import { MON, ZTY } from '../mundos/monstruos.js';
 import { dmgPlayer } from './dano.js';
 import { H, ht } from './estado.js';
 import { addCold, addFire, frenar } from './estados-alterados.js';
-import { sinEnjambre } from './asedio.js';
+import { sinEnjambre } from './enjambre.js';
 import { spawnMon } from './grupos.js';
 
 // Inteligencia de los jefes. Cada función devuelve true si el monstruo ya gastó su turno (embestir, volar, soplar).
@@ -70,7 +70,7 @@ export function llamarAyudantes(h, m, dt) {
       m.hw = 2.5;
     }
     m.hw -= dt;
-    if (m.hw <= 0 && h.mons.length < 44) {
+    if (m.hw <= 0 && sinEnjambre(h).length < 44) {
       const n = h.pl.filter((P) => !P.left).length,
         fin = !!m.fin,
         z = m.zb != null ? m.zb : ZN - 1,

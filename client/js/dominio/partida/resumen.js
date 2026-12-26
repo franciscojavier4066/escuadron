@@ -8,7 +8,7 @@ import { pstats } from './estadisticas.js';
 import { H, bmask, pst } from './estado.js';
 import { infoEntrenamiento } from './entrenamiento.js';
 import { DOTM } from './estados-alterados.js';
-import { infoEnjambre, sinEnjambre } from './asedio.js';
+import { infoEnjambre, sinEnjambre } from './enjambre.js';
 import { infoArena } from './terreno/arena.js';
 import { infoCharcos } from './terreno/charcos.js';
 import { infoVacios } from './vacio/zonas.js';

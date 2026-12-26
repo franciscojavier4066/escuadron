@@ -3,7 +3,7 @@ import { clamp, rnd } from '../comun/util.js';
 import { DIF } from '../mundos/dificultad.js';
 import { WH, ZH, ZN, pushOut } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
-import { sinEnjambre } from './asedio.js';
+import { sinEnjambre } from './enjambre.js';
 import { ht } from './estado.js';
 import { spawnMon } from './grupos.js';
 

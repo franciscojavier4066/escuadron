@@ -1,9 +1,11 @@
-// Los demonios del enjambre (los arma `infoEnjambre` en asedio.js), con la misma forma que los demás monstruos.
+import { ENJAMBRE } from '../mundos/monstruos.js';
+
+// Los monstruos del enjambre (los arma `infoEnjambre` en enjambre.js), con la misma forma que los demás monstruos.
 export function leerEnjambre(en) {
   const L = [];
   for (let i = 0; i + 3 < (en?.length || 0); i += 4) {
     const e = en[i + 3];
-    L.push([en[i], 'Di', en[i + 1], en[i + 2], e & 127, e & 128 ? 1 : 0, e & 256 ? 1 : 0, null, 0, 0, null]);
+    L.push([en[i], ENJAMBRE[e >> 9] || 'Di', en[i + 1], en[i + 2], e & 127, e & 128 ? 1 : 0, e & 256 ? 1 : 0, null, 0, 0, null]);
   }
   return L;
 }

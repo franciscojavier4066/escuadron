@@ -1,4 +1,5 @@
 import { rnd } from '../../dominio/comun/util.js';
+import { ENJAMBRE, MON } from '../../dominio/mundos/monstruos.js';
 import { SVE, SVP } from '../../dominio/partida/pasivas-catalogo.js';
 import { toast } from '../comun/toast.js';
 import { bolt, pxb } from '../efectos/crear.js';
@@ -53,6 +54,10 @@ export function svEvents() {
       setShake(0.5);
       FX.push({ k: 'wave', x, y, r: 600, t: 0.8, m: 0.8, pal: PAL.blood });
       toast(`¡${a} enemigos te rodean!`, 1.8);
+    } else if (k === 'hg') {
+      toast(`☠ ¡Horda de ${MON[ENJAMBRE[a]].varios}!`, 2);
+      sfx('hit');
+      setShake(0.25);
     } else if (k === 'e') {
       const E0 = SVE[b];
       if (a === idx && E0) {

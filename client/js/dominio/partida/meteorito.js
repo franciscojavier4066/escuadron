@@ -12,6 +12,7 @@ import { pstats } from './estadisticas.js';
 import { setDOTF } from './estado.js';
 import { addCold, addFire, addPoison, descargar, romperEscudos } from './estados-alterados.js';
 import { vientoCerca } from './terreno/viento.js';
+import { sinEnjambre } from './enjambre.js';
 import { spawnMon } from './grupos.js';
 import { svEvt } from './pasivas.js';
 
@@ -122,7 +123,7 @@ function oleada(h, M) {
   const { crias } = METEORITOS[M.tipo],
     n = h.pl.filter((P) => !P.left).length,
     cnt = Math.round((2 + n) * DIF[h.df | 0].cnt);
-  for (let i = 0; i < cnt && h.mons.length < TOPE_MONSTRUOS; i++) {
+  for (let i = 0; i < cnt && sinEnjambre(h).length < TOPE_MONSTRUOS; i++) {
     const a = (i / cnt) * 6.283 + rnd(-0.2, 0.2);
     poner(h, crias[(i + M.oleada) % crias.length], M.x + Math.cos(a) * 110, M.y + Math.sin(a) * 110);
   }
