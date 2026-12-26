@@ -6,6 +6,7 @@ import { MON } from '../mundos/monstruos.js';
 import { sinEnjambre } from './asedio.js';
 import { ht } from './estado.js';
 import { spawnMon } from './grupos.js';
+import { pasoSellos, ponerSellos, sellosPuestos } from './sellos.js';
 
 export function twSp(h, t, x, y, z, hm) {
   spawnMon(t, 0, 0, 0, hm || 1);
@@ -21,7 +22,7 @@ export const TWN = [
   'La llave',
   'Resiste',
   'Rompe los obeliscos',
-  'El sello verdadero',
+  'Los sellos del altar',
   'Guardianes gemelos',
   'Señor del Abismo',
 ];
@@ -44,7 +45,6 @@ function twStart(h, z) {
   T.z = z;
   T.done = 0;
   T.t = 0;
-  T.ok = -1;
   if (z === 0) {
     for (let g = 0; g < 3; g++) twGroup(h, z, c, ['m', 'm', 'r', 'e']);
   } else if (z === 1) {
@@ -59,11 +59,7 @@ function twStart(h, z) {
         o.sum = rnd(1, 3);
       }
   } else if (z === 4) {
-    T.ok = Math.floor(Math.random() * 3);
-    [0.25, 0.5, 0.75].forEach((fx, i) => {
-      const q = twSp(h, 'Q', WW * fx, y0 + ZH * 0.42, z, 1 + 0.1 * (n - 1));
-      q.si = i;
-    });
+    ponerSellos(h, z);
     twGroup(h, z, c, ['e', 'h', 'm']);
   } else if (z === 5) {
     for (const fx of [0.4, 0.6]) {
@@ -125,6 +121,7 @@ export function towerTick(h, live, dt) {
     }
     if (!al('O').length) T.done = 1;
   }
+  if (z === 4 && pasoSellos(h, live, dt)) T.done = 1;
   if (z === 5) {
     const tw = al().filter((m) => m.twin);
     if (tw.length === 2 && Math.hypot(tw[0].x - tw[1].x, tw[0].y - tw[1].y) < 380)
@@ -145,7 +142,7 @@ export function towerTick(h, live, dt) {
         ht(Q.x, Q.y - 100, 301, 37);
       }
     for (const m of al())
-      if (m.t === 'O' || m.t === 'Q') {
+      if (m.t === 'O') {
         m.quiet = 1;
         m.hp = 0;
       }
@@ -159,5 +156,20 @@ export function twInfo(h) {
   if (z >= ZN - 1) return [z, 6, 0, 0];
   if (T.z !== z) return [z, z, -1, 0];
   const al = (t) => h.mons.filter((m) => m.tz === z && m.hp > 0 && (!t || m.t === t)).length;
-  return [z, z, z === 0 ? al() : z === 2 ? Math.max(0, Math.ceil(60 - T.t)) : z === 3 ? al('O') : z === 5 ? al('k') : 0, 0];
+  return [
+    z,
+    z,
+    z === 0
+      ? al()
+      : z === 2
+        ? Math.max(0, Math.ceil(60 - T.t))
+        : z === 3
+          ? al('O')
+          : z === 4
+            ? sellosPuestos(h)
+            : z === 5
+              ? al('k')
+              : 0,
+    0,
+  ];
 }

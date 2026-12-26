@@ -30,7 +30,6 @@ import { explotaClon } from './glaciar/enemigos.js';
 import { alMorirJefe } from './jefes-mundos.js';
 import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
-import { twSp } from './torre.js';
 import { soltar } from './suelo.js';
 
 export function usePot(P, i) {
@@ -254,17 +253,6 @@ export function killMon(m, P) {
       else if (Math.random() < (CURM.ice ? 0.3 : 0.5)) gm(CURM.ice ? 1 : 0, 1);
     }
     if (m.t === 'm' && !m.quiet) H.aw.push({ x: m.x, y: m.y, r: 75, t: 0.45, m: 0.45, dmg: m.dmg * 1.6, el: 0 });
-    if (m.t === 'Q' && H.tw && H.tw.z === m.tz) {
-      if (m.si === H.tw.ok) H.tw.done = 1;
-      else {
-        ht(m.x, m.y - 60, 0, 39);
-        const P0 = H.pl.find((Q) => !Q.left && !Q.dead) || { x: m.x, y: m.y };
-        for (let n = 0; n < 5 + H.pl.filter((Q) => !Q.left).length; n++) {
-          const a = (n / 6) * 6.283;
-          twSp(H, ['m', 'm', 'k', 'e'][n % 4], m.x + Math.cos(a) * 170, m.y + Math.sin(a) * 170, m.tz);
-        }
-      }
-    }
     if (m.key && H.tw && H.tw.z === m.tz) {
       H.tw.done = 1;
       ht(m.x, m.y - 60, 0, 38);
