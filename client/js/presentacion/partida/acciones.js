@@ -11,7 +11,7 @@ import { spawnFx } from '../efectos/crear.js';
 import { cdLocal } from './actualizar.js';
 import { autoActivo } from './automatico.js';
 import { kbMode, kbPt } from './controles.js';
-import { G, L, TXT, camX, camY, idx, introLock, mouse, seenAct } from './estado.js';
+import { G, L, TXT, camX, camY, enPausa, idx, introLock, mouse, seenAct } from './estado.js';
 import { sfx } from '../sonido/efectos.js';
 
 export function mouseWorld() {
@@ -33,7 +33,7 @@ function noEnergy(k, need, have) {
   sfx('no');
 }
 export function doAct(k) {
-  if (mode !== 'game' || !G || G.st !== 'play' || introLock() || G.pl[idx][14] & 4096) return;
+  if (mode !== 'game' || !G || G.st !== 'play' || enPausa() || introLock() || G.pl[idx][14] & 4096) return;
   const st = G.pl[idx];
   if (st[6]) return;
   if (k !== 'b' && !(st[24] || [])[RKI[k]]) {
@@ -92,7 +92,7 @@ export function upAct(k) {
   sfx('ab');
 }
 export function drinkPot(i) {
-  if (mode !== 'game' || !G || G.st !== 'play') return;
+  if (mode !== 'game' || !G || G.st !== 'play' || enPausa()) return;
   const st = G.pl[idx];
   if (st[6]) return;
   if (st[2] < POT[i].lv) {
@@ -158,6 +158,7 @@ export function jump() {
     mode !== 'game' ||
     !G ||
     G.st !== 'play' ||
+    enPausa() ||
     introLock() ||
     G.pl[idx][14] & (4096 | 8192) ||
     G.pl[idx][6] ||

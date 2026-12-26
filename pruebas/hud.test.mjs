@@ -63,19 +63,21 @@ test('barra: una combinación ocupa dos espacios de pasivas', () => {
   assert.deepEqual([evoluciones.length, sueltas.map((s) => s.i), libres], [1, [6], 1]);
 });
 
-test('elegir pasiva: solo lo que ya se ve, una vez, y vuelve a salir con otra oferta', () => {
-  let p = { niveles: [[1, 2]], evoluciones: [], oferta: [1, 4, 6], tiempo: 4.2 };
+test('elegir pasiva: solo lo que ya se ve, una vez, y vuelve a salir con otra oferta aunque sea igual', () => {
+  let p;
+  const ofrecer = (oferta, turno, tiempo = 0) => (p = { niveles: [[1, 2]], evoluciones: [], oferta, tiempo, turno });
   const enviados = [],
     vm = crearEleccionVM({ leer: () => p, enviar: (n) => enviados.push(n) });
+  ofrecer([1, 4, 6], 1);
   assert.equal(vm.elegir(0), false);
   const s = vm.estado();
-  assert.deepEqual([s.segundos, s.opciones.map((o) => o.nota)], [5, ['Nivel 3', 'Nueva', 'Nueva']]);
+  assert.deepEqual([s.segundos, s.opciones.map((o) => o.nota)], [0, ['Nivel 3', 'Nueva', 'Nueva']]);
   assert.equal(vm.elegir(5), false);
   assert.equal(vm.elegir(1), true);
   assert.equal(vm.elegir(1), false);
   assert.equal(vm.estado(), null);
-  p = { ...p, oferta: [0, 2, 3] };
-  assert.equal(vm.estado().opciones[0].i, 0);
+  ofrecer([1, 4, 6], 2, 4.2);
+  assert.deepEqual([vm.estado().opciones[0].i, vm.estado().segundos], [1, 5]);
   assert.deepEqual(enviados, [1]);
 });
 

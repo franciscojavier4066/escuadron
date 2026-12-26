@@ -35,6 +35,7 @@ import {
   PV,
   RUL,
   TXT,
+  enPausa,
   idx,
   introLock,
   lastG,
@@ -97,6 +98,10 @@ export function clientTick(dt, now) {
     return;
   }
   if (idx < 0) return;
+  if (enPausa()) {
+    push(false);
+    return;
+  }
   const st = G.pl[idx],
     dead = st[6],
     R = ROLES[me.rl];

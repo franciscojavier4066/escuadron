@@ -337,7 +337,6 @@ export function dmgPlayer(Q, amt, type, el, pk, fp) {
     amt *= 0.5;
     Q.egc = H.t + 10;
   }
-  if (Q.so && !DOTF) amt *= 0.5;
   if (Q.rs?.has('muro')) amt *= 0.94;
   if (!DOTF && Q.rs?.has('esquiva') && Math.random() < 0.08) {
     ht(Q.x, Q.y - 30, 0, 15);

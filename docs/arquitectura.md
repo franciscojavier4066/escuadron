@@ -71,6 +71,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Daño, botín o pasivas del «?» | `dominio/partida/` (nombres y combinaciones en `pasivas-catalogo.js`) |
 | Las pasivas que se compran en el menú: costos, niveles y cuántas se llevan | `dominio/perfil/pasivas.js` (fuerza de cada nivel en `dominio/partida/pasivas-catalogo.js`; pantalla en `presentacion/menu/pasivas/`) |
 | Onda de choque, Estrella fugaz, Drenaje vital y Escudo de luz | `dominio/partida/pasivas-apoyo.js` (lo que se ve: `presentacion/efectos/pasivas.js`) |
+| Elegir una pasiva: pausa si juegas solo, inmunidad y segundos con amigos | `dominio/partida/eleccion.js` (panel en `presentacion/hud/eleccion/`) |
 | El diccionario de combinaciones | `presentacion/hud/combinaciones/` y `dominio/perfil/combinaciones.js` |
 | Comprar, equipar, forjar, piedras o mochila | `dominio/perfil/arsenal.js` |
 | El herrero | `dominio/perfil/herrero.js` y `presentacion/menu/herrero/` |

@@ -2,6 +2,7 @@ import { CHT } from '../../../dominio/objetos/cofres.js';
 import { MATS, UPC } from '../../../dominio/objetos/mejora.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { PASIVAS_LLEVAR, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { SEGUNDOS_ELECCION } from '../../../dominio/partida/eleccion.js';
 import { chestImg } from '../../dibujo/objetos.js';
 import { SVI, matSvg, potSvg } from '../../graficos/iconos.js';
 import { filasHtml } from '../../hud/combinaciones/filas.js';
@@ -19,7 +20,7 @@ export const herrero = (s) => {
 
 export const pasivas = (s) => {
   return (
-    `<p class="in">Los monstruos a veces sueltan un <b>?</b> (2.5 %; los subjefes siempre). Cada ? tiene dueño, como el botín. Al tocarlo eliges 1 de 3 pasivas en 5 s (teclas 1 2 3 o clic); la partida sigue y recibes 50 % menos daño mientras eliges. Llevas hasta 4 pasivas; si repites una, sube de nivel (I, II, III). Las que recoges se pierden al terminar la misión. En la sección Pasivas del menú las compras con oro para siempre, las subes hasta el nivel V y eliges ${PASIVAS_LLEVAR} para empezar cada misión con ellas.</p><div class="achg">` +
+    `<p class="in">Los monstruos a veces sueltan un <b>?</b> (2.5 %; los subjefes siempre). Cada ? tiene dueño, como el botín. Al tocarlo eliges 1 de 3 pasivas (teclas 1 2 3 o clic). Si juegas solo, el juego se pausa hasta que elijas. Con amigos sigue: tienes ${SEGUNDOS_ELECCION} s sin recibir daño y, si se acaban, te quedas con la primera. Llevas hasta 4 pasivas; si repites una, sube de nivel (I, II, III). Las que recoges se pierden al terminar la misión. En la sección Pasivas del menú las compras con oro para siempre, las subes hasta el nivel V y eliges ${PASIVAS_LLEVAR} para empezar cada misión con ellas.</p><div class="achg">` +
     SVP.map(
       (P0, i) =>
         `<div class="ach" style="border-color:${P0.c}"><span style="width:34px;height:34px;display:inline-block">${SVI[i]}</span><div><b style="color:${P0.c}">${P0.n}</b><small>${P0.d}</small></div></div>`,

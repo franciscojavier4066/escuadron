@@ -16,14 +16,14 @@ export const eligiendoPasiva = vm.hayOferta;
 const opcionHtml = (o, n) =>
   `<button type="button" class="svk" data-sv="${n}" style="--c:${o.c}"><kbd>${n + 1}</kbd>${SVI[o.i]}<b>${o.n}</b><small class="svl">${o.nota}</small><small>${o.d}</small></button>`;
 
+const ofertaHtml = ({ segundos, opciones }) =>
+  `<div class="svh">✦ Elige una pasiva${segundos ? ` <b>${segundos} s</b>` : ''}<small>${segundos ? 'No recibes daño mientras eliges. Si se acaba el tiempo, te toca la primera' : 'El juego está en pausa: elige con calma'} · teclas 1 2 3 o clic</small></div><div class="svr">${opciones.map(opcionHtml).join('')}</div>`;
+
 export function pintarEleccion() {
   const s = vm.estado();
   $('svc').style.display = s ? 'block' : 'none';
-  if (s)
-    pintarSiCambia(
-      'svc',
-      `<div class="svh">✦ Elige una pasiva <b>${s.segundos} s</b><small>Mientras eliges recibes 50 % menos daño · teclas 1 2 3</small></div><div class="svr">${s.opciones.map(opcionHtml).join('')}</div>`,
-    );
+  $('svc').classList.toggle('pausa', !!s && !s.segundos);
+  if (s) pintarSiCambia('svc', ofertaHtml(s));
 }
 export function elegirPasiva(n) {
   if (!vm.elegir(n)) return;

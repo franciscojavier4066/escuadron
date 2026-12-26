@@ -1,4 +1,4 @@
-import { clamp, rnd } from '../comun/util.js';
+import { rnd } from '../comun/util.js';
 import { ENER, hpCost } from '../heroes/energia.js';
 import { RKI, cdOf, rkArr, rkCap, rkPts } from '../heroes/habilidades.js';
 import { DIF } from '../mundos/dificultad.js';
@@ -10,7 +10,7 @@ import { alGastarEnergia, parteDeCostoEnVida } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
 import { cast } from './habilidades.js';
-import { svPick } from './pasivas.js';
+import { elegir } from './eleccion.js';
 
 // Ritmo del básico. En línea los golpes llegan a saltos: uno que se adelanta un poco no se pierde,
 // pero cuenta para el siguiente, así que nadie pega más rápido de lo que le toca.
@@ -62,7 +62,7 @@ export function hostActions(P, s) {
       continue;
     }
     if (typeof k === 'string' && k[0] === 'v' && k.length === 2) {
-      svPick(P, clamp(+k[1] | 0, 0, 2));
+      elegir(P, seq, k);
       continue;
     }
     if (P.dead || P.left || !['b', 'q', 'w', 'e', 'r'].includes(k)) continue;

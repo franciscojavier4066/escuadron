@@ -18,6 +18,7 @@ import { infoMeteorito } from './meteorito.js';
 import { infoToxicos } from './peste/charcos.js';
 import { infoSemilla } from './peste/semilla.js';
 import { svOn } from './pasivas.js';
+import { enPausa, tiempoEleccion } from './eleccion.js';
 import { alturaSalto, enSalto } from './saltos.js';
 import { infoSellos } from './sellos.js';
 import { twInfo } from './torre.js';
@@ -114,7 +115,7 @@ export function snap() {
         BKK.map((k) => (P.bk || {})[k] | 0),
         P.mat || [0, 0, 0, 0],
         P.pk | 0,
-        P.sv ? [Object.entries(P.sv).map(([i, l]) => [+i, l]), P.se, P.so || 0, P.so ? +P.sot.toFixed(1) : 0] : 0,
+        P.sv ? [Object.entries(P.sv).map(([i, l]) => [+i, l]), P.se, P.so || 0, tiempoEleccion(h, P), P.son | 0] : 0,
         P.mtr || 0,
       ];
     }),
@@ -128,6 +129,7 @@ export function snap() {
     sp: (h.svp || []).slice(0, 30).map((p) => [Math.round(p.x), Math.round(p.y), p.k]),
     sev: h.sev || [],
     ht2: h.t,
+    pau: enPausa(h) ? 1 : 0,
     ru: h.pl.map((P) => P.ru.b),
     df: h.df | 0,
     ch: h.ch

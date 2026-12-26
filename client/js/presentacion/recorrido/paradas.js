@@ -151,7 +151,7 @@ export const PARTIDA = [
     donde: ['#stats'],
     titulo: 'Pasivas «?» y objetos',
     texto:
-      'Algunos monstruos sueltan un «?». Tócalo y elige 1 de 3 poderes con [1] [2] [3]. Llevas hasta 4, y ciertas parejas se combinan en uno más fuerte: míralas con [C]. Aquí también salen tus objetos equipados.',
+      'Algunos monstruos sueltan un «?». Tócalo y elige 1 de 3 poderes con [1] [2] [3]: solo, el juego se pausa; con amigos, no recibes daño mientras eliges. Llevas hasta 4, y ciertas parejas se combinan en uno más fuerte: míralas con [C]. Aquí también salen tus objetos equipados.',
   },
   {
     id: 'botones',

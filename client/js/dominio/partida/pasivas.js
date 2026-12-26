@@ -8,6 +8,7 @@ import { DK, H, ht, setDK } from './estado.js';
 import { burnM, psnM } from './estados-alterados.js';
 import { soltar } from './suelo.js';
 import { ESPACIOS_PASIVAS, FUERZA, NIVEL_MAXIMO, NIVEL_PARTIDA, PASIVAS_LLEVAR, SVE, SVP } from './pasivas-catalogo.js';
+import { SEGUNDOS_ELECCION, pasoEleccion } from './eleccion.js';
 import { pasivasDeApoyo } from './pasivas-apoyo.js';
 
 const svEvo = (P, i) => !!P.se && P.se.some((e) => SVE[e].a === i || SVE[e].b === i);
@@ -53,7 +54,8 @@ export function svOffer(P) {
     [c[k], c[j]] = [c[j], c[k]];
   }
   P.so = c.slice(0, 3);
-  P.sot = 5;
+  P.sot = SEGUNDOS_ELECCION;
+  P.son = (P.son | 0) + 1; // distingue dos ofertas iguales seguidas
 }
 // Une las parejas que ya están en nivel III o más y devuelve las combinaciones nuevas.
 function combinar(P) {
@@ -121,10 +123,7 @@ export function svPara(w, x, y) {
 }
 export function svTick(P, dt, h) {
   if (!P.sv) return;
-  if (P.so) {
-    P.sot -= dt;
-    if (P.sot <= 0) svPick(P, Math.floor(Math.random() * P.so.length));
-  }
+  pasoEleccion(P, dt);
   if (P.dead || P.left || h.st !== 'play') return;
   const S = pstats(P),
     B = 12 + 6 * P.lvl + 0.25 * (S.atk + (S.ap || 0)),
