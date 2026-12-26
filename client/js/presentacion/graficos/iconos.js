@@ -64,6 +64,38 @@ export const SVI = [
     ['#881337', '#f43f5e', '#ffe4e6'],
     ['M1 1h2v1h2v-1h2v1h1v2h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1z', 'M2 2h1v1h2v-1h1v2h-1v1h-2v-1h-1z', 'M2 2h1v1h-1z'],
   ),
+  svPx(
+    ['#581c87', '#c084fc', '#faf5ff'],
+    [
+      'M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM2 2v4h4v-4z',
+      'M2 1h4v1h-4zM1 2h1v4h-1zM6 2h1v4h-1zM2 6h4v1h-4z',
+      'M3 3h2v2h-2z',
+    ],
+  ),
+  svPx(
+    ['#b45309', '#fbbf24', '#fffbeb'],
+    [
+      'M3 0h2v2h3v1h-1v1h-1v1h1v2h-2v-1h-2v1h-2v-2h1v-1h-1v-1h-1v-1h3z',
+      'M3 1h2v2h1v1h-1v1h1v1h-1v-1h-2v1h-1v-1h1v-1h-1v-1h1z',
+      'M3 2h1v1h-1z',
+    ],
+  ),
+  svPx(
+    ['#7f1d1d', '#ef4444', '#fecaca'],
+    [
+      'M0 1h8v3h-1v2h-1v2h-1v-3h-2v3h-1v-2h-1v-2h-1z',
+      'M1 2h6v2h-1v1h-1v-1h-2v1h-1v-1h-1z',
+      'M2 5h1v2h-1zM5 5h1v2h-1zM2 2h1v1h-1z',
+    ],
+  ),
+  svPx(
+    ['#1e3a8a', '#60a5fa', '#eff6ff'],
+    [
+      'M1 0h6v1h1v4h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-4h1z',
+      'M1 1h6v4h-1v1h-1v1h-2v-1h-1v-1h-1z',
+      'M3 2h2v1h1v1h-1v1h-2v-1h-1v-1h1z',
+    ],
+  ),
 ];
 export const SVEI = [
   svPx(

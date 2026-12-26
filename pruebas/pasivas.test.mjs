@@ -1,0 +1,193 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { crearEntrenamiento } from '../client/js/dominio/partida/entrenamiento.js';
+import { spawnMon } from '../client/js/dominio/partida/grupos.js';
+import { SVP } from '../client/js/dominio/partida/pasivas-catalogo.js';
+import { svDrop, svLibres, svPick, svTick } from '../client/js/dominio/partida/pasivas.js';
+import { snap } from '../client/js/dominio/partida/resumen.js';
+import { COSTO_PASIVA, normPas, pasivasDeMision } from '../client/js/dominio/perfil/pasivas.js';
+import { normProf } from '../client/js/dominio/perfil/perfil.js';
+import { crearPasivasVM } from '../client/js/presentacion/menu/pasivas/viewmodel.js';
+import { SVI } from '../client/js/presentacion/graficos/iconos.js';
+import { jugador, partida, semilla } from './ayudas.mjs';
+
+const N = (id) => SVP.findIndex((s) => s.id === id);
+const TOTAL = COSTO_PASIVA.reduce((a, b) => a + b);
+function menu(datos) {
+  const p = normProf(datos),
+    puerto = { leer: () => p, guardar: () => puerto.guardados++, guardados: 0 };
+  return { p, puerto, vm: crearPasivasVM(puerto) };
+}
+// Misión con esas pasivas compradas y `n` enemigos quietos pegados al héroe.
+function pelea(pas, n = 0) {
+  semilla(5);
+  const j = partida(jugador('mago', { pas }));
+  j.h.mons = [];
+  for (let k = 0; k < n; k++) {
+    spawnMon('m');
+    Object.assign(j.h.mons.at(-1), { x: j.P.x + 40 + k * 8, y: j.P.y, hp: 1e6, mh: 1e6, stun: 0 });
+  }
+  return j;
+}
+const pasar = ({ h, P }, seg) => {
+  for (let t = 0; t < seg; t += 0.05) svTick(P, 0.05, h);
+};
+
+test('hay 12 pasivas, cada una con id propio e icono', () => {
+  assert.equal(SVP.length, 12);
+  assert.equal(new Set(SVP.map((s) => s.id)).size, 12);
+  assert.equal(SVI.length, 12);
+});
+
+test('cada nivel cuesta más oro que el anterior y el máximo es V', () => {
+  COSTO_PASIVA.reduce((a, b) => (assert.ok(b > a), b));
+  const { p, puerto, vm } = menu({ gold: TOTAL + 50 });
+  assert.match(vm.mejorar('bola'), /Compraste Bola de fuego.*Ya la llevas/);
+  for (let k = 1; k < 5; k++) vm.mejorar('bola');
+  assert.deepEqual([p.gold, p.pas.bola, puerto.guardados], [50, 5, 5]);
+  p.gold = 1e6;
+  assert.equal(vm.mejorar('bola'), '');
+  assert.deepEqual([p.gold, p.pas.bola], [1e6, 5]);
+  const f = vm.estado().fichas[N('bola')];
+  assert.deepEqual([f.boton, f.sePuede, f.romano], ['Nivel máximo', false, 'V']);
+});
+
+test('el texto dice lo que gana cada nivel', () => {
+  const { fichas } = menu({ pas: { bola: 2, iman: 2, hielo: 5 } }).vm.estado(),
+    poder = (id) => fichas[N(id)].poder;
+  assert.deepEqual(['bola', 'iman', 'hielo', 'luz'].map(poder), [
+    'Fuerza 150 % → 220 %',
+    'Oro +20 % → 30 %',
+    'Fuerza 280 %',
+    'Fuerza 100 % en nivel I',
+  ]);
+});
+
+test('sin oro no compra ni guarda', () => {
+  const { p, puerto, vm } = menu({ gold: COSTO_PASIVA[0] - 1 });
+  assert.equal(vm.mejorar('onda'), '');
+  assert.deepEqual([p.pas, puerto.guardados], [{}, 0]);
+  assert.equal(vm.estado().fichas[N('onda')].falta, 'Te faltan 1 de oro');
+});
+
+test('se llevan 2 como máximo y solo las compradas', () => {
+  const { p, vm } = menu({ pas: { bola: 1, hielo: 2, luz: 3 }, pasl: ['bola', 'hielo'] });
+  assert.match(vm.alternar('luz'), /Solo puedes llevar 2/);
+  assert.equal(vm.alternar('onda'), '');
+  vm.alternar('bola');
+  vm.alternar('luz');
+  assert.deepEqual(p.pasl, ['hielo', 'luz']);
+  assert.deepEqual(pasivasDeMision(p), [
+    [N('hielo'), 2],
+    [N('luz'), 3],
+  ]);
+});
+
+test('el perfil viejo sigue sirviendo y los datos raros se descartan', () => {
+  const viejo = normProf({ gold: 10 });
+  assert.deepEqual([viejo.pas, viejo.pasl], [{}, []]);
+  assert.deepEqual(normPas({ bola: 99, hielo: -1, nada: 3, luz: 'x', onda: 2.7 }), { bola: 5, onda: 2 });
+  assert.deepEqual(normProf({ pas: { bola: 1 }, pasl: ['bola', 'bola', 'hielo', 7] }).pasl, ['bola']);
+});
+
+test('la misión empieza con lo comprado y adentro se siguen encontrando hasta 4', () => {
+  const { P } = pelea([
+    [N('bola'), 5],
+    [N('luz'), 1],
+  ]);
+  assert.deepEqual(P.sv, { [N('bola')]: 5, [N('luz')]: 1 });
+  const libres = svLibres(P);
+  assert.ok(!libres.includes(N('bola')) && libres.includes(N('luz')) && libres.includes(N('onda')));
+  P.so = [N('luz')];
+  svPick(P, 0);
+  assert.equal(P.sv[N('luz')], 2);
+  assert.equal(P.sv[N('bola')], 5);
+});
+
+test('el anfitrión no acepta más pasivas ni niveles de los permitidos', () => {
+  const { P } = pelea([[1, 99], null, [50, 3], ['x', 2], [2, 0], [3, 2], [4, 5]]);
+  assert.deepEqual(P.sv, { 1: 5, 3: 2 });
+  assert.equal(pelea('hola').P.sv, undefined);
+  assert.equal(pelea(undefined).P.sv, undefined);
+});
+
+test('dos compradas que hacen pareja en III empiezan combinadas y con nivel V pegan más', () => {
+  const dano = (l) => {
+    const j = pelea(
+      [
+        [N('hielo'), l],
+        [N('chispa'), l],
+      ],
+      1,
+    );
+    assert.deepEqual(j.P.se, [1]);
+    assert.deepEqual(snap().pl[0][38][1], [1]);
+    pasar(j, 10);
+    return 1e6 - j.h.mons[0].hp;
+  };
+  assert.ok(dano(5) > dano(3));
+});
+
+test('comprar no quita «?»: se reparten por lo recogido en la misión', () => {
+  semilla(2);
+  const { h } = partida(jugador('mago', { pas: [[1, 5]] }), jugador('tanque'));
+  for (let k = 0; k < 10; k++) svDrop({ x: 500, y: 500 });
+  assert.deepEqual(
+    h.pl.map((P) => P.svd),
+    [5, 5],
+  );
+});
+
+test('el entrenamiento no usa las compradas', () => {
+  const h = crearEntrenamiento({ peer: 'p0', s: jugador('mago', { pas: [[1, 5]] }) });
+  assert.deepEqual(h.pl[0].sv, {});
+});
+
+test('Onda y Estrella golpean a toda la horda; la Onda aturde salvo a los jefes', () => {
+  for (const id of ['onda', 'estrella']) {
+    const j = pelea([[N(id), 1]], 6);
+    pasar(j, 3.5);
+    assert.ok(
+      j.h.mons.every((m) => m.hp < 1e6),
+      id,
+    );
+  }
+  const j = pelea([[N('onda'), 1]], 1);
+  spawnMon('J');
+  const jefe = Object.assign(j.h.mons.at(-1), { x: j.P.x + 60, y: j.P.y, hp: 1e6, stun: 0 });
+  pasar(j, 3.5);
+  assert.deepEqual([j.h.mons[0].stun > 0, jefe.stun, jefe.hp < 1e6], [true, 0, true]);
+});
+
+test('Drenaje daña a 3 y cura solo si hay enemigos; Escudo de luz protege', () => {
+  const j = pelea([[N('drenaje'), 3]], 5);
+  j.P.hp = 100;
+  pasar(j, 1);
+  assert.equal(j.h.mons.filter((m) => m.hp < 1e6).length, 3);
+  assert.ok(j.P.hp > 100);
+  const solo = pelea([[N('drenaje'), 3]]);
+  solo.P.hp = 100;
+  pasar(solo, 5);
+  assert.equal(solo.P.hp, 100);
+  const luz = pelea([[N('luz'), 5]]);
+  pasar(luz, 5);
+  assert.ok(luz.P.tsh > 0 && luz.P.bf.tsh > 0);
+});
+
+test('más nivel, más daño en todas las pasivas de ataque', () => {
+  for (const id of ['rastro', 'bola', 'hielo', 'chispa', 'cuchillas', 'espinas', 'onda', 'estrella', 'drenaje']) {
+    const [bajo, alto] = [3, 5].map((l) => {
+      const j = pelea([[N(id), l]], 4);
+      if (id === 'cuchillas') j.h.mons.forEach((m) => (m.x = j.P.x + 95));
+      let dano = 0;
+      for (let t = 0; t < 12; t += 0.05) {
+        j.h.t += 0.05;
+        svTick(j.P, 0.05, j.h);
+      }
+      dano = j.h.mons.reduce((a, m) => a + 1e6 - m.hp, 0);
+      for (const p of [...(j.h.pz || []), ...(j.h.svp || [])]) dano += p.d;
+      return dano;
+    });
+    assert.ok(alto > bajo, `${id}: ${bajo} → ${alto}`);
+  }
+});

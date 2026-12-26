@@ -58,6 +58,14 @@ export const MENU = [
       'Son mejoras gratis que valen en todas tus misiones. Si no sabes cuáles elegir, pulsa «Usar recomendadas». Con «Personalizar» las cambias una por una.',
   },
   {
+    id: 'pasivas',
+    pestana: 'pasivas',
+    donde: ['#pasivas'],
+    titulo: 'Pasivas',
+    texto:
+      'Son los poderes que sueltan los «?» en la partida. Aquí los compras con oro para siempre y los subes hasta el nivel V. Elige 2 y empiezas cada misión con ellos.',
+  },
+  {
     id: 'tienda',
     pestana: 'tienda',
     donde: ['#shop'],

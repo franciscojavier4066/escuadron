@@ -4,6 +4,7 @@ const PESTANAS = [
   { id: 'heroe', n: 'Héroe' },
   { id: 'equipo', n: 'Equipo' },
   { id: 'runas', n: 'Runas' },
+  { id: 'pasivas', n: 'Pasivas' },
   { id: 'tienda', n: 'Tienda' },
   { id: 'forja', n: 'Forja' },
 ];

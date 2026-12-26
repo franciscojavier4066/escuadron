@@ -1,0 +1,122 @@
+/* Sección Pasivas del menú: las que llevas arriba y todas las que se pueden comprar abajo. */
+.psl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--deep);
+}
+.psl small {
+  display: block;
+  color: var(--mute);
+  font-weight: 400;
+}
+.psl button,
+.psv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--c, var(--line));
+  background: var(--panel);
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+.psl button b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+.psv {
+  border-style: dashed;
+}
+.pso {
+  margin-left: auto;
+  color: var(--gold);
+  font-weight: 700;
+}
+#pasivas svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.psg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.psf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--deep);
+}
+.psf.on {
+  border-color: var(--c);
+}
+.psc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.psc b {
+  display: block;
+  font: 700 18px/1.2 'Chakra Petch';
+  color: var(--c);
+}
+.psn {
+  display: flex;
+  gap: 4px;
+  margin-top: 5px;
+}
+.psn i {
+  width: 18px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.psn i.on {
+  background: var(--c);
+}
+.psf p {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.psf > small {
+  color: var(--mute);
+  font-size: 13.5px;
+}
+.psb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.psb .btn {
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  font-size: 14.5px;
+}
+.psb [aria-pressed='true'] {
+  border-color: var(--c);
+}
+@media (max-width: 860px) {
+  .psg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .psg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

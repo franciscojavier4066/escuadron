@@ -7,10 +7,13 @@ import { pstats } from './estadisticas.js';
 import { DK, H, ht, setDK } from './estado.js';
 import { burnM, psnM } from './estados-alterados.js';
 import { soltar } from './suelo.js';
-import { SVE } from './pasivas-catalogo.js';
+import { ESPACIOS_PASIVAS, FUERZA, NIVEL_MAXIMO, NIVEL_PARTIDA, PASIVAS_LLEVAR, SVE, SVP } from './pasivas-catalogo.js';
+import { pasivasDeApoyo } from './pasivas-apoyo.js';
 
 const svEvo = (P, i) => !!P.se && P.se.some((e) => SVE[e].a === i || SVE[e].b === i);
-export const svOn = (P, i) => (P.sv && P.sv[i] | 0 && !svEvo(P, i) ? SVL[P.sv[i]] : 0);
+export const svOn = (P, i) => (P.sv && P.sv[i] | 0 && !svEvo(P, i) ? FUERZA[P.sv[i]] : 0);
+// Una combinación hecha con pasivas compradas de nivel IV o V pega más que la de nivel III.
+const fuerzaCombo = (P, e) => (FUERZA[P.sv[SVE[e].a]] + FUERZA[P.sv[SVE[e].b]]) / (2 * FUERZA[NIVEL_PARTIDA]);
 export function svI(P) {
   if (!P.sv) {
     P.sv = {};
@@ -31,9 +34,9 @@ export function svLibres(P) {
   svI(P);
   const own = Object.keys(P.sv).length,
     c = [];
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < SVP.length; i++) {
     const l = P.sv[i] | 0;
-    if (l ? l < 3 && !svEvo(P, i) : own < 4) c.push(i);
+    if (l ? l < NIVEL_PARTIDA && !svEvo(P, i) : own < ESPACIOS_PASIVAS) c.push(i);
   }
   return c;
 }
@@ -52,29 +55,50 @@ export function svOffer(P) {
   P.so = c.slice(0, 3);
   P.sot = 5;
 }
+// Une las parejas que ya están en nivel III o más y devuelve las combinaciones nuevas.
+function combinar(P) {
+  const nuevas = [];
+  SVE.forEach((E, e) => {
+    if (P.sv[E.a] >= NIVEL_PARTIDA && P.sv[E.b] >= NIVEL_PARTIDA && !svEvo(P, E.a) && !svEvo(P, E.b)) {
+      P.se.push(e);
+      nuevas.push(e);
+    }
+  });
+  return nuevas;
+}
+// Pasivas compradas en el menú con las que empieza la misión: [[pasiva, nivel]…]. Llegan por la red, así que se revisan.
+export function empezarConPasivas(P, traidas) {
+  const validas = new Map(
+    (Array.isArray(traidas) ? traidas : [])
+      .filter((x) => Array.isArray(x) && SVP[x[0]] && x[1] >= 1)
+      .map(([i, l]) => [+i, Math.min(NIVEL_MAXIMO, l | 0)]),
+  );
+  if (!validas.size) return;
+  svI(P);
+  P.sv = Object.fromEntries([...validas].slice(0, PASIVAS_LLEVAR));
+  P.sv0 = sumaNiveles(P);
+  combinar(P);
+}
 export function svPick(P, n) {
   if (!P.so) return;
   const i = P.so[n] ?? P.so[0];
   P.so = null;
-  P.sv[i] = Math.min(3, (P.sv[i] | 0) + 1);
+  P.sv[i] = Math.max(P.sv[i] | 0, Math.min(NIVEL_PARTIDA, (P.sv[i] | 0) + 1));
   svEvt('p', P.x, P.y, H.pl.indexOf(P), i);
-  SVE.forEach((E, e) => {
-    if (!P.se.includes(e) && P.sv[E.a] >= 3 && P.sv[E.b] >= 3 && !svEvo(P, E.a) && !svEvo(P, E.b)) {
-      P.se.push(e);
-      svEvt('e', P.x, P.y, H.pl.indexOf(P), e);
-    }
-  });
+  for (const e of combinar(P)) svEvt('e', P.x, P.y, H.pl.indexOf(P), e);
   if (P.sq > 0) {
     P.sq--;
     svOffer(P);
   }
 }
+const sumaNiveles = (P) => Object.values(P.sv).reduce((a, b) => a + b, 0);
+// El «?» le toca a quien menos ha recogido. Lo comprado en el menú no cuenta: comprar no te quita «?».
 export function svDrop(m) {
   const c = H.pl.filter((P) => !P.left);
   if (!c.length) return;
   const sc = (P) => {
       svI(P);
-      return Object.values(P.sv).reduce((a, b) => a + b, 0) + (P.sq | 0) + (P.so ? 1 : 0) + (P.svd | 0);
+      return sumaNiveles(P) - (P.sv0 | 0) + (P.sq | 0) + (P.so ? 1 : 0) + (P.svd | 0);
     },
     mn = Math.min(...c.map(sc)),
     b = c.filter((P) => sc(P) === mn),
@@ -135,15 +159,15 @@ export function svTick(P, dt, h) {
   h.svp = h.svp || [];
   let l = svOn(P, 0);
   if (l && cd('pz', 0.6)) h.pz.push({ x: P.x, y: P.y, r: 38, t: 2.6, k: 0, P, d: B * 0.3 * l });
-  if (E(0) && cd('pz2', 0.5)) h.pz.push({ x: P.x, y: P.y, r: 60, t: 3, k: 1, P, d: B * 0.6 * 2.2 });
+  if (E(0) && cd('pz2', 0.5)) h.pz.push({ x: P.x, y: P.y, r: 60, t: 3, k: 1, P, d: B * 0.6 * 2.2 * fuerzaCombo(P, 0) });
   l = svOn(P, 1);
-  if (l && cd('fb', [0, 2, 1.7, 1.4][P.sv[1]])) {
+  if (l && cd('fb', [0, 2, 1.7, 1.4, 1.35, 1.3][P.sv[1]])) {
     const m = near(520);
     if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 0, d: B * 1 * l, b: B * 0.15 * l, P });
   }
   if (E(0) && cd('fb2', 1.4)) {
     const m = near(560);
-    if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 3, d: B * 2, b: B * 0.35, P });
+    if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 3, d: B * 2 * fuerzaCombo(P, 0), b: B * 0.35, P });
   }
   l = svOn(P, 2);
   if (l && cd('ic', 1.6)) {
@@ -151,9 +175,9 @@ export function svTick(P, dt, h) {
     if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 1, d: B * 0.6 * l, P });
   }
   l = svOn(P, 3);
-  if (l && cd('ch', [0, 2.5, 2, 1.6][P.sv[3]])) {
+  if (l && cd('ch', [0, 2.5, 2, 1.6, 1.55, 1.5][P.sv[3]])) {
     const pool = tg.filter((m) => Math.hypot(m.x - P.x, m.y - P.y) < 600);
-    for (let n = 0; n < P.sv[3] + 1 && pool.length; n++) {
+    for (let n = 0; n < Math.min(5, P.sv[3] + 1) && pool.length; n++) {
       const m = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
       svEvt('b', m.x, m.y, 0, 0);
       dmgMon(m, B * 0.8 * l, P, S);
@@ -167,10 +191,10 @@ export function svTick(P, dt, h) {
       svEvt('g', m.x, m.y, 0, 0);
       m.slow = Math.max(m.slow, 2);
       if (P.glc % 3 === 0 && !MON[m.t].boss) m.stun = Math.max(m.stun, 0.8);
-      dmgMon(m, B * 1.6, P, S);
+      dmgMon(m, B * 1.6 * fuerzaCombo(P, 1), P, S);
     }
   }
-  const ob = E(2) ? [6, 120, 4.2, B * 0.9] : svOn(P, 4) ? [P.sv[4] + 1, 95, 3.2, B * 0.4 * svOn(P, 4)] : null;
+  const ob = E(2) ? [6, 120, 4.2, B * 0.9 * fuerzaCombo(P, 2)] : svOn(P, 4) ? [P.sv[4] + 1, 95, 3.2, B * 0.4 * svOn(P, 4)] : null;
   if (ob && cd('ob', 0.1)) {
     P.oh = P.oh || {};
     for (let k = 0; k < ob[0]; k++) {
@@ -191,10 +215,11 @@ export function svTick(P, dt, h) {
     for (const m of tg)
       if (Math.hypot(m.x - P.x, m.y - P.y) < 90 + m.r) {
         psnM(m, P, B * 0.3);
-        dmgMon(m, B * 0.7, P, S);
+        dmgMon(m, B * 0.7 * fuerzaCombo(P, 3), P, S);
       }
   l = svOn(P, 7);
   if (l) heal(P, S.maxhp * 0.004 * l * dt, false);
+  pasivasDeApoyo(P, { S, B, cd, cercanos: tg });
   setDK(ok);
 }
 export function svWorld(h, dt) {
@@ -243,4 +268,3 @@ export function svWorld(h, dt) {
   }
   setDK(ok);
 }
-const SVL = [0, 1, 1.5, 2.2];

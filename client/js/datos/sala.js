@@ -3,6 +3,7 @@ import { MODO, usar } from './conexion/index.js';
 import { inst, prof } from './perfil-repositorio.js';
 import { defMap } from '../dominio/mundos/progreso.js';
 import { normRu } from '../dominio/objetos/runas.js';
+import { pasivasDeMision } from '../dominio/perfil/pasivas.js';
 import { H } from '../dominio/partida/estado.js';
 
 export let room = null,
@@ -16,6 +17,7 @@ export const me = {
   lo: prof.lo.slice(),
   lq: [],
   ru: normRu(prof.ru),
+  pas: pasivasDeMision(prof),
   au: prof.auto,
   df: 0,
   wm: defMap(prof),
@@ -42,6 +44,7 @@ export function syncMe() {
   });
   me.lg = me.lo.map((id) => (prof.sk || {})[id] || '');
   me.ru = normRu(prof.ru);
+  me.pas = pasivasDeMision(prof);
   me.au = prof.auto;
   push(true);
 }
@@ -93,6 +96,7 @@ export function push(force) {
       lq: me.lq,
       lg: me.lg || [],
       ru: me.ru,
+      pas: me.pas,
       au: me.au,
       df: me.df | 0,
       wm: me.wm,

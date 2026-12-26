@@ -13,7 +13,7 @@ const PAUSA = 1.1; // segundos que se ve «¡Bien!» antes del siguiente paso
 
 // Partida de práctica: un jugador, sin grupos, cofres ni jefe, y sin poder perder.
 export function crearEntrenamiento({ peer, s }, paso = 0) {
-  const h = newHost([{ peer, s: { ...s, wm: [0, 0], df: 0 } }]);
+  const h = newHost([{ peer, s: { ...s, wm: [0, 0], df: 0, pas: [] } }]);
   h.t = 7; // sin la entrada en nave
   h.pk = [];
   h.ch = [];
