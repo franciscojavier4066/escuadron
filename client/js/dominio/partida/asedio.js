@@ -1,13 +1,8 @@
 import { WW } from '../comun/constantes.js';
 import { clamp, rnd } from '../comun/util.js';
 import { ASEDIO } from '../mundos/asedio.js';
-import { WH, gateY } from '../mundos/mapa.js';
-import { MON } from '../mundos/monstruos.js';
-import { spawnMon } from './grupos.js';
-
-export const esEnjambre = (m) => !!MON[m.t].enjambre;
-// Los monstruos sin contar el enjambre: así los demonios no le quitan lugar a los retos de cada piso ni al jefe.
-export const sinEnjambre = (h) => h.mons.filter((m) => !esEnjambre(m));
+import { WH } from '../mundos/mapa.js';
+import { cuantosEnjambre, ponerCerca, sinEnjambre } from './enjambre.js';
 
 const jugadores = (h) => h.pl.filter((P) => !P.left).length;
 const alguno = (lista) => lista[Math.floor(Math.random() * lista.length)];
@@ -16,16 +11,10 @@ export const topeDemonios = (h) => ASEDIO.demonios.tope[0] + ASEDIO.demonios.top
 function salenDemonios(h, live) {
   const { grupo, lejos } = ASEDIO.demonios,
     P = alguno(live),
-    faltan = topeDemonios(h) - (h.mons.length - sinEnjambre(h).length),
+    faltan = topeDemonios(h) - cuantosEnjambre(h),
     a0 = rnd(0, 6.283);
-  for (let i = 0; i < Math.min(faltan, grupo[0] + grupo[1] * jugadores(h)); i++) {
-    spawnMon('Di');
-    const m = h.mons[h.mons.length - 1],
-      a = a0 + rnd(-0.5, 0.5),
-      d = rnd(...lejos);
-    m.x = clamp(P.x + Math.cos(a) * d, 40, WW - 40);
-    m.y = clamp(P.y + Math.sin(a) * d, Math.max(40, gateY(h.gz) + 40), WH - 40);
-  }
+  for (let i = 0; i < Math.min(faltan, grupo[0] + grupo[1] * jugadores(h)); i++)
+    ponerCerca(h, 'Di', P, a0 + rnd(-0.5, 0.5), rnd(...lejos));
 }
 // Solo hacen daño: no dejan roca, ni monstruos, ni recompensa.
 function caeMeteorito(h, live) {
@@ -66,14 +55,3 @@ export function pasoAsedio(h, live, dt) {
     caeMeteorito(h, live);
   }
 }
-
-// Viajan aparte y apretados, cuatro números por demonio (id, x, y, estado), para que quepan todos en cada mensaje.
-export const infoEnjambre = (h) =>
-  h.mons
-    .filter(esEnjambre)
-    .flatMap((m) => [
-      m.id,
-      Math.round(m.x),
-      Math.round(m.y),
-      Math.max(1, Math.ceil((m.hp / m.mh) * 100)) + (m.stun > 0 ? 128 : 0) + (m.slow > 0 ? 256 : 0),
-    ]);

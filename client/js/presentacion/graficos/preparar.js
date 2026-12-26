@@ -3,6 +3,7 @@ import { buildHeroSprites } from './heroes-sprites.js';
 import { buildMeteoSprites } from './meteoritos-sprites.js';
 import { buildPesteSprites } from './peste-sprites.js';
 import { buildAsedioSprites } from './asedio-sprites.js';
+import { buildHordaSprites } from './hordas-sprites.js';
 import { buildTormentaSprites } from './tormenta-sprites.js';
 import { buildVacioSprites } from './vacio-sprites.js';
 import { buildMonSprites } from './monstruos-sprites.js';
@@ -18,6 +19,7 @@ export function prepararSprites() {
     buildTormentaSprites();
     buildAsedioSprites();
     buildVacioSprites();
+    buildHordaSprites();
   } catch (e) {
     console.error(e);
   }
