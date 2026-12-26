@@ -586,6 +586,11 @@
     sans-serif;
   color: var(--mute);
 }
+#svc.pausa {
+  box-shadow:
+    0 0 30px #facc1544,
+    0 0 0 100vmax #06091899;
+}
 #svc .svr {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

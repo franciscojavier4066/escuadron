@@ -9,7 +9,7 @@ import { abrirControles, alternarAuto } from '../menu/controles/vista.js';
 import { abrirHerrero } from '../menu/herrero/vista.js';
 import { doAct, drinkPot, jump, mouseWorld, upAct } from './acciones.js';
 import { KEYS, kbMode } from './controles.js';
-import { G, L, introLock, mouse, setMarker } from './estado.js';
+import { G, L, enPausa, introLock, mouse, setMarker } from './estado.js';
 import { cv } from './lienzo.js';
 import { irA } from './terreno.js';
 import { musToggle } from '../sonido/musica.js';
@@ -17,7 +17,7 @@ import { musToggle } from '../sonido/musica.js';
 export function iniciarEntrada() {
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   cv.addEventListener('mousedown', (e) => {
-    if (mode !== 'game' || !L || introLock()) return;
+    if (mode !== 'game' || !L || enPausa() || introLock()) return;
     mouse.x = e.clientX;
     mouse.y = e.clientY;
     if (e.button === 2) {

@@ -13,6 +13,7 @@ import { pasoMeteorito } from './meteorito.js';
 import { pasoMonstruos, pasoQuemaduras } from './monstruos.js';
 import { pasoNave } from './nave.js';
 import { svWorld } from './pasivas.js';
+import { pasoPausa } from './eleccion.js';
 import { pasoAreas, pasoProyectiles } from './proyectiles.js';
 import { pasoBotin } from './recoger.js';
 import { towerTick } from './torre.js';
@@ -20,6 +21,7 @@ import { towerTick } from './torre.js';
 // Un paso de la partida (solo corre en la PC del anfitrión). El orden de las fases importa.
 export function hostTick(dt) {
   const h = H;
+  if (pasoPausa(h)) return;
   h.t += dt;
   if (h.st !== 'play') return;
   if (CURM.pvp) pvShadows(h);

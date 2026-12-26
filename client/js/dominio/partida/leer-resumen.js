@@ -47,9 +47,15 @@ export function leerJugador(st = []) {
       fuego: { t: fx[5] || 0, dano: fx[9] },
       hielo: { t: fx[6] || 0, congelado: !!fx[7], dano: fx[10] },
     },
-    // niveles: [[pasiva, nivel]…], evoluciones: [índice…], oferta: [pasiva…] o null, tiempo para elegir
+    // niveles: [[pasiva, nivel]…], evoluciones: [índice…], oferta: [pasiva…] o null, tiempo para elegir (0: sin límite), turno: número de la oferta
     pasivas: pasivas
-      ? { niveles: pasivas[0], evoluciones: pasivas[1] || [], oferta: lista(pasivas[2], null), tiempo: pasivas[3] }
+      ? {
+          niveles: pasivas[0],
+          evoluciones: pasivas[1] || [],
+          oferta: lista(pasivas[2], null),
+          tiempo: pasivas[3],
+          turno: pasivas[4] | 0,
+        }
       : null,
   };
 }
