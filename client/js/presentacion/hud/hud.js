@@ -6,6 +6,7 @@ import { pintarBarra } from './barra/vista.js';
 import { mostrarCombinaciones } from './combinaciones/vista.js';
 import { pintarEleccion } from './eleccion/vista.js';
 import { pintarBolsa } from './inventario/vista.js';
+import { pintarRegistro } from './registro/vista.js';
 import { pintarTiendaPartida } from './tienda/vista.js';
 
 const CADA = 0.1; // segundos entre un repintado y otro
@@ -21,6 +22,7 @@ export function actualizarHud(dt) {
   pintarTiendaPartida();
   pintarBolsa();
   pintarEleccion();
+  pintarRegistro();
   mostrarCombinaciones(G.pl[idx]);
   return true;
 }

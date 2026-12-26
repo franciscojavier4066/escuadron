@@ -56,6 +56,20 @@ export const METEORITOS = [
     efecto: 'sin-escudo',
     d: 'Al caer rompe tus escudos antes de golpearte.',
   },
+  // `drena`: la vida que quita su zona cura a los enemigos cercanos. `sello`: lo que gana el equipo al romper la roca.
+  {
+    id: 'carmesi',
+    n: 'Meteorito de sangre',
+    art: 'de sangre',
+    col: '#f43f5e',
+    roca: 'Mc',
+    guardian: 'Gc',
+    crias: ['Xa', 'Xv', 'm'],
+    efecto: 'marca',
+    drena: 1,
+    sello: 1,
+    d: 'Al caer te deja la marca sangrienta, y la vida que quita su zona cura a los enemigos. Al romper la roca, todo el equipo gana el Sello de eclipse por 45 s: los enemigos roban la mitad de vida y tú robas 8 % del daño que haces.',
+  },
 ];
 
 export const METEO = {
@@ -66,5 +80,6 @@ export const METEO = {
   zona: 290, // suelo ardiente alrededor de la roca
   quema: 0.02, // parte de la vida máxima por segundo dentro de esa zona
   cuerpo: 0.5, // los héroes cuerpo a cuerpo reciben esta parte: tienen que entrar para pegarle
+  drena: 2, // en el de sangre: cuánto cura a los enemigos cada punto de vida que quita esa zona
   oleadas: [0.85, 0.65, 0.45, 0.25], // con qué vida de la roca sale cada grupo de monstruos
 };

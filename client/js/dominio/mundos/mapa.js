@@ -8,6 +8,9 @@ import { CHARCOS } from './terreno/charcos.js';
 import { PARARRAYOS } from './terreno/pararrayos.js';
 import { ANILLOS } from './terreno/anillos.js';
 import { GRIETAS } from './terreno/grietas.js';
+import { ECLIPSE } from './terreno/eclipse.js';
+import { JAULAS } from './terreno/jaulas.js';
+import { POZAS } from './terreno/pozas.js';
 import { RAYOS } from './terreno/rayos.js';
 import { NUBES } from './terreno/nubes.js';
 import { LOSAS, cercaDeFranja } from './terreno/losas.js';
@@ -56,6 +59,11 @@ export function setMap(w, m) {
     rayos: D.rayos ? { ...RAYOS, ...D.rayos } : null,
     grietas: D.grietas ? { ...GRIETAS, ...D.grietas } : null,
     anillos: D.anillos ? { ...ANILLOS, ...D.anillos } : null,
+    pozas: D.pozas ? { ...POZAS, ...D.pozas } : null,
+    jaulas: D.jaulas ? { ...JAULAS, ...D.jaulas } : null,
+    eclipse: D.eclipse ? { ...ECLIPSE, ...D.eclipse } : null,
+    altares: D.altares || 0, // cuántos en cada zona
+    ataudes: D.ataudes || 0,
     fisuras: D.fisuras || 0, // cuántas hay que romper en cada zona
     brotes: D.brotes ? 1 : 0,
     semilla: D.semilla ? 1 : 0,
@@ -170,15 +178,17 @@ function makeMap(mid) {
     }
   } else if (FORMAS[lay]) {
     const F = FORMAS[lay],
-      c = centroArena();
-    if (F.paredes)
+      c = centroArena(),
+      hileras = F.paredes || 0,
+      orilla = hileras ? 170 + 130 * hileras : 150;
+    for (let k = 0; k < hileras; k++)
       for (let y = 200; y < WH - 100; y += 100) {
-        add(r(50, 130), y + r(-15, 15), r(56, 74), 1);
-        add(WW - r(50, 130), y + r(-15, 15), r(56, 74), 1);
+        add(130 * k + r(50, 130), y + r(-15, 15), r(56, 74), 1);
+        add(WW - 130 * k - r(50, 130), y + r(-15, 15), r(56, 74), 1);
       }
     const total = ob.length + (F.abierta ? 12 : ZN * F.sueltas);
     for (let k = 0; k < ZN * 600 && ob.length < total; k++) {
-      const x = r(F.paredes ? 300 : 150, WW - (F.paredes ? 300 : 150)),
+      const x = r(orilla, WW - orilla),
         y = r(150, WH - 150);
       if (F.abierta && Math.hypot(x - c.x, y - c.y) <= 620) continue;
       const rr = r(42, 82);

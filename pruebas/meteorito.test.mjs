@@ -40,13 +40,13 @@ const enTierra = (tipo, ...js) => {
   return juego;
 };
 
-test('cae en cerca del 35 % de las partidas, de los 5 tipos, y nunca en Enfrentamiento', () => {
+test('cae en cerca del 35 % de las partidas, de los 6 tipos, y nunca en Enfrentamiento', () => {
   semilla(3);
   partida(jugador('mago'));
   const N = 6000,
     salen = Array.from({ length: N }, sortearMeteorito).filter(Boolean);
   assert.ok(Math.abs(salen.length / N - 0.35) < 0.03, `${salen.length / N}`);
-  assert.equal(new Set(salen.map((M) => M.tipo)).size, 5);
+  assert.equal(new Set(salen.map((M) => M.tipo)).size, 6);
   partida(jugador('mago', { wm: [WORLDS.findIndex((w) => w.id === 'arena'), 0] }));
   assert.ok(Array.from({ length: 200 }, sortearMeteorito).every((M) => M === null));
 });
@@ -107,7 +107,14 @@ test('avisa, da tiempo de salir y golpea solo a quien se queda en el círculo', 
 });
 
 test('cada tipo deja su efecto', () => {
-  const ver = [(P) => P.ft > 0, (P) => P.ct > 0 && P.bf.lag > 0, (P) => P.psn > 0, () => true, (P) => P.sh === 0];
+  const ver = [
+    (P) => P.ft > 0,
+    (P) => P.ct > 0 && P.bf.lag > 0,
+    (P) => P.psn > 0,
+    () => true,
+    (P) => P.sh === 0,
+    (P) => P.bf.marca > 0,
+  ];
   METEORITOS.forEach((T, i) => {
     const { h, P } = listo(i, jugador('mago'));
     pasar(h, 0.1);

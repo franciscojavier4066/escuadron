@@ -16,7 +16,7 @@ export const MATS = [
     id: 'nc',
     n: 'Núcleo de ceniza',
     c: '#fb923c',
-    w: 'Coloso del vacío y último subjefe de los demás mapas de Valle Ceniza; a veces, otros subjefes de Valle Ceniza, Cuenca de Peste, Cumbre de Tormenta y Grieta del Vacío',
+    w: 'Coloso del vacío y último subjefe de los demás mapas de Valle Ceniza; a veces, otros subjefes de Valle Ceniza, Cuenca de Peste, Cumbre de Tormenta, Grieta del Vacío y Bastión Carmesí',
   },
   {
     id: 'ce',
@@ -24,7 +24,12 @@ export const MATS = [
     c: '#7dd3fc',
     w: 'Rey Troll de Escarcha (Glaciar Eco); siempre el último Acechador de sus mapas y a veces los subjefes; Heraldo del trueno (Cumbre de Tormenta)',
   },
-  { id: 'cb', n: 'Corazón de brasa', c: '#ef4444', w: 'Dragón de la Catacumba y Larva madre (Cuenca de Peste)' },
+  {
+    id: 'cb',
+    n: 'Corazón de brasa',
+    c: '#ef4444',
+    w: 'Dragón de la Catacumba, Larva madre (Cuenca de Peste) y Señor de la Sangre (Bastión Carmesí)',
+  },
   {
     id: 'fa',
     n: 'Fragmento del abismo',

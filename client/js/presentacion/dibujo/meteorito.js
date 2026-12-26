@@ -1,6 +1,8 @@
 import { rnd } from '../../dominio/comun/util.js';
+import { CURM } from '../../dominio/mundos/mapa.js';
 import { METEO, METEORITOS } from '../../dominio/mundos/meteoritos.js';
 import { PALM } from '../efectos/paletas.js';
+import { avisoDeSuelo } from '../graficos/ambientes.js';
 import { craterImg } from '../graficos/meteoritos-sprites.js';
 import { MSPR } from '../graficos/monstruos-sprites.js';
 import { PART } from '../partida/estado.js';
@@ -22,9 +24,10 @@ const circulo = (x, y, r) => {
 };
 
 function aviso(x, y, k, t) {
-  const r = METEO.radio;
-  cx.fillStyle = '#ff3b5c26';
-  cx.strokeStyle = '#ff3b5c';
+  const r = METEO.radio,
+    c = avisoDeSuelo(CURM.lay) || '#ff3b5c';
+  cx.fillStyle = c + '26';
+  cx.strokeStyle = c;
   cx.lineWidth = 5;
   circulo(x, y, r);
   cx.fill();
@@ -32,7 +35,7 @@ function aviso(x, y, k, t) {
   cx.lineDashOffset = -t * 40;
   cx.stroke();
   cx.setLineDash([]);
-  cx.fillStyle = '#ff3b5c40';
+  cx.fillStyle = c + '40';
   circulo(x, y, r * k);
   cx.fill();
   // sombra que crece bajo la roca
@@ -53,7 +56,7 @@ function sueloArdiente(x, y, pal, t) {
   circulo(x, y, r);
   cx.fill();
   cx.globalAlpha = 0.75;
-  cx.strokeStyle = pal[2];
+  cx.strokeStyle = avisoDeSuelo(CURM.lay) || pal[2];
   cx.lineWidth = 3;
   cx.setLineDash([12, 10]);
   cx.lineDashOffset = t * 16;

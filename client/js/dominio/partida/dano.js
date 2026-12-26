@@ -16,6 +16,7 @@ import {
   alEsquivar,
   alRecibirCritico,
   alRecibirGolpe,
+  parteDeGolpe,
   parteDeVerdadero,
   extraEnCharco,
   poderDePocion,
@@ -27,6 +28,7 @@ import { addPoison, clearDots } from './estados-alterados.js';
 import { orilla } from './terreno/agua.js';
 import { botinMapa } from './botin-mapa.js';
 import { explotaClon } from './glaciar/enemigos.js';
+import { alGolpearHeroe } from './carmesi/robo.js';
 import { alCaerDeHorda } from './hordas.js';
 import { alMorirJefe } from './jefes-mundos.js';
 import { botinGuardian } from './meteorito-botin.js';
@@ -308,7 +310,8 @@ export function killMon(m, P) {
   }
   trimDr();
 }
-export function dmgPlayer(Q, amt, type, el, pk, fp) {
+// `golpe`: de qué monstruo viene ({ de, vamp, marca }), si viene de uno.
+export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   if (Q.dead || Q.left || Q.bd || Q.bf.inv > 0) return;
   if (Q.j && !DOTF) {
     alEsquivar(Q);
@@ -338,6 +341,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp) {
     Q.egc = H.t + 10;
   }
   if (Q.rs?.has('muro')) amt *= 0.94;
+  if (!DOTF) amt *= parteDeGolpe(Q);
   if (!DOTF && Q.rs?.has('esquiva') && Math.random() < 0.08) {
     ht(Q.x, Q.y - 30, 0, 15);
     alEsquivar(Q);
@@ -356,9 +360,11 @@ export function dmgPlayer(Q, amt, type, el, pk, fp) {
     Q.sh -= u;
     a -= u;
   }
+  const perdio = Math.min(a, Q.hp);
   Q.hp -= a;
   pst(Q).dt += amt;
   alRecibirGolpe(Q, S, escudo, !DOTF);
+  if (golpe?.de) alGolpearHeroe(H, golpe, Q, S, { recibio: amt, perdio, fisico: type === 'f' });
   if (Q.hp < 1 && Q.bf.pact > 0) Q.hp = 1;
   if (!DOTF && Q.gs && Q.gs.rf && amt > 0) {
     let bm = null,

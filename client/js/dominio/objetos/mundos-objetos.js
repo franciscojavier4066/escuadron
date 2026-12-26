@@ -1,12 +1,13 @@
 import { PESO } from './peso.js';
 import { TENACIDAD } from './tenacidad.js';
 
-// Objetos con efecto propio de los mundos Cuenca de Peste, Cumbre de Tormenta y Grieta del Vacío (pedido de Francisco):
-// uno por cada tipo. No se venden: caen en su mundo (`mundo`) y los suelta el enemigo especial de su meteorito.
+// Objetos con efecto propio de los mundos Cuenca de Peste, Cumbre de Tormenta, Grieta del Vacío y Bastión Carmesí
+// (pedido de Francisco). No se venden: caen en su mundo (`mundo`) y los suelta el enemigo especial de su meteorito.
 export const ORIGEN = {
   peste: { n: 'Cuenca de Peste', guardian: 'Larva madre', art: 'de peste' },
   tormenta: { n: 'Cumbre de Tormenta', guardian: 'Heraldo del trueno', art: 'de tormenta' },
   vacio: { n: 'Grieta del Vacío', guardian: 'Devorador del vacío', art: 'del vacío' },
+  carmesi: { n: 'Bastión Carmesí', guardian: 'Gólem de Obsidiana', art: 'de sangre' },
 };
 
 // Valores de cada efecto; lo que hacen está en partida/efectos-objetos.js. El herrero y la calidad no los cambian.
@@ -22,6 +23,10 @@ export const EFECTO = {
   fajal: { vida: 0.35, radio: 180, veneno: [12, 3], dura: 4, escudo: 0.1, cada: 45, pocion: 1.25 },
   anilloh: { alcance: 1.1, vida: 0.2 },
   relicario: { porEnergia: 0.001, tope: 0.12, conVida: 0.06, dura: 3 },
+  // freno: parte del robo de vida enemigo que evita · reduce: parte de cada golpe que no te llega
+  cotaesp: { refleja: 0.35, dano: [10, 3], freno: 0.4 },
+  yelmop: { freno: 0.15, reduce: 0.04 },
+  rodelao: { freno: 0.15, reduce: 0.05 },
 };
 const E = EFECTO,
   pct = (v) => Math.round(v * 100) + ' %',
@@ -127,6 +132,34 @@ export const OBJETOS_DE_MUNDO = [
     mundo: 'tormenta',
     s: { cdr: 0.12, hp: 120 },
     d: `+12 % de velocidad de habilidades y +120 de vida. Al gastar energía ganas velocidad de movimiento por ${E.relicario.dura} s: 1 % por cada 10 de energía, hasta ${pct(E.relicario.tope)} (${pct(E.relicario.conVida)} si tu héroe paga con vida)`,
+  },
+  // El catálogo viaja por la red por su lugar en la lista: los nuevos van siempre al final.
+  {
+    id: 'cotaesp',
+    n: 'Cota de Espinas Carmesí',
+    lv: 14,
+    col: '#f43f5e',
+    mundo: 'carmesi',
+    s: { ar: 42, hp: 180, ms: PESO[0] },
+    d: `+42 de armadura, +180 de vida y −1 % de velocidad de movimiento. Devuelve al atacante ${pct(E.cotaesp.refleja)} del daño físico que recibes, más ${E.cotaesp.dano[0]} y ${E.cotaesp.dano[1]} por nivel, y los enemigos te roban ${pct(E.cotaesp.freno)} menos de vida`,
+  },
+  {
+    id: 'yelmop',
+    n: 'Yelmo del Penitente',
+    lv: 13,
+    col: '#fda4af',
+    mundo: 'carmesi',
+    s: { ar: 16, mr: 16, hp: 150, ms: PESO[0] },
+    d: `+16 de armadura, +16 de res. mágica, +150 de vida y −1 % de velocidad de movimiento. Recibes ${pct(E.yelmop.reduce)} menos de daño de cada golpe y los enemigos te roban ${pct(E.yelmop.freno)} menos de vida`,
+  },
+  {
+    id: 'rodelao',
+    n: 'Rodela de Obsidiana',
+    lv: 13,
+    col: '#fb7185',
+    mundo: 'carmesi',
+    s: { sh: 180, ar: 16, ms: PESO[0] },
+    d: `+180 de escudo, +16 de armadura y −1 % de velocidad de movimiento. Recibes ${pct(E.rodelao.reduce)} menos de daño de cada golpe y los enemigos te roban ${pct(E.rodelao.freno)} menos de vida`,
   },
 ].map((it) => ({ ...it, p: 1400, nobuy: 1 }));
 

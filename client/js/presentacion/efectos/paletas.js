@@ -12,7 +12,14 @@ export const PAL = {
   storm: ['#ffffff', '#e0f2fe', '#7dd3fc', '#6366f1'],
 };
 // Colores de cada meteorito, por su id.
-export const PALM = { brasa: PAL.fire, escarcha: PAL.ice, peste: PAL.nature, tormenta: PAL.gold, vacio: PAL.arcane };
+export const PALM = {
+  brasa: PAL.fire,
+  escarcha: PAL.ice,
+  peste: PAL.nature,
+  tormenta: PAL.gold,
+  vacio: PAL.arcane,
+  carmesi: PAL.blood,
+};
 export const HPAL = {
     luchador: 'fire',
     kael: 'blood',

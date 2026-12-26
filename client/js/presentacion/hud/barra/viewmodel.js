@@ -41,7 +41,7 @@ function habilidad(k, j, rol, espera, recarga) {
     texto: !rango ? (k === 'r' && j.nivel < 6 ? 'Nv 6' : '') : espera > 0 ? Math.ceil(espera) : '',
   };
 }
-function efectos({ veneno, fuego, hielo, curacion, furia }) {
+function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }) {
   const s = Math.ceil;
   return [
     veneno.t > 0 && { id: 'veneno', texto: `☠ Veneno ×${veneno.cargas} −${veneno.dano} %/s · ${s(veneno.t)} s` },
@@ -50,6 +50,8 @@ function efectos({ veneno, fuego, hielo, curacion, furia }) {
       id: 'hielo',
       texto: `❄ ${hielo.congelado ? '¡Congelado!' : 'Helado'} −${hielo.dano} %/s · ${s(hielo.t)} s`,
     },
+    marca > 0 && { id: 'marca', texto: `🩸 Marca sangrienta: te roban más vida · ${marca} s` },
+    sello > 0 && { id: 'sello', texto: `Sello de eclipse ${sello} s` },
     curacion > 0 && { id: 'curacion', texto: `Poción de vida ${s(curacion)} s` },
     furia > 0 && { id: 'furia', texto: `Furia ${s(furia)} s` },
   ].filter(Boolean);

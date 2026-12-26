@@ -1,6 +1,7 @@
 import { PESTE } from './peste.js';
 import { TORMENTA } from './tormenta.js';
 import { VACIO } from './vacio.js';
+import { CARMESI } from './carmesi.js';
 import { ESQUIRLA, FRAGMENTO } from './materiales.js';
 
 export const WORLDS = [
@@ -149,6 +150,7 @@ export const WORLDS = [
   { id: 'nucleo', n: 'Forja del Núcleo', col: '#ef4444', soon: 1, nm: 7 },
   TORMENTA,
   VACIO,
+  CARMESI,
 ];
 export const LAYN = {
     arena: 'Arena abierta',
@@ -177,6 +179,11 @@ export const LAYN = {
     sineco: 'Suelo que desaparece',
     anillo: 'Anillos de proyectiles',
     nucleo: 'Grietas',
+    cripta: 'Altares',
+    claustro: 'Emboscadas',
+    azufre: 'Azufre y sangre',
+    cadenas: 'Jaulas',
+    catedral: 'Eclipse',
   },
   LENN = { 1: 'Oleadas', 3: 'Corto', 4: 'Medio', 5: 'Medio', 7: 'Largo' };
 export const CATA = { n: 'Catacumba del Dragón', z: 2, lay: 'catacumba' };

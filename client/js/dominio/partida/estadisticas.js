@@ -1,5 +1,6 @@
 import { clamp } from '../comun/util.js';
 import { ROLES } from '../heroes/heroes.js';
+import { SELLO } from '../mundos/robo.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { ataqueDeVoltaje, pasoDeCiclon } from './efectos-objetos.js';
 
@@ -34,7 +35,7 @@ export function pstats(P) {
     crit: Math.min(1, R.crit + P.up.c * 0.04 + sum('crit') + 0.06 * h('agudo')),
     maxsh: P.up.s * 40 + sum('sh') + 60 * h('coraza') + (P.rl === 'gorrak' ? Math.round(maxhp * 0.12) : 0),
     cdr: Math.min(0.9, sum('cdr') + (P.hset >= 3 ? 0.1 : 0) + 0.1 * pa[3] + 0.06 * h('fluido')),
-    ls: sum('ls') + (P.dset >= 6 ? 0.08 : 0) + 0.08 * pa[2] + 0.05 * h('sed') + 0.1 * mf,
+    ls: sum('ls') + (P.dset >= 6 ? 0.08 : 0) + 0.08 * pa[2] + 0.05 * h('sed') + 0.1 * mf + (P.bf.sello > 0 ? SELLO.robo : 0),
     jump: Math.min(0.6, sum('jump') + 0.25 * h('salto') + 0.1 * h('brisa')),
     ap: sum('ap') * (1 + sum('dmg')),
     mpen: sum('mpen'),

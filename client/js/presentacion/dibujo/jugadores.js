@@ -1,6 +1,7 @@
 import { SLOTC, drawFig, poseOf } from '../graficos/figuras.js';
 import { drawHeroSpr } from '../graficos/heroes-sprites.js';
 import { G, introAge } from '../partida/estado.js';
+import { dibujarMarca } from './carmesi.js';
 import { cx } from '../partida/lienzo.js';
 
 export function drawPlayer(i, p, t) {
@@ -67,6 +68,7 @@ export function drawPlayer(i, p, t) {
   }
   {
     const fx = st[27] || [];
+    if (fx[11] || fx[12]) dibujarMarca(p, fx[11], fx[12], t);
     if (fx[2] > 0) {
       for (let k = 0; k < 2 + (fx[3] | 0); k++) {
         const q = (t * 0.9 + k / 4) % 1;

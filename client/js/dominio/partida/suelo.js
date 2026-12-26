@@ -4,7 +4,8 @@ import { alcanzable, tocaRoca } from '../mundos/obstaculos.js';
 
 const AIRE = 24, // separación entre el objeto y la roca, para que se vea completo
   PASO = 20,
-  LEJOS = 320;
+  LEJOS = 320,
+  MUY_LEJOS = 700; // si cerca no hay lugar: dentro de una pared de varias rocas de ancho
 
 // Quién lo va a recoger: su dueño o, si no tiene o está lejos, el héroe vivo más cercano.
 function quienRecoge(h, d) {
@@ -25,7 +26,7 @@ export function soltar(h, d) {
     const P = quienRecoge(h, d);
     let mejor = null,
       menor = 1e9;
-    for (let r = PASO; r <= LEJOS; r += PASO)
+    for (let r = PASO; r <= (mejor ? LEJOS : MUY_LEJOS); r += PASO)
       for (let k = 0; k < 24; k++) {
         const x = d.x + Math.cos((k / 24) * 6.283) * r,
           y = d.y + Math.sin((k / 24) * 6.283) * r,

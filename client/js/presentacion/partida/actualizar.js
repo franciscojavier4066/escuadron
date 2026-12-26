@@ -51,7 +51,7 @@ import {
   setTXT,
 } from './estado.js';
 import { finish } from './terminar.js';
-import { arrastrar, caminar, irA } from './terreno.js';
+import { arrastrar, caminar, irA, respetarJaula } from './terreno.js';
 import { sfx } from '../sonido/efectos.js';
 
 // «+3 Esquirlas Glaciales», de un número que trae cuál es (centenas) y cuántos.
@@ -155,8 +155,10 @@ export function clientTick(dt, now) {
           (st[14] & 128 ? 1.6 : 1) *
           (st[14] & 256 ? 0.7 : 1) *
           (st[14] & 512 ? 1.1 : 1);
+      const antes = { x: L.x, y: L.y };
       caminar(camina ? rapidez : 0, dt);
       arrastrar(dt);
+      respetarJaula(antes);
     }
     pushOut(L, 16, G.mid);
     L.x = clamp(L.x, 20, WW - 20);
@@ -313,6 +315,7 @@ export function clientTick(dt, now) {
       54: ['¡' + (Object.values(MON)[v]?.n || 'Subjefe') + '!', '#fb7185', 24],
       52: ['¡Escudo de escarcha!', '#5eead4', 16],
       53: ['Escudo -' + v, '#5eead4', 14],
+      55: ['¡Marca sangrienta!', '#fda4af', 18],
       60: ['¡Llevas un sello! Corre al altar', '#f0abfc', 22],
       61: ['Sello en el altar: ' + Math.floor(v / 10) + '/' + (v % 10), '#4ade80', 24],
       62: ['¡Se cayó el sello!', '#ff3b5c', 22],

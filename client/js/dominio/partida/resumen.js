@@ -16,6 +16,7 @@ import { infoLosas } from './terreno/losas.js';
 import { zoneInfo } from './grupos.js';
 import { infoMeteorito } from './meteorito.js';
 import { infoToxicos } from './peste/charcos.js';
+import { infoJaula } from './carmesi/jaulas.js';
 import { infoSemilla } from './peste/semilla.js';
 import { svOn } from './pasivas.js';
 import { enPausa, tiempoEleccion } from './eleccion.js';
@@ -46,6 +47,7 @@ export function snap() {
     vz: infoVacios(h),
     cq: infoToxicos(h),
     sl: infoSemilla(h),
+    ja: infoJaula(h),
     tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,
@@ -104,6 +106,8 @@ export function snap() {
           +(1.2 * (P.vs || 0) * (P.vm || 1) * DOTM()).toFixed(1),
           +(2 * (P.fm || 1) * DOTM()).toFixed(1),
           +(0.8 * (P.cm || 1) * DOTM()).toFixed(1),
+          P.bf.marca > 0 && !P.dead ? Math.ceil(P.bf.marca) : 0,
+          P.bf.sello > 0 && !P.dead ? Math.ceil(P.bf.sello) : 0,
         ],
         P.esc | 0,
         P.gem || [0, 0, 0, 0],

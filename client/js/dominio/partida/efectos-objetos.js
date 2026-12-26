@@ -47,6 +47,19 @@ function danar(P, S, blancos, dano) {
 const porNivel = ([base, nivel], P) => base + nivel * P.lvl;
 const arco = (x, y, m) => svEvt('oa', x, y, m.x, m.y);
 
+// Cota de Espinas Carmesí, Yelmo del Penitente y Rodela de Obsidiana
+const suma = (P, clave) => [...(P.ef || [])].reduce((a, id) => a + (EFECTO[id][clave] || 0), 0);
+export const frenoDeEquipo = (P) => suma(P, 'freno');
+export const parteDeGolpe = (P) => 1 - suma(P, 'reduce');
+// Le devuelve al atacante parte de un golpe físico. Devuelve cuánto daño le hizo.
+export function reflejar(P, m, recibio, S) {
+  if (!lleva(P, 'cotaesp') || !(recibio > 0)) return 0;
+  const { refleja, dano } = EFECTO.cotaesp,
+    antes = m.hp;
+  danar(P, S, [m], recibio * refleja + porNivel(dano, P));
+  return Math.max(0, antes - m.hp);
+}
+
 // Botas de Espora Tóxica
 export const parteDeVeneno = (P) => (lleva(P, 'botasesp') ? 1 - EFECTO.botasesp.veneno : 1);
 export const lentitudEnCharco = (P) => (lleva(P, 'botasesp') ? EFECTO.botasesp.charco : 1);

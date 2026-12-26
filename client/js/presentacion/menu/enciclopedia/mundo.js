@@ -6,24 +6,26 @@ import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
 import { CATA, LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
 import { mapThumb } from '../../dibujo/escenario.js';
 import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
+import { ROBO, SELLO } from '../../../dominio/mundos/robo.js';
+import { EFECTO } from '../../../dominio/objetos/mundos-objetos.js';
 import { MATS } from '../../../dominio/objetos/mejora.js';
 import { monImg } from '../../graficos/monstruos-sprites.js';
 import { dorado as W } from './dorado.js';
 
 const DONDE = {
-  m: 'Torre del Abismo, Grieta del Vacío y meteorito del vacío. Muy rápido y explota al morir: aléjate.',
-  k: 'Torre del Abismo, Núcleo del Devorador y meteorito del vacío. Su escudo le quita la mitad del daño; al aturdirlo se rompe 4 s.',
+  m: 'Torre del Abismo, Grieta del Vacío, Bastión Carmesí, meteorito del vacío y el de sangre. Muy rápido y explota al morir: aléjate.',
+  k: 'Torre del Abismo, Núcleo del Devorador, Catedral del Eclipse y meteorito del vacío. Su escudo le quita la mitad del daño; al aturdirlo se rompe 4 s.',
   O: 'Torre del Abismo, piso 4. Invoca diablillos mientras siga en pie.',
   A: 'Jefe de la Torre del Abismo. Tres fases: anillos de fuego, luego invoca diablillos y al final hace llover fuego. Al vencerlo aparece el herrero.',
-  Di: 'Torre del Abismo, donde salen sin parar en todos los pisos y en el 5 rodean a quien lleva un sello, y hordas de la Grieta del Vacío y la Catacumba. Muy rápido y débil.',
-  Eq: 'Hordas de Valle Ceniza, Cuenca de Peste, Cumbre de Tormenta y la Catacumba.',
+  Di: 'Torre del Abismo, donde salen sin parar en todos los pisos y en el 5 rodean a quien lleva un sello, y hordas de la Grieta del Vacío, el Bastión Carmesí y la Catacumba. Muy rápido y débil.',
+  Eq: 'Hordas de Valle Ceniza, Cuenca de Peste, Cumbre de Tormenta, Bastión Carmesí y la Catacumba.',
   Ea: 'Hordas de casi todos los mundos. Dispara de lejos; nunca hay más de 3 a la vez.',
   Eg: 'Hordas al final de los mapas. Lento, pero aguanta mucho más que los demás.',
   Eh: 'Hordas de Glaciar Eco.',
   Mu: 'Hordas de casi todos los mundos. El más rápido y el más débil; vuela sobre las rocas.',
   Ar: 'Hordas de Valle Ceniza y Cuenca de Peste. Rápida y débil.',
   Es: 'Hordas de Valle Ceniza, Cuenca de Peste y Cumbre de Tormenta. Lento y con mucha vida.',
-  Dc: 'Hordas de Cumbre de Tormenta, Grieta del Vacío y la Catacumba. Pega fuerte y corre.',
+  Dc: 'Hordas de Cumbre de Tormenta, Grieta del Vacío, Bastión Carmesí y la Catacumba. Pega fuerte y corre.',
   An: 'Hordas de Glaciar Eco y Grieta del Vacío. Su daño es mágico y vuela sobre las rocas.',
   r: 'Grupos de monstruos de todos los mapas.',
   e: 'Grupos de monstruos de todos los mapas. Ataca de lejos.',
@@ -64,6 +66,21 @@ const DONDE = {
   Vg: 'Fisura Astral. Cada 2.6 s jala hacia su centro a quien esté en su aro. Rompe las 3 de cada zona para que salga el subjefe.',
   Po: 'Raíz Podrida. Cura a los monstruos dentro de su aro rojo. Rómpelo primero.',
   Pc: 'Nido de Zumbadores. Suelta 2 zumbadores cada 6 s y la oleada no termina mientras siga en pie.',
+  Xa: 'Bastión Carmesí y meteorito de sangre. Dispara de lejos y roba un poco de vida.',
+  Xv: 'Claustro de Colmillos, Salón de las Cadenas, Catedral y meteorito de sangre. Muy rápido; su mordida deja la marca sangrienta, y a quien la lleva le roban más vida.',
+  Xd: 'Foso de Azufre, Salón de las Cadenas y Catedral. Te marca de lejos para que los demás te roben más. Vuela.',
+  Xn: 'Foso de Azufre, Salón de las Cadenas y Catedral. Lento, pero cada golpe suyo roba mucha vida.',
+  Xg: 'Bastión Carmesí. Une con hilos a los enemigos cercanos: roban más vida y comparten la curación. Rómpelo primero.',
+  Xt: 'Cripta del Diezmo y Catedral del Eclipse. Los enemigos dentro de su aro amarillo roban mucha más vida.',
+  Xc: 'Claustro de Colmillos. Se abre cuando te acercas y salen vampiros. Si lo rompes de lejos, no sale nadie.',
+  Xz: 'Lo sirve el Señor de la Sangre. Cura al jefe cada segundo hasta que lo rompes.',
+  Xm: 'Hordas del Bastión Carmesí. La vida que roba no es para él: cura al enemigo más herido que tenga cerca.',
+  Xb: 'Subjefe de la Cripta del Diezmo y de la Catedral. Su círculo drena a todos los que estén dentro; también llama acólitos.',
+  Xq: 'Subjefe del Claustro de Colmillos y de la Catedral. Aparece en el círculo marcado, muerde muy fuerte y llama vampiros. Vuela.',
+  Xh: 'Subjefe del Foso de Azufre. Fuego en fila y un golpe a su alrededor que roba más vida.',
+  Xi: 'Subjefe del Salón de las Cadenas. Lanza jaulas: sal antes de que se cierren o usa el destello.',
+  XS: 'Jefe del Bastión Carmesí. Drena en grupo, sirve cálices que lo curan y muerde con el doble de robo de vida; bajo media vida ataca más seguido.',
+  Gc: 'Une a los enemigos cercanos como el Gólem de Sangre, golpea a su alrededor robando vida y llama acólitos.',
   Gb: 'Pisotón de fuego y brasas que caen sobre cada héroe.',
   Ge: 'Abanico de cristales que te enfría y golpe helado a su alrededor.',
   Gp: 'Escupe veneno en abanico y llama zumbadores.',
@@ -78,8 +95,10 @@ const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.j
 const tarjeta = ([k, m]) =>
   `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ' · 20 % crítico, parte de su daño es verdadero' : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
 const pct = (v) => Math.round(v * 100);
+const robo = () =>
+  `<h4>Robo de vida enemigo</h4><p class="in">Los enemigos del Bastión Carmesí se curan con parte de la vida que te quitan; el escudo no cuenta. Roban más cerca de un altar o de un gólem, durante un eclipse, si llevas la marca sangrienta y en dificultades altas. La Cota de Espinas Carmesí (${pct(EFECTO.cotaesp.freno)} %), el Yelmo del Penitente (${pct(EFECTO.yelmop.freno)} %), la Rodela de Obsidiana (${pct(EFECTO.rodelao.freno)} %) y el Sello de eclipse (${pct(SELLO.freno)} %) se suman para quitarles hasta ${pct(ROBO.tope)} % de ese robo.</p>`;
 const meteoritos = () =>
-  `<h4>Meteoritos</h4><p class="in">En cada partida hay ${pct(METEO.prob)} % de probabilidad de que caiga uno, y nunca más de uno. Cae donde haya más héroes juntos: sal del círculo rojo antes de que llegue o pierdes ${METEO.dano
+  `<h4>Meteoritos</h4><p class="in">En cada partida hay ${pct(METEO.prob)} % de probabilidad de que caiga uno, y nunca más de uno. Cae donde haya más héroes juntos: sal del círculo antes de que llegue o pierdes ${METEO.dano
     .map(pct)
     .join(', ')
     .replace(
@@ -92,7 +111,7 @@ export const monstruos = () => {
     .map(tarjeta)
     .join(
       '',
-    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona.</p>${hordas()}${meteoritos()}`;
+    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona.</p>${robo()}${hordas()}${meteoritos()}`;
 };
 
 const jefeDe = (m) => {

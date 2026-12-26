@@ -1,5 +1,5 @@
 // Cómo se reparten las rocas en los mapas de los mundos nuevos.
-//   sueltas: rocas por zona · paredes: hileras a los lados · abierta: solo en la orilla, alrededor de una arena
+//   sueltas: rocas por zona · paredes: cuántas hileras a cada lado · abierta: solo en la orilla, alrededor de una arena
 export const FORMAS = {
   charcas: { sueltas: 7 },
   raices: { paredes: 1, sueltas: 8 },
@@ -16,4 +16,9 @@ export const FORMAS = {
   sineco: { paredes: 1, sueltas: 5 },
   anillo: { abierta: 1 },
   nucleo: { sueltas: 5 },
+  cripta: { sueltas: 7 },
+  claustro: { paredes: 1, sueltas: 8 },
+  azufre: { sueltas: 6 },
+  cadenas: { paredes: 3, sueltas: 4 },
+  catedral: { sueltas: 5 },
 };

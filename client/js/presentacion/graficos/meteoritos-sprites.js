@@ -1,14 +1,16 @@
 import { METEORITOS } from '../../dominio/mundos/meteoritos.js';
+import { golem } from './carmesi-sprites.js';
 import { MSPR } from './monstruos-sprites.js';
 import { PXK, linea, pCanvas, pD, pOut, pP, pR, pxGrid } from './pixel.js';
 
-// Figuras propias de los 5 meteoritos y de su enemigo especial, en pixel art.
+// Figuras propias de los meteoritos y de su enemigo especial, en pixel art.
 // Tonos de cada tipo: [piedra oscura, piedra, piedra clara, brillo apagado, brillo, brillo encendido]
 const TONO = {
   brasa: ['#2b1a17', '#4a2d25', '#6f4536', '#c2410c', '#ff7a1a', '#ffe08a'],
   escarcha: ['#16304a', '#27557d', '#4787b3', '#38bdf8', '#a5e3ff', '#ffffff'],
   peste: ['#22301a', '#3a4f27', '#5b7438', '#4d7c0f', '#a3e635', '#ecfccb'],
   tormenta: ['#23253d', '#3a3e63', '#5c6291', '#ca8a04', '#facc15', '#fffbe0'],
+  carmesi: ['#150a12', '#33141f', '#5a2133', '#9f1239', '#fb3b5f', '#ffe4e6'],
   vacio: ['#1a0f2e', '#33205a', '#523488', '#7e22ce', '#c084fc', '#fbe8ff'],
 };
 const cristal = (g, x, y, alto, c, luz) => {
@@ -114,6 +116,18 @@ function roca(id, f, roto) {
       pP(g, x - 1, y - 1, B2);
       pR(g, x, y + r + 1, x, y + r + (f ? 3 : 2), B0);
     }
+  if (id === 'carmesi') {
+    // Eclipse: disco negro con corona encendida y sangre que escurre.
+    pD(g, 18, 18, 7, B0);
+    pD(g, 18, 18, 6, brillo);
+    pD(g, 18 - (f ? 1 : 0), 18, 5, '#0a0308');
+    for (const [x, y] of [
+      [12, 25],
+      [18, 27],
+      [24, 25],
+    ])
+      pR(g, x, y, x, y + (f ? 5 : 3), B1);
+  }
   if (id === 'tormenta')
     for (const s of [0, 1]) {
       const x = s ? 30 : 5,
@@ -155,6 +169,13 @@ const ojos = (g, x0, x1, y, c) => {
   }
 };
 const GUARDIAN = {
+  // Gólem de obsidiana con el eclipse en el pecho.
+  carmesi(g, f, [K, M, L, B0, B1, B2]) {
+    golem(g, f, [K, '#26262f', '#4b4b5c', B0, B1, B2], 18);
+    pD(g, 18, 18, 4, B1);
+    pD(g, 18, 18, 3, '#0a0308');
+    pP(g, 16, 16, B2);
+  },
   // Gólem de rocas sueltas con el corazón encendido.
   brasa(g, f, [K, M, L, B0, B1, B2]) {
     const s = f ? 1 : 0;

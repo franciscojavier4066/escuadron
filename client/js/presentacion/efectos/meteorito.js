@@ -1,6 +1,8 @@
 import { METEO, METEORITOS } from '../../dominio/mundos/meteoritos.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { toast } from '../comun/toast.js';
+import { METEORITO, METEORITO_ROTO } from '../hud/registro/textos.js';
+import { anotar } from '../hud/registro/vista.js';
 import { FX, L, setShake } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
 import { pxb } from './crear.js';
@@ -14,7 +16,7 @@ export function eventoMeteorito(k, x, y, tipo) {
     cerca = !L || Math.hypot(L.x - x, L.y - y) < 1400,
     temblar = (s) => cerca && setShake(s);
   if (k === 'mc') {
-    toast(`☄ ¡Cae un meteorito ${T.art}! Sal del círculo rojo`, METEO.aviso);
+    toast(`☄ ¡Cae un meteorito ${T.art}! Sal del círculo`, METEO.aviso);
     sfx('caida');
   } else if (k === 'mi') {
     sfx('impacto');
@@ -26,6 +28,7 @@ export function eventoMeteorito(k, x, y, tipo) {
     );
     pxb(x, y, pal, 70, 620, 0.9, { dr: 2.5, s: 9 });
     toast('¡Rompan el meteorito! El suelo a su alrededor hace daño', 3);
+    if (T.drena) anotar(METEORITO);
   } else if (k === 'mo') {
     FX.push({ k: 'wave', x, y, r: 170, t: 0.45, m: 0.45, pal });
     pxb(x, y, pal, 26, 300, 0.6);
@@ -34,6 +37,7 @@ export function eventoMeteorito(k, x, y, tipo) {
     sfx('boom');
     temblar(0.6);
     pxb(x, y, pal, 60, 480, 1, { s: 9, up: 60, g: 500 });
+    if (T.sello) anotar(METEORITO_ROTO);
     toast('El meteorito se rompió… ¡algo sale de adentro!', 2);
   } else if (k === 'mg') {
     sfx('impacto');

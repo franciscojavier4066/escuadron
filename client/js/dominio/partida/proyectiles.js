@@ -39,7 +39,7 @@ export function pasoProyectiles(h, live, dt) {
           alEsquivar(P);
           continue;
         }
-        dmgPlayer(P, p.pct ? pstats(P).maxhp * p.pct : p.dmg, p.tr ? 't' : 'm', p.el, 0, p.ps);
+        dmgPlayer(P, p.pct ? pstats(P).maxhp * p.pct : p.dmg, p.tr ? 't' : 'm', p.el, 0, p.ps, p);
         if (p.sl) frenar(P, 2);
         if (p.fire || CURM.drag) addFire(P);
         if (p.sl) addCold(P);
@@ -85,7 +85,7 @@ export function pasoAreas(h, live, dt) {
               continue;
             }
             if (a.rompe) romperEscudos(P);
-            dmgPlayer(P, a.dmg, 'm', a.el);
+            dmgPlayer(P, a.dmg, 'm', a.el, 0, 0, a);
             if (a.sl) frenar(P, 2.5);
             if (a.fire || CURM.drag) addFire(P);
             if (a.sl) addCold(P);
