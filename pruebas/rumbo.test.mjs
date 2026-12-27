@@ -92,6 +92,14 @@ test('el objetivo dice que hay que seguir la flecha y derrotar al jefe', () => {
   assert.match(textoObjetivo(snap(), 0, 300), /Sigue la flecha y derrota al Jefe/);
 });
 
+test('en los mapas sin Jefe propio también dice que hay que derrotar al del final', () => {
+  const { h } = mision(0, 0);
+  h.gz = ZN - 1;
+  assert.match(textoObjetivo(snap(), 0, 300), /sigue la flecha .* sale el jefe del mapa/);
+  for (const p of h.pk) p.s = p.boss ? 0 : 1;
+  assert.match(textoObjetivo(snap(), 0, 300), /Sigue la flecha y derrota al jefe del mapa: Acechador alfa/);
+});
+
 test('la ayuda explica la flecha hasta que el jugador encuentra varios grupos', () => {
   const ver = (sabe, hayFlecha = true) =>
     vistaAyuda({ sabe, abierta: false, teclado: false, nivel: 1, rangos: [1, 0, 0, 0], segundos: 60, hayFlecha });
