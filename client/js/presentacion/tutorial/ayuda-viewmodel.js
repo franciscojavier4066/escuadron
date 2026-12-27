@@ -1,4 +1,4 @@
-import { rkPts } from '../../dominio/heroes/habilidades.js';
+import { RKI, rkPts } from '../../dominio/heroes/habilidades.js';
 import { AYUDA, CONTROLES } from './textos.js';
 import { listaTeclas, mejorables } from './viewmodel.js';
 
@@ -43,7 +43,8 @@ export function vistaAyuda({ sabe, abierta, teclado, auto, nivel, rangos, segund
       lista: CONTROLES({ teclado, auto }),
       acciones: [{ id: 'ayuda', texto: 'Cerrar (H)' }],
     };
-  const id = pendiente(sabe, { nivel, rangos });
+  const id = pendiente(sabe, { nivel, rangos }),
+    porSubir = mejorables(nivel, rangos);
   if (!id)
     return {
       ...base,
@@ -58,7 +59,13 @@ export function vistaAyuda({ sabe, abierta, teclado, auto, nivel, rangos, segund
     ...base,
     foco: id,
     etiqueta: 'Cómo jugar',
-    ...AYUDA[id]({ teclado, auto, puntos: rkPts(nivel, rangos), mejorables: listaTeclas(mejorables(nivel, rangos)) }),
+    ...AYUDA[id]({
+      teclado,
+      auto,
+      puntos: rkPts(nivel, rangos),
+      mejorables: listaTeclas(porSubir),
+      nuevas: listaTeclas(porSubir.filter((k) => !rangos[RKI[k]])),
+    }),
     acciones: [{ id: 'ayuda', texto: 'Ver todos los controles (H)' }],
   };
 }

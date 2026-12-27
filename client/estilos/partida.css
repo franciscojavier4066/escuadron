@@ -197,7 +197,6 @@
   border-radius: 10px;
   padding: 6px 6px 5px;
   text-align: center;
-  overflow: hidden;
   min-height: 62px;
 }
 .ab kbd {
@@ -216,6 +215,7 @@
   position: absolute;
   inset: auto 0 0 0;
   background: #000a;
+  border-radius: 9px;
   height: 0;
 }
 .ab .t {
@@ -430,19 +430,28 @@
 .ab .up {
   display: none;
   position: absolute;
-  top: 2px;
-  right: 2px;
+  inset: auto 0 calc(100% + 5px);
   z-index: 3;
-  pointer-events: auto;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  border: 1px solid #ffb066;
-  background: #2a1a08;
-  color: #ffb066;
+  height: 32px;
+  border-radius: 8px;
+  border: 0;
+  background: #ffb066;
+  color: #1c1003;
   font: 700 15px/1 'Chakra Petch';
+  white-space: nowrap;
   cursor: pointer;
   padding: 0;
+  animation: subir 1s ease-in-out infinite;
+}
+@keyframes subir {
+  50% {
+    background: #ffd166;
+    box-shadow: 0 0 14px #ffd166;
+  }
+}
+/* Lugar para el botón de subir, sin mover las habilidades. */
+#abil:has(.ab.can) {
+  padding-top: 34px;
 }
 .ab.can {
   opacity: 1;

@@ -38,7 +38,13 @@ test('barra: al empezar solo se puede aprender una básica', () => {
     [true, true, true, false],
   );
   assert.equal(v.habilidades[3].texto, 'Nv 6');
+  assert.equal(v.habilidades[0].botonSubir, '▲ Aprender');
   assert.match(v.objetivo, /^Zona 1\/\d · Explora la zona/);
+});
+
+test('barra: el botón dice «Subir» en una habilidad que ya tiene', () => {
+  const [q, w] = barra(mision((P) => Object.assign(P, { lvl: 3, rk: [1, 0, 0, 0] }))).habilidades;
+  assert.deepEqual([q.sePuedeSubir, q.botonSubir, w.botonSubir], [true, '▲ Subir', '▲ Aprender']);
 });
 
 test('barra: muestra recargas, efectos y poción activa', () => {

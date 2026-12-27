@@ -38,6 +38,7 @@ function habilidad(k, j, rol, espera, recarga) {
     bloqueada: !rango || sinEnergia,
     sinEnergia,
     sePuedeSubir: rkPts(j.nivel, j.rangos) > 0 && rango < rkCap(j.nivel, k),
+    botonSubir: rango ? '▲ Subir' : '▲ Aprender',
     recarga: espera > 0 ? tope(pct(espera, recarga)) : 0,
     texto: !rango ? (k === 'r' && j.nivel < 6 ? 'Nv 6' : '') : espera > 0 ? Math.ceil(espera) : '',
   };

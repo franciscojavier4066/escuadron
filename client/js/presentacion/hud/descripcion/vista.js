@@ -5,6 +5,7 @@ import { G } from '../../partida/estado.js';
 import { descripcionHabilidad } from './viewmodel.js';
 
 const MARGEN = 8;
+const ALTO_SUBIR = 38;
 let mostrada = '';
 
 function habilidadBajo({ clientX: x, clientY: y }) {
@@ -31,9 +32,10 @@ function alMover(e) {
   tip.innerHTML = `<b>${s.titulo}</b><small>${s.nota}</small><p>${s.texto}</p>${s.dano ? `<small class="td">${s.dano}</small>` : ''}`;
   tip.style.display = 'block';
   const r = el.getBoundingClientRect(),
+    alto = el.querySelector('.up')?.offsetParent ? ALTO_SUBIR : 0, // no tapar el botón de subir
     w = tip.offsetWidth;
   tip.style.left = Math.max(MARGEN, Math.min(innerWidth - w - MARGEN, r.left + r.width / 2 - w / 2)) + 'px';
-  tip.style.top = r.top - tip.offsetHeight - 10 + 'px';
+  tip.style.top = r.top - alto - tip.offsetHeight - 10 + 'px';
 }
 export function iniciarDescripcion() {
   document.addEventListener('mousemove', alMover, { passive: true });
