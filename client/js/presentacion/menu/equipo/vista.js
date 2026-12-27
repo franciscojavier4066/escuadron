@@ -28,7 +28,7 @@ const estadisticasHtml = ({ piezas, totales, sets }) =>
 
 export function pintarEquipo() {
   const s = vm.estado();
-  $('slots').innerHTML = cabeceraHtml(s) + siluetaHtml(s.casillas, s.heroe) + estadisticasHtml(s);
+  $('slots').innerHTML = cabeceraHtml(s) + siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }) + estadisticasHtml(s);
 }
 export function iniciarEquipo() {
   alPulsar('slots', { bs: () => mostrarMensaje(vm.comprarEspacio()), un: (id) => vm.quitar(id), hueco: verTipoEnInventario });

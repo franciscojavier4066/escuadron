@@ -21,7 +21,7 @@ function equipoHtml(s) {
   return `<h4 class="wsh">Tu equipo</h4><ul class="squad">${ocupados.map(lugarHtml).join('')}</ul>${libres ? `<p class="nota">${libres === 1 ? 'Queda 1 lugar libre.' : `Quedan ${libres} lugares libres.`}</p>` : ''}${s.aviso ? `<p class="nota ojo">${esc(s.aviso)}</p>` : ''}`;
 }
 const resumenHtml = (r) =>
-  `<button type="button" data-ir="heroe" title="Cambiar de héroe">${heroImg(r.heroe, 1.4)}<span>${r.nombre}</span></button><button type="button" data-ir="jugar" title="Cambiar de mapa o dificultad"><span>${r.mision}</span></button>`;
+  `<button type="button" data-ir="heroe" title="Cambiar de héroe">${heroImg(r.heroe, 1.4, r.aspecto)}<span>${r.nombre}</span></button><button type="button" data-ir="jugar" title="Cambiar de mapa o dificultad"><span>${r.mision}</span></button>`;
 
 function pintarBoton(id, texto) {
   $(id).textContent = texto;

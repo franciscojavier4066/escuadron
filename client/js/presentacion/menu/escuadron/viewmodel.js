@@ -1,6 +1,7 @@
 import { ROLES } from '../../../dominio/heroes/heroes.js';
 import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { WORLDS } from '../../../dominio/mundos/mundos.js';
+import { aspectoEquipo } from '../../../dominio/objetos/aspecto.js';
 import { QN } from '../../../dominio/objetos/calidad.js';
 import { dupInfo } from '../../../dominio/partida/crear.js';
 import { paraJugar, viendoResumen } from '../../../dominio/sala/escuadron.js';
@@ -89,6 +90,7 @@ export function crearEscuadronVM({ leer, cambiar, iniciarMision, ahora = Date.no
         aviso: repetidos.n > 0 ? '⚠ ' + dupMsg(repetidos) : '',
         resumen: {
           heroe: s.yo.rl,
+          aspecto: aspectoEquipo(s.yo.lo, s.yo.lq),
           nombre: heroe ? `${heroe.hn} · ${heroe.n}` : '',
           mision: `${WORLDS[e.mundo].maps?.[e.mapa]?.n ?? WORLDS[e.mundo].n} · ${DIF[e.dificultad].n}`,
         },

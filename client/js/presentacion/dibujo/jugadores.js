@@ -1,5 +1,6 @@
 import { SLOTC, drawFig, poseOf } from '../graficos/figuras.js';
 import { drawHeroSpr } from '../graficos/heroes-sprites.js';
+import { aspectoJugador } from '../partida/aspecto.js';
 import { G, introAge } from '../partida/estado.js';
 import { dibujarMarca } from './carmesi.js';
 import { cx } from '../partida/lienzo.js';
@@ -219,6 +220,7 @@ export function drawPlayer(i, p, t) {
   cx.beginPath();
   cx.ellipse(p.x, p.y + 24, 19, 7, 0, 0, 7);
   cx.stroke();
+  const aspecto = aspectoJugador(i);
   cx.save();
   cx.translate(p.x, p.y);
   const sc = (p.j ? 1.35 : 1) * 0.5;
@@ -226,7 +228,7 @@ export function drawPlayer(i, p, t) {
   if (b & 32 && Math.floor(t * 10) % 2) cx.globalAlpha = 0.4;
   {
     const po = poseOf(i, rl, p, t);
-    if (!drawHeroSpr(rl, po)) {
+    if (!drawHeroSpr(rl, po, aspecto)) {
       drawFig(rl, po);
       cx.lineWidth = 5;
       cx.lineJoin = 'round';
@@ -243,7 +245,7 @@ export function drawPlayer(i, p, t) {
   cx.font = '600 12px Inter,sans-serif';
   cx.textAlign = 'center';
   cx.fillStyle = c;
-  cx.fillText(String(G.nm[i]).slice(0, 16) + ' · ' + st[2], p.x, p.y - 30);
+  cx.fillText(String(G.nm[i]).slice(0, 16) + ' · ' + st[2], p.x, p.y - (aspecto.casco ? 41 : 30)); // el casco no tapa el nombre
   cx.fillStyle = '#24305e';
   cx.fillRect(p.x - 20, p.y + 27, 40, 5);
   cx.fillStyle = '#4ade80';

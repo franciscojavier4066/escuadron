@@ -46,6 +46,8 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 |---|---|
 | Un héroe o sus habilidades | `dominio/heroes/` y `dominio/partida/habilidades.js` |
 | El alcance del ataque básico y a quién pega el automático (cercanía, rumbo, invulnerables) | `dominio/heroes/basico.js` (cuándo pega solo: `presentacion/partida/automatico.js`) |
+| Cómo se ve en el héroe lo que lleva puesto (menú, partida y compañeros) | qué piezas se ven: `dominio/objetos/aspecto.js`; una pieza: su archivo en `presentacion/graficos/heroe/equipo/`; el orden de las capas y las poses: `presentacion/graficos/heroe/componer.js`. Un objeto nuevo de un tipo visible necesita su dibujo ahí (lo exige `pruebas/aspecto.test.mjs`). Sale del equipo que ya viaja en la sala (`lo` y `lq`): no se envía nada más |
+| Colores, cabeza y arma propia de un héroe | `presentacion/graficos/heroe/figuras.js` |
 | Un objeto, set o precio | `dominio/objetos/` (su icono en `presentacion/graficos/objetos-iconos.js`) |
 | Un objeto con efecto propio de Cuenca de Peste, Cumbre de Tormenta, Grieta del Vacío o Bastión Carmesí | `dominio/objetos/mundos-objetos.js` (estadísticas, textos y números), `dominio/partida/efectos-objetos.js` (lo que hace), `presentacion/efectos/objetos.js` (lo que se ve) y `presentacion/graficos/objetos-mundos-iconos.js` (icono) |
 | Qué tan seguido cae un objeto propio del mundo | `PROPIO` en `dominio/partida/botin.js` |
