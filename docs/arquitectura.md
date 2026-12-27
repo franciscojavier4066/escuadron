@@ -38,7 +38,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 
 ## Un paso de la partida
 
-`dominio/partida/simulacion.js` corre solo en la PC del anfitrión y llama a cada fase en orden: jugadores, revivir, nave, grupos, hordas, meteorito, torre y su asedio, cofres, pasivas, quemaduras, monstruos, proyectiles, áreas y botín.
+`dominio/partida/simulacion.js` corre solo en la PC del anfitrión y llama a cada fase en orden: jugadores, revivir, nave, grupos, hordas, tiempo, meteorito, torre y su asedio, cofres, pasivas, quemaduras, monstruos, proyectiles, áreas y botín.
 
 ## Dónde va cada cambio
 
@@ -58,6 +58,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | El asedio de la Torre: demonios menores y lluvia de meteoritos | valores en `dominio/mundos/asedio.js`, reglas en `dominio/partida/asedio.js`, figura en `presentacion/graficos/asedio-sprites.js` y explosión al caer en `presentacion/efectos/lluvia-meteoritos.js`. Un monstruo con `enjambre` viaja aparte (`en` en el resumen) y no da nada |
 | Los sellos de la Torre (piso 5): dónde están, el altar y cuántos demonios persiguen a quien los lleva | valores en `dominio/mundos/sellos.js`, reglas en `dominio/partida/sellos.js`, dibujo en `presentacion/dibujo/sellos.js` y figuras en `presentacion/graficos/sellos-sprites.js` |
 | Las hordas de las misiones: cuántos salen, cada cuánto, qué sale en cada mundo y cuándo sueltan un «?» | valores y tipos en `dominio/mundos/hordas.js`, reglas en `dominio/partida/hordas.js`, figuras en `presentacion/graficos/hordas-sprites.js`. Lo que comparten con el asedio está en `dominio/partida/enjambre.js`. Un tipo nuevo necesita `...HORDA` y `varios` en `monstruos.js`, su figura y su texto en la enciclopedia |
+| El tiempo de las misiones y la furia final (subjefes, meteoritos y jefe enfurecido) | minutos y fuerza en `dominio/mundos/tiempo.js`, reglas en `dominio/partida/tiempo.js`, reloj en `presentacion/hud/reloj/` y avisos en `presentacion/efectos/furia.js`. Lo que sale en la furia lleva `furia` y no da nada. La lluvia de meteoritos la comparte con la Torre (`dominio/partida/lluvia.js`) |
 | Qué se recorta cuando la partida no cabe en un envío | `datos/ajustar-envio.js` |
 | Un mapa o la dificultad | `dominio/mundos/mundos.js`: cada mapa dice sus monstruos (`mon`, `horda`, `sub`, `bt`), sus peligros y su recompensa (`oro`, `mat`); sus rocas en `mapa.js` |
 | Los peligros del terreno: hielo liso, viento, losas que se rompen, arena que se cierra, charcos tóxicos, nubes de esporas | valores en `dominio/mundos/terreno/` (cada mapa cambia los que quiera), qué hacen en `dominio/partida/terreno/`; el movimiento del héroe en `presentacion/partida/terreno.js` y su dibujo en `presentacion/dibujo/terreno.js` |

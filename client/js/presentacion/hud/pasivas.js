@@ -8,6 +8,7 @@ import { eventoPeste } from '../efectos/peste.js';
 import { eventoCarmesi } from '../efectos/carmesi.js';
 import { eventoVacio } from '../efectos/vacio.js';
 import { eventoTormenta } from '../efectos/tormenta.js';
+import { eventoFuria } from '../efectos/furia.js';
 import { eventoMeteorito } from '../efectos/meteorito.js';
 import { eventoObjeto } from '../efectos/objetos.js';
 import { eventoPasiva } from '../efectos/pasivas.js';
@@ -28,6 +29,7 @@ export function svEvents() {
     if (e[0] <= SVLAST) continue;
     const [, k, x, y, a, b] = e;
     if (k[0] === 'm') eventoMeteorito(k, x, y, a);
+    else if (k[0] === 'f') eventoFuria(k, a);
     else if (k[0] === 'q') eventoPeste(k, x, y);
     else if (k[0] === 'v') eventoVacio(k, x, y, a);
     else if (k[0] === 'c') eventoCarmesi(k, x, y, a, b);

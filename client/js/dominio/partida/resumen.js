@@ -3,6 +3,7 @@ import { energiaMaxima } from '../heroes/energia.js';
 import { rkArr } from '../heroes/habilidades.js';
 import { xpNeed } from '../heroes/niveles.js';
 import { CURM, ZN, gateY } from '../mundos/mapa.js';
+import { MON } from '../mundos/monstruos.js';
 import { infoDesgaste } from './desgaste.js';
 import { efectosVisibles } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
@@ -24,9 +25,12 @@ import { svEspacios, svOn } from './pasivas.js';
 import { enPausa, tiempoEleccion } from './eleccion.js';
 import { alturaSalto, enSalto } from './saltos.js';
 import { infoSellos } from './sellos.js';
+import { infoTiempo } from './tiempo.js';
 import { twInfo } from './torre.js';
 import { BKK } from '../perfil/logros.js';
 
+// La red solo manda los primeros monstruos: los jefes y lo que está fijo van antes, para que siempre se vean.
+const turno = (m) => (MON[m.t].boss || m.fijo ? 0 : 1);
 export function snap() {
   const h = H,
     wm = h.mons.filter((m) => !m.gd).length;
@@ -43,6 +47,7 @@ export function snap() {
     tw: twInfo(h),
     se: infoSellos(h),
     me: infoMeteorito(h),
+    tl: infoTiempo(h),
     ls: infoLosas(h),
     hz: infoCharcos(h),
     cam: infoArena(h),
@@ -147,6 +152,7 @@ export function snap() {
       .map((c) => [c.id, c.tr, Math.round(c.x), Math.round(c.y), c.s, Math.round((c.p / 1.5) * 100)]),
     en: infoEnjambre(h),
     m: sinEnjambre(h)
+      .sort((a, b) => turno(a) - turno(b))
       .slice(0, 32)
       .map((m) => [
         m.id,

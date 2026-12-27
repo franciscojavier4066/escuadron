@@ -8,6 +8,7 @@ import { avisarDesgaste } from './desgaste/avisos.js';
 import { pintarEleccion } from './eleccion/vista.js';
 import { pintarBolsa } from './inventario/vista.js';
 import { pintarRegistro } from './registro/vista.js';
+import { pintarReloj } from './reloj/vista.js';
 import { pintarTiendaPartida } from './tienda/vista.js';
 
 const CADA = 0.1; // segundos entre un repintado y otro
@@ -21,6 +22,7 @@ export function actualizarHud(dt) {
   if (!G || idx < 0) return true;
   const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal });
   pintarBarra(barra);
+  pintarReloj(G);
   pintarTiendaPartida();
   pintarBolsa();
   pintarEleccion();

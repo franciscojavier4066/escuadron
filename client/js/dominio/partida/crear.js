@@ -17,6 +17,7 @@ import { sembrar } from './peste/semilla.js';
 import { empezarConPasivas } from './pasivas.js';
 import { puertos } from './puertos.js';
 import { snap } from './resumen.js';
+import { ponerReloj } from './tiempo.js';
 
 export function newHost(R) {
   {
@@ -113,6 +114,7 @@ export function newHost(R) {
   sembrar(h);
   makePacks(h);
   h.meteo = sortearMeteorito();
+  ponerReloj(h);
   spawnPlant(h);
   spawnPlant(h);
   return h;
@@ -159,6 +161,7 @@ export function enterCata(h) {
   h.ch = [];
   h.w = 11;
   h.t = Math.max(h.t, 7);
+  ponerReloj(h);
   h.pl.forEach((P, i) => {
     if (P.left) return;
     const a = (i / Math.max(1, h.pl.length)) * 6.283;

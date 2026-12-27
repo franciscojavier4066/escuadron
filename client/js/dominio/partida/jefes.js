@@ -63,6 +63,7 @@ export function pasoAcechador(h, m, T, live, dt) {
 }
 // Oleadas de ayudantes que llama todo jefe cuando se queda solo.
 export function llamarAyudantes(h, m, dt) {
+  if (m.furia) return; // los de la furia final ya son demasiados
   const al = h.mons.reduce((c, q) => c + (q.hof === m.id && q.hp > 0 ? 1 : 0), 0);
   if (al === 0) {
     if (m.hwOn == null) {
