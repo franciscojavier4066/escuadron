@@ -1,7 +1,7 @@
 import { WW } from '../comun/constantes.js';
 import { clamp, rnd } from '../comun/util.js';
 import { PASOS } from '../entrenamiento/pasos.js';
-import { ENER, maxEn } from '../heroes/energia.js';
+import { ENER, energiaMaxima } from '../heroes/energia.js';
 import { WH, gateY, mapOf } from '../mundos/mapa.js';
 import { newHost } from './crear.js';
 import { revive } from './dano.js';
@@ -13,7 +13,7 @@ const PAUSA = 1.1; // segundos que se ve «¡Bien!» antes del siguiente paso
 
 // Partida de práctica: un jugador, sin grupos, cofres ni jefe, y sin poder perder.
 export function crearEntrenamiento({ peer, s }, paso = 0) {
-  const h = newHost([{ peer, s: { ...s, wm: [0, 0], df: 0, pas: [] } }]);
+  const h = newHost([{ peer, s: { ...s, wm: [0, 0], df: 0, pas: [], pts: [] } }]);
   h.t = 7; // sin la entrada en nave
   h.pk = [];
   h.ch = [];
@@ -75,7 +75,7 @@ function ponerMonstruos(h, P, paso) {
 function cuidarJugador(P) {
   if (P.dead) revive(P, 0.6);
   P.hp = Math.max(P.hp, pstats(P).maxhp * 0.4);
-  if (P.en < Math.max(...Object.values(ENER[P.rl].c))) P.en = maxEn(P.rl, P.lvl);
+  if (P.en < Math.max(...Object.values(ENER[P.rl].c))) P.en = energiaMaxima(P);
 }
 export function pasoEntrenamiento(h, dt) {
   const P = h.pl[0],

@@ -12,6 +12,7 @@ import { normComb } from './combinaciones.js';
 import { normDur } from './efectividad.js';
 import { ACHI, BKK } from './logros.js';
 import { LLEVAR_GRATIS } from '../partida/pasivas-catalogo.js';
+import { normExp, normPts } from './nivel.js';
 import { normPas, normPase, normPasl } from './pasivas.js';
 
 export const defProf = () => ({
@@ -27,6 +28,8 @@ export const defProf = () => ({
   sk: {},
   hist: [],
   tot: { m: 0, win: 0, k: 0, best: 0 },
+  exp: 0,
+  pts: {},
   comb: [],
   pas: {},
   pase: LLEVAR_GRATIS,
@@ -89,6 +92,8 @@ export function normProf(p) {
   r.pas = normPas(p.pas);
   r.pase = normPase(p.pase);
   r.pasl = normPasl(p.pasl, r.pas, r.pase);
+  r.exp = normExp(p.exp, r.tot);
+  r.pts = normPts(p.pts, r.exp);
   r.auto = p.auto ? 1 : 0;
   r.lo = [...new Set(r.lo)].filter((id) => !!r.items[id]);
   r.bk = Object.fromEntries(BKK.map((k) => [k, Math.max(0, Math.round(+(p.bk || {})[k] || 0))]));

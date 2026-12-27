@@ -1,3 +1,5 @@
+import { porPuntos } from './puntos.js';
+
 // energía: [base, por nivel, regeneración/s, regeneración por nivel]; c = costo; h = vida que cuesta (fracción de vida máxima, solo tanque)
 export const ENER = {
   luchador: { e: [180, 12, 5, 0.25], c: { q: 30, w: 45, e: 35, r: 90 } },
@@ -21,6 +23,11 @@ for (const [id, E] of Object.entries(ENER))
     const f = id === 'kael' ? 1.5 : 1.7;
     for (const k in E.h) E.h[k] = Math.round(E.h[k] * f * 200) / 200;
   }
+// Energía máxima del jugador en la partida, con sus puntos. Quien no usa energía (Kael) no gana.
+export const energiaMaxima = (P) => {
+  const base = maxEn(P.rl, P.lvl);
+  return base > 0 ? base + porPuntos(P, 'energia') : 0;
+};
 export const maxEn = (rl, l) => {
   const E = ENER[rl].e;
   return Math.round(E[0] + E[1] * (l - 1));

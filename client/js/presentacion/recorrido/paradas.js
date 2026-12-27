@@ -34,6 +34,14 @@ export const MENU = [
       'Esta barra te sigue en todo el menú. Si estás solo, pulsa «Jugar solo». Con amigos, cada uno pulsa «Estoy listo» y el anfitrión, que es quien creó la sala, pulsa «Iniciar misión».',
   },
   {
+    id: 'nivel',
+    pestana: 'nivel',
+    donde: ['#nivelBarra', '#nivel'],
+    titulo: 'Tu nivel de jugador',
+    texto:
+      'Ganas experiencia en cada misión, más si ganas o juegas en una dificultad alta. Cada nivel te da 1 punto para subir una estadística base de todos tus héroes. Puedes mover los puntos cuando quieras.',
+  },
+  {
     id: 'heroe',
     pestana: 'heroe',
     donde: ['#roleBtns', '#heroBtns'],

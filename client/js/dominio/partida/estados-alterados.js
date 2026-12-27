@@ -1,4 +1,4 @@
-import { maxEn } from '../heroes/energia.js';
+import { energiaMaxima } from '../heroes/energia.js';
 import { dmgPlayer } from './dano.js';
 import { alRomperEscudo, lentitudEnCharco, parteDeDescarga, parteDeVeneno } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
@@ -40,7 +40,7 @@ export function frenar(P, t, origen) {
 }
 // Quita esa parte de la energía máxima.
 export function descargar(P, parte) {
-  P.en = Math.max(0, (P.en || 0) - maxEn(P.rl, P.lvl) * parte * parteDeDescarga(P));
+  P.en = Math.max(0, (P.en || 0) - energiaMaxima(P) * parte * parteDeDescarga(P));
 }
 // Deja sin escudos.
 export function romperEscudos(P) {

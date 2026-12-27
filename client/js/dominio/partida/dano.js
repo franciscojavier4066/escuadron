@@ -1,6 +1,6 @@
 import { WW } from '../comun/constantes.js';
 import { clamp, rnd } from '../comun/util.js';
-import { maxEn } from '../heroes/energia.js';
+import { energiaMaxima } from '../heroes/energia.js';
 import { RKI } from '../heroes/habilidades.js';
 import { CLS } from '../heroes/heroes.js';
 import { giveXp } from '../heroes/niveles.js';
@@ -46,7 +46,7 @@ export function usePot(P, i) {
     P.hotv = S.maxhp * 0.1 * f;
   } else if (i === 1) {
     P.enf = 1.2;
-    const me2 = maxEn(P.rl, P.lvl);
+    const me2 = energiaMaxima(P);
     if (me2 > 0) P.en = Math.min(me2, (P.en || 0) + me2 * 0.5 * f);
     else heal(P, S.maxhp * 0.2 * f, 1);
   } else P.bf.pot = 12 * f;

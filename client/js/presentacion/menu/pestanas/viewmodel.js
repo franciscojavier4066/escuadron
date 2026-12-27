@@ -1,4 +1,4 @@
-// Secciones del menú. Solo una se ve a la vez; el historial se abre desde los botones de arriba.
+// Secciones del menú. Solo una se ve a la vez; el historial y el nivel del jugador se abren desde arriba.
 const PESTANAS = [
   { id: 'jugar', n: 'Jugar' },
   { id: 'heroe', n: 'Héroe' },
@@ -8,7 +8,7 @@ const PESTANAS = [
   { id: 'tienda', n: 'Tienda' },
   { id: 'forja', n: 'Forja' },
 ];
-const TODAS = [...PESTANAS.map((p) => p.id), 'historial'];
+const TODAS = [...PESTANAS.map((p) => p.id), 'historial', 'nivel'];
 
 export function crearPestanasVM() {
   let abierta = TODAS[0];
