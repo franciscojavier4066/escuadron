@@ -9,6 +9,7 @@ import { BAGMAX, BAGST } from '../objetos/mejora.js';
 import { GEMS, GK, SOCK } from '../objetos/piedras.js';
 import { normRu } from '../objetos/runas.js';
 import { normComb } from './combinaciones.js';
+import { normDur } from './efectividad.js';
 import { ACHI, BKK } from './logros.js';
 import { LLEVAR_GRATIS } from '../partida/pasivas-catalogo.js';
 import { normPas, normPase, normPasl } from './pasivas.js';
@@ -35,6 +36,7 @@ export const defProf = () => ({
   ach: {},
   mat: [0, 0, 0, 0],
   up: {},
+  dur: {},
   bag: [0, 0, 0, 0],
   ru: { b: 0, s: [0, 0, 0, 0], f: ['fza', 'vida'] },
 });
@@ -77,6 +79,7 @@ export function normProf(p) {
       .filter(([id, v]) => ITEM[id] && r.items[id] && (v | 0) > 0)
       .map(([id, v]) => [id, Math.min(9, v | 0)]),
   );
+  r.dur = normDur(p.dur, r.items);
   r.bag = [0, 1, 2, 3].map((i) => Math.max(0, Math.min(BAGST * BAGMAX, Math.round(+(p.bag || [])[i] || 0))));
   r.gm = Object.fromEntries(GK.map((k) => [k, Math.max(0, Math.round(+(p.gm || {})[k] || 0))]));
   r.sk = Object.fromEntries(

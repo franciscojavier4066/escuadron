@@ -3,6 +3,8 @@ import { KIND, KINDN, SLOTMAX, slotPrice } from '../../../dominio/objetos/equipo
 import { GEMS } from '../../../dominio/objetos/piedras.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { comprarEspacio, quitarPieza } from '../../../dominio/perfil/arsenal.js';
+import { porReparar, repararPuesto } from '../../../dominio/perfil/efectividad.js';
+import { conEfectividad } from '../../../dominio/objetos/efectividad.js';
 import { fichaObjeto } from '../inventario/ficha.js';
 
 const CASILLAS = ['casco', 'arma', 'guantes', 'cinturon', 'amuleto', 'mano', 'anillo', 'capa', 'armadura', 'botas'];
@@ -26,18 +28,19 @@ const ESTADISTICAS = {
   ten: ['Tenacidad', 1],
 };
 
-// Las 10 casillas alrededor del héroe. Con `nivel` (en partida) dice cuáles piezas ya están activas.
-export function casillasEquipo(p, nivel) {
+// Las 10 casillas alrededor del héroe. En partida, `nivel` dice cuáles piezas ya están activas y `perdido` lo que se gastaron.
+export function casillasEquipo(p, nivel, perdido) {
   return CASILLAS.map((k) => {
     const it = ITEM[p.lo.find((x) => KIND[x] === k)],
       tipo = KINDN[k];
-    return it ? { k, tipo, ...fichaObjeto(p, it), activa: nivel == null || nivel >= it.lv } : { k, tipo, it: null };
+    return it ? { k, tipo, ...fichaObjeto(p, it, perdido), activa: nivel == null || nivel >= it.lv } : { k, tipo, it: null };
   });
 }
 function totales(piezas) {
   const T = {};
   for (const f of piezas.filter((x) => x.sirve))
-    for (const [k, v] of [...Object.entries(f.it.s), ...f.afijos]) T[k] = (T[k] || 0) + v;
+    for (const s of [f.it.s, Object.fromEntries(f.afijos)])
+      for (const [k, v] of Object.entries(conEfectividad(s, f.efectividad))) T[k] = (T[k] || 0) + v;
   return Object.entries(ESTADISTICAS)
     .map(([k, [n, pct]]) => ({ n, pct, v: Math.round((T[k] || 0) * (pct ? 100 : 1)) }))
     .filter((x) => x.v)
@@ -47,7 +50,7 @@ const setsPuestos = (piezas, rol) =>
   Object.keys(SETS)
     .filter((k) => piezas.some((f) => f.it.set === k))
     .map((k) => {
-      const activas = piezas.filter((f) => f.it.set === k && rolOk(f.it.rol, rol)).length;
+      const activas = piezas.filter((f) => f.it.set === k && f.estado !== 'nula' && rolOk(f.it.rol, rol)).length;
       return {
         n: SETS[k].n,
         c: SETS[k].c,
@@ -65,6 +68,7 @@ export function crearEquipoVM({ leer, guardar }) {
     estado() {
       const p = leer(),
         precio = slotPrice(p.slots + 1),
+        gastadas = porReparar(p),
         piezas = p.lo
           .map((id) => ITEM[id])
           .filter(Boolean)
@@ -75,6 +79,14 @@ export function crearEquipoVM({ leer, guardar }) {
         usados: p.lo.length,
         espacios: p.slots,
         otroEspacio: p.slots < SLOTMAX ? { precio, sePuede: p.gold >= precio } : null,
+        porReparar: gastadas.length
+          ? {
+              cuantas: gastadas.length,
+              costo: gastadas.reduce((a, x) => a + x.costo, 0),
+              urgentes: piezas.filter((f) => f.estado !== 'bien').length,
+              nulas: piezas.filter((f) => f.estado === 'nula').length,
+            }
+          : null,
         piezas,
         totales: totales(piezas),
         sets: setsPuestos(piezas, p.role),
@@ -83,6 +95,13 @@ export function crearEquipoVM({ leer, guardar }) {
     quitar(id) {
       quitarPieza(leer(), id);
       guardar();
+    },
+    // Repara lo que llevas puesto hasta donde alcance el oro, empezando por lo más gastado.
+    repararPuesto() {
+      const r = repararPuesto(leer());
+      if (r.reparadas) guardar();
+      if (!r.quedan) return r.reparadas ? 'Todo lo que llevas puesto vuelve al 100 %.' : '';
+      return `${r.reparadas ? `Reparaste ${r.reparadas}. ` : ''}Te faltan ${r.falta} de oro para ${r.reparadas ? 'lo demás' : 'repararlo'}.`;
     },
     comprarEspacio() {
       const r = comprarEspacio(leer());

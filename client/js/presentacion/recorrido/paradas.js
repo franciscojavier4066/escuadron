@@ -47,7 +47,7 @@ export const MENU = [
     donde: ['#slots'],
     titulo: 'Equipamiento',
     texto:
-      'Son los objetos que llevas a la misión, uno de cada tipo. Empiezas con 3 espacios y compras más con oro. Cada objeto se activa cuando llegas a su nivel dentro de la partida.',
+      'Son los objetos que llevas a la misión, uno de cada tipo. Empiezas con 3 espacios y compras más con oro. Cada objeto se activa cuando llegas a su nivel dentro de la partida. Se gastan al usarlos: repáralos aquí con oro.',
   },
   {
     id: 'runas',

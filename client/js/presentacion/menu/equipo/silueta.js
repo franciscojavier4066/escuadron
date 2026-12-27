@@ -1,5 +1,6 @@
 import { heroImg } from '../../graficos/heroes-sprites.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
+import { barraEfectividad, claseEfectividad, textoEfectividad } from './efectividad.js';
 
 // Silueta del héroe con sus casillas. La comparten el menú y el inventario de la partida.
 const LUGAR = {
@@ -23,7 +24,7 @@ function casillaHtml(c, enPartida) {
   }
   const { it, mejora, calidad, activa } = c,
     nota = !enPartida ? ' · clic para quitar' : activa ? ' · activo' : ' · se activa en nivel ' + it.lv;
-  return `<button type="button" class="dc on ${activa ? '' : 'off'} ${enPartida && activa ? 'lit' : ''}" style="${lugar};--ic:${calidad?.c ?? it.col}" ${enPartida ? '' : `data-un="${it.id}"`} title="${it.n}${mejora ? ' +' + mejora : ''}${calidad ? ' ' + calidad.n : ''} · ${c.tipo} · Nivel ${it.lv}${nota}">${itemSvg(it, 40)}<i>Nv ${it.lv}</i>${mejora ? `<em>+${mejora}</em>` : ''}</button>`;
+  return `<button type="button" class="dc on ${activa ? '' : 'off'} ${enPartida && activa && c.estado !== 'nula' ? 'lit' : ''} ${claseEfectividad(c.estado)}" style="${lugar};--ic:${calidad?.c ?? it.col}" ${enPartida ? '' : `data-un="${it.id}"`} title="${it.n}${mejora ? ' +' + mejora : ''}${calidad ? ' ' + calidad.n : ''} · ${c.tipo} · Nivel ${it.lv} · ${textoEfectividad(c)}${nota}">${itemSvg(it, 40)}<i>Nv ${it.lv}</i>${mejora ? `<em>+${mejora}</em>` : ''}${barraEfectividad(c)}</button>`;
 }
 
 export function siluetaHtml(casillas, heroe, enPartida = false) {

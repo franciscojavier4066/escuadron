@@ -3,12 +3,13 @@
 //   datos        -> datos y dominio
 //   presentacion -> presentacion, datos y dominio
 //   viewmodel.js -> sin navegador, sin datos y sin vistas: recibe por parámetro cómo leer y guardar
+// Uso: node scripts/revisar-arquitectura.js [carpeta]  (por defecto, client/js)
 const fs = require('fs');
 const path = require('path');
 const acorn = require('acorn');
 const eslintScope = require('eslint-scope');
 
-const RAIZ = path.join(__dirname, '..', 'client', 'js');
+const RAIZ = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '..', 'client', 'js');
 const PERMITIDO = { dominio: ['dominio'], datos: ['datos', 'dominio'], presentacion: ['presentacion', 'datos', 'dominio'] };
 const JS =
   'Array Boolean Date Error Infinity JSON Map Math NaN Number Object Promise RegExp Set String WeakMap WeakSet isFinite isNaN parseFloat parseInt undefined'.split(
@@ -25,7 +26,13 @@ const archivos = fs
 const errores = [];
 for (const archivo of archivos) {
   const codigo = fs.readFileSync(path.join(RAIZ, archivo), 'utf8');
-  const arbol = acorn.parse(codigo, { ecmaVersion: 2022, sourceType: 'module', ranges: true, locations: true });
+  let arbol;
+  try {
+    arbol = acorn.parse(codigo, { ecmaVersion: 2022, sourceType: 'module', ranges: true, locations: true });
+  } catch (e) {
+    errores.push(`${archivo}:${e.loc?.line ?? 1}: no se puede leer (${e.message})`);
+    continue;
+  }
   const capa = archivo.split('/')[0];
   if (archivo === 'principal.js') continue;
   if (!PERMITIDO[capa]) {

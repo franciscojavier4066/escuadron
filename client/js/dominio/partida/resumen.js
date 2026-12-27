@@ -3,6 +3,7 @@ import { maxEn } from '../heroes/energia.js';
 import { rkArr } from '../heroes/habilidades.js';
 import { xpNeed } from '../heroes/niveles.js';
 import { CURM, ZN, gateY } from '../mundos/mapa.js';
+import { infoDesgaste } from './desgaste.js';
 import { efectosVisibles } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, bmask, pst } from './estado.js';
@@ -124,6 +125,7 @@ export function snap() {
           ? [Object.entries(P.sv).map(([i, l]) => [+i, l]), P.se, P.so || 0, tiempoEleccion(h, P), P.son | 0, svEspacios(P)]
           : 0,
         P.mtr || 0,
+        infoDesgaste(P),
       ];
     }),
     so: h.pl.map((P) =>

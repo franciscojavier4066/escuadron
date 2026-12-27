@@ -3,6 +3,7 @@ import { $, esc, pintarSiCambia } from '../../comun/dom.js';
 import { SLOTC } from '../../graficos/figuras.js';
 import { PASI, STI, SVEI, SVI } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
+import { barraEfectividad, claseEfectividad, textoEfectividad } from '../../menu/equipo/efectividad.js';
 
 const EFECTOS = {
   veneno: 'color:#a3e635;border-color:#84cc16',
@@ -22,8 +23,8 @@ const pasivasHtml = (p) =>
     : '';
 const tesoroHtml = (t) =>
   `<b class="pai" style="--ic:${t.c}" title="${t.n}: ${t.d}${t.veces > 1 ? ' (×' + t.veces + ')' : ''} · bonificación de tesoro">${PASI[t.k]}${t.veces > 1 ? `<i>×${t.veces}</i>` : ''}</b>`;
-const objetoHtml = ({ it, activo }) =>
-  `<b class="iti ${activo ? '' : 'off'}" style="--ic:${it.col}" title="${it.n} · ${activo ? 'activo' : 'se activa en nivel ' + it.lv}">${itemSvg(it, 30)}${activo ? '' : `<i>${it.lv}</i>`}</b>`;
+const objetoHtml = ({ it, activo, efectividad, estado }) =>
+  `<b class="iti ${activo ? '' : 'off'} ${claseEfectividad(estado)}" style="--ic:${it.col}" title="${it.n} · ${activo ? 'activo' : 'se activa en nivel ' + it.lv} · ${textoEfectividad({ efectividad, estado })}">${itemSvg(it, 30)}${activo ? '' : `<i>${it.lv}</i>`}${barraEfectividad({ efectividad, estado })}</b>`;
 const estadisticaHtml = (e) => `<b title="${e.n}: ${e.v}" style="--c:${e.c}">${STI[e.icono]}<span>${e.v}</span></b>`;
 
 function pintarRecarga(el, { recarga, texto }) {

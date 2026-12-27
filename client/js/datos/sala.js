@@ -4,6 +4,7 @@ import { MODO, usar } from './conexion/index.js';
 import { inst, prof } from './perfil-repositorio.js';
 import { defMap } from '../dominio/mundos/progreso.js';
 import { normRu } from '../dominio/objetos/runas.js';
+import { efectividadGuardada } from '../dominio/perfil/efectividad.js';
 import { pasivasDeMision } from '../dominio/perfil/pasivas.js';
 import { H } from '../dominio/partida/estado.js';
 
@@ -41,7 +42,7 @@ export function syncMe() {
   me.lo = prof.lo.slice();
   me.lq = me.lo.map((id) => {
     const o = inst(id);
-    return [o.q, o.sd, (prof.up || {})[id] | 0];
+    return [o.q, o.sd, (prof.up || {})[id] | 0, efectividadGuardada(prof, id)];
   });
   me.lg = me.lo.map((id) => (prof.sk || {})[id] || '');
   me.ru = normRu(prof.ru);

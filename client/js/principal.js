@@ -30,6 +30,7 @@ alAvisar('perfil', () => {
   pintarMenu();
 });
 
+syncMe(); // la sala parte con la calidad, las mejoras y la efectividad guardadas
 prepararSprites();
 iniciarRecorrido(); // antes que los demás: mientras está abierto, las teclas son suyas
 iniciarMenu();
