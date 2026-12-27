@@ -1,3 +1,4 @@
+import { dePareja } from '../../parejas/paletas.js';
 import { pP, pR } from '../../pixel.js';
 
 // Correa: [principal, sombra, remaches, hebilla].
@@ -27,4 +28,5 @@ export const CINTURONES = {
     pP(g, 14, 15, '#1a2e05');
     pP(g, 13, 14, borde ?? '#d9f99d');
   },
+  ...dePareja('cinturon', ({ luz, principal, sombra, detalle }) => correa([principal, sombra, luz, detalle])),
 };

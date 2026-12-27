@@ -1,3 +1,4 @@
+import { dePareja } from '../../parejas/paletas.js';
 import { pP, pR } from '../../pixel.js';
 import { pasos } from '../cuerpo.js';
 
@@ -33,4 +34,7 @@ export const BOTAS = {
   dbotas: bota(['#fbbf24', '#dc2626', '#7f1d1d'], { dibuja: garra('#fde68a'), enTunica: 1 }),
   hbotas: bota(['#f0f9ff', '#3b82c4', '#1e4e79'], { dibuja: garra('#e0f2fe'), enTunica: 1 }),
   botasesp: bota(['#d9f99d', '#4d7c0f', '#365314'], { dibuja: chispa('#e879f9') }),
+  ...dePareja('botas', ({ luz, principal, sombra, detalle }, familia) =>
+    bota([luz, principal, sombra], { dibuja: (familia === 'eclipse' ? alas : chispa)(detalle) }),
+  ),
 };

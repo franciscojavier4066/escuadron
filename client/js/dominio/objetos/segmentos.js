@@ -1,3 +1,4 @@
+import { ITEM } from './catalogo.js';
 import { KIND } from './equipo.js';
 
 // Cómo se ordenan los objetos en las listas. Casi siempre es su tipo; la mano secundaria se parte en dos.
@@ -17,7 +18,7 @@ export const SEGMENTOS = [
 ];
 export function segmentoDe(id) {
   if (KIND[id] !== 'mano') return KIND[id];
-  return ESCUDOS.includes(id) ? 'escudo' : 'tomo';
+  return ESCUDOS.includes(id) || ITEM[id].escudo ? 'escudo' : 'tomo';
 }
 // Reparte una lista en sus segmentos, sin los vacíos y sin cambiar el orden. `idDe` dice el objeto de cada elemento.
 export const porSegmento = (lista, idDe) =>

@@ -10,7 +10,7 @@ import { crearEquipoVM } from '../client/js/presentacion/menu/equipo/viewmodel.j
 import { jugador, partida } from './ayudas.mjs';
 
 const ESCUDOS = ['nucleo', 'egida', 'descudo', 'hescudo', 'broquel', 'rodelao'],
-  pesa = (it) => ['casco', 'armadura'].includes(KIND[it.id]) || ESCUDOS.includes(it.id),
+  pesa = (it) => ['casco', 'armadura'].includes(KIND[it.id]) || ESCUDOS.includes(it.id) || !!it.escudo,
   velocidad = (lo, lq = []) => {
     const { P } = partida(jugador('tanque', { lo, lq }));
     P.lvl = 20;

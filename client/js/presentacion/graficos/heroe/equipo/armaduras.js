@@ -1,6 +1,28 @@
+import { dePareja } from '../../parejas/paletas.js';
 import { pP, pR } from '../../pixel.js';
 
 const puntos = (g, lista, c) => lista.forEach(([x, y]) => pP(g, x, y, c));
+
+// El adorno del pecho de las armaduras que hacen pareja con un arma.
+const tunica = (g, detalle) => {
+  pR(g, 13, 10, 13, 14, detalle);
+  puntos(g, [[12, 10], [14, 10]], detalle); // prettier-ignore
+};
+const PECHO = {
+  chispa: tunica,
+  archimago: tunica,
+  vacio(g, detalle, sombra) {
+    tunica(g, sombra);
+    pR(g, 12, 12, 14, 13, detalle);
+  },
+  penumbra: (g, detalle) => puntos(g, [[10, 10], [11, 11], [12, 12], [13, 13], [14, 14]], detalle), // prettier-ignore
+  serrada: (g, detalle) => puntos(g, [[10, 12], [11, 11], [12, 12], [13, 11], [14, 12], [15, 11]], detalle), // prettier-ignore
+  verdugo: (g, detalle) => puntos(g, [[11, 10], [15, 10], [12, 11], [14, 11], [13, 12], [12, 13], [14, 13]], detalle), // prettier-ignore
+  eclipse(g, detalle, sombra) {
+    pR(g, 11, 10, 15, 14, detalle);
+    pR(g, 12, 11, 14, 13, sombra);
+  },
+};
 
 // `c`: [luz, principal, sombra]. `detalle` va sobre el pecho y `puas` sobre los hombros.
 export const ARMADURAS = {
@@ -79,6 +101,11 @@ export const ARMADURAS = {
     },
     puas: '#fecdd3',
   },
+  ...dePareja('armadura', ({ luz, principal, sombra, detalle }, familia) => ({
+    c: [luz, principal, sombra],
+    detalle: (g) => PECHO[familia](g, detalle, sombra),
+    puas: ['serrada', 'eclipse'].includes(familia) ? detalle : null,
+  })),
 };
 // El pecho y la falda; la cintura queda para el cinturón.
 export function dibujarArmadura(g, { c: [luz, principal, sombra], detalle }, calidad) {

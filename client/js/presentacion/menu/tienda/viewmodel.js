@@ -1,5 +1,6 @@
 import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { kindTxt } from '../../../dominio/objetos/equipo.js';
+import { armaDePareja } from '../../../dominio/objetos/parejas/parejas.js';
 import { crearFiltro } from '../segmentos/filtro.js';
 import { comprarObjeto } from '../../../dominio/perfil/arsenal.js';
 
@@ -15,6 +16,7 @@ export function crearTiendaVM({ leer, guardar }) {
           return {
             it,
             tipo: kindTxt(it.id),
+            pareja: ITEM[armaDePareja(it.id)]?.n ?? '', // el arma con la que va
             boton: loTiene ? 'Ya lo tienes' : it.p + ' oro',
             sePuede: !loTiene && p.gold >= it.p,
           };

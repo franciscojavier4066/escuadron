@@ -1,6 +1,7 @@
 import { ITEMS } from '../../dominio/objetos/catalogo.js';
 import { iceRe } from './monstruos-sprites.js';
 import { ICONOS_DE_MUNDO } from './objetos-mundos-iconos.js';
+import { ICONOS_DE_PAREJA } from './parejas/iconos.js';
 import { PXK, pCanvas, pD, pOut, pP, pR, pxGrid, tintG } from './pixel.js';
 
 const ICO = {
@@ -338,9 +339,10 @@ function pVar(id) {
 }
 function pItem(id) {
   if (VICO[id]) return pVar(id);
-  if (ICONOS_DE_MUNDO[id]) {
+  const dibujar = ICONOS_DE_MUNDO[id] ?? ICONOS_DE_PAREJA[id];
+  if (dibujar) {
     const g = pxGrid(16);
-    ICONOS_DE_MUNDO[id](g);
+    dibujar(g);
     return pOut(g);
   }
   return pItem0(id);

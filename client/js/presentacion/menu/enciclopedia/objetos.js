@@ -4,8 +4,10 @@ import { DAFF, QC, QN, affTxt, rollAff } from '../../../dominio/objetos/calidad.
 import { ITEM, ITEMS, ROLN } from '../../../dominio/objetos/catalogo.js';
 import { SLOTMAX, SLOTP0, kindTxt } from '../../../dominio/objetos/equipo.js';
 import { dondeCae } from '../../../dominio/objetos/mundos-objetos.js';
+import { armaDePareja } from '../../../dominio/objetos/parejas/parejas.js';
 import { PESO, PESO_SET } from '../../../dominio/objetos/peso.js';
 import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
+import { porSegmento } from '../../../dominio/objetos/segmentos.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { TENACIDAD, TENACIDAD_SET } from '../../../dominio/objetos/tenacidad.js';
 import { COSTO_FORJA } from '../../../dominio/perfil/arsenal.js';
@@ -15,16 +17,32 @@ import { dorado as W } from './dorado.js';
 
 const mundoAbierto = (id) => WORLDS.some((w) => w.id === id && !w.soon);
 
+const donde = (it) => {
+  if (it.set === 'hielo')
+    return `Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles y desde ${COSTO_FORJA.oro} oro)`;
+  if (it.set) return `Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas y desde ${COSTO_FORJA.oro} oro)`;
+  return it.mundo ? dondeCae(it, mundoAbierto(it.mundo)) : `Tienda (${it.p} oro) o lo sueltan monstruos y jefes`;
+};
+function objetoHtml(it, loTiene) {
+  const S = SETS[it.set],
+    arma = ITEM[armaDePareja(it.id)],
+    calidad = DAFF[it.id]
+      ? `<br><span style="color:${S.c}">Calidad ${S.q}: ${rollAff(ITEMS.indexOf(it), 0, 0).x.map(affTxt).join(' · ')}</span>`
+      : '';
+  return `<div class="ei" style="--ic:${it.col}">${itemSvg(it, 34)}<div><b>${it.n}</b>${loTiene ? ' <small style="display:inline;color:#4ade80">· Lo tienes</small>' : ''}<small>Nivel ${it.lv} · ${kindTxt(it.id)} · ${it.d}${it.rol ? ' · solo ' + ROLN[it.rol] : ''}${arma ? ` · Va con ${arma.n}` : ''}${calidad}</small><small>${W(`Dónde: ${donde(it)}.`)}</small>${SOCK[it.id] ? '<small>Tiene hueco para una piedra de dragón.</small>' : ''}</div></div>`;
+}
+// Todos los objetos, separados por tipo para encontrarlos y comparar cuántos hay.
 export const objetos = (s) => {
-  return `<p class="in">Todos los objetos del juego. Los equipas en la sección Equipo y se activan cuando llegas a su nivel dentro de la misión.</p><div class="eg">${[
-    ...ITEMS,
-  ]
-    .sort((a, b) => (a.set ? 1 : 0) - (b.set ? 1 : 0) || a.lv - b.lv)
+  const lista = [...ITEMS].sort((a, b) => (a.set ? 1 : 0) - (b.set ? 1 : 0) || a.lv - b.lv);
+  return `<p class="in">Los ${ITEMS.length} objetos del juego. Los equipas en la sección Equipo y se activan cuando llegas a su nivel dentro de la misión. Cada arma de la Tienda tiene su pareja en cada tipo de equipo. Hay más armas que cascos porque los sets de Dragón y de Hielo traen una para cada clase de héroe.</p>${porSegmento(
+    lista,
+    (it) => it.id,
+  )
     .map(
-      (it) =>
-        `<div class="ei" style="--ic:${it.col}">${itemSvg(it, 34)}<div><b>${it.n}</b>${s.tiene(it.id) ? ' <small style="display:inline;color:#4ade80">· Lo tienes</small>' : ''}<small>Nivel ${it.lv} · ${kindTxt(it.id)} · ${it.d}${it.rol ? ' · solo ' + ROLN[it.rol] : ''}${DAFF[it.id] ? '<br><span style="color:' + SETS[it.set].c + '">Calidad ' + SETS[it.set].q + ': ' + rollAff(ITEMS.indexOf(it), 0, 0).x.map(affTxt).join(' · ') + '</span>' : ''}</small><small>${W(it.set === 'hielo' ? 'Dónde: Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles y desde ' + COSTO_FORJA.oro + ' oro).' : it.set ? 'Dónde: Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas y desde ' + COSTO_FORJA.oro + ' oro).' : it.mundo ? 'Dónde: ' + dondeCae(it, mundoAbierto(it.mundo)) + '.' : 'Dónde: Tienda (' + it.p + ' oro) o lo sueltan monstruos y jefes.')}</small>${SOCK[it.id] ? '<small>Tiene hueco para una piedra de dragón.</small>' : ''}</div></div>`,
+      (g) =>
+        `<h4>${g.n} (${g.objetos.length})</h4><div class="eg">${g.objetos.map((it) => objetoHtml(it, s.tiene(it.id))).join('')}</div>`,
     )
-    .join('')}</div>`;
+    .join('')}`;
 };
 
 export const calidades = () => {
