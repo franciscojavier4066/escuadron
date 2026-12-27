@@ -8,6 +8,7 @@ import { kindLo } from '../objetos/equipo.js';
 import { BAGMAX, BAGST } from '../objetos/mejora.js';
 import { GEMS, GK, SOCK } from '../objetos/piedras.js';
 import { normRu } from '../objetos/runas.js';
+import { normForjadas } from './arsenal.js';
 import { normComb } from './combinaciones.js';
 import { normDur } from './efectividad.js';
 import { ACHI, BKK } from './logros.js';
@@ -39,6 +40,7 @@ export const defProf = () => ({
   ach: {},
   mat: [0, 0, 0, 0],
   up: {},
+  fj: normForjadas(),
   dur: {},
   bag: [0, 0, 0, 0],
   ru: { b: 0, s: [0, 0, 0, 0], f: ['fza', 'vida'] },
@@ -82,6 +84,7 @@ export function normProf(p) {
       .filter(([id, v]) => ITEM[id] && r.items[id] && (v | 0) > 0)
       .map(([id, v]) => [id, Math.min(9, v | 0)]),
   );
+  r.fj = normForjadas(p.fj);
   r.dur = normDur(p.dur, r.items);
   r.bag = [0, 1, 2, 3].map((i) => Math.max(0, Math.min(BAGST * BAGMAX, Math.round(+(p.bag || [])[i] || 0))));
   r.gm = Object.fromEntries(GK.map((k) => [k, Math.max(0, Math.round(+(p.gm || {})[k] || 0))]));

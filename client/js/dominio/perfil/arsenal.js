@@ -7,7 +7,11 @@ import { SETS } from '../objetos/sets.js';
 
 // Lo que el jugador puede hacer con sus objetos. Cada función cambia el perfil `p` solo si se puede
 // y devuelve qué pasó, para que la pantalla decida qué decir.
-export const COSTO_FORJA = { material: 10, oro: 1200 };
+// En la Forja, cada pieza que forjas de un set hace más cara la siguiente de ese mismo set.
+export const COSTO_FORJA = { material: 10, oro: 1500, sube: 0.3 };
+export const normForjadas = (fj) =>
+  Object.fromEntries(Object.keys(SETS).map((set) => [set, Math.max(0, Math.round(+(fj || {})[set] || 0))]));
+export const oroForja = (p, set) => Math.round(COSTO_FORJA.oro * (1 + COSTO_FORJA.sube) ** p.fj[set]);
 
 export function comprarEspacio(p) {
   const precio = slotPrice(p.slots + 1),
@@ -43,7 +47,7 @@ export function comprarObjeto(p, id) {
 // Cuánto material y oro le falta al jugador para forjar una pieza del set (0 y 0 si le alcanza).
 export const faltaParaForjar = (p, set) => ({
   material: Math.max(0, COSTO_FORJA.material - (p[SETS[set].mat] || 0)),
-  oro: Math.max(0, COSTO_FORJA.oro - p.gold),
+  oro: Math.max(0, oroForja(p, set) - p.gold),
 });
 export function forjarPieza(p, id) {
   const it = ITEM[id];
@@ -51,7 +55,8 @@ export function forjarPieza(p, id) {
   const falta = faltaParaForjar(p, it.set);
   if (falta.material || falta.oro) return { ok: false, falta };
   p[SETS[it.set].mat] -= COSTO_FORJA.material;
-  p.gold -= COSTO_FORJA.oro;
+  p.gold -= oroForja(p, it.set);
+  p.fj[it.set]++;
   p.items[id] = 1;
   return { ok: true, falta: null };
 }
