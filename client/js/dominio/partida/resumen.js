@@ -18,6 +18,7 @@ import { infoMeteorito } from './meteorito.js';
 import { infoToxicos } from './peste/charcos.js';
 import { infoJaula } from './carmesi/jaulas.js';
 import { infoSemilla } from './peste/semilla.js';
+import { RITMO } from './pasivas-catalogo.js';
 import { svEspacios, svOn } from './pasivas.js';
 import { enPausa, tiempoEleccion } from './eleccion.js';
 import { alturaSalto, enSalto } from './saltos.js';
@@ -127,7 +128,7 @@ export function snap() {
     }),
     so: h.pl.map((P) =>
       P.sv && !P.dead && !P.left
-        ? [svOn(P, 4) ? P.sv[4] + 1 : 0, P.se.includes(2) ? 1 : 0, P.se.includes(3) ? 1 : 0, svOn(P, 5) ? 1 : 0]
+        ? [svOn(P, 4) ? RITMO.cuchillas : 0, P.se.includes(2) ? 1 : 0, P.se.includes(3) ? 1 : 0, svOn(P, 5) ? 1 : 0]
         : 0,
     ),
     eo: h.pl.map(efectosVisibles),

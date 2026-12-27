@@ -9,7 +9,7 @@ import { COSTO_PASIVA, normPas, pasivasDeMision } from '../client/js/dominio/per
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { crearPasivasVM } from '../client/js/presentacion/menu/pasivas/viewmodel.js';
 import { SVI } from '../client/js/presentacion/graficos/iconos.js';
-import { jugador, partida, semilla } from './ayudas.mjs';
+import { jugador, partida, semilla, siempre } from './ayudas.mjs';
 
 const N = (id) => SVP.findIndex((s) => s.id === id);
 const TOTAL = COSTO_PASIVA.reduce((a, b) => a + b);
@@ -56,9 +56,9 @@ test('el texto dice lo que gana cada nivel', () => {
   const { fichas } = menu({ pas: { bola: 2, iman: 2, hielo: 5 } }).vm.estado(),
     poder = (id) => fichas[N(id)].poder;
   assert.deepEqual(['bola', 'iman', 'hielo', 'luz'].map(poder), [
-    'Fuerza 150 % → 220 %',
+    'Fuerza 114 % → 128 %',
     'Oro +20 % → 30 %',
-    'Fuerza 280 %',
+    'Fuerza 155 %',
     'Fuerza 100 % en nivel I',
   ]);
 });
@@ -231,10 +231,11 @@ test('Drenaje daña a 3 y cura solo si hay enemigos; Escudo de luz protege', () 
   assert.ok(luz.P.tsh > 0 && luz.P.bf.tsh > 0);
 });
 
-test('más nivel, más daño en todas las pasivas de ataque', () => {
+test('más nivel, más daño, pero el V nunca pasa de 55 % sobre el I', () => {
   for (const id of ['rastro', 'bola', 'hielo', 'chispa', 'cuchillas', 'espinas', 'onda', 'estrella', 'drenaje']) {
-    const [bajo, alto] = [3, 5].map((l) => {
+    const [bajo, alto] = [1, 5].map((l) => {
       const j = pelea([[N(id), l]], 4);
+      siempre(0.99); // sin golpes críticos
       if (id === 'cuchillas') j.h.mons.forEach((m) => (m.x = j.P.x + 95));
       let dano = 0;
       for (let t = 0; t < 12; t += 0.05) {
@@ -246,5 +247,7 @@ test('más nivel, más daño en todas las pasivas de ataque', () => {
       return dano;
     });
     assert.ok(alto > bajo, `${id}: ${bajo} → ${alto}`);
+    // 0.05 de margen: cada golpe se redondea a un entero
+    assert.ok(alto / bajo < 1.6, `${id}: ×${(alto / bajo).toFixed(2)}`);
   }
 });
