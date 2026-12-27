@@ -5,8 +5,8 @@ import { WORLDS } from './mundos.js';
 export const HORDAS = {
   inicio: 10, // segundos de calma al aterrizar
   cada: 1.2, // segundos entre un grupo y otro
-  grupo: [2, 1], // cuántos salen: base y por jugador
-  tope: [9, 2], // cuántos puede haber a la vez: base y por jugador
+  grupo: [3, 1], // cuántos salen: base y por jugador
+  tope: [13, 2], // cuántos puede haber a la vez: base y por jugador
   crece: [3, 9], // el tope sube esto por minuto, hasta este máximo
   conJefe: 0.5, // con un jefe o subjefe despierto, el tope baja a esta parte
   lejos: [540, 700], // a qué distancia del héroe aparecen
