@@ -126,10 +126,11 @@ test('Yelmo de Tormenta: media descarga y escudo ante un crítico, con espera', 
   assert.ok(Math.abs((300 - sin.en) / 2 - quita) < 1e-9);
   const otra = heroe('mago', 'yelmot');
   siempre(0.1); // crítico enemigo
-  dmgPlayer(otra.P, 10, 'f', 1);
+  const golpe = { por: { t: 'S' } };
+  dmgPlayer(otra.P, 10, 'f', 1, 0, 0, golpe);
   assert.ok(otra.P.tsh > 0);
   assert.equal(eventos(otra.h, 'oy'), 1);
-  dmgPlayer(otra.P, 10, 'f', 1);
+  dmgPlayer(otra.P, 10, 'f', 1, 0, 0, golpe);
   assert.equal(eventos(otra.h, 'oy'), 1);
 });
 

@@ -40,6 +40,7 @@ export const estaca = (h, m, x, y, dano) => {
     t: d / ESTACA,
     dmg: m.dmg * dano,
     el: 0,
+    por: m,
     tipo: 1,
     charco: 1,
   });
@@ -51,7 +52,8 @@ function lanzador(h, m, T) {
   return false;
 }
 // Golpe al suelo avisado que empuja a quien alcance.
-const onda = (h, m, r, dano, fuerza) => h.aw.push({ x: m.x, y: m.y, r, t: 0.8, m: 0.8, dmg: m.dmg * dano, el: 0, emp: fuerza });
+const onda = (h, m, r, dano, fuerza) =>
+  h.aw.push({ x: m.x, y: m.y, r, t: 0.8, m: 0.8, dmg: m.dmg * dano, el: 0, emp: fuerza, por: m });
 function golem(h, m, T, live, dt) {
   if (m.golpe > 0) {
     m.golpe -= dt;

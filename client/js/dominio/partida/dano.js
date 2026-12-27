@@ -6,6 +6,7 @@ import { CLS } from '../heroes/heroes.js';
 import { giveXp } from '../heroes/niveles.js';
 import { DIF } from '../mundos/dificultad.js';
 import { CURM, WH, ZN } from '../mundos/mapa.js';
+import { conCritico, probCritico } from '../mundos/criticos.js';
 import { MON } from '../mundos/monstruos.js';
 import { icode } from '../objetos/calidad.js';
 import { DSET, HSET, ITEMS } from '../objetos/catalogo.js';
@@ -318,7 +319,8 @@ export function killMon(m, P) {
   }
   trimDr();
 }
-// `golpe`: de qué monstruo viene ({ de, vamp, marca }), si viene de uno.
+// `golpe`: de qué monstruo viene ({ de, vamp, marca }), si viene de uno. `por`, en lugar de `de`, solo dice quién pega:
+// puede ser crítico, pero no roba vida ni recibe el reflejo.
 export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   if (Q.dead || Q.left || Q.bd || Q.bf.inv > 0) return;
   if (Q.j && !DOTF) {
@@ -327,12 +329,6 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   }
   const S = pstats(Q),
     def = type === 't' ? 0 : type === 'm' ? S.mr : S.ar;
-  let cr = 0;
-  if (el && Math.random() < 0.2) {
-    cr = 1;
-    amt *= 1.75;
-    alRecibirCritico(Q, S);
-  }
   {
     const tr = el && type !== 't' ? amt * 0.25 : 0,
       // Lo verdadero que llega de golpe; veneno, fuego e hielo aparte.
@@ -354,6 +350,11 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     ht(Q.x, Q.y - 30, 0, 15);
     alEsquivar(Q);
     return;
+  }
+  const cr = !DOTF && Math.random() < probCritico(golpe?.de || golpe?.por);
+  if (cr) {
+    amt = conCritico(amt, S.maxhp);
+    alRecibirCritico(Q, S);
   }
   amt = Math.round(amt);
   const escudo = (Q.tsh || 0) + (Q.sh || 0);
@@ -394,7 +395,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     }
   }
   Q.lastHit = H.t;
-  ht(Q.x + rnd(-6, 6), Q.y - 22, amt, pk > 1 ? pk : pk ? 19 : cr ? 17 : 4);
+  ht(Q.x + rnd(-6, 6), Q.y - 22, amt, cr ? 17 : pk > 1 ? pk : pk ? 19 : 4);
   if (!DOTF && el && Q.hp > 0 && (fp || Math.random() < 0.25)) addPoison(Q);
   if (Q.hp > 0 && Q.rs?.has('piedra') && Q.hp < S.maxhp * 0.4 && !(Q.pcd > H.t)) {
     Q.pcd = H.t + 40;
