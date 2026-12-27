@@ -4,6 +4,8 @@ import { wpOf } from '../mundos/progreso.js';
 import { calidadDe, idec } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
 import { GK } from '../objetos/piedras.js';
+import { desgasteDe } from '../partida/leer-resumen.js';
+import { cobrarDesgaste, gastadasPuestas } from './efectividad.js';
 import { ACH, BKK, achVal } from './logros.js';
 
 const ORO_AL_PERDER = 0.7,
@@ -19,7 +21,10 @@ export const botinDe = (st) =>
 
 function guardarObjeto(p, { it, q, sd }) {
   const nuevo = !p.items[it.id];
-  if (nuevo || q > calidadDe(p, it.id).q) p.items[it.id] = q ? { q, sd } : 1;
+  if (nuevo || q > calidadDe(p, it.id).q) {
+    p.items[it.id] = q ? { q, sd } : 1;
+    delete p.dur[it.id]; // la pieza nueva llega al 100 %
+  }
   if (!nuevo) p.gold += Math.floor(it.p * PAGO_REPETIDO);
 }
 function guardarMateriales(p, st, gastados) {
@@ -75,6 +80,7 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
     oroGanado = completo ? oro : Math.floor(oro * ORO_AL_PERDER);
   p.gold += oroGanado;
   guardarMateriales(p, st, gastados);
+  cobrarDesgaste(p, desgasteDe(st));
   botin.forEach((o) => guardarObjeto(p, o));
   const abierto = (victoria || g.cat) && WORLDS[g.wd | 0]?.maps ? avanzarMundo(p, g) : '';
   p.tot.m++;
@@ -95,5 +101,5 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
     },
     ...p.hist,
   ].slice(0, MAX_HISTORIAL);
-  return { oro, oroGanado, abierto, logros };
+  return { oro, oroGanado, abierto, logros, gastadas: gastadasPuestas(p) };
 }

@@ -1,6 +1,8 @@
 import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { kindTxt } from '../../../dominio/objetos/equipo.js';
 import { MATS, smCost } from '../../../dominio/objetos/mejora.js';
+import { estadoDe } from '../../../dominio/objetos/efectividad.js';
+import { costoReparar, efectividadDe, reparar } from '../../../dominio/perfil/efectividad.js';
 import { alcanza, disponibles, faltaParaMejorar, fueraDeLaMochila, mejorar, sinGastar } from '../../../dominio/perfil/herrero.js';
 
 const unir = (partes) => partes.join(', ').replace(/, ([^,]*)$/, ' y $1');
@@ -15,7 +17,7 @@ function porConseguir(objetos, fuera) {
   return [...faltan].sort().map((i) => ({ i, n: MATS[i].n, donde: MATS[i].w, guardados: fuera[i] }));
 }
 
-// `leerMision` da { mid, materiales } de la partida actual, o null fuera de ella.
+// `leerMision` da { mid, materiales, desgaste } de la partida actual, o null fuera de ella.
 export function crearHerreroVM({ leer, guardar, leerMision }) {
   let gasto = sinGastar(),
     mensaje = '';
@@ -25,14 +27,21 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
     if (gasto.mid !== m.mid) gasto = sinGastar(m.mid);
     return m.materiales;
   }
+  const perdido = () => leerMision()?.desgaste ?? {};
   function objeto(p, it, hay) {
     const nivel = (p.up || {})[it.id] | 0,
-      costo = smCost(nivel + 1);
+      costo = smCost(nivel + 1),
+      gastado = perdido(),
+      efectividad = efectividadDe(p, it.id, gastado),
+      precio = costoReparar(p, it.id, gastado);
     return {
       it,
       nivel,
       tipo: kindTxt(it.id),
       equipado: p.lo.includes(it.id),
+      efectividad,
+      estado: estadoDe(efectividad),
+      reparar: precio ? { costo: precio, falta: Math.max(0, precio - p.gold) } : null,
       siguiente: costo && {
         nivel: nivel + 1,
         exito: Math.round(costo.p * 100),
@@ -60,6 +69,13 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       };
     },
     abrir: () => (mensaje = ''),
+    reparar(id) {
+      const r = reparar(leer(), id, perdido());
+      if (!r.ok) return false;
+      guardar();
+      mensaje = `🔧 ${ITEM[id].n} vuelve al 100 % por ${r.costo} de oro.`;
+      return true;
+    },
     mejorar(id) {
       const tomado = conseguido(),
         r = mejorar(leer(), id, gasto, tomado);

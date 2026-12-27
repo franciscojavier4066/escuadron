@@ -1,6 +1,7 @@
 import { clamp } from '../comun/util.js';
 import { rollAff } from './calidad.js';
 import { ITEM, ITEMS, rolOk } from './catalogo.js';
+import { conEfectividad, limitarEfectividad } from './efectividad.js';
 import { upS } from './mejora.js';
 import { segunCalidad } from './segun-calidad.js';
 import { GEMS } from './piedras.js';
@@ -58,6 +59,8 @@ export function slotPrice(n) {
   for (let k = 5; k <= n; k++) p *= 1 + Math.min(0.5, 0.3 + 0.05 * (k - 5));
   return Math.round(p / 5) * 5;
 }
+// `lq` de cada pieza: [calidad, semilla, mejora, efectividad guardada]. `dg`: puntos perdidos en esta misión.
+// Una pieza en 0 % no cuenta para nada: ni estadísticas, ni pasiva, ni piedra, ni set.
 export function mkIt(P) {
   P.it = P.lo
     .map((id, k) => {
@@ -65,9 +68,18 @@ export function mkIt(P) {
         q = clamp((P.lq[k] || [])[0] | 0, 0, 3),
         sd = Math.max(0, (P.lq[k] || [])[1] | 0),
         A = rollAff(ITEMS.indexOf(B), q, sd),
-        s = upS(segunCalidad(B, q).s, (P.lq[k] || [])[2]);
+        s = upS(segunCalidad(B, q).s, (P.lq[k] || [])[2]),
+        ef = limitarEfectividad(((P.lq[k] || [])[3] ?? 100) - Math.floor(P.dg?.[id] || 0));
       for (const [key, v] of A.x) s[key] = (s[key] || 0) + v;
-      return { id, lv: B.lv, s, ps: A.ps, set: B.set, g: GEMS[(P.lg || [])[k]] ? P.lg[k] : '', off: !rolOk(B.rol, P.rl) };
+      return {
+        id,
+        lv: B.lv,
+        s: conEfectividad(s, ef),
+        ps: A.ps,
+        set: B.set,
+        g: GEMS[(P.lg || [])[k]] ? P.lg[k] : '',
+        off: !ef || !rolOk(B.rol, P.rl),
+      };
     })
     .filter((x) => !x.off);
 }

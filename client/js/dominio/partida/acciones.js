@@ -6,6 +6,7 @@ import { ITEM } from '../objetos/catalogo.js';
 import { kindLo, mkIt } from '../objetos/equipo.js';
 import { POT } from '../objetos/pociones.js';
 import { usePot } from './dano.js';
+import { gastar } from './desgaste.js';
 import { alGastarEnergia, parteDeCostoEnVida } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
@@ -80,6 +81,7 @@ export function hostActions(P, s) {
       }
     }
     P.cd[k] = H.t;
+    gastar(P, k === 'b' ? 'basico' : 'habilidad');
     const m = k === 'b' && P.auto ? H.mons.find((q) => q.id === a[4] && q.hp > 0 && q.pv !== P) : null;
     if (m) cast(P, k, m.x, m.y, m);
     else cast(P, k, Number.isFinite(+a[2]) ? +a[2] : P.x, Number.isFinite(+a[3]) ? +a[3] : P.y);

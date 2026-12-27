@@ -4,6 +4,7 @@ import { G, L, idx } from '../partida/estado.js';
 import { vistaBarra } from './barra/viewmodel.js';
 import { pintarBarra } from './barra/vista.js';
 import { mostrarCombinaciones } from './combinaciones/vista.js';
+import { avisarDesgaste } from './desgaste/avisos.js';
 import { pintarEleccion } from './eleccion/vista.js';
 import { pintarBolsa } from './inventario/vista.js';
 import { pintarRegistro } from './registro/vista.js';
@@ -18,11 +19,13 @@ export function actualizarHud(dt) {
   if (espera <= CADA) return false;
   espera = 0;
   if (!G || idx < 0) return true;
-  pintarBarra(vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal }));
+  const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal });
+  pintarBarra(barra);
   pintarTiendaPartida();
   pintarBolsa();
   pintarEleccion();
   pintarRegistro();
+  avisarDesgaste(barra.objetos); // después: al empezar otra misión el registro se vacía
   mostrarCombinaciones(G.pl[idx]);
   return true;
 }

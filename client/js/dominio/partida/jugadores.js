@@ -9,6 +9,7 @@ import { dmgMon, heal, revive } from './dano.js';
 import { activarEfectos } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { DK, ht, pst, setDK, setPVC } from './estado.js';
+import { gastarAlCaminar } from './desgaste.js';
 import { dotTick } from './estados-alterados.js';
 import { pasoAgua } from './terreno/agua.js';
 import { spinTick } from './habilidades.js';
@@ -22,8 +23,10 @@ export function pasoJugador(h, P, dt) {
     P.joined = 1;
     P.miss = 0;
     if (!P.dead && !P.bd) {
+      const { x, y } = P;
       P.x = clamp(Number.isFinite(+s.x) ? +s.x : P.x, 0, WW);
       P.y = clamp(Number.isFinite(+s.y) ? +s.y : P.y, 0, WH);
+      gastarAlCaminar(P, x, y);
     }
     {
       const nj = s.j ? 1 : 0;
