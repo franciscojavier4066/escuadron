@@ -6,7 +6,7 @@ import { ITEM } from '../../../dominio/objetos/catalogo.js';
 import { PAS } from '../../../dominio/objetos/cofres.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
-import { ESPACIOS_PASIVAS, SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
 import { textoObjetivo } from './objetivo.js';
 
 // Prepara la barra de la partida. Recibe datos y devuelve datos: no toca la pantalla.
@@ -65,7 +65,7 @@ function pasivas(p) {
   return {
     evoluciones,
     sueltas,
-    libres: Math.max(0, ESPACIOS_PASIVAS - evoluciones.length * 2 - sueltas.length),
+    libres: Math.max(0, p.espacios - evoluciones.length * 2 - sueltas.length),
   };
 }
 

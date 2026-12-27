@@ -1,9 +1,12 @@
-// Dentro de la partida se llevan hasta 4 y con el «?» suben hasta el nivel III. Los niveles IV y V solo se compran en el menú.
+// Dentro de la partida se llevan hasta 4 (más si traes más de 2 compradas) y con el «?» suben hasta el nivel III. Los niveles IV y V solo se compran en el menú.
 export const ESPACIOS_PASIVAS = 4,
-  PASIVAS_LLEVAR = 2, // compradas con las que se empieza la misión
+  LLEVAR_GRATIS = 2, // compradas con las que se empieza la misión; los demás espacios se compran
+  LLEVAR_MAXIMO = 5,
   NIVEL_PARTIDA = 3,
   NIVEL_MAXIMO = 5,
   ROMANO = ['', 'I', 'II', 'III', 'IV', 'V'];
+// Llevar más compradas no quita lugar a las del «?»: siempre quedan al menos 2 espacios para encontrarlas.
+export const espaciosEnPartida = (traidas) => ESPACIOS_PASIVAS + Math.max(0, traidas - LLEVAR_GRATIS);
 // Fuerza de cada nivel: multiplica el daño, la curación o el escudo de la pasiva.
 export const FUERZA = [0, 1, 1.5, 2.2, 2.5, 2.8];
 // Oro extra que da cada nivel del Imán.

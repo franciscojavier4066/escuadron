@@ -1,5 +1,11 @@
-import { FUERZA, IMAN_ORO, NIVEL_MAXIMO, PASIVAS_LLEVAR, ROMANO, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
-import { alternarPasiva, costoPasiva, mejorarPasiva } from '../../../dominio/perfil/pasivas.js';
+import { FUERZA, IMAN_ORO, NIVEL_MAXIMO, ROMANO, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import {
+  alternarPasiva,
+  comprarEspacioPasiva,
+  costoEspacioPasiva,
+  costoPasiva,
+  mejorarPasiva,
+} from '../../../dominio/perfil/pasivas.js';
 
 // El Imán no pega: lo que crece es el oro.
 const poder = (id, nivel) =>
@@ -33,16 +39,18 @@ export function crearPasivasVM({ leer, guardar }) {
       falta: costo != null && p.gold < costo ? `Te faltan ${costo - p.gold} de oro` : '',
       comprada: nivel > 0,
       seLleva,
-      puedeLlevar: seLleva || p.pasl.length < PASIVAS_LLEVAR,
+      puedeLlevar: seLleva || p.pasl.length < p.pase,
     };
   };
   return {
     estado() {
       const p = leer(),
+        costo = costoEspacioPasiva(p),
         fichas = SVP.map((s, i) => ficha(p, s, i));
       return {
         oro: p.gold,
-        espacios: PASIVAS_LLEVAR,
+        espacios: p.pase,
+        siguiente: costo == null ? null : { numero: p.pase + 1, costo, falta: Math.max(0, costo - p.gold) },
         llevas: p.pasl.map((id) => fichas.find((f) => f.id === id)),
         fichas,
       };
@@ -54,9 +62,18 @@ export function crearPasivasVM({ leer, guardar }) {
       if (r.nivel > 1) return `${nombre(id)} subió a nivel ${ROMANO[r.nivel]}.`;
       return `Compraste ${nombre(id)}.${r.seLleva ? ' Ya la llevas a la misión.' : ''}`;
     },
+    comprarEspacio() {
+      const p = leer();
+      if (!comprarEspacioPasiva(p)) return '';
+      guardar();
+      return `Ahora puedes empezar la misión con ${p.pase} pasivas.`;
+    },
     alternar(id) {
       const p = leer();
-      if (!alternarPasiva(p, id)) return p.pas[id] ? `Solo puedes llevar ${PASIVAS_LLEVAR}. Quita una primero.` : '';
+      if (!alternarPasiva(p, id)) {
+        if (!p.pas[id]) return '';
+        return `Solo puedes llevar ${p.pase}. Quita una${costoEspacioPasiva(p) ? ' o compra otro espacio' : ' primero'}.`;
+      }
       guardar();
       return p.pasl.includes(id) ? `Empezarás la misión con ${nombre(id)}.` : `Ya no llevas ${nombre(id)}.`;
     },

@@ -83,6 +83,62 @@ test('se llevan 2 como máximo y solo las compradas', () => {
   ]);
 });
 
+test('los espacios 3, 4 y 5 cuestan 1500, 3000 y 6000 y ahí se acaban', () => {
+  const { p, puerto, vm } = menu({ gold: 10499, pas: { bola: 1, hielo: 1, luz: 1 }, pasl: ['bola', 'hielo'] }),
+    siguiente = () => vm.estado().siguiente;
+  assert.deepEqual(siguiente(), { numero: 3, costo: 1500, falta: 0 });
+  assert.match(vm.alternar('luz'), /compra otro espacio/);
+  vm.comprarEspacio();
+  vm.alternar('luz');
+  assert.deepEqual([p.gold, p.pasl.length], [8999, 3]);
+  assert.equal(siguiente().costo, 3000);
+  vm.comprarEspacio();
+  assert.deepEqual(siguiente(), { numero: 5, costo: 6000, falta: 1 });
+  const guardados = puerto.guardados;
+  assert.equal(vm.comprarEspacio(), '');
+  assert.deepEqual([p.gold, p.pase, puerto.guardados], [5999, 4, guardados]);
+  p.gold = 6000;
+  assert.match(vm.comprarEspacio(), /5 pasivas/);
+  assert.deepEqual([p.gold, p.pase, siguiente()], [0, 5, null]);
+  p.gold = 1e6;
+  assert.equal(vm.comprarEspacio(), '');
+  assert.equal(p.gold, 1e6);
+});
+
+test('los espacios comprados se guardan y los datos raros no regalan ninguno', () => {
+  const pas = Object.fromEntries(SVP.map((s) => [s.id, 1])),
+    pasl = SVP.map((s) => s.id),
+    con = (pase) => normProf({ pas, pasl, pase });
+  assert.deepEqual(
+    [undefined, 'x', -3, 4, 99].map((v) => [con(v).pase, con(v).pasl.length]),
+    [
+      [2, 2],
+      [2, 2],
+      [2, 2],
+      [4, 4],
+      [5, 5],
+    ],
+  );
+});
+
+test('con más compradas siempre quedan 2 espacios para el «?»', () => {
+  for (const [traidas, espacios] of [
+    [1, 4],
+    [2, 4],
+    [3, 5],
+    [5, 7],
+  ]) {
+    const { P } = pelea(SVP.slice(0, traidas).map((_, i) => [i, 1]));
+    for (let k = 0; k < 40; k++) {
+      const [i] = svLibres(P).filter((x) => !P.sv[x]);
+      if (i == null) break;
+      P.sv[i] = 1;
+    }
+    assert.equal(Object.keys(P.sv).length, espacios);
+    assert.equal(snap().pl[0][38][5], espacios);
+  }
+});
+
 test('el perfil viejo sigue sirviendo y los datos raros se descartan', () => {
   const viejo = normProf({ gold: 10 });
   assert.deepEqual([viejo.pas, viejo.pasl], [{}, []]);
@@ -106,7 +162,8 @@ test('la misión empieza con lo comprado y adentro se siguen encontrando hasta 4
 
 test('el anfitrión no acepta más pasivas ni niveles de los permitidos', () => {
   const { P } = pelea([[1, 99], null, [50, 3], ['x', 2], [2, 0], [3, 2], [4, 5]]);
-  assert.deepEqual(P.sv, { 1: 5, 3: 2 });
+  assert.deepEqual(P.sv, { 1: 5, 3: 2, 4: 5 });
+  assert.equal(Object.keys(pelea(SVP.map((_, i) => [i, 1])).P.sv).length, 5);
   assert.equal(pelea('hola').P.sv, undefined);
   assert.equal(pelea(undefined).P.sv, undefined);
 });

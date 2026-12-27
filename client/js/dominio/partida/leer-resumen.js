@@ -1,3 +1,5 @@
+import { ESPACIOS_PASIVAS } from './pasivas-catalogo.js';
+
 import { ENJAMBRE } from '../mundos/monstruos.js';
 
 // Los monstruos del enjambre (los arma `infoEnjambre` en enjambre.js), con la misma forma que los demás monstruos.
@@ -57,6 +59,7 @@ export function leerJugador(st = []) {
           oferta: lista(pasivas[2], null),
           tiempo: pasivas[3],
           turno: pasivas[4] | 0,
+          espacios: pasivas[5] || ESPACIOS_PASIVAS,
         }
       : null,
   };
