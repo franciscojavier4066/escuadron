@@ -8,6 +8,7 @@ import { spawnPlant } from './botin.js';
 import { dmgPlayer, killMon } from './dano.js';
 import { pst } from './estado.js';
 import { addCold, addFire } from './estados-alterados.js';
+import { turnoFranco } from './francotirador.js';
 import { turnoPropio } from './glaciar/enemigos.js';
 import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
 import { ataquesJefe, esJefeDeMundo } from './jefes-mundos.js';
@@ -49,6 +50,10 @@ function pasoMonstruo(h, m, live, dt) {
   m.spc -= dt;
   if (m.esct > 0 && (m.esct -= dt) <= 0) m.esc = 0;
   if (pasoSalto(m, dt)) return;
+  if (MON[m.t].franco) {
+    turnoFranco(h, m, live, dt);
+    return;
+  }
   if (m.stun > 0) return;
   if (MON[m.t].stat) return;
   const D = MON[m.t];
@@ -151,6 +156,7 @@ function separarMonstruos(h) {
     }
     if (!vuela(m) && !enSalto(m)) pushOut(m, m.r, h.mid);
     m.x = clamp(m.x, m.r, WW - m.r);
-    m.y = clamp(m.y, Math.max(m.r, m.plant ? 0 : gateY(h.gz) + m.r), WH - m.r);
+    // Un francotirador (`zona`) puede estar esperando en una zona que todavía no se abre.
+    m.y = clamp(m.y, Math.max(m.r, m.plant ? 0 : gateY(Math.max(h.gz, m.zona || 0)) + m.r), WH - m.r);
   }
 }

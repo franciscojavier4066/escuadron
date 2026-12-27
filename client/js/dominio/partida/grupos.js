@@ -53,6 +53,12 @@ export function makePacks(h) {
   }
   h.pk = pk;
 }
+// Nivel de los monstruos de una zona. `mas`: cuánto más llevan los subjefes y el jefe.
+export function nivelDeZona(z, mas = 0) {
+  const w = 1 + Math.round((12 * z) / Math.max(1, ZN - 1)) + mas;
+  if (CURM.drag) return Math.max(w, 11 + z * 2);
+  return CURM.mon ? Math.max(w, 1 + z * 5) : w;
+}
 export function zoneInfo(h, z) {
   if (h.semillas) return avanceSemilla(h, z);
   if (CURM.fisuras) return fisurasRotas(h, z);
@@ -111,9 +117,7 @@ export function wakePacks(h, live) {
     p.s = 1;
     if (h.t < 4.5) return;
     const ow = h.w;
-    h.w = 1 + Math.round((12 * p.z) / Math.max(1, ZN - 1)) + (p.boss ? 2 : p.sub ? 1 : 0);
-    if (CURM.drag) h.w = Math.max(h.w, 11 + p.z * 2);
-    if (CURM.mon) h.w = Math.max(h.w, 1 + p.z * 5);
+    h.w = nivelDeZona(p.z, p.boss ? 2 : p.sub ? 1 : 0);
     const n = h.pl.filter((P) => !P.left).length;
     if (p.boss || p.sub) {
       const fj = p.boss && CURM.boss;

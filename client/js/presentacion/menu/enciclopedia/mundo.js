@@ -1,6 +1,7 @@
 import { MON } from '../../../dominio/mundos/monstruos.js';
 import { HORDAS } from '../../../dominio/mundos/hordas.js';
 import { ASEDIO } from '../../../dominio/mundos/asedio.js';
+import { FRANCO } from '../../../dominio/mundos/francotiradores.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
 import { CRITICO } from '../../../dominio/mundos/criticos.js';
@@ -81,6 +82,14 @@ const DONDE = {
   Xh: 'Subjefe del Foso de Azufre. Fuego en fila y un golpe a su alrededor que roba más vida.',
   Xi: 'Subjefe del Salón de las Cadenas. Lanza jaulas: sal antes de que se cierren o usa el destello.',
   XS: 'Jefe del Bastión Carmesí. Drena en grupo, sirve cálices que lo curan y muerde con el doble de robo de vida; bajo media vida ataca más seguido.',
+  Fc: 'Valle Ceniza. Su bala te quema.',
+  Fp: 'Cuenca de Peste. Su bala te envenena.',
+  Fg: 'Glaciar Eco. Su bala te enfría y te hace más lento.',
+  Ft: 'Cumbre de Tormenta. Su bala te quita energía.',
+  Fv: 'Grieta del Vacío. Su bala rompe tu escudo.',
+  Fs: 'Bastión Carmesí. Su bala te deja la marca sangrienta y se cura con lo que te quita.',
+  Fa: 'Torre del Abismo. Su bala te quema.',
+  Fd: 'Catacumba del Dragón. Su bala te quema.',
   Gc: 'Une a los enemigos cercanos como el Gólem de Sangre, golpea a su alrededor robando vida y llama acólitos.',
   Gb: 'Pisotón de fuego y brasas que caen sobre cada héroe.',
   Ge: 'Abanico de cristales que te enfría y golpe helado a su alrededor.',
@@ -92,6 +101,8 @@ const hordas = () => {
   const [a, b, c] = HORDAS.pasivas;
   return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento, y la Torre del Abismo tiene su propio asedio.</p>`;
 };
+const francotiradores = () =>
+  `<h4>Francotiradores</h4><p class="in">En cada mapa hay ${FRANCO.porMapa}, en zonas o flancos distintos; los que derrotas no vuelven. Te apuntan de lejos con un láser rojo durante ${FRANCO.apunta.join(' / ')} segundos, según la dificultad. Cuando el láser se pone claro ya no te sigue: hazte a un lado, cúbrete tras una roca o usa el destello. Si no lo ves, la flecha roja del borde dice dónde está. Después de disparar tarda en recargar y cambia de lugar: es el momento de ir por él. Aturdirlo le corta el disparo. No hay en Enfrentamiento.</p>`;
 const pct = (v) => Math.round(v * 100);
 const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>
@@ -112,7 +123,7 @@ export const monstruos = () => {
     .map(tarjeta)
     .join(
       '',
-    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona. Un crítico de un jefe o subjefe pega ×${CRITICO.dano}, pero por ser crítico nunca pasa de ${pct(CRITICO.tope)} % de tu vida máxima.</p>${robo()}${hordas()}${meteoritos()}`;
+    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona. Un crítico de un jefe o subjefe pega ×${CRITICO.dano}, pero por ser crítico nunca pasa de ${pct(CRITICO.tope)} % de tu vida máxima.</p>${francotiradores()}${robo()}${hordas()}${meteoritos()}`;
 };
 
 const jefeDe = (m) => {

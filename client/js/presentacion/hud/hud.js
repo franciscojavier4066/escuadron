@@ -6,6 +6,7 @@ import { pintarBarra } from './barra/vista.js';
 import { mostrarCombinaciones } from './combinaciones/vista.js';
 import { avisarDesgaste } from './desgaste/avisos.js';
 import { pintarEleccion } from './eleccion/vista.js';
+import { avisarFrancotirador } from './francotirador/avisos.js';
 import { pintarBolsa } from './inventario/vista.js';
 import { pintarRegistro } from './registro/vista.js';
 import { pintarReloj } from './reloj/vista.js';
@@ -26,6 +27,7 @@ export function actualizarHud(dt) {
   pintarTiendaPartida();
   pintarBolsa();
   pintarEleccion();
+  avisarFrancotirador();
   pintarRegistro();
   avisarDesgaste(barra.objetos); // después: al empezar otra misión el registro se vacía
   mostrarCombinaciones(G.pl[idx]);

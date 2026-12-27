@@ -14,6 +14,7 @@ import { infoEnjambre, sinEnjambre } from './enjambre.js';
 import { infoArena } from './terreno/arena.js';
 import { infoCharcos } from './terreno/charcos.js';
 import { infoVacios } from './vacio/zonas.js';
+import { dormido, infoFrancos } from './francotirador.js';
 import { infoLosas } from './terreno/losas.js';
 import { zoneInfo } from './grupos.js';
 import { infoMeteorito } from './meteorito.js';
@@ -30,8 +31,8 @@ import { infoTiempo } from './tiempo.js';
 import { twInfo } from './torre.js';
 import { BKK } from '../perfil/logros.js';
 
-// La red solo manda los primeros monstruos: los jefes y lo que está fijo van antes, para que siempre se vean.
-const turno = (m) => (MON[m.t].boss || m.fijo ? 0 : 1);
+// La red solo manda los primeros monstruos: los jefes, los francotiradores y lo que está fijo van antes, para que siempre se vean.
+const turno = (m) => (MON[m.t].boss || m.fijo || MON[m.t].franco ? 0 : 1);
 export function snap() {
   const h = H,
     wm = h.mons.filter((m) => !m.gd).length;
@@ -57,6 +58,7 @@ export function snap() {
     cq: infoToxicos(h),
     sl: infoSemilla(h),
     ja: infoJaula(h),
+    fr: infoFrancos(h),
     tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,
@@ -154,6 +156,7 @@ export function snap() {
       .map((c) => [c.id, c.tr, Math.round(c.x), Math.round(c.y), c.s, Math.round((c.p / 1.5) * 100)]),
     en: infoEnjambre(h),
     m: sinEnjambre(h)
+      .filter((m) => !dormido(h, m))
       .sort((a, b) => turno(a) - turno(b))
       .slice(0, 32)
       .map((m) => [
@@ -172,6 +175,7 @@ export function snap() {
         ...(m.esc > 0 ? [Math.ceil((m.esc / m.escM) * 100)] : []),
       ]),
     ep: h.ep
+      .filter((p) => !p.bala)
       .slice(0, 24)
       .map((p) => [
         Math.round(p.x),
