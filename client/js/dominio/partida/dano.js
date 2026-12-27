@@ -11,6 +11,7 @@ import { icode } from '../objetos/calidad.js';
 import { DSET, HSET, ITEMS } from '../objetos/catalogo.js';
 import { UPK } from '../objetos/cofres.js';
 import { dropAt, itemCode, trimDr } from './botin.js';
+import { gastar } from './desgaste.js';
 import {
   alAcertarBasico,
   alEsquivar,
@@ -363,6 +364,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   const perdio = Math.min(a, Q.hp);
   Q.hp -= a;
   pst(Q).dt += amt;
+  gastar(Q, 'golpe', amt / S.maxhp);
   alRecibirGolpe(Q, S, escudo, !DOTF);
   if (golpe?.de) alGolpearHeroe(H, golpe, Q, S, { recibio: amt, perdio, fisico: type === 'f' });
   if (Q.hp < 1 && Q.bf.pact > 0) Q.hp = 1;

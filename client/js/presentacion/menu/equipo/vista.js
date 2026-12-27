@@ -6,6 +6,7 @@ import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { extrasHtml, verTipoEnInventario } from '../inventario/vista.js';
 import { mostrarMensaje } from '../mensaje.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
+import { textoEfectividad } from './efectividad.js';
 import { siluetaHtml } from './silueta.js';
 import { crearEquipoVM } from './viewmodel.js';
 
@@ -14,11 +15,20 @@ const vm = crearEquipoVM(perfil);
 const cabeceraHtml = ({ usados, espacios, otroEspacio }) =>
   `<div class="dhead"><span>Piezas equipadas: <b>${usados}/${espacios}</b></span>${otroEspacio ? `<button type="button" class="dbuy" data-bs="1" ${otroEspacio.sePuede ? '' : 'disabled'}>+1 espacio · ${otroEspacio.precio} oro</button>` : ''}</div>`;
 
+const avisoHtml = ({ urgentes, nulas }) =>
+  urgentes
+    ? `<b class="eft ${nulas ? 'nula' : 'baja'}">⚠ ${nulas ? `${nulas} en 0 %: ${nulas > 1 ? 'no dan' : 'no da'} nada` : `${urgentes} por debajo de 25 %`}</b>`
+    : '<span>Tu equipo se gasta al usarlo.</span>';
+const repararHtml = (r) =>
+  r
+    ? `<div class="dhead rep">${avisoHtml(r)}<button type="button" class="dbuy" data-rp="1">🔧 Reparar ${r.cuantas > 1 ? `las ${r.cuantas}` : ''} · ${r.costo} oro</button></div>`
+    : '';
+
 const setHtml = (S) =>
   `<div class="eqtot" style="border-color:${S.c}88"><h4 style="color:${S.c}">${S.n} (${S.activas}/10 piezas activas)</h4>${S.bonos.map((b) => `<small style="color:${b.activo ? S.c : 'var(--mute)'}">${b.activo ? '✔' : '○'} ${b.piezas} piezas: ${b.texto}</small>`).join('')}</div>`;
 
 const piezaHtml = (f) =>
-  `<div class="eqr" style="--ic:${f.calidad?.c ?? f.it.col}">${itemSvg(f.it, 32)}<div><b>${f.it.n}${f.calidad ? ` <span style="color:${f.calidad.c}">${f.calidad.n}</span>` : ''}${f.set ? ` <span style="color:${f.set.c}">${f.set.q}</span>` : ''}</b><small><span class="lv">Nv ${f.it.lv}</span> · ${f.tipo} · ${f.it.d}${f.sirve ? '' : `<br><b style="color:#94a3b8">Inactivo: solo funciona con ${f.rol}</b>`}${f.piedra ? `<br><span style="color:${f.piedra.c}">${gemSvg(f.piedra.k, 14)} ${f.piedra.n}: ${f.piedra.d} (en nivel ${GEMLV})</span>` : ''}${extrasHtml(f)}</small></div></div>`;
+  `<div class="eqr" style="--ic:${f.calidad?.c ?? f.it.col}">${itemSvg(f.it, 32)}<div><b>${f.it.n}${f.calidad ? ` <span style="color:${f.calidad.c}">${f.calidad.n}</span>` : ''}${f.set ? ` <span style="color:${f.set.c}">${f.set.q}</span>` : ''}</b><small><span class="lv">Nv ${f.it.lv}</span> · ${f.tipo} · ${f.it.d}${f.efectividad < 100 ? `<br><span class="eft ${f.estado}">${textoEfectividad(f)}</span>` : ''}${f.sirve ? '' : `<br><b style="color:#94a3b8">Inactivo: solo funciona con ${f.rol}</b>`}${f.piedra ? `<br><span style="color:${f.piedra.c}">${gemSvg(f.piedra.k, 14)} ${f.piedra.n}: ${f.piedra.d} (en nivel ${GEMLV})</span>` : ''}${extrasHtml(f)}</small></div></div>`;
 
 const estadisticasHtml = ({ piezas, totales, sets }) =>
   piezas.length
@@ -28,9 +38,18 @@ const estadisticasHtml = ({ piezas, totales, sets }) =>
 
 export function pintarEquipo() {
   const s = vm.estado();
-  $('slots').innerHTML = cabeceraHtml(s) + siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }) + estadisticasHtml(s);
+  $('slots').innerHTML =
+    cabeceraHtml(s) +
+    repararHtml(s.porReparar) +
+    siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }) +
+    estadisticasHtml(s);
 }
 export function iniciarEquipo() {
-  alPulsar('slots', { bs: () => mostrarMensaje(vm.comprarEspacio()), un: (id) => vm.quitar(id), hueco: verTipoEnInventario });
+  alPulsar('slots', {
+    bs: () => mostrarMensaje(vm.comprarEspacio()),
+    rp: () => mostrarMensaje(vm.repararPuesto()),
+    un: (id) => vm.quitar(id),
+    hueco: verTipoEnInventario,
+  });
   alCambiarPerfil(pintarEquipo);
 }

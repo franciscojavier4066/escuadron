@@ -2,6 +2,7 @@ import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { KIND, KINDN } from '../../../dominio/objetos/equipo.js';
 import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
 import { alternarPieza, colocarPiedra, sacarPiedra } from '../../../dominio/perfil/arsenal.js';
+import { reparar } from '../../../dominio/perfil/efectividad.js';
 import { SEGMENTOS, segmentoDe } from '../../../dominio/objetos/segmentos.js';
 import { crearFiltro } from '../segmentos/filtro.js';
 import { fichaObjeto } from './ficha.js';
@@ -55,6 +56,13 @@ export function crearInventarioVM({ leer, guardar }) {
       if (!colocarPiedra(leer(), id, k)) return '';
       guardar();
       return `Colocaste ${GEMS[k].n}: funciona desde nivel ${GEMLV}.`;
+    },
+    reparar(id) {
+      const r = reparar(leer(), id);
+      if (r.falta) return `Te faltan ${r.falta} de oro para reparar ${ITEM[id].n}.`;
+      if (!r.ok) return '';
+      guardar();
+      return `Reparaste ${ITEM[id].n} por ${r.costo} de oro: vuelve al 100 %.`;
     },
     sacarPiedra(id) {
       if (sacarPiedra(leer(), id)) guardar();

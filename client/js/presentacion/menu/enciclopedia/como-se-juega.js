@@ -1,3 +1,4 @@
+import { EFECTIVIDAD_BAJA } from '../../../dominio/objetos/efectividad.js';
 import { AUTO_ALCANCE } from '../../../dominio/heroes/basico.js';
 
 const MENOS = Math.round((1 - AUTO_ALCANCE) * 100);
@@ -8,6 +9,7 @@ const TEMAS = [
   '<b>Dificultad:</b> Normal, Difícil, Experto o Diabólico (la elige el anfitrión). Más difícil = más monstruos, más fuertes, más oro y objetos de mejor calidad: Mejorado (2 estadísticas extra), Épico (3–4) y Diabólico (4 + una pasiva de equipo).',
   '<b>Energía:</b> Q, W, E y R gastan energía (el tanque también un poco de vida). El ataque básico es gratis. La energía se recarga sola y crece con tu nivel.',
   '<b>Tesoros:</b> hay cofres de bronce (fácil), plata (media) y oro (difícil). Al acercarte salen guardianes; derrótalos y quédate junto al cofre para abrirlo. Dan oro, objetos, curación, escudo temporal y pasivas que duran toda la misión. Si un aliado cae, una flecha te lleva a su círculo.',
+  `<b>Efectividad del equipo:</b> cada objeto empieza al 100 % y se gasta en las misiones según se usa: armas y guantes al atacar; tomos, anillos y amuletos al lanzar habilidades; cascos, armaduras y escudos al recibir daño; botas al caminar; capas y cinturones con el daño y al caminar. Sus estadísticas bajan en la misma medida: al 60 % da el 60 %. Bajo ${EFECTIVIDAD_BAJA} % te avisa y al 0 % no da nada, pero nunca se rompe. Se repara con oro en <b>Equipo</b> o con el herrero de la Torre. En la práctica y en Enfrentamiento no se gasta.`,
   '<b>Entorno:</b> las rocas grandes son sólidas: nadie las atraviesa y frenan los disparos enemigos. Las plantas curativas se rompen a golpes: curan a todo el equipo y un poco más a quien da el último golpe. Vuelven a crecer.',
   '<b>Kiteo:</b> el básico tiene una preparación corta en la que te detienes. Justo cuando sale el golpe o el proyectil, da clic derecho para moverte y cortar el final de la animación; el siguiente ataque llega igual de rápido. Si te mueves antes de que salga, cancelas el golpe. En modo Teclado, con flechas y Espacio presionados caminas solo entre golpes.',
   `<b>Ataque automático:</b> se prende en <b>⚙ Controles</b> o, en la partida, con <b>A</b> o el botón <b>Auto</b>. Tu héroe ataca solo al enemigo más cercano que alcance, primero hacia donde apuntas (el cursor si ataca a distancia; hacia donde caminas si es cuerpo a cuerpo o usas teclado), sin detenerse, pero su básico llega ${MENOS} % menos lejos. Las plantas curativas las atacas tú: apúntales y mantén el ataque.`,

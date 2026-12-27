@@ -7,8 +7,12 @@ export const ESPACIOS_PASIVAS = 4,
   ROMANO = ['', 'I', 'II', 'III', 'IV', 'V'];
 // Llevar más compradas no quita lugar a las del «?»: siempre quedan al menos 2 espacios para encontrarlas.
 export const espaciosEnPartida = (traidas) => ESPACIOS_PASIVAS + Math.max(0, traidas - LLEVAR_GRATIS);
-// Fuerza de cada nivel: multiplica el daño, la curación o el escudo de la pasiva.
-export const FUERZA = [0, 1, 1.5, 2.2, 2.5, 2.8];
+// Fuerza de cada nivel: multiplica el daño, la curación o el escudo de la pasiva. Es lo único que crece al subir:
+// el nivel V vale 55 % más que el I (tope pedido por Francisco), así que ni el ritmo ni la cantidad cambian con el nivel.
+export const FUERZA = [0, 1, 1.14, 1.28, 1.41, 1.55];
+export const RITMO = { bola: 2, chispa: 2.5, rayos: 2, cuchillas: 2 }; // segundos entre bolas y chispas, y cuántos rayos y cuchillas
+// Parte del daño base que da una combinación por cada punto de fuerza de sus dos pasivas.
+export const FUERZA_COMBO = 0.45;
 // Oro extra que da cada nivel del Imán.
 export const IMAN_ORO = 0.1;
 // Pasivas del «?» y sus combinaciones. El orden es el que viaja por la red; `id` es lo que se guarda en el perfil. Las nuevas van al final.

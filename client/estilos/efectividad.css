@@ -1,0 +1,66 @@
+/* Efectividad de los objetos: barra al pie de la casilla y número cuando avisa. */
+.efe {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ef, #4ade80) var(--e), #0b1026 var(--e));
+  box-shadow: 0 0 0 1px #000a;
+}
+.efe.baja {
+  --ef: #fbbf24;
+}
+.efe.nula {
+  background: #ef4444;
+}
+.efn {
+  position: absolute;
+  left: 2px;
+  bottom: 4px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: #fbbf24;
+  color: #1f1503;
+  font:
+    800 10px/13px 'Chakra Petch',
+    sans-serif;
+}
+.efn.nula {
+  background: #ef4444;
+  color: #fff;
+}
+.dc.gasto-baja,
+.ig.gasto-baja,
+.st .iti.gasto-baja {
+  border-color: #fbbf24;
+}
+.dc.gasto-nula,
+.ig.gasto-nula,
+.st .iti.gasto-nula {
+  border-color: #ef4444;
+}
+.gasto-nula :is(svg, img, canvas) {
+  filter: grayscale(1) brightness(0.55);
+}
+.eft {
+  color: #86efac;
+}
+.eft.baja {
+  color: #fbbf24;
+}
+.eft.nula {
+  color: #fca5a5;
+}
+.dhead.rep {
+  margin: 8px auto;
+}
+.smrep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 4px 0 8px;
+  font-size: 13px;
+}

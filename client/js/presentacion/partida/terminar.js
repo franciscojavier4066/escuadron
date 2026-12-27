@@ -1,5 +1,5 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
-import { hostG, me, myPeer, push, rcode, setHostG } from '../../datos/sala.js';
+import { hostG, me, myPeer, push, rcode, setHostG, syncMe } from '../../datos/sala.js';
 import { CURM, ZN } from '../../dominio/mundos/mapa.js';
 import { defMap } from '../../dominio/mundos/progreso.js';
 import { endHost } from '../../dominio/partida/crear.js';
@@ -31,6 +31,7 @@ function cobrar(g, st, resultado) {
   });
   if (resultado === 'Victoria' || g.cat) me.wm = defMap(prof); // propone el siguiente mapa
   saveProf();
+  syncMe(); // la siguiente misión empieza con el equipo como quedó
   return cobro;
 }
 export function finish(g, resultado) {

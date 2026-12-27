@@ -40,7 +40,7 @@ export function crearBolsaVM({ leer, leerMision }) {
         nivel: m.nivel || 1,
         heroe: m.heroe,
         aspecto: aspectoPerfil(p, m.piezas),
-        casillas: casillasEquipo(p, m.nivel || 1),
+        casillas: casillasEquipo(p, m.nivel || 1, m.desgaste),
         botin,
         espacios: ESPACIOS,
         libres: Math.max(0, ESPACIOS - botin.length),

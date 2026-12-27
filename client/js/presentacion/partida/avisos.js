@@ -1,5 +1,7 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { me } from '../../datos/sala.js';
+import { efectividadDe } from '../../dominio/perfil/efectividad.js';
+import { desgasteDe } from '../../dominio/partida/leer-resumen.js';
 import { ITEM, rolOk } from '../../dominio/objetos/catalogo.js';
 import { kindTxt } from '../../dominio/objetos/equipo.js';
 import { ACH, achVal } from '../../dominio/perfil/logros.js';
@@ -17,7 +19,9 @@ export function itemLive(st) {
   if (lv <= L.ilv) return;
   const p = L.ilv;
   L.ilv = lv;
-  const on = (me.lo || []).map((id) => ITEM[id]).filter((B) => B && B.lv > p && B.lv <= lv && rolOk(B.rol, me.rl));
+  const on = (me.lo || [])
+    .map((id) => ITEM[id])
+    .filter((B) => B && B.lv > p && B.lv <= lv && rolOk(B.rol, me.rl) && efectividadDe(prof, B.id, desgasteDe(st)) > 0);
   if (!on.length) return;
   const nm = on.map((B) => {
     const u = (prof.up || {})[B.id] | 0;

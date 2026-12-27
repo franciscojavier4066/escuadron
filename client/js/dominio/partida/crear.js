@@ -43,6 +43,7 @@ export function newHost(R) {
       found: [],
       kills: 0,
       mat: [0, 0, 0, 0],
+      dg: {},
       up: { c: 0, h: 0, s: 0, a: 0, m: 0 },
       pa: [0, 0, 0, 0, 0, 0],
       bf: {},

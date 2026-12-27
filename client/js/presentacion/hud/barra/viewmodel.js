@@ -4,6 +4,7 @@ import { RKI, RKMAX, abDmg, rkCap, rkPts } from '../../../dominio/heroes/habilid
 import { CURM } from '../../../dominio/mundos/mapa.js';
 import { ITEM } from '../../../dominio/objetos/catalogo.js';
 import { PAS } from '../../../dominio/objetos/cofres.js';
+import { estadoDe, limitarEfectividad } from '../../../dominio/objetos/efectividad.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
@@ -69,7 +70,14 @@ function pasivas(p) {
   };
 }
 
-// yo: { rl, lo }   heroe: { y, cds, jcd }   recarga(k): segundos que tarda esa habilidad
+// Las piezas puestas, con la efectividad que les queda ahora mismo (`lq` trae la guardada en su cuarto dato).
+const objetos = ({ lo, lq = [] }, j) =>
+  lo
+    .map((id, k) => ({ it: ITEM[id], efectividad: limitarEfectividad((lq[k]?.[3] ?? 100) - (j.desgaste[id] | 0)) }))
+    .filter((o) => o.it)
+    .map((o) => ({ ...o, activo: j.nivel >= o.it.lv, estado: estadoDe(o.efectividad) }));
+
+// yo: { rl, lo, lq }   heroe: { y, cds, jcd }   recarga(k): segundos que tarda esa habilidad
 export function vistaBarra({ G, idx, heroe, yo, recarga }) {
   const j = leerJugador(G.pl[idx]),
     fx = j.efectos,
@@ -102,10 +110,7 @@ export function vistaBarra({ G, idx, heroe, yo, recarga }) {
     tesoros: j.tesoros
       .map((n, k) => (n && PAS[k] ? { k, veces: n, n: PAS[k][0], d: PAS[k][1], c: PAS[k][2] } : null))
       .filter(Boolean),
-    objetos: yo.lo
-      .map((id) => ITEM[id])
-      .filter(Boolean)
-      .map((it) => ({ it, activo: j.nivel >= it.lv })),
+    objetos: objetos(yo, j),
     estadisticas: [
       { icono: 'oro', n: 'Oro de la misión', v: j.oro, c: '#ffd166' },
       { icono: 'cri', n: 'Crítico', v: j.critico + '%', c: '#ff7a59' },

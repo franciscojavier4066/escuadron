@@ -1,6 +1,7 @@
 import { ROLES } from '../../dominio/heroes/heroes.js';
 import { MATERIALES } from '../../dominio/mundos/materiales.js';
 import { QC, QN } from '../../dominio/objetos/calidad.js';
+import { ITEM } from '../../dominio/objetos/catalogo.js';
 import { GEMS, GK } from '../../dominio/objetos/piedras.js';
 import { botinDe, nombreMapa } from '../../dominio/perfil/recompensas.js';
 
@@ -17,7 +18,7 @@ function textoEnfrentamiento(g, st, victoria) {
   return `${final} Eliminaste a ${+(st && st[37]) || 0} héroes.`;
 }
 function textoMision(g, cobro, zonas) {
-  const { oro, oroGanado, abierto, logros } = cobro || {};
+  const { oro, oroGanado, abierto, logros, gastadas } = cobro || {};
   return [
     `llegaron a la zona ${g.zr || 1} de ${zonas}.`,
     g.win ? ' ¡Mapa completado!' : '',
@@ -26,6 +27,7 @@ function textoMision(g, cobro, zonas) {
     oroGanado < oro
       ? ` Como no ganaron, te quedas con el 70 % del oro (${oroGanado} de ${oro}; ${oro - oroGanado} perdidos). Tus objetos, escamas, pieles y piedras se guardan completos.`
       : ' Te quedas con todo el oro y tus objetos ya están guardados.',
+    gastadas?.length ? ` 🔧 Repara en Equipo: ${gastadas.map((x) => `${ITEM[x.id].n} (${x.efectividad} %)`).join(', ')}.` : '',
     ' Los objetos repetidos se cambian por el 30 % de su precio en oro (si el nuevo es de mejor calidad, reemplaza al tuyo).',
   ].join('');
 }
