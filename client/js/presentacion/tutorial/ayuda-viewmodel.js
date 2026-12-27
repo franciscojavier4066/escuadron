@@ -33,7 +33,7 @@ function pendiente(sabe, { nivel, rangos, hayFlecha }) {
 }
 const base = { lista: [], progreso: null, contador: '', cumplido: false, fin: false, acciones: [] };
 
-export function vistaAyuda({ sabe, abierta, teclado, auto, nivel, rangos, segundos, hayFlecha }) {
+export function vistaAyuda({ sabe, abierta, teclado, auto, autoh, nivel, rangos, segundos, hayFlecha }) {
   if (segundos < ENTRADA) return null;
   if (abierta)
     return {
@@ -42,7 +42,7 @@ export function vistaAyuda({ sabe, abierta, teclado, auto, nivel, rangos, segund
       etiqueta: `Controles · modo ${teclado ? 'Teclado' : 'Ratón'}`,
       titulo: 'Cómo jugar',
       texto: '',
-      lista: CONTROLES({ teclado, auto }),
+      lista: CONTROLES({ teclado, auto, autoh }),
       acciones: [{ id: 'ayuda', texto: 'Cerrar (H)' }],
     };
   const id = pendiente(sabe, { nivel, rangos, hayFlecha }),
@@ -64,6 +64,7 @@ export function vistaAyuda({ sabe, abierta, teclado, auto, nivel, rangos, segund
     ...AYUDA[id]({
       teclado,
       auto,
+      autoh,
       puntos: rkPts(nivel, rangos),
       mejorables: listaTeclas(porSubir),
       nuevas: listaTeclas(porSubir.filter((k) => !rangos[RKI[k]])),

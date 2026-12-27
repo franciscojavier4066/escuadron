@@ -15,9 +15,9 @@ const vm = crearControlesVM({ leer: () => prof, guardar: saveProf });
 const opcionHtml = (m) =>
   `<button type="button" class="ach ${m.elegido ? 'ok' : ''}" data-ctl="${m.id}" style="text-align:left;cursor:pointer;flex-direction:column;align-items:flex-start;gap:4px"><b>${m.elegido ? '✔ ' : ''}${m.n}</b><small>${m.d}</small></button>`;
 const autoHtml = (a) =>
-  `<button type="button" class="ach ctlauto ${a.prendido ? 'ok' : ''}" data-auto="1" aria-pressed="${a.prendido}"><span><b>${a.n}</b><small>${a.d}</small></span><em>${a.prendido ? 'Sí' : 'No'}</em></button>`;
-const opcionesHtml = ({ modos, auto }) =>
-  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div>${autoHtml(auto)}<p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · A ataque automático · T tienda · I inventario · M música · F herrero · Esc menú.</p>`;
+  `<button type="button" class="ach ctlauto ${a.prendido ? 'ok' : ''}" data-auto="${a.id}" aria-pressed="${a.prendido}"><span><b>${a.n}</b><small>${a.d}</small></span><em>${a.prendido ? 'Sí' : 'No'}</em></button>`;
+const opcionesHtml = ({ modos, automaticos }) =>
+  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div>${automaticos.map(autoHtml).join('')}<p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · A ataque automático · T tienda · I inventario · M música · F herrero · Esc menú.</p>`;
 
 export function abrirControles(primeraVez = false) {
   vm.abrir(primeraVez);
@@ -49,14 +49,15 @@ function elegir(id) {
   toast(aviso, 3);
 }
 // Desde la ventana de Controles, el botón «Auto» de la partida o la tecla A.
-export function alternarAuto() {
-  const aviso = vm.alternarAuto();
+export const alternarAuto = () => alternar('auto');
+function alternar(id) {
+  const aviso = vm.alternar(id);
   publicarAuto();
   if ($('encC').querySelector('[data-auto]')) $('encC').innerHTML = opcionesHtml(vm.estado());
-  pintarBotonAuto(vm.estado().auto.prendido);
+  pintarBotonAuto(prof.auto);
   toast(aviso, 3);
 }
 export function iniciarControles() {
   $('cfgBtn').addEventListener('click', () => abrirControles());
-  alPulsar('enc', { ctl: elegir, auto: alternarAuto });
+  alPulsar('enc', { ctl: elegir, auto: alternar });
 }

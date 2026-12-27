@@ -35,7 +35,8 @@ export const defProf = () => ({
   pas: {},
   pase: LLEVAR_GRATIS,
   pasl: [],
-  auto: 0,
+  auto: 1, // básico automático
+  autoh: 1, // habilidades automáticas
   bk: {},
   ach: {},
   mat: [0, 0, 0, 0],
@@ -97,7 +98,9 @@ export function normProf(p) {
   r.pasl = normPasl(p.pasl, r.pas, r.pase);
   r.exp = normExp(p.exp, r.tot);
   r.pts = normPts(p.pts, r.exp);
-  r.auto = p.auto ? 1 : 0;
+  // Quien aún no elige sus controles empieza con todo en automático.
+  r.auto = !p.ctl || p.auto ? 1 : 0;
+  r.autoh = !p.ctl || p.autoh ? 1 : 0;
   r.lo = [...new Set(r.lo)].filter((id) => !!r.items[id]);
   r.bk = Object.fromEntries(BKK.map((k) => [k, Math.max(0, Math.round(+(p.bk || {})[k] || 0))]));
   r.ach = Object.fromEntries(

@@ -8,7 +8,7 @@ import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
 import { toast } from '../comun/toast.js';
 import { TITLE } from '../menu/titulo.js';
-import { autoActivo } from '../partida/automatico.js';
+import { autoActivo, habilidadesAuto } from '../partida/automatico.js';
 import { kbMode } from '../partida/controles.js';
 import { G, idx } from '../partida/estado.js';
 import { toMenu } from '../partida/terminar.js';
@@ -100,6 +100,7 @@ export function actualizarTutorial() {
     tu: G.tu,
     teclado: kbMode(),
     auto: autoActivo(),
+    autoh: habilidadesAuto(),
     heroe: me.rl,
     pociones: (st[25] || [])[0] | 0,
     tiendaAbierta: $('gshop').style.display === 'block',

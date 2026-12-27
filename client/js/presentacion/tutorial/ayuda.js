@@ -1,6 +1,6 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
 import { mode } from '../comun/modo.js';
-import { autoActivo } from '../partida/automatico.js';
+import { autoActivo, habilidadesAuto } from '../partida/automatico.js';
 import { kbMode } from '../partida/controles.js';
 import { G, L, idx } from '../partida/estado.js';
 import { SABE_TODO, aprender, leerSabe, vistaAyuda } from './ayuda-viewmodel.js';
@@ -42,6 +42,7 @@ export function ayudaDeMision() {
     abierta,
     teclado: kbMode(),
     auto: autoActivo(),
+    autoh: habilidadesAuto(),
     nivel: st[2],
     rangos,
     segundos: G.ht2,
