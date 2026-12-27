@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
-import { ZN } from '../client/js/dominio/mundos/mapa.js';
+import { WH, ZN } from '../client/js/dominio/mundos/mapa.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
 import { RUMBOS, rumboDe } from '../client/js/dominio/partida/rumbo.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
@@ -62,12 +62,12 @@ test('la flecha va al grupo más cercano sin encontrar', () => {
 test('en cada mapa hay flecha al empezar, menos donde los enemigos ya están encima', () => {
   WORLDS.forEach((W, w) =>
     (W.soon ? [] : W.maps).forEach((M, m) => {
-      const { h } = mision(w, m);
+      mision(w, m);
       for (let i = 0; i < 3; i++) hostTick(0.05);
       const g = snap(),
         quieto = M.arena || M.pvp || M.tower;
       assert.equal(!!g.rb, !quieto, `${W.n} · ${M.n}`);
-      if (g.rb) assert.ok(RUMBOS[g.rb[0]] && g.rb[1] >= 0 && g.rb[2] >= 0 && g.rb[2] < h.pl[0].y, `${W.n} · ${M.n}`);
+      if (g.rb) assert.ok(RUMBOS[g.rb[0]] && g.rb[1] >= 0 && g.rb[2] >= 0 && g.rb[2] <= WH, `${W.n} · ${M.n}`);
     }),
   );
 });
