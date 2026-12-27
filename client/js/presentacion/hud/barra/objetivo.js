@@ -40,7 +40,7 @@ function pisoTorre([piso, tipo, quedan], sellos = [], idx) {
   return `${titulo}: ${retos[tipo]}`;
 }
 const conJefe = (G) => WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss;
-const ultimoEnemigo = (G) => (G.cat ? 'el Dragón' : conJefe(G) ? 'el Jefe' : 'el último enemigo');
+const ultimoEnemigo = (G) => (G.cat ? 'el Dragón' : conJefe(G) ? 'el Jefe' : 'el jefe del mapa');
 function tarea(G) {
   const zona = G.gz || 0,
     faltaPaso = zona < ZN - 1;
@@ -54,7 +54,7 @@ function tarea(G) {
   if (G.cat) return 'Sigue la flecha y derrota al Dragón';
   if (conJefe(G)) return 'Sigue la flecha y derrota al Jefe';
   const ultimo = subjefeDe(CURM, ZN - 1);
-  return ultimo === 'S' ? 'Derrota al Acechador alfa' : `Último enemigo: ${MON[ultimo].n} alfa`;
+  return `Sigue la flecha y derrota al jefe del mapa: ${ultimo === 'S' ? 'Acechador' : MON[ultimo].n} alfa`;
 }
 function camara([ola, quedan, , descanso, falta]) {
   const total = oleadasDe(CURM.arena),
