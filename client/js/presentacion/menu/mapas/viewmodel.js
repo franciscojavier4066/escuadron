@@ -1,6 +1,7 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { LAYN, LENN, WORLDS } from '../../../dominio/mundos/mundos.js';
+import { segundosDeMision } from '../../../dominio/mundos/tiempo.js';
 import { mapOpen, worldOpen, wpOf } from '../../../dominio/mundos/progreso.js';
 import { eleccion } from '../escuadron/eleccion.js';
 
@@ -46,6 +47,12 @@ const material = (m) => {
   const [cual, min, max] = m.mat;
   return `Desde Difícil da ${min} a ${max} ${MATERIALES[cual].varios}: en la Forja se funden en pieles de hielo`;
 };
+// La Torre y Enfrentamiento no tienen reloj.
+const tiempo = (m, dificultad) => {
+  if (m.tower || m.pvp) return '';
+  const min = String(segundosDeMision(m.z, dificultad) / 60).replace('.', ',');
+  return `Tiempo en ${DIF[dificultad].n}: ${min} min; si se acaba, empieza la furia final`;
+};
 const PVP = 'Todos contra todos. El último héroe en pie gana. Si juegas solo es práctica: aguanta 3 minutos.';
 
 export function crearMapasVM({ leer, leerSala, cambiar }) {
@@ -78,7 +85,7 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
       sePuede: e.puedoElegir && abierto,
       abierto,
       nota: `${LENN[m.z]} · ${m.z === 1 ? '1 arena' : m.z + ' zonas'} · ${LAYN[m.lay]}`,
-      detalles: [m.pvp && PVP, m.d, material(m), jefe?.texto].filter(Boolean),
+      detalles: [m.pvp && PVP, tiempo(m, e.dificultad), m.d, material(m), jefe?.texto].filter(Boolean),
       ganado: DIF.map((d, k) => ({ n: d.n, c: mejor >= k ? d.col : '' })),
     };
   }

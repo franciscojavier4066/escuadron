@@ -61,6 +61,28 @@
   font: 700 18px 'Chakra Petch';
   white-space: nowrap;
 }
+/* Va pegado a la derecha del objetivo, sin moverlo de su lugar. */
+#reloj {
+  position: absolute;
+  top: -1px;
+  left: calc(100% + 6px);
+  padding: 6px 12px;
+  background: #0d1330d9;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: #a7f3d0;
+  font-variant-numeric: tabular-nums;
+}
+#reloj:empty {
+  display: none;
+}
+#reloj.poco {
+  color: #fde047;
+}
+#reloj.furia {
+  color: #ff5a6e;
+  border-color: #ff5a6e;
+}
 #bottom {
   bottom: 12px;
   left: 50%;

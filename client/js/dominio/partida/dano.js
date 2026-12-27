@@ -172,6 +172,12 @@ export function killMon(m, P) {
   }
   const D = MON[m.t],
     xp = Math.round(D.xp * (1 + 0.08 * (H.w - 1)) * Math.max(1.5, 5 / ZN));
+  // Los de la furia final no dan nada: si no, convendría pasarse del tiempo.
+  if (m.furia) {
+    if (P) P.kills++;
+    alMorirJefe(H, m);
+    return;
+  }
   if (D.plant) {
     for (const Q of H.pl)
       if (!Q.left && !Q.dead && (!CURM.pvp || Q === P)) heal(Q, pstats(Q).maxhp * (Q === P ? 0.45 : 0.25), true);

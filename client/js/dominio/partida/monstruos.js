@@ -13,6 +13,7 @@ import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbi
 import { ataquesJefe, esJefeDeMundo } from './jefes-mundos.js';
 import { ataquesGuardian } from './meteorito-guardianes.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
+import { prisa } from './tiempo.js';
 
 // Quemaduras y veneno sobre los monstruos.
 export function pasoQuemaduras(h, dt) {
@@ -118,7 +119,7 @@ function pasoMonstruo(h, m, live, dt) {
   if (m.t === 'J') pasoColoso(h, m, live, dt);
 }
 export function pasoMonstruos(h, live, dt) {
-  for (const m of h.mons) pasoMonstruo(h, m, live, dt);
+  for (const m of h.mons) pasoMonstruo(h, m, live, dt * prisa(h, m));
   separarMonstruos(h);
   if (h.mons.filter((m) => m.plant).length < 2) {
     h.prt -= dt;

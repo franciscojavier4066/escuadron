@@ -46,6 +46,7 @@ export const crias = (t, n) => (h, m) => {
     q.x = clamp(m.x + Math.cos(a) * 80, 30, WW - 30);
     q.y = clamp(m.y + Math.sin(a) * 80, Math.max(30, gateY(h.gz) + 30), WH - 30);
     q.hof = m.id;
+    if (m.furia) q.furia = 2; // tampoco dan nada, pero no cuentan como subjefes
   }
 };
 // Marca el suelo y un momento después aparece ahí.

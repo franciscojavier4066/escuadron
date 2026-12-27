@@ -104,7 +104,7 @@ export const PARTIDA = [
     donde: ['#wave'],
     titulo: 'Qué hacer ahora',
     texto:
-      'En las misiones aquí dice tu objetivo: explorar la zona, vencer al subjefe para abrir el paso o derrotar al Jefe final.',
+      'En las misiones aquí dice tu objetivo: explorar la zona, vencer al subjefe para abrir el paso o derrotar al Jefe final. Al lado está el tiempo que queda: si se acaba, empieza la furia final.',
   },
   {
     id: 'minimapa',

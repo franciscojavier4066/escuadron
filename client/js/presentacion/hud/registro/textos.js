@@ -38,3 +38,17 @@ export const METEORITO_ROTO = {
   titulo: 'Meteorito de Sangre',
   texto: `Roca rota. Sello de eclipse por ${SELLO.dura} s: te roban ${pct(SELLO.freno)}% menos de vida y tú robas ${pct(SELLO.robo)}%.`,
 };
+export const TIEMPO_AGOTANDOSE = {
+  clave: 'tiempo',
+  clase: 'peligro',
+  importante: true,
+  titulo: 'Tiempo',
+  texto: 'Queda 1 minuto. Después llegan subjefes sin parar, llueven meteoritos y el jefe se enfurece.',
+};
+export const FURIA = {
+  clave: 'tiempo',
+  clase: 'robo',
+  importante: true,
+  titulo: 'Furia final',
+  texto: 'El jefe es más rápido y pega más fuerte, y cada segundo empeora. Los subjefes que llegan no dan nada: ¡ve por el jefe!',
+};

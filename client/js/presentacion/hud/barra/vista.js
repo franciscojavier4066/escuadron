@@ -51,7 +51,7 @@ function pintarPocion(p, i) {
 }
 export function pintarBarra(v) {
   $('team').innerHTML = v.equipo.map(companeroHtml).join('');
-  $('wave').textContent = v.objetivo;
+  $('objetivo').textContent = v.objetivo;
   $('lvl').textContent = v.nivel;
   $('xpb').style.width = v.xp.ancho + '%';
   $('xpt').textContent = v.xp.texto;
