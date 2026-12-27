@@ -236,6 +236,7 @@ test('más nivel, más daño, pero el V nunca pasa de 55 % sobre el I', () => {
     const [bajo, alto] = [1, 5].map((l) => {
       const j = pelea([[N(id), l]], 4);
       siempre(0.99); // sin golpes críticos
+      j.P.lvl = 20; // con golpes grandes el redondeo casi no cuenta
       if (id === 'cuchillas') j.h.mons.forEach((m) => (m.x = j.P.x + 95));
       let dano = 0;
       for (let t = 0; t < 12; t += 0.05) {
@@ -247,7 +248,6 @@ test('más nivel, más daño, pero el V nunca pasa de 55 % sobre el I', () => {
       return dano;
     });
     assert.ok(alto > bajo, `${id}: ${bajo} → ${alto}`);
-    // 0.05 de margen: cada golpe se redondea a un entero
-    assert.ok(alto / bajo < 1.6, `${id}: ×${(alto / bajo).toFixed(2)}`);
+    assert.ok(alto / bajo < 1.57, `${id}: ×${(alto / bajo).toFixed(2)}`);
   }
 });
