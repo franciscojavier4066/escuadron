@@ -1,7 +1,7 @@
 // Tiempo de las misiones (pedido de Francisco): al pasarse no se pierde, empieza la furia final y todo empeora
 // hasta que el equipo venza al jefe o caiga. La Torre del Abismo, Enfrentamiento y el tutorial no tienen reloj.
 export const TIEMPO = {
-  base: 7, // minutos en Normal: estos, más los de cada zona del mapa
+  base: 6, // minutos en Normal: estos, más los de cada zona del mapa
   porZona: 1,
   // Más difícil, más tiempo. Sube un poco menos de lo que se alarga la misión (medido: 1, 1.3, 1.65 y 2.2).
   dificultad: [1, 1.25, 1.5, 1.8],
