@@ -87,7 +87,7 @@ export const MENU = [
     donde: ['#forja'],
     titulo: 'Forja',
     texto:
-      'Aquí creas piezas de los sets de Dragón y de Hielo, las más fuertes. Cada pieza pide 1200 de oro y 10 escamas o 10 pieles, que sueltan sus jefes. Es para más adelante.',
+      'Aquí creas piezas de los sets de Dragón y de Hielo, las más fuertes. Cada pieza pide 10 escamas o 10 pieles, que sueltan sus jefes, y oro: 1500 la primera de cada set y 30 % más cada siguiente. Es para más adelante.',
   },
   {
     id: 'botones',
