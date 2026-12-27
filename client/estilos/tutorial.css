@@ -70,7 +70,7 @@
 #tuto.chico .tub {
   margin: 0;
 }
-#abil .ab.can {
+#abil .ab:not(.mini) {
   pointer-events: auto;
   cursor: pointer;
 }
@@ -111,6 +111,9 @@ body[data-tuto='nivel'] .bline:first-child .hpb {
   box-shadow: 0 0 0 2px var(--gold);
 }
 @media (max-width: 760px) {
+  .ab .up {
+    font-size: 12px;
+  }
   #tuto:not(.fin) {
     width: calc(100% - 120px);
     font-size: 13px;

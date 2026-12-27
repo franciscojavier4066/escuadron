@@ -37,6 +37,7 @@ function pintarHabilidad(a) {
   el.classList.toggle('lock', a.bloqueada);
   el.classList.toggle('can', a.sePuedeSubir);
   el.classList.toggle('noen', a.sinEnergia);
+  el.querySelector('.up').textContent = a.botonSubir;
   el.querySelector('.rk').innerHTML = Array.from(
     { length: a.rangoMax },
     (_, i) => `<i class="${i < a.rango ? 'on' : ''}"></i>`,

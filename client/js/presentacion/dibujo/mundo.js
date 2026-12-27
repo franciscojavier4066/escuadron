@@ -15,6 +15,7 @@ import { dibujarSueloTormenta } from './tormenta.js';
 import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
 import { drawPlayer } from './jugadores.js';
+import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
@@ -509,6 +510,7 @@ export function drawWorld(t, dt) {
     cx.fillText('Entren todos aquí', 0, 150);
     cx.restore();
   }
+  dibujarRumbo(t);
   cx.textAlign = 'center';
   for (const x of TXT) {
     cx.globalAlpha = Math.min(1, x.t * 2);
@@ -569,6 +571,7 @@ export function drawWorld(t, dt) {
     dibujarMeteoritoMinimapa(G.me, mx, my, s, t);
     dibujarTormentaMinimapa(mx, my, s);
     dibujarSellosMinimapa(mx, my, s, t);
+    dibujarRumboMinimapa(mx, my, s, t);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
       const col = CHT[c[1]].col;

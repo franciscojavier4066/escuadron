@@ -7,34 +7,35 @@ import { alternarBolsa } from '../hud/inventario/vista.js';
 import { alternarTienda } from '../hud/tienda/vista.js';
 import { abrirControles, alternarAuto } from '../menu/controles/vista.js';
 import { abrirHerrero } from '../menu/herrero/vista.js';
-import { doAct, drinkPot, jump, mouseWorld, upAct } from './acciones.js';
+import { doAct, drinkPot, jump, mouseWorld, pulsarHabilidad, upAct } from './acciones.js';
 import { KEYS, kbMode } from './controles.js';
 import { G, L, enPausa, introLock, mouse, setMarker } from './estado.js';
 import { cv } from './lienzo.js';
 import { irA } from './terreno.js';
 import { musToggle } from '../sonido/musica.js';
 
+function pulsarMapa(e) {
+  if (mode !== 'game' || !L || enPausa() || introLock()) return;
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  if (e.button === 2) {
+    if (L.wu > 0) {
+      L.wu = 0;
+      L.cds.b = 0;
+    }
+    L.bs = 0;
+    irA(mouseWorld());
+    L.rdrag = true;
+    setMarker({ x: L.tx, y: L.ty, t: 0.5 });
+  }
+  if (e.button === 0) {
+    L.atk = true;
+    doAct('b');
+  }
+}
 export function iniciarEntrada() {
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
-  cv.addEventListener('mousedown', (e) => {
-    if (mode !== 'game' || !L || enPausa() || introLock()) return;
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-    if (e.button === 2) {
-      if (L.wu > 0) {
-        L.wu = 0;
-        L.cds.b = 0;
-      }
-      L.bs = 0;
-      irA(mouseWorld());
-      L.rdrag = true;
-      setMarker({ x: L.tx, y: L.ty, t: 0.5 });
-    }
-    if (e.button === 0) {
-      L.atk = true;
-      doAct('b');
-    }
-  });
+  cv.addEventListener('mousedown', pulsarMapa);
   addEventListener('mouseup', (e) => {
     if (!L) return;
     if (e.button === 0) L.atk = false;
@@ -135,13 +136,14 @@ export function iniciarEntrada() {
       drinkPot(+p.dataset.dp);
       return;
     }
-    const b = e.target.closest('.ab.can'); // toda la casilla sube la habilidad, no solo el «+»
-    if (b) {
-      e.preventDefault();
-      e.stopPropagation();
-      upAct(b.id.slice(3));
-    }
+    const b = e.target.closest('.ab:not(.mini)'); // toda la casilla sirve, no solo el botón de arriba
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.button === 0) pulsarHabilidad(b.id.slice(3));
+    else pulsarMapa(e); // el clic derecho sigue moviendo al héroe aunque caiga sobre la barra
   });
+  $('abil').addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('blur', () => {
     KEYS.clear();
     if (L) {

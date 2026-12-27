@@ -24,6 +24,7 @@ import { RITMO } from './pasivas-catalogo.js';
 import { svEspacios, svOn } from './pasivas.js';
 import { enPausa, tiempoEleccion } from './eleccion.js';
 import { alturaSalto, enSalto } from './saltos.js';
+import { infoRumbo } from './rumbo.js';
 import { infoSellos } from './sellos.js';
 import { infoTiempo } from './tiempo.js';
 import { twInfo } from './torre.js';
@@ -45,6 +46,7 @@ export function snap() {
     zp: h.pk ? zoneInfo(h, Math.min(h.gz || 0, ZN - 1)) : null,
     wt: h.ex ? 1 : 0,
     tw: twInfo(h),
+    rb: infoRumbo(h),
     se: infoSellos(h),
     me: infoMeteorito(h),
     tl: infoTiempo(h),

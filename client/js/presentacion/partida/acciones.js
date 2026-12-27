@@ -32,17 +32,20 @@ function noEnergy(k, need, have) {
   if (L) TXT.push({ x: L.x, y: L.y - 50, s: 'Sin energía', c: '#60a5fa', z: 16, t: 1, m: 1 });
   sfx('no');
 }
-export function doAct(k) {
+// `blanco` es a dónde lanzarla; sin él, va hacia el cursor (o al más cercano con el teclado).
+export function doAct(k, blanco) {
   if (mode !== 'game' || !G || G.st !== 'play' || enPausa() || introLock() || G.pl[idx][14] & 4096) return;
   const st = G.pl[idx];
   if (st[6]) return;
   if (k !== 'b' && !(st[24] || [])[RKI[k]]) {
-    toast(
-      k === 'r' && st[2] < 6
-        ? 'La definitiva se aprende en nivel 6'
-        : 'Aprende esta habilidad primero: Mayús + ' + k.toUpperCase() + ' o el botón +',
-      1.8,
-    );
+    // Pulsar una habilidad que aún no tiene la aprende: así nadie se queda sin saber cómo.
+    if (!upAct(k))
+      toast(
+        k === 'r' && st[2] < 6
+          ? 'La definitiva se aprende en nivel 6'
+          : 'Aún no la aprendes: sube de nivel para ganar un punto de habilidad',
+        1.8,
+      );
     return;
   }
   if (L.cds[k] > 0) return;
@@ -67,7 +70,11 @@ export function doAct(k) {
     L.bs = 0;
     return;
   }
-  sendAct(k);
+  sendAct(k, blanco);
+}
+// Clic en la casilla de la barra: la sube si hay un punto; si no, la lanza al enemigo más cercano.
+export function pulsarHabilidad(k) {
+  if (!upAct(k) && L) doAct(k, kbPt());
 }
 // Golpe del automático: sale al instante y no detiene al héroe, así que siempre le llega a quien eligió.
 export function basicoAutomatico(blanco) {
@@ -83,13 +90,15 @@ export function pushAct(k) {
   seenAct[myPeer] = L.seq;
   push(true);
 }
+// Devuelve si la pudo subir.
 export function upAct(k) {
-  if (mode !== 'game' || !G || G.st !== 'play') return;
+  if (mode !== 'game' || !G || G.st !== 'play') return false;
   const st = G.pl[idx],
     rk = st[24] || [0, 0, 0, 0];
-  if (rkPts(st[2], rk) <= 0 || rk[RKI[k]] >= rkCap(st[2], k)) return;
+  if (rkPts(st[2], rk) <= 0 || rk[RKI[k]] >= rkCap(st[2], k)) return false;
   pushAct('u' + k);
   sfx('ab');
+  return true;
 }
 export function drinkPot(i) {
   if (mode !== 'game' || !G || G.st !== 'play' || enPausa()) return;
@@ -141,7 +150,7 @@ export function sendAct(k, blanco) {
     L.bs = 0;
   }
   L.seq++;
-  me.act.push([L.seq, k, Math.round(w.x), Math.round(w.y), ...(blanco ? [blanco.id] : [])]);
+  me.act.push([L.seq, k, Math.round(w.x), Math.round(w.y), ...(blanco?.id != null ? [blanco.id] : [])]);
   if (me.act.length > 8) me.act.shift();
   seenAct[myPeer] = L.seq;
   spawnFx(idx, me.rl, k, L.x, L.y, w.x, w.y, me.au);

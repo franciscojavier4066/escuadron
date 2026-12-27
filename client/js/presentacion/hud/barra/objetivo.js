@@ -39,6 +39,8 @@ function pisoTorre([piso, tipo, quedan], sellos = [], idx) {
   ];
   return `${titulo}: ${retos[tipo]}`;
 }
+const conJefe = (G) => WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss;
+const ultimoEnemigo = (G) => (G.cat ? 'el Dragón' : conJefe(G) ? 'el Jefe' : 'el último enemigo');
 function tarea(G) {
   const zona = G.gz || 0,
     faltaPaso = zona < ZN - 1;
@@ -47,10 +49,10 @@ function tarea(G) {
   if (G.sl && G.sl[2] < 100) return `Quédate en el círculo de la semilla hasta que florezca: ${G.sl[2]} %`;
   if (CURM.fisuras && G.zp && G.zp[0] < G.zp[1]) return `Rompe las fisuras: ${G.zp[0]}/${G.zp[1]}`;
   if (G.zp && G.zp[0] < G.zp[1])
-    return `Explora la zona: ${G.zp[0]}/${G.zp[1]} grupos encontrados para que aparezca ${faltaPaso ? 'el subjefe' : 'el último enemigo'}`;
-  if (faltaPaso) return `Derrota al subjefe ${zona + 1} para abrir el paso`;
-  if (G.cat) return 'Encuentra y derrota al Dragón';
-  if (WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss) return 'Encuentra y derrota al Jefe';
+    return `Explora la zona: sigue la flecha · ${G.zp[0]}/${G.zp[1]} grupos y sale ${faltaPaso ? 'el subjefe' : ultimoEnemigo(G)}`;
+  if (faltaPaso) return `Sigue la flecha y derrota al subjefe ${zona + 1} para abrir el paso`;
+  if (G.cat) return 'Sigue la flecha y derrota al Dragón';
+  if (conJefe(G)) return 'Sigue la flecha y derrota al Jefe';
   const ultimo = subjefeDe(CURM, ZN - 1);
   return ultimo === 'S' ? 'Derrota al Acechador alfa' : `Último enemigo: ${MON[ultimo].n} alfa`;
 }

@@ -10,7 +10,7 @@ const botonera = (musica, teclado, auto) =>
 const pocion = (p, i) =>
   `<button type="button" class="pot" data-dp="${i}" title="${p.n} · ${p.d}"><i class="pfill" id="pf${i}" style="background:${p.col}40"></i>${potSvg(i)}<kbd>${i + 1}</kbd><b id="potn${i}">0</b></button>`;
 const habilidad = (heroe, k) =>
-  `<div class="ab ${k === 'r' ? 'ult' : ''}" id="ab_${k}"><kbd>${k.toUpperCase()}</kbd><small>${ROLES[heroe].ab[k][0]}</small><small class="ec">${costTxt(heroe, k)}</small><small class="dm" id="dm_${k}"></small><div class="cd"></div><div class="t"></div><div class="rk"></div><button type="button" class="up" data-up="${k}" title="Subir (Mayús + ${k.toUpperCase()})">+</button></div>`;
+  `<div class="ab ${k === 'r' ? 'ult' : ''}" id="ab_${k}"><kbd>${k.toUpperCase()}</kbd><small>${ROLES[heroe].ab[k][0]}</small><small class="ec">${costTxt(heroe, k)}</small><small class="dm" id="dm_${k}"></small><div class="cd"></div><div class="t"></div><div class="rk"></div><button type="button" class="up" data-up="${k}" title="Subir (Mayús + ${k.toUpperCase()})"></button></div>`;
 
 export function armarBarra({ heroe, musica, teclado, auto }) {
   $('potbar').innerHTML = botonera(musica, teclado, auto);

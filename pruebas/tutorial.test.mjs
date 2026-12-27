@@ -163,6 +163,17 @@ test('en una misión normal, quien no sabe jugar recibe la ayuda en orden y cada
   assert.equal(ver({ sabe, nivel: 2, rangos: [1, 0, 0, 0] }).foco, 'mejorar');
 });
 
+test('aprender una habilidad nueva no pide [Mayús]; subir una que ya tiene, sí', () => {
+  assert.doesNotMatch(ver({ sabe: { ...SABE_TODO, subir: 0 } }).texto, /Mayús/);
+  const v = ver({ sabe: { ...SABE_TODO, subir: 0 }, nivel: 4, rangos: [1, 1, 1, 0] });
+  assert.match(v.texto, /Mayús.*\[Q\] \[W\] \[E\]/);
+  const ids = ['aprender', 'mejorar', 'aprenderR'].map((id) => PASOS.findIndex((p) => p.id === id));
+  for (const i of ids) {
+    const paso = vistaTutorial({ tu: [i, 0, 1, null, null, 0], heroe: 'mago', nivel: 6, rangos: [1, 0, 0, 0], pociones: 0 });
+    assert.doesNotMatch(paso.texto, /Mayús/);
+  }
+});
+
 test('a quien ya sabe solo se le avisa si olvida sus puntos', () => {
   const sabe = SABE_TODO;
   assert.equal(ver({ sabe, nivel: 3, rangos: [1, 1, 0, 0] }).chico, true);

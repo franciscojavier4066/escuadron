@@ -15,10 +15,23 @@ const MODOS = [
   },
 ];
 
-const AUTO = {
-  n: 'Ataque básico automático',
-  d: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse ni dejar de caminar. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. En la partida se cambia con la tecla A o el botón Auto.`,
-};
+// Lo que el héroe hace solo. `id` es el nombre en el perfil.
+const AUTOMATICOS = [
+  {
+    id: 'auto',
+    n: 'Ataque básico automático',
+    d: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse ni dejar de caminar. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. En la partida se cambia con la tecla A o el botón Auto.`,
+    si: 'Ataque básico automático prendido: acércate y tu héroe ataca solo',
+    no: 'Ataque básico automático apagado',
+  },
+  {
+    id: 'autoh',
+    n: 'Habilidades automáticas',
+    d: 'Tu héroe lanza solo las habilidades que ya aprendiste cuando hay a quién darle o a quién curar. Con Q W E R también las lanzas tú. Las que te mueven de lugar siempre las decides tú.',
+    si: 'Habilidades automáticas prendidas: tu héroe las lanza solo',
+    no: 'Habilidades automáticas apagadas: lánzalas con Q W E R',
+  },
+];
 
 export function crearControlesVM({ leer, guardar }) {
   let primeraVez = false;
@@ -26,15 +39,17 @@ export function crearControlesVM({ leer, guardar }) {
     estado: () => ({
       titulo: primeraVez ? '¿Cómo quieres jugar?' : 'Controles',
       primeraVez,
-      auto: { ...AUTO, prendido: !!leer().auto },
+      automaticos: AUTOMATICOS.map(({ id, n, d }) => ({ id, n, d, prendido: !!leer()[id] })),
       modos: MODOS.map(({ id, n, d }) => ({ id, n, d, elegido: leer().ctl === id })),
     }),
     abrir: (primera) => (primeraVez = !!primera),
-    alternarAuto() {
-      const p = leer();
-      p.auto = p.auto ? 0 : 1;
+    // `id`: 'auto' (básico) o 'autoh' (habilidades). Devuelve el aviso.
+    alternar(id) {
+      const p = leer(),
+        a = AUTOMATICOS.find((x) => x.id === id);
+      p[id] = p[id] ? 0 : 1;
       guardar();
-      return p.auto ? 'Ataque básico automático prendido: acércate y tu héroe ataca solo' : 'Ataque básico automático apagado';
+      return p[id] ? a.si : a.no;
     },
     // Guarda el modo y dice qué avisar y si era la primera vez.
     elegir(id) {

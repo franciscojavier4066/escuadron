@@ -21,7 +21,7 @@ import { animarSalto } from '../efectos/salto-monstruos.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { svEvents } from '../hud/pasivas.js';
 import { basicoAutomatico, doAct, mouseWorld, sendAct } from './acciones.js';
-import { blancoAuto } from './automatico.js';
+import { blancoAuto, habilidadAuto } from './automatico.js';
 import { achLive, itemLive } from './avisos.js';
 import { KEYS, kbAim, kbMode, kbPt } from './controles.js';
 import { clientCata, findGame } from './entrar.js';
@@ -60,6 +60,7 @@ const nombreMaterial = (v) => {
     n = v % 100;
   return `+${n} ${n === 1 ? M.n : M.varios}`;
 };
+const ENTRE_HABILIDADES = 0.4; // segundos entre una habilidad automática y la siguiente
 export function cdLocal(k) {
   const R = ROLES[me.rl],
     st = G.pl[idx];
@@ -170,6 +171,12 @@ export function clientTick(dt, now) {
       const blanco = blancoAuto();
       if (blanco) basicoAutomatico(blanco);
       else if (L.atk) doAct('b');
+    }
+    L.esperaAuto = (L.esperaAuto || 0) - dt;
+    if (L.esperaAuto <= 0) {
+      L.esperaAuto = ENTRE_HABILIDADES;
+      const h = habilidadAuto();
+      if (h) doAct(h.k, h);
     }
     if (L.mira?.t > 0) {
       L.mira.t -= dt;

@@ -12,6 +12,7 @@ import { turnoPropio } from './glaciar/enemigos.js';
 import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
 import { ataquesJefe, esJefeDeMundo } from './jefes-mundos.js';
 import { ataquesGuardian } from './meteorito-guardianes.js';
+import { objetivoDe } from './objetivo.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
 import { prisa } from './tiempo.js';
 
@@ -51,18 +52,7 @@ function pasoMonstruo(h, m, live, dt) {
   if (m.stun > 0) return;
   if (MON[m.t].stat) return;
   const D = MON[m.t];
-  let T = m.taunt > 0 && m.tp && !m.tp.dead && !m.tp.left && !m.tp.bd ? m.tp : null;
-  if (!T) {
-    let bd = 1e9;
-    for (const P of live) {
-      if (P.bd) continue;
-      const d = Math.hypot(P.x - m.x, P.y - m.y);
-      if (d < bd) {
-        bd = d;
-        T = P;
-      }
-    }
-  }
+  const T = objetivoDe(m, live);
   if (!T) return;
   if (m.pvh && Math.hypot(T.x - m.x, T.y - m.y) > 620) return;
   if (m.flee > 0) {
