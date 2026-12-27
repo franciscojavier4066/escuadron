@@ -13,6 +13,8 @@ export const espaciosEnPartida = (traidas) => ESPACIOS_PASIVAS + Math.max(0, tra
 // Fuerza de cada nivel: multiplica el daño, la curación o el escudo de la pasiva. Es lo único que crece al subir:
 // el nivel V vale 55 % más que el I (tope pedido por Francisco), así que ni el ritmo ni la cantidad cambian con el nivel.
 export const FUERZA = [0, 1, 1.14, 1.28, 1.41, 1.55];
+// Daño base de todas las pasivas: fijo, por nivel del héroe y parte de su ataque y poder de habilidad.
+export const BASE_PASIVA = { fijo: 8, porNivel: 4, ataque: 0.25 };
 export const RITMO = { bola: 2, chispa: 2.5, rayos: 2, cuchillas: 2 }; // segundos entre bolas y chispas, y cuántos rayos y cuchillas
 // Parte del daño base que da una combinación por cada punto de fuerza de sus dos pasivas.
 export const FUERZA_COMBO = 0.45;

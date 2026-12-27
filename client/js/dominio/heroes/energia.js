@@ -13,10 +13,14 @@ export const ENER = {
   tempo: { e: [260, 16, 6, 0.3], c: { q: 40, w: 45, e: 50, r: 110 } },
   sable: { e: [200, 12, 5, 0.25], c: { q: 35, w: 40, e: 40, r: 110 } },
 };
-for (const E of Object.values(ENER)) {
+// Parte de la regeneración de arriba que se aplica. Magos y soportes viven de sus habilidades: la reciben completa.
+const REGENERACION = 0.6,
+  REGENERACION_COMPLETA = ['mago', 'voltra', 'soporte', 'tempo'];
+for (const [id, E] of Object.entries(ENER)) {
+  const parte = REGENERACION_COMPLETA.includes(id) ? 1 : REGENERACION;
   for (const k in E.c) E.c[k] = Math.round((E.c[k] * 1.4) / 5) * 5;
-  E.e[2] = +(E.e[2] * 0.6).toFixed(2);
-  E.e[3] = +(E.e[3] * 0.6).toFixed(3);
+  E.e[2] = +(E.e[2] * parte).toFixed(2);
+  E.e[3] = +(E.e[3] * parte).toFixed(3);
 }
 for (const [id, E] of Object.entries(ENER))
   if (E.h) {

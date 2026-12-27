@@ -10,7 +10,7 @@ const ONDA = 8,
   LUZ = 11;
 export const APOYO = {
   onda: { cada: 3.2, radio: 150, aturde: 0.4 },
-  estrella: { cada: 2.6, alcance: 520, radio: 95 },
+  estrella: { cada: 2.6, alcance: 520, radio: 95, dano: 0.8 },
   drenaje: { cada: 1.5, alcance: 300, enemigos: 3, cura: 0.004 },
   luz: { cada: 9, dura: 4, escudo: 0.06 },
 };
@@ -27,13 +27,13 @@ function onda(P, fuerza, { S, B, cd, cercanos }) {
   }
 }
 function estrella(P, fuerza, { S, B, cd, cercanos }) {
-  const { cada, alcance, radio } = APOYO.estrella,
+  const { cada, alcance, radio, dano } = APOYO.estrella,
     visibles = cercanos.filter((m) => lejos(m, P) < alcance);
   if (!visibles.length || !cd('et', cada)) return;
   const grupo = (c) => cercanos.filter((m) => lejos(m, c) < radio + m.r),
     mejor = visibles.map((c) => ({ c, g: grupo(c) })).reduce((a, b) => (b.g.length > a.g.length ? b : a));
   svEvt('se', mejor.c.x, mejor.c.y, radio);
-  for (const m of mejor.g) dmgMon(m, B * 1.3 * fuerza, P, S);
+  for (const m of mejor.g) dmgMon(m, B * dano * fuerza, P, S);
 }
 function drenaje(P, fuerza, { S, B, cd, cercanos }) {
   const { cada, alcance, enemigos, cura } = APOYO.drenaje,
