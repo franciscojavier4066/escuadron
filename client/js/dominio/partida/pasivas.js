@@ -10,9 +10,11 @@ import { soltar } from './suelo.js';
 import {
   ESPACIOS_PASIVAS,
   FUERZA,
+  FUERZA_COMBO,
   LLEVAR_MAXIMO,
   NIVEL_MAXIMO,
   NIVEL_PARTIDA,
+  RITMO,
   SVE,
   SVP,
   espaciosEnPartida,
@@ -23,7 +25,7 @@ import { pasivasDeApoyo } from './pasivas-apoyo.js';
 const svEvo = (P, i) => !!P.se && P.se.some((e) => SVE[e].a === i || SVE[e].b === i);
 export const svOn = (P, i) => (P.sv && P.sv[i] | 0 && !svEvo(P, i) ? FUERZA[P.sv[i]] : 0);
 // Una combinación hecha con pasivas compradas de nivel IV o V pega más que la de nivel III.
-const fuerzaCombo = (P, e) => (FUERZA[P.sv[SVE[e].a]] + FUERZA[P.sv[SVE[e].b]]) / (2 * FUERZA[NIVEL_PARTIDA]);
+const fuerzaCombo = (P, e) => ((FUERZA[P.sv[SVE[e].a]] + FUERZA[P.sv[SVE[e].b]]) / 2) * FUERZA_COMBO;
 export function svI(P) {
   if (!P.sv) {
     P.sv = {};
@@ -171,13 +173,13 @@ export function svTick(P, dt, h) {
   if (l && cd('pz', 0.6)) h.pz.push({ x: P.x, y: P.y, r: 38, t: 2.6, k: 0, P, d: B * 0.3 * l });
   if (E(0) && cd('pz2', 0.5)) h.pz.push({ x: P.x, y: P.y, r: 60, t: 3, k: 1, P, d: B * 0.6 * 2.2 * fuerzaCombo(P, 0) });
   l = svOn(P, 1);
-  if (l && cd('fb', [0, 2, 1.7, 1.4, 1.35, 1.3][P.sv[1]])) {
+  if (l && cd('fb', RITMO.bola)) {
     const m = near(520);
     if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 0, d: B * 1 * l, b: B * 0.15 * l, P });
   }
   if (E(0) && cd('fb2', 1.4)) {
     const m = near(560);
-    if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 3, d: B * 2 * fuerzaCombo(P, 0), b: B * 0.35, P });
+    if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 3, d: B * 2 * fuerzaCombo(P, 0), b: B * 0.35 * fuerzaCombo(P, 0), P });
   }
   l = svOn(P, 2);
   if (l && cd('ic', 1.6)) {
@@ -185,9 +187,9 @@ export function svTick(P, dt, h) {
     if (m) h.svp.push({ x: P.x, y: P.y - 20, m, k: 1, d: B * 0.6 * l, P });
   }
   l = svOn(P, 3);
-  if (l && cd('ch', [0, 2.5, 2, 1.6, 1.55, 1.5][P.sv[3]])) {
+  if (l && cd('ch', RITMO.chispa)) {
     const pool = tg.filter((m) => Math.hypot(m.x - P.x, m.y - P.y) < 600);
-    for (let n = 0; n < Math.min(5, P.sv[3] + 1) && pool.length; n++) {
+    for (let n = 0; n < RITMO.rayos && pool.length; n++) {
       const m = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
       svEvt('b', m.x, m.y, 0, 0);
       dmgMon(m, B * 0.8 * l, P, S);
@@ -204,7 +206,11 @@ export function svTick(P, dt, h) {
       dmgMon(m, B * 1.6 * fuerzaCombo(P, 1), P, S);
     }
   }
-  const ob = E(2) ? [6, 120, 4.2, B * 0.9 * fuerzaCombo(P, 2)] : svOn(P, 4) ? [P.sv[4] + 1, 95, 3.2, B * 0.4 * svOn(P, 4)] : null;
+  const ob = E(2)
+    ? [6, 120, 4.2, B * 0.9 * fuerzaCombo(P, 2)]
+    : svOn(P, 4)
+      ? [RITMO.cuchillas, 95, 3.2, B * 0.4 * svOn(P, 4)]
+      : null;
   if (ob && cd('ob', 0.1)) {
     P.oh = P.oh || {};
     for (let k = 0; k < ob[0]; k++) {
@@ -214,7 +220,7 @@ export function svTick(P, dt, h) {
       for (const m of tg) {
         if (Math.hypot(m.x - bx, m.y - by) > 22 + m.r || h.t - (P.oh[m.id] ?? -9) < 0.5) continue;
         P.oh[m.id] = h.t;
-        if (E(2)) burnM(m, P, B * 0.2);
+        if (E(2)) burnM(m, P, B * 0.2 * fuerzaCombo(P, 2));
         dmgMon(m, ob[3], P, S);
       }
     }
@@ -224,7 +230,7 @@ export function svTick(P, dt, h) {
   if (E(3) && cd('co', 0.5))
     for (const m of tg)
       if (Math.hypot(m.x - P.x, m.y - P.y) < 90 + m.r) {
-        psnM(m, P, B * 0.3);
+        psnM(m, P, B * 0.3 * fuerzaCombo(P, 3));
         dmgMon(m, B * 0.7 * fuerzaCombo(P, 3), P, S);
       }
   l = svOn(P, 7);
