@@ -3,6 +3,7 @@ import { HORDAS } from '../../../dominio/mundos/hordas.js';
 import { ASEDIO } from '../../../dominio/mundos/asedio.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
+import { CRITICO } from '../../../dominio/mundos/criticos.js';
 import { CATA, LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
 import { mapThumb } from '../../dibujo/escenario.js';
 import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
@@ -91,10 +92,10 @@ const hordas = () => {
   const [a, b, c] = HORDAS.pasivas;
   return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento, y la Torre del Abismo tiene su propio asedio.</p>`;
 };
+const pct = (v) => Math.round(v * 100);
 const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>
-  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ' · 20 % crítico, parte de su daño es verdadero' : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
-const pct = (v) => Math.round(v * 100);
+  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ` · ${pct(CRITICO.subjefe)} % crítico (${pct(CRITICO.jefe)} % como jefe final), parte de su daño es verdadero` : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
 const robo = () =>
   `<h4>Robo de vida enemigo</h4><p class="in">Los enemigos del Bastión Carmesí se curan con parte de la vida que te quitan; el escudo no cuenta. Roban más cerca de un altar o de un gólem, durante un eclipse, si llevas la marca sangrienta y en dificultades altas. La Cota de Espinas Carmesí (${pct(EFECTO.cotaesp.freno)} %), el Yelmo del Penitente (${pct(EFECTO.yelmop.freno)} %), la Rodela de Obsidiana (${pct(EFECTO.rodelao.freno)} %) y el Sello de eclipse (${pct(SELLO.freno)} %) se suman para quitarles hasta ${pct(ROBO.tope)} % de ese robo.</p>`;
 const meteoritos = () =>
@@ -111,7 +112,7 @@ export const monstruos = () => {
     .map(tarjeta)
     .join(
       '',
-    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona.</p>${robo()}${hordas()}${meteoritos()}`;
+    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona. Un crítico de un jefe o subjefe pega ×${CRITICO.dano}, pero por ser crítico nunca pasa de ${pct(CRITICO.tope)} % de tu vida máxima.</p>${robo()}${hordas()}${meteoritos()}`;
 };
 
 const jefeDe = (m) => {

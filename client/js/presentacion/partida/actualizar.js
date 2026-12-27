@@ -336,7 +336,7 @@ export function clientTick(dt, now) {
     if (k === 10 && PAS[v]) toast('Pasiva de misión: ' + PAS[v][0] + ' (' + PAS[v][1] + ')', 2.6);
     if (T) TXT.push({ x, y, s: T[0], c: T[1], z: T[2], t: 1, m: 1 });
     if (k === 5 || k === 6 || k === 7) sfx('pick');
-    if (k === 4) sfx('hit');
+    if (k === 4 || k === 17) sfx('hit');
   }
   FX.forEach((f) => {
     f.t -= dt;

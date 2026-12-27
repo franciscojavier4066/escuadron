@@ -26,7 +26,7 @@ export function pasoAcechador(h, m, T, live, dt) {
     for (const P of live)
       if (!m.hs.has(P) && !P.j && Math.hypot(P.x - m.x, P.y - m.y) < m.r + 20) {
         m.hs.add(P);
-        dmgPlayer(P, m.dmg * 1.4, 'f', 1);
+        dmgPlayer(P, m.dmg * 1.4, 'f', 1, 0, 0, { por: m });
         P.x += m.cvx * 0.08;
         P.y += m.cvy * 0.08;
       }
@@ -56,7 +56,17 @@ export function pasoAcechador(h, m, T, live, dt) {
       nk = m.ph2 ? 3 : 2;
     for (let k = -nk; k <= nk; k++) {
       const a = a0 + k * 0.22;
-      h.ep.push({ x: m.x, y: m.y, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300, t: 2.4, dmg: m.dmg * 0.45, el: 1, ps: 1 });
+      h.ep.push({
+        x: m.x,
+        y: m.y,
+        vx: Math.cos(a) * 300,
+        vy: Math.sin(a) * 300,
+        t: 2.4,
+        dmg: m.dmg * 0.45,
+        el: 1,
+        ps: 1,
+        por: m,
+      });
     }
   }
   return false;
@@ -136,6 +146,7 @@ export function pasoDragon(h, m, T, live, dt) {
             m: 1.1,
             dmg: m.dmg * (IC ? 0.55 : 0.7),
             el: 1,
+            por: m,
             sl: IC ? 1 : 0,
           });
     }
@@ -156,11 +167,12 @@ export function pasoDragon(h, m, T, live, dt) {
             m: 1.1,
             dmg: m.dmg * 0.6,
             el: 1,
+            por: m,
             sl: IC ? 1 : 0,
           });
     }
     if (m.fly <= 0) {
-      h.aw.push({ x: m.x, y: m.y, r: 260, t: 0.8, m: 0.8, dmg: m.dmg * 1.1, el: 1, sl: IC ? 1 : 0 });
+      h.aw.push({ x: m.x, y: m.y, r: 260, t: 0.8, m: 0.8, dmg: m.dmg * 1.1, el: 1, sl: IC ? 1 : 0, por: m });
     }
     return true;
   }
@@ -182,7 +194,7 @@ export function pasoDragon(h, m, T, live, dt) {
       da = Math.atan2(Math.sin(da), Math.cos(da));
       if (d2 < 420 && Math.abs(da) < 0.5 && !(P.brh > H.t)) {
         P.brh = H.t + 0.35;
-        dmgPlayer(P, m.dmg * (IC ? 0.55 : 0.65), 'm', 1, 1, IC ? 0 : 1);
+        dmgPlayer(P, m.dmg * (IC ? 0.55 : 0.65), 'm', 1, 1, IC ? 0 : 1, { por: m });
         if (IC) frenar(P, 2.5);
         if (IC) addCold(P);
         else addFire(P);
@@ -205,7 +217,7 @@ export function pasoDragon(h, m, T, live, dt) {
   m.tail = (m.tail ?? 4) - dt;
   if (m.tail <= 0 && Math.hypot(ex, ey) < m.r + 160) {
     m.tail = m.ph2 ? 2.8 : 4;
-    h.aw.push({ x: m.x, y: m.y, r: m.r + 150, t: 0.8, m: 0.8, dmg: m.dmg * 0.9, el: 1, sl: IC ? 1 : 0 });
+    h.aw.push({ x: m.x, y: m.y, r: m.r + 150, t: 0.8, m: 0.8, dmg: m.dmg * 0.9, el: 1, sl: IC ? 1 : 0, por: m });
   }
   return false;
 }
@@ -228,7 +240,7 @@ export function pasoSenorDelAbismo(h, m, live, dt) {
       off = h.t * 0.9;
     for (let k = 0; k < nn; k++) {
       const a = off + (k / nn) * Math.PI * 2;
-      h.ep.push({ x: m.x, y: m.y, vx: Math.cos(a) * 240, vy: Math.sin(a) * 240, t: 3, dmg: m.dmg * 0.45, tr: 1 });
+      h.ep.push({ x: m.x, y: m.y, vx: Math.cos(a) * 240, vy: Math.sin(a) * 240, t: 3, dmg: m.dmg * 0.45, tr: 1, por: m });
     }
   }
   if (m.ph2) {
@@ -248,7 +260,17 @@ export function pasoSenorDelAbismo(h, m, live, dt) {
     if (m.met <= 0) {
       m.met = 3.5;
       for (const P of live)
-        h.aw.push({ x: P.x + rnd(-60, 60), y: P.y + rnd(-60, 60), r: 100, t: 1.2, m: 1.2, dmg: m.dmg * 0.8, el: 1, fire: 1 });
+        h.aw.push({
+          x: P.x + rnd(-60, 60),
+          y: P.y + rnd(-60, 60),
+          r: 100,
+          t: 1.2,
+          m: 1.2,
+          dmg: m.dmg * 0.8,
+          el: 1,
+          fire: 1,
+          por: m,
+        });
     }
   }
 }
@@ -268,6 +290,7 @@ export function pasoColoso(h, m, live, dt) {
         t: 3,
         dmg: m.dmg * 0.5,
         tr: 1,
+        por: m,
       });
     }
   }
@@ -281,6 +304,6 @@ export function pasoColoso(h, m, live, dt) {
   if (m.met <= 0) {
     m.met = m.ph2 ? 4.5 : 7;
     for (const P of live)
-      h.aw.push({ x: P.x + rnd(-50, 50), y: P.y + rnd(-50, 50), r: 105, t: 1.3, m: 1.3, dmg: m.dmg * 0.8, el: 1 });
+      h.aw.push({ x: P.x + rnd(-50, 50), y: P.y + rnd(-50, 50), r: 105, t: 1.3, m: 1.3, dmg: m.dmg * 0.8, el: 1, por: m });
   }
 }
