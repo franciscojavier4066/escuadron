@@ -23,6 +23,11 @@ export const AYUDA = {
     titulo: 'Usa tu habilidad',
     texto: `Pulsa la tecla de la habilidad que aprendiste, o haz clic en ella${c.teclado ? '' : '. Con la tecla apuntas con el cursor'}. Gasta energía y luego se recarga.`,
   }),
+  avanzar: () => ({
+    titulo: 'Sigue la flecha',
+    texto:
+      'Te lleva a los enemigos. Encuentra varios grupos y sale el subjefe: derrótalo para abrir el paso. Al final te espera el Jefe; véncelo para ganar.',
+  }),
 };
 export const CONTROLES = (c) => [
   c.teclado ? 'Moverte: [←] [↑] [→] [↓]' : 'Moverte: [clic derecho] en el suelo',
