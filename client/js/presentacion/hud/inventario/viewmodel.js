@@ -1,12 +1,12 @@
 import { QC, QN, calidadDe, idec } from '../../../dominio/objetos/calidad.js';
 import { ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { segunCalidad } from '../../../dominio/objetos/segun-calidad.js';
-import { casillasEquipo } from '../../menu/equipo/viewmodel.js';
+import { aspectoPerfil, casillasEquipo } from '../../menu/equipo/viewmodel.js';
 
 const ESPACIOS = 16,
   PAGO_REPETIDO = 0.3;
 
-// Inventario de la partida. `leerMision` da { nivel, botin, heroe }.
+// Inventario de la partida. `leerMision` da { nivel, botin, heroe, piezas }; `piezas` es cuántas cuentan en esa misión.
 export function crearBolsaVM({ leer, leerMision }) {
   // Dice si el objeto es nuevo, mejor que el que ya tenía, o cuánto oro dará por repetido.
   function clasificar(p, objetos) {
@@ -39,6 +39,7 @@ export function crearBolsaVM({ leer, leerMision }) {
       return {
         nivel: m.nivel || 1,
         heroe: m.heroe,
+        aspecto: aspectoPerfil(p, m.piezas),
         casillas: casillasEquipo(p, m.nivel || 1, m.desgaste),
         botin,
         espacios: ESPACIOS,

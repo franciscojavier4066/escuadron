@@ -1,5 +1,6 @@
 import { rnd } from '../../dominio/comun/util.js';
 import { palOf } from './paletas.js';
+import { IIMG } from '../graficos/objetos-iconos.js';
 import { shade } from '../graficos/pixel.js';
 import { posOf } from '../partida/actualizar.js';
 import { FX, G, PART } from '../partida/estado.js';
@@ -387,12 +388,17 @@ export function drawFXpx(q, t, dt) {
       q.save();
       q.translate(f.x + Math.cos(f.a) * d, f.y + Math.sin(f.a) * d);
       q.rotate((Math.round(uu * 16) * Math.PI) / 4);
-      q.fillStyle = '#8b5a2b';
-      q.fillRect(-12, -3, 24, 6);
-      q.fillStyle = '#e2e8f0';
-      q.fillRect(6, -12, 9, 24);
-      q.fillStyle = '#94a3b8';
-      q.fillRect(12, -12, 3, 24);
+      if (IIMG[f.arma]) {
+        q.imageSmoothingEnabled = false;
+        q.drawImage(IIMG[f.arma], -20, -20, 40, 40);
+      } else {
+        q.fillStyle = '#8b5a2b';
+        q.fillRect(-12, -3, 24, 6);
+        q.fillStyle = '#e2e8f0';
+        q.fillRect(6, -12, 9, 24);
+        q.fillStyle = '#94a3b8';
+        q.fillRect(12, -12, 3, 24);
+      }
       q.restore();
       q.globalAlpha = 0.5;
       q.strokeStyle = f.c;

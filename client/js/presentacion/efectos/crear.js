@@ -6,6 +6,7 @@ import { chainTargets, meteorTargets } from '../../dominio/partida/habilidades.j
 import { APAL, HPAL, PAL } from './paletas.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { limPt } from '../partida/acciones.js';
+import { aspectoJugador } from '../partida/aspecto.js';
 import { posOf } from '../partida/actualizar.js';
 import { ANIM, FX, G, PART, VC, mvList, setShake, shake } from '../partida/estado.js';
 
@@ -73,7 +74,7 @@ export function spawnFx(i, rl, k, x, y, tx, ty, auto) {
       cl = CLS(rl),
       rng = alcanceBasico(rl, auto, lejos);
     if (cl === 'luchador') {
-      FX.push({ k: 'axe', x, y, a, r: rng + 20, c: col, t: 0.32, m: 0.32 });
+      FX.push({ k: 'axe', x, y, a, r: rng + 20, c: col, t: 0.32, m: 0.32, arma: aspectoJugador(i).arma?.id });
     } else if (R.melee) FX.push({ k: 'ring', x: x + ca * 34, y: y + sa * 34, r: 9, c: '#ffffff', fill: 0, t: 0.12, m: 0.12 });
     else if (rl === 'voltra') {
       VC[i] = (VC[i] || 0) + 1;

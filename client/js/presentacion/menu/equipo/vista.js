@@ -38,7 +38,11 @@ const estadisticasHtml = ({ piezas, totales, sets }) =>
 
 export function pintarEquipo() {
   const s = vm.estado();
-  $('slots').innerHTML = cabeceraHtml(s) + repararHtml(s.porReparar) + siluetaHtml(s.casillas, s.heroe) + estadisticasHtml(s);
+  $('slots').innerHTML =
+    cabeceraHtml(s) +
+    repararHtml(s.porReparar) +
+    siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }) +
+    estadisticasHtml(s);
 }
 export function iniciarEquipo() {
   alPulsar('slots', {

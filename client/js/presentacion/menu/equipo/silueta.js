@@ -27,6 +27,7 @@ function casillaHtml(c, enPartida) {
   return `<button type="button" class="dc on ${activa ? '' : 'off'} ${enPartida && activa && c.estado !== 'nula' ? 'lit' : ''} ${claseEfectividad(c.estado)}" style="${lugar};--ic:${calidad?.c ?? it.col}" ${enPartida ? '' : `data-un="${it.id}"`} title="${it.n}${mejora ? ' +' + mejora : ''}${calidad ? ' ' + calidad.n : ''} · ${c.tipo} · Nivel ${it.lv} · ${textoEfectividad(c)}${nota}">${itemSvg(it, 40)}<i>Nv ${it.lv}</i>${mejora ? `<em>+${mejora}</em>` : ''}${barraEfectividad(c)}</button>`;
 }
 
+// `heroe`: { id, aspecto }, quién es y lo que se le ve puesto.
 export function siluetaHtml(casillas, heroe, enPartida = false) {
   const [armadura, botas] = [casillas.at(-2), casillas.at(-1)];
   return `<div class="doll">${casillas
@@ -34,5 +35,5 @@ export function siluetaHtml(casillas, heroe, enPartida = false) {
     .map((c) => casillaHtml(c, enPartida))
     .join(
       '',
-    )}<div class="dhero" style="grid-column:2;grid-row:1/4">${heroImg(heroe, enPartida ? 3.6 : 4.6)}</div>${casillaHtml(armadura, enPartida)}${casillaHtml(botas, enPartida)}</div>`;
+    )}<div class="dhero" style="grid-column:2;grid-row:1/4">${heroImg(heroe.id, enPartida ? 3.6 : 4.6, heroe.aspecto)}</div>${casillaHtml(armadura, enPartida)}${casillaHtml(botas, enPartida)}</div>`;
 }

@@ -1,5 +1,4 @@
 import { buildGlaciarSprites } from './glaciar-sprites.js';
-import { buildHeroSprites } from './heroes-sprites.js';
 import { buildMeteoSprites } from './meteoritos-sprites.js';
 import { buildPesteSprites } from './peste-sprites.js';
 import { buildAsedioSprites } from './asedio-sprites.js';
@@ -9,10 +8,9 @@ import { buildVacioSprites } from './vacio-sprites.js';
 import { buildCarmesiSprites } from './carmesi-sprites.js';
 import { buildMonSprites } from './monstruos-sprites.js';
 
-// Dibuja una sola vez los sprites de héroes, monstruos y meteoritos.
+// Dibuja una sola vez los sprites de monstruos y meteoritos. Los de héroes dependen de su equipo (heroes-sprites.js).
 export function prepararSprites() {
   try {
-    buildHeroSprites();
     buildMonSprites();
     buildMeteoSprites();
     buildGlaciarSprites();

@@ -1,3 +1,5 @@
+import { aspectoEquipo } from '../../../dominio/objetos/aspecto.js';
+import { calidadDe } from '../../../dominio/objetos/calidad.js';
 import { ITEM, rolOk } from '../../../dominio/objetos/catalogo.js';
 import { KIND, KINDN, SLOTMAX, slotPrice } from '../../../dominio/objetos/equipo.js';
 import { GEMS } from '../../../dominio/objetos/piedras.js';
@@ -36,6 +38,13 @@ export function casillasEquipo(p, nivel, perdido) {
     return it ? { k, tipo, ...fichaObjeto(p, it, perdido), activa: nivel == null || nivel >= it.lv } : { k, tipo, it: null };
   });
 }
+// Lo que se le ve puesto al héroe del perfil.
+export const aspectoPerfil = (p, espacios) =>
+  aspectoEquipo(
+    p.lo,
+    p.lo.map((id) => [calidadDe(p, id).q]),
+    espacios,
+  );
 function totales(piezas) {
   const T = {};
   for (const f of piezas.filter((x) => x.sirve))
@@ -75,6 +84,7 @@ export function crearEquipoVM({ leer, guardar }) {
           .map((it) => ({ ...fichaObjeto(p, it), piedra: p.sk[it.id] ? { k: p.sk[it.id], ...GEMS[p.sk[it.id]] } : null }));
       return {
         heroe: p.role,
+        aspecto: aspectoPerfil(p),
         casillas: casillasEquipo(p),
         usados: p.lo.length,
         espacios: p.slots,
