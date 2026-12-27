@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { crearEntrenamiento } from '../client/js/dominio/partida/entrenamiento.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
-import { PROB_PASIVA, SVP } from '../client/js/dominio/partida/pasivas-catalogo.js';
+import { SVP } from '../client/js/dominio/partida/pasivas-catalogo.js';
 import { svDrop, svLibres, svPick, svTick } from '../client/js/dominio/partida/pasivas.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
 import { COSTO_PASIVA, normPas, pasivasDeMision } from '../client/js/dominio/perfil/pasivas.js';
@@ -196,13 +196,15 @@ test('comprar no quita «?»: se reparten por lo recogido en la misión', () => 
   );
 });
 
-test('un monstruo normal suelta «?» el 2 % de las veces', () => {
-  assert.equal(PROB_PASIVA, 0.02);
-  for (const [azar, hay] of [
+test('un monstruo normal suelta «?» el 2 % de las veces y un subjefe el 80 %', () => {
+  for (const [azar, hay, zb] of [
     [0.019, 1],
     [0.021, 0],
+    [0.79, 1, 0],
+    [0.81, 0, 0],
   ]) {
     const { h, P } = pelea([], 1);
+    h.mons[0].zb = zb;
     siempre(azar);
     killMon(h.mons.pop(), P);
     assert.equal(h.dr.filter((d) => d.t === '?').length, hay);

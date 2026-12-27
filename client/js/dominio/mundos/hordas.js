@@ -15,7 +15,7 @@ export const HORDAS = {
   grande: { primera: 35, cada: 45, cuantos: [8, 2], lejos: [480, 560] },
   limite: 34, // nunca más que estos: es lo que cabe en cada envío de la red
   // Cada tantos caídos por jugador, la horda suelta un «?». Después del último ya no da más.
-  pasivas: [12, 60, 150],
+  pasivas: [15, 75, 190],
 };
 
 // Qué sale en cada mundo al principio, a la mitad y al final del mapa (su figura y su fuerza están en monstruos.js).
