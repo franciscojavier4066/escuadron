@@ -20,6 +20,8 @@ export function sfx(type) {
       lvl: [500, 1500, 0.35, 0.07, 'triangle'],
       caida: [900, 70, 3.2, 0.05, 'sawtooth'],
       impacto: [110, 24, 0.9, 0.16, 'sawtooth'],
+      rifle: [1400, 60, 0.3, 0.09, 'sawtooth'],
+      mira: [1100, 1500, 0.3, 0.07, 'square'],
       no: [200, 110, 0.14, 0.05, 'square'],
     }[type];
     o.type = P[4];

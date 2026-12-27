@@ -12,39 +12,52 @@ import { dejarCharco } from './terreno/charcos.js';
 import { dejarVacio } from './vacio/zonas.js';
 import { empujar } from './terreno/empujar.js';
 
+const PASO = 16; // px: uno más rápido que esto se mueve en varios pasos para no atravesar a nadie
+
+function rodar(p, live) {
+  for (const P of live)
+    if (!p.hit.includes(P) && Math.hypot(P.x - p.x, P.y - p.y) < 52) {
+      if (P.j) {
+        alEsquivar(P);
+        continue;
+      }
+      p.hit.push(P);
+      dmgPlayer(P, pstats(P).maxhp * p.pct, 't', 0);
+      frenar(P, 1.2);
+      ht(P.x, P.y - 40, 0, 45);
+    }
+}
+function danoDe(p, P) {
+  if (p.pct) return pstats(P).maxhp * p.pct;
+  return p.tope ? Math.min(p.dmg, pstats(P).maxhp * p.tope) : p.dmg;
+}
+function volar(h, p, live) {
+  if (!p.pasa && mapOf(h.mid).some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r * 0.95)) p.t = 0;
+  for (const P of live)
+    if (p.t > 0 && Math.hypot(P.x - p.x, P.y - p.y) < 20) {
+      if (P.j) {
+        alEsquivar(P);
+        continue;
+      }
+      dmgPlayer(P, danoDe(p, P), p.tr ? 't' : p.fis ? 'f' : 'm', p.el, 0, p.ps, p);
+      if (p.sl) frenar(P, 2);
+      if (p.fire || CURM.drag) addFire(P);
+      if (p.sl) addCold(P);
+      if (!(P.bf.inv > 0)) p.alDar?.(P);
+      p.t = 0;
+    }
+}
 // Proyectiles enemigos y rocas que ruedan.
 export function pasoProyectiles(h, live, dt) {
   for (const p of h.ep) {
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.t -= dt;
-    if (p.big) {
-      for (const P of live)
-        if (!p.hit.includes(P) && Math.hypot(P.x - p.x, P.y - p.y) < 52) {
-          if (P.j) {
-            alEsquivar(P);
-            continue;
-          }
-          p.hit.push(P);
-          dmgPlayer(P, pstats(P).maxhp * p.pct, 't', 0);
-          frenar(P, 1.2);
-          ht(P.x, P.y - 40, 0, 45);
-        }
-      continue;
+    const pasos = Math.max(1, Math.ceil((Math.hypot(p.vx, p.vy) * dt) / PASO));
+    for (let k = 0; k < pasos && (k === 0 || p.t > 0); k++) {
+      p.x += (p.vx * dt) / pasos;
+      p.y += (p.vy * dt) / pasos;
+      p.t -= dt / pasos;
+      if (p.big) rodar(p, live);
+      else volar(h, p, live);
     }
-    if (!p.pasa && mapOf(h.mid).some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r * 0.95)) p.t = 0;
-    for (const P of live)
-      if (p.t > 0 && Math.hypot(P.x - p.x, P.y - p.y) < 20) {
-        if (P.j) {
-          alEsquivar(P);
-          continue;
-        }
-        dmgPlayer(P, p.pct ? pstats(P).maxhp * p.pct : p.dmg, p.tr ? 't' : 'm', p.el, 0, p.ps, p);
-        if (p.sl) frenar(P, 2);
-        if (p.fire || CURM.drag) addFire(P);
-        if (p.sl) addCold(P);
-        p.t = 0;
-      }
   }
   for (const p of h.ep) if (p.charco && p.t <= 0) dejarCharco(h, p.x, p.y);
   h.ep = h.ep

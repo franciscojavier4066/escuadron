@@ -18,6 +18,19 @@ export function tapado(x0, y0, x1, y1, mid) {
   });
 }
 
+// Cuánto avanza un disparo desde (x, y) hacia `a` antes de chocar con una roca, hasta `max`.
+export function hastaRoca(x, y, a, max, mid) {
+  const c = Math.cos(a),
+    s = Math.sin(a);
+  return mapOf(mid).reduce((largo, b) => {
+    const u = (b.x - x) * c + (b.y - y) * s,
+      v = (b.y - y) * c - (b.x - x) * s,
+      r = b.r * SOLIDO;
+    if (u <= 0 || Math.abs(v) >= r) return largo;
+    return Math.min(largo, Math.max(0, u - Math.sqrt(r * r - v * v)));
+  }, max);
+}
+
 // Dónde puede estar parado un héroe. Los huecos encerrados entre rocas no cuentan.
 const CEL = 20,
   HEROE = 16;

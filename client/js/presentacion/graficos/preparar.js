@@ -6,6 +6,7 @@ import { buildHordaSprites } from './hordas-sprites.js';
 import { buildTormentaSprites } from './tormenta-sprites.js';
 import { buildVacioSprites } from './vacio-sprites.js';
 import { buildCarmesiSprites } from './carmesi-sprites.js';
+import { buildFrancoSprites } from './francos-sprites.js';
 import { buildMonSprites } from './monstruos-sprites.js';
 
 // Dibuja una sola vez los sprites de monstruos y meteoritos. Los de héroes dependen de su equipo (heroes-sprites.js).
@@ -20,6 +21,7 @@ export function prepararSprites() {
     buildVacioSprites();
     buildCarmesiSprites();
     buildHordaSprites();
+    buildFrancoSprites();
   } catch (e) {
     console.error(e);
   }

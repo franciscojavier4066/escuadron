@@ -2,6 +2,7 @@
 const ROCA = { hp: 1000, sp: 0, r: 50, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 60, stat: 1, meteo: 1 },
   SUBJEFE = { r: 42, dmg: 50, ty: 'f', rng: 100, cd: 1.9, xp: 220, boss: 1 },
   GUARDIAN = { r: 42, dmg: 40, rng: 90, cd: 1.8, xp: 180, boss: 1, guardian: 1 };
+const FRANCOTIRADOR = { hp: 170, sp: 85, r: 17, dmg: 150, ty: 'f', rng: 900, cd: 99, xp: 60, franco: 1 };
 const HORDA = { ty: 'f', rng: 22, cd: 1, xp: 2, enjambre: 1 };
 export const MON = {
   r: { n: 'Rastrero', hp: 70, sp: 95, r: 16, dmg: 14, ty: 'f', rng: 30, cd: 1, xp: 12, col: '#ff6b6b' },
@@ -457,6 +458,15 @@ export const MON = {
     vuela: 1,
     roba: 1.5,
   },
+  // Francotiradores: tres por mapa, uno distinto por mundo (francotiradores.js; cómo pelean: partida/francotirador.js).
+  Fc: { n: 'Francotirador de Ceniza', ...FRANCOTIRADOR, col: '#fb923c' },
+  Fp: { n: 'Francotirador de la Peste', ...FRANCOTIRADOR, col: '#a3e635' },
+  Fg: { n: 'Francotirador Glacial', ...FRANCOTIRADOR, col: '#38bdf8' },
+  Ft: { n: 'Francotirador de Tormenta', ...FRANCOTIRADOR, col: '#facc15' },
+  Fv: { n: 'Francotirador del Vacío', ...FRANCOTIRADOR, col: '#c084fc' },
+  Fs: { n: 'Francotirador Carmesí', ...FRANCOTIRADOR, col: '#f43f5e', roba: 0.4, marca: 5 },
+  Fa: { n: 'Francotirador del Abismo', ...FRANCOTIRADOR, col: '#e11d48' },
+  Fd: { n: 'Francotirador Dracónico', ...FRANCOTIRADOR, col: '#ef4444' },
 };
 // Los que viajan aparte por la red, donde el tipo es su lugar en esta lista.
 export const ENJAMBRE = Object.keys(MON).filter((t) => MON[t].enjambre);

@@ -17,6 +17,7 @@ import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
+import { dibujarFlechasFranco, dibujarFrancosMinimapa, dibujarLaseres, dibujarRifles } from './francotiradores.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
 import { drawMonster } from './monstruos.js';
@@ -283,7 +284,9 @@ export function drawWorld(t, dt) {
       }
       cx.restore();
     }
+    dibujarLaseres(t);
     for (const v of MV.values()) drawMonster(v, t);
+    dibujarRifles();
     for (const e of G.ep) {
       if (e[3]) {
         drawBoulder(e[0], e[1], t);
@@ -571,6 +574,7 @@ export function drawWorld(t, dt) {
     dibujarMeteoritoMinimapa(G.me, mx, my, s, t);
     dibujarTormentaMinimapa(mx, my, s);
     dibujarSellosMinimapa(mx, my, s, t);
+    dibujarFrancosMinimapa(mx, my, s, t);
     dibujarRumboMinimapa(mx, my, s, t);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
@@ -600,6 +604,7 @@ export function drawWorld(t, dt) {
       }
     });
     deadArrows(pu);
+    dibujarFlechasFranco(pu);
   }
 }
 export function drawMenuBg(t) {

@@ -1,9 +1,7 @@
-import { WW } from '../../dominio/comun/constantes.js';
 import { clamp, rnd } from '../../dominio/comun/util.js';
-import { WH } from '../../dominio/mundos/mapa.js';
 import { CHT } from '../../dominio/objetos/cofres.js';
-import { $ } from '../comun/dom.js';
 import { ENVC } from './escenario.js';
+import { enPantalla, puntoEnOrilla } from './orilla.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { G, L, PART, camX, camY, idx } from '../partida/estado.js';
 import { H2, W, cx } from '../partida/lienzo.js';
@@ -328,7 +326,7 @@ export function deadArrows(pu) {
       lab = String(G.nm[i]).slice(0, 16) + ' · ' + Math.round(dist / 20) + ' m';
     cx.font = '700 13px "Chakra Petch",sans-serif';
     cx.textAlign = 'center';
-    if (sx > 30 && sx < W - 30 && sy > 60 && sy < H2 - 30) {
+    if (enPantalla(wx, wy)) {
       const b = Math.sin(pu * 6) * 6;
       cx.save();
       cx.translate(sx, sy - 48 + b);
@@ -342,24 +340,8 @@ export function deadArrows(pu) {
       cx.restore();
       return;
     }
-    const top = 70,
-      bot = H2 - 190,
-      lf = 50,
-      rt = W - 50,
-      cxm = W / 2,
-      cym = (top + bot) / 2,
-      dx = sx - cxm,
-      dy = sy - cym,
-      k = Math.min((rt - cxm) / Math.abs(dx || 1e-6), (bot - cym) / Math.abs(dy || 1e-6)),
-      a = Math.atan2(dy, dx);
-    let ex = cxm + dx * k,
-      ey = cym + dy * k;
-    const tb = $('team').getBoundingClientRect(),
-      mw = Math.min(200, W * 0.22);
-    if (ex < tb.right + 30 && ey < tb.bottom + 30) ey = tb.bottom + 40;
-    if (ex > W - mw - 40 && ey < (mw * WH) / WW + 50) ey = (mw * WH) / WW + 60;
-    ey = Math.min(ey, bot);
-    const pl = 1 + 0.15 * Math.sin(pu * 6);
+    const { x: ex, y: ey, a } = puntoEnOrilla(wx, wy),
+      pl = 1 + 0.15 * Math.sin(pu * 6);
     cx.save();
     cx.translate(ex, ey);
     cx.fillStyle = '#060918cc';
