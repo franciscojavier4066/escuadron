@@ -54,10 +54,12 @@ export const PAS = [
   ['Piel de hierro', '+15 armadura y res. mágica', '#94a3b8'],
   ['Zancada', '+12 % vel. de movimiento', '#4ade80'],
 ];
+// Lo que suma cada mejora que cae al suelo: los letreros y las estadísticas salen de aquí.
+export const MEJORA = { c: 0.02, h: 30, s: 20, a: 5, m: 5 };
 export const UPG = {
-  c: ['+4 % crítico', '#ff6b6b'],
-  h: ['+60 vida', '#4ade80'],
-  s: ['+40 escudo', '#38bdf8'],
-  a: ['+10 armadura', '#f59e0b'],
-  m: ['+10 res. mágica', '#c084fc'],
+  c: [`+${Math.round(MEJORA.c * 100)} % crítico`, '#ff6b6b'],
+  h: [`+${MEJORA.h} vida`, '#4ade80'],
+  s: [`+${MEJORA.s} escudo`, '#38bdf8'],
+  a: [`+${MEJORA.a} armadura`, '#f59e0b'],
+  m: [`+${MEJORA.m} res. mágica`, '#c084fc'],
 };

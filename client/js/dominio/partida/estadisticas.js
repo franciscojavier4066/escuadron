@@ -2,6 +2,7 @@ import { clamp } from '../comun/util.js';
 import { ROLES } from '../heroes/heroes.js';
 import { SELLO } from '../mundos/robo.js';
 import { ITEM } from '../objetos/catalogo.js';
+import { MEJORA } from '../objetos/cofres.js';
 import { ataqueDeVoltaje, pasoDeCiclon } from './efectos-objetos.js';
 
 export function pstats(P) {
@@ -17,7 +18,7 @@ export function pstats(P) {
   const maxhp = Math.round(
       (P.dset >= 3 ? 1.1 : 1) *
         (1 + 0.08 * ((P.gs || {}).vi || 0)) *
-        (R.hp + R.hpL * (l - 1) + P.up.h * 60 + sum('hp') + 40 * (fr.vida || 0)) *
+        (R.hp + R.hpL * (l - 1) + P.up.h * MEJORA.h + sum('hp') + 40 * (fr.vida || 0)) *
         (1 + 0.06 * h('vital')),
     ),
     low = P.hp < maxhp * 0.3 ? 25 * h('ultimo') : 0,
@@ -30,10 +31,10 @@ export function pstats(P) {
       (1 + 0.3 * mf) *
       (1 + 0.08 * ((P.gs || {}).fu || 0)) *
       (P.dset >= 3 ? 1.1 : 1),
-    ar: (R.ar + 4 * (l - 1) + P.up.a * 10 + sum('ar') + tk + 15 * pa[4] + 8 * h('gruesa') + low) * (P.hset >= 3 ? 1.12 : 1),
-    mr: (R.mr + 4 * (l - 1) + P.up.m * 10 + sum('mr') + tk + 15 * pa[4] + 8 * h('velo') + low) * (P.hset >= 3 ? 1.12 : 1),
-    crit: Math.min(1, R.crit + P.up.c * 0.04 + sum('crit') + 0.06 * h('agudo')),
-    maxsh: P.up.s * 40 + sum('sh') + 60 * h('coraza') + (P.rl === 'gorrak' ? Math.round(maxhp * 0.12) : 0),
+    ar: (R.ar + 4 * (l - 1) + P.up.a * MEJORA.a + sum('ar') + tk + 15 * pa[4] + 8 * h('gruesa') + low) * (P.hset >= 3 ? 1.12 : 1),
+    mr: (R.mr + 4 * (l - 1) + P.up.m * MEJORA.m + sum('mr') + tk + 15 * pa[4] + 8 * h('velo') + low) * (P.hset >= 3 ? 1.12 : 1),
+    crit: Math.min(1, R.crit + P.up.c * MEJORA.c + sum('crit') + 0.06 * h('agudo')),
+    maxsh: P.up.s * MEJORA.s + sum('sh') + 60 * h('coraza') + (P.rl === 'gorrak' ? Math.round(maxhp * 0.12) : 0),
     cdr: Math.min(0.9, sum('cdr') + (P.hset >= 3 ? 0.1 : 0) + 0.1 * pa[3] + 0.06 * h('fluido')),
     ls: sum('ls') + (P.dset >= 6 ? 0.08 : 0) + 0.08 * pa[2] + 0.05 * h('sed') + 0.1 * mf + (P.bf.sello > 0 ? SELLO.robo : 0),
     jump: Math.min(0.6, sum('jump') + 0.25 * h('salto') + 0.1 * h('brisa')),
