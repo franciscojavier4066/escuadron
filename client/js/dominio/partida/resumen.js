@@ -1,5 +1,5 @@
 import { MAXLV } from '../comun/constantes.js';
-import { maxEn } from '../heroes/energia.js';
+import { energiaMaxima } from '../heroes/energia.js';
 import { rkArr } from '../heroes/habilidades.js';
 import { xpNeed } from '../heroes/niveles.js';
 import { CURM, ZN, gateY } from '../mundos/mapa.js';
@@ -91,7 +91,7 @@ export function snap() {
         Math.round(S.jump * 100),
         P.pa,
         Math.floor(P.en || 0),
-        maxEn(P.rl, P.lvl),
+        energiaMaxima(P),
         P.bf.stk > 0 ? P.stk || 0 : 0,
         rkArr(P),
         P.pot || [0, 0, 0],
@@ -117,7 +117,7 @@ export function snap() {
         P.hset | 0,
         P.pie | 0,
         ((s) => [s.f, s.m, s.t, s.dt, s.hl, s.sh, s.d].map((v) => Math.round(v)))(pst(P)),
-        [Math.round(S.ms * 100), Math.round(S.as * 100), Math.round(S.ap)],
+        [Math.round(S.ms * 1000) / 10, Math.round(S.as * 100), Math.round(S.ap)],
         BKK.map((k) => (P.bk || {})[k] | 0),
         P.mat || [0, 0, 0, 0],
         P.pk | 0,

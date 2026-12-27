@@ -8,6 +8,7 @@ import { iniciarHerrero } from './herrero/vista.js';
 import { pintarHistorial } from './historial/vista.js';
 import { iniciarInventario, pintarInventario } from './inventario/vista.js';
 import { iniciarLogros } from './logros/vista.js';
+import { iniciarNivel, pintarNivel } from './nivel/vista.js';
 import { iniciarPasivas, pintarPasivas } from './pasivas/vista.js';
 import { iniciarPestanas } from './pestanas/vista.js';
 import { iniciarRunas, pintarRunas } from './runas/vista.js';
@@ -18,6 +19,7 @@ import { iniciarVentana } from '../comun/ventana.js';
 // Pinta todas las pantallas del menú: al abrir el juego y al volver de una misión.
 export function pintarMenu() {
   pintarNombre();
+  pintarNivel();
   pintarHeroe();
   pintarEquipo();
   pintarRunas();
@@ -33,6 +35,7 @@ export function iniciarMenu() {
   iniciarSala();
   iniciarVentana();
   iniciarHeroe(pintarEscuadron);
+  iniciarNivel();
   iniciarEquipo();
   iniciarInventario();
   iniciarForja();

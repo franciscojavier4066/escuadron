@@ -1,5 +1,6 @@
 import { clamp } from '../comun/util.js';
 import { ROLES } from '../heroes/heroes.js';
+import { porPuntos } from '../heroes/puntos.js';
 import { SELLO } from '../mundos/robo.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { MEJORA } from '../objetos/cofres.js';
@@ -18,7 +19,7 @@ export function pstats(P) {
   const maxhp = Math.round(
       (P.dset >= 3 ? 1.1 : 1) *
         (1 + 0.08 * ((P.gs || {}).vi || 0)) *
-        (R.hp + R.hpL * (l - 1) + P.up.h * MEJORA.h + sum('hp') + 40 * (fr.vida || 0)) *
+        (R.hp + porPuntos(P, 'vida') + R.hpL * (l - 1) + P.up.h * MEJORA.h + sum('hp') + 40 * (fr.vida || 0)) *
         (1 + 0.06 * h('vital')),
     ),
     low = P.hp < maxhp * 0.3 ? 25 * h('ultimo') : 0,
@@ -26,14 +27,18 @@ export function pstats(P) {
   return {
     maxhp,
     atk:
-      (R.atk + R.atkL * (l - 1) + sum('atk')) *
+      (R.atk + porPuntos(P, 'ataque') + R.atkL * (l - 1) + sum('atk')) *
       (1 + sum('dmg') + 0.15 * pa[0] + 0.06 * h('brutal') + 0.03 * (fr.fza || 0)) *
       (1 + 0.3 * mf) *
       (1 + 0.08 * ((P.gs || {}).fu || 0)) *
       (P.dset >= 3 ? 1.1 : 1),
-    ar: (R.ar + 4 * (l - 1) + P.up.a * MEJORA.a + sum('ar') + tk + 15 * pa[4] + 8 * h('gruesa') + low) * (P.hset >= 3 ? 1.12 : 1),
-    mr: (R.mr + 4 * (l - 1) + P.up.m * MEJORA.m + sum('mr') + tk + 15 * pa[4] + 8 * h('velo') + low) * (P.hset >= 3 ? 1.12 : 1),
-    crit: Math.min(1, R.crit + P.up.c * MEJORA.c + sum('crit') + 0.06 * h('agudo')),
+    ar:
+      (R.ar + porPuntos(P, 'armadura') + 4 * (l - 1) + P.up.a * MEJORA.a + sum('ar') + tk + 15 * pa[4] + 8 * h('gruesa') + low) *
+      (P.hset >= 3 ? 1.12 : 1),
+    mr:
+      (R.mr + porPuntos(P, 'resistencia') + 4 * (l - 1) + P.up.m * MEJORA.m + sum('mr') + tk + 15 * pa[4] + 8 * h('velo') + low) *
+      (P.hset >= 3 ? 1.12 : 1),
+    crit: Math.min(1, R.crit + porPuntos(P, 'critico') + P.up.c * MEJORA.c + sum('crit') + 0.06 * h('agudo')),
     maxsh: P.up.s * MEJORA.s + sum('sh') + 60 * h('coraza') + (P.rl === 'gorrak' ? Math.round(maxhp * 0.12) : 0),
     cdr: Math.min(0.9, sum('cdr') + (P.hset >= 3 ? 0.1 : 0) + 0.1 * pa[3] + 0.06 * h('fluido')),
     ls: sum('ls') + (P.dset >= 6 ? 0.08 : 0) + 0.08 * pa[2] + 0.05 * h('sed') + 0.1 * mf + (P.bf.sello > 0 ? SELLO.robo : 0),
@@ -41,7 +46,7 @@ export function pstats(P) {
     ap: sum('ap') * (1 + sum('dmg')),
     mpen: sum('mpen'),
     apen: sum('apen'),
-    ms: Math.min(0.5, sum('ms') + pasoDeCiclon(P)),
+    ms: Math.min(0.5, sum('ms') + porPuntos(P, 'velocidad') + pasoDeCiclon(P)),
     as: sum('as') + ataqueDeVoltaje(P),
     ten: sum('ten'),
   };

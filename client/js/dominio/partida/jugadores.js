@@ -1,6 +1,6 @@
 import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
-import { ENER, maxEn } from '../heroes/energia.js';
+import { ENER, energiaMaxima } from '../heroes/energia.js';
 import { CURM, WH } from '../mundos/mapa.js';
 import { FOGATA, enFogata } from '../mundos/terreno/viento.js';
 import { GEMLV } from '../objetos/piedras.js';
@@ -114,7 +114,7 @@ export function pasoJugador(h, P, dt) {
     P.sh = Math.min(P.sh, S.maxsh);
     {
       const E = ENER[P.rl].e,
-        me2 = maxEn(P.rl, P.lvl);
+        me2 = energiaMaxima(P);
       P.en = Math.min(me2, (P.en || 0) + (E[2] + E[3] * (P.lvl - 1)) * (enFogata(h.mid, P.x, P.y) ? FOGATA.energia : 1) * dt);
     }
     if (P.hot > 0) {

@@ -6,6 +6,7 @@ import { ITEMS } from '../objetos/catalogo.js';
 import { GK } from '../objetos/piedras.js';
 import { desgasteDe } from '../partida/leer-resumen.js';
 import { cobrarDesgaste, gastadasPuestas } from './efectividad.js';
+import { expDeMision, sumarExp } from './nivel.js';
 import { ACH, BKK, achVal } from './logros.js';
 
 const ORO_AL_PERDER = 0.7,
@@ -83,6 +84,7 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
   cobrarDesgaste(p, desgasteDe(st));
   botin.forEach((o) => guardarObjeto(p, o));
   const abierto = (victoria || g.cat) && WORLDS[g.wd | 0]?.maps ? avanzarMundo(p, g) : '';
+  const jugador = sumarExp(p, expDeMision({ nivelHeroe: +st[2] || 1, victoria: completo, dificultad: g.df | 0 }));
   p.tot.m++;
   if (victoria) p.tot.win++;
   p.tot.k += +st[13] || 0;
@@ -101,5 +103,5 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
     },
     ...p.hist,
   ].slice(0, MAX_HISTORIAL);
-  return { oro, oroGanado, abierto, logros, gastadas: gastadasPuestas(p) };
+  return { oro, oroGanado, abierto, logros, jugador, gastadas: gastadasPuestas(p) };
 }

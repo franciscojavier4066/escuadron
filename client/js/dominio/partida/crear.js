@@ -1,11 +1,12 @@
 import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
-import { maxEn } from '../heroes/energia.js';
+import { energiaMaxima } from '../heroes/energia.js';
 import { CLS, ROLES } from '../heroes/heroes.js';
 import { CURM, WH, ZN, setMap, setMapCata } from '../mundos/mapa.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { mkIt } from '../objetos/equipo.js';
 import { normRu, runeSet } from '../objetos/runas.js';
+import { leerPuntosDeMision } from '../perfil/nivel.js';
 import { bagGive, spawnChests, spawnPlant } from './botin.js';
 import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
@@ -63,9 +64,10 @@ export function newHost(R) {
     P.fr = RS.f;
     mkIt(P);
     P.ips = new Set();
+    P.pts = leerPuntosDeMision(r.s.pts);
     empezarConPasivas(P, r.s.pas);
     P.hp = pstats(P).maxhp;
-    P.en = maxEn(P.rl, 1);
+    P.en = energiaMaxima(P);
     return P;
   });
   const df = clamp((R[0] && R[0].s.df) | 0, 0, 3);
@@ -167,7 +169,7 @@ export function enterCata(h) {
       P.dead = 0;
     }
     P.hp = pstats(P).maxhp;
-    P.en = maxEn(P.rl, P.lvl);
+    P.en = energiaMaxima(P);
     P.psn = 0;
     P.bf = {};
   });

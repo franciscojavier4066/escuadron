@@ -31,13 +31,18 @@ function textoMision(g, cobro, zonas) {
     ' Los objetos repetidos se cambian por el 30 % de su precio en oro (si el nuevo es de mejor calidad, reemplaza al tuyo).',
   ].join('');
 }
+const textoNivel = ({ subio, nivel, libres }) =>
+  subio
+    ? ` ⭐ ¡Subiste al nivel ${nivel} de jugador!${libres ? ` Tienes ${libres} ${libres === 1 ? 'punto' : 'puntos'} por repartir en el menú.` : ''}`
+    : '';
 function tarjetas(st, cobro) {
   const [fisico, magico, verdadero, recibido, curacion, escudos, caidas] = cuentas(st),
     perdioOro = cobro && cobro.oroGanado < cobro.oro;
   return [
     { n: 'Oro ganado', v: num(cobro ? cobro.oroGanado : st[8]), de: perdioOro ? num(cobro.oro) : '', c: '#ffd166' },
+    ...(cobro ? [{ n: 'Experiencia de jugador', v: `+${num(cobro.jugador.exp)}`, c: '#ffb066' }] : []),
     { n: 'Monstruos', v: num(st[13]), c: '#ff5a5f' },
-    { n: 'Nivel', v: num(st[2]), c: '#7c5cff' },
+    { n: 'Nivel del héroe', v: num(st[2]), c: '#7c5cff' },
     { n: 'Daño total', v: num(danoTotal(st)), c: '#e8ecff' },
     { n: 'Daño físico', v: num(fisico), c: '#ff9f43' },
     { n: 'Daño mágico', v: num(magico), c: '#60a5fa' },
@@ -70,7 +75,9 @@ export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas, enSala }) {
     ganada: victoria || !!g.cat,
     salir: enSala ? 'Volver a la sala' : 'Aceptar',
     texto:
-      (mapa ? mapa + ': ' : '') + (pvp || g.pvt > 0 ? textoEnfrentamiento(g, g.pl[yo], victoria) : textoMision(g, cobro, zonas)),
+      (mapa ? mapa + ': ' : '') +
+      (pvp || g.pvt > 0 ? textoEnfrentamiento(g, g.pl[yo], victoria) : textoMision(g, cobro, zonas)) +
+      (cobro ? textoNivel(cobro.jugador) : ''),
     tarjetas: tarjetas(st, cobro),
     objetos: botinDe(st).map(({ it, q }) => ({ it, calidad: q ? { n: QN[q], c: QC[q] } : null })),
     materiales: [

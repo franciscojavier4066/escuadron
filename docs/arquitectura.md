@@ -81,6 +81,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | El diccionario de combinaciones | `presentacion/hud/combinaciones/` y `dominio/perfil/combinaciones.js` |
 | Comprar, equipar, forjar, piedras o mochila | `dominio/perfil/arsenal.js` |
 | El herrero | `dominio/perfil/herrero.js` y `presentacion/menu/herrero/` |
+| El nivel del jugador: experiencia, niveles y puntos | `dominio/perfil/nivel.js` (qué estadísticas suben y cuánto da cada punto: `dominio/heroes/puntos.js`; pantalla en `presentacion/menu/nivel/`) |
 | Lo que ganas al terminar una misión | `dominio/perfil/recompensas.js` (la pantalla final en `presentacion/resumen/`) |
 | Las secciones del menú (Jugar, Héroe, Equipo…) | `presentacion/menu/pestanas/`; cada sección es un `data-pestana` en `index.html`, y un botón con `data-ir="…"` lleva a ella |
 | La barra de abajo y sus botones según la situación | `presentacion/menu/escuadron/` |

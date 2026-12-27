@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="estilos/sala.css">
 <link rel="stylesheet" href="estilos/runas.css">
 <link rel="stylesheet" href="estilos/pasivas.css">
+<link rel="stylesheet" href="estilos/nivel.css">
 <link rel="stylesheet" href="estilos/inventario.css">
 <link rel="stylesheet" href="estilos/segmentos.css">
 <link rel="stylesheet" href="estilos/partida.css">
@@ -32,6 +33,7 @@
   <h1>Escuadrón <span>5</span></h1>
   <div class="pills" id="barraMenu"><span class="pill">Oro: <b id="goldPill">0</b></span><button type="button" class="pill encbtn" id="tutBtn">🎓 Tutorial</button><button type="button" class="pill encbtn" id="recBtn">❓ Guía</button><button type="button" class="pill encbtn" id="encBtn">📖 Enciclopedia</button><button type="button" class="pill encbtn" id="achBtn">🏆 Logros</button><button type="button" class="pill encbtn" data-ir="historial">📜 Historial</button><button type="button" class="pill encbtn" id="musBtn" title="Encender o apagar la música (tecla M)">🔊 Música</button><button type="button" class="pill encbtn" id="cfgBtn" title="Configuración de controles">⚙ Controles</button><!-- compartir --></div>
  </header>
+ <div class="wrap"><button type="button" id="nivelBarra" data-ir="nivel"></button></div>
  <nav class="wrap pestanas" id="pestanas" aria-label="Secciones del menú"></nav>
 
  <section class="wrap" data-pestana="jugar">
@@ -50,6 +52,14 @@
     <div class="diff" id="diffBtns"></div>
     <p class="nota" id="diffTxt"></p>
    </div>
+  </div>
+ </section>
+
+ <section class="wrap" data-pestana="nivel" hidden>
+  <div class="box">
+   <h3>Tu nivel de jugador <button type="button" class="que" data-que="nivel" aria-label="¿Para qué sirve el nivel de jugador?">?</button></h3>
+   <p class="sub">Cada nivel da 1 punto. Valen para todos tus héroes y puedes cambiarlos gratis cuando quieras.</p>
+   <div id="nivel"></div>
   </div>
  </section>
 
