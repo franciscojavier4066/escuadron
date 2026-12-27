@@ -33,8 +33,15 @@
   color: var(--ink);
   font-size: 15px;
 }
-.psv {
+.psv,
+.psl .pse {
   border-style: dashed;
+}
+.psl .pse {
+  border-color: var(--acc);
+}
+.psl .pse b {
+  color: var(--acc2);
 }
 .pso {
   margin-left: auto;

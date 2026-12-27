@@ -7,7 +7,16 @@ import { pstats } from './estadisticas.js';
 import { DK, H, ht, setDK } from './estado.js';
 import { burnM, psnM } from './estados-alterados.js';
 import { soltar } from './suelo.js';
-import { ESPACIOS_PASIVAS, FUERZA, NIVEL_MAXIMO, NIVEL_PARTIDA, PASIVAS_LLEVAR, SVE, SVP } from './pasivas-catalogo.js';
+import {
+  ESPACIOS_PASIVAS,
+  FUERZA,
+  LLEVAR_MAXIMO,
+  NIVEL_MAXIMO,
+  NIVEL_PARTIDA,
+  SVE,
+  SVP,
+  espaciosEnPartida,
+} from './pasivas-catalogo.js';
 import { SEGUNDOS_ELECCION, pasoEleccion } from './eleccion.js';
 import { pasivasDeApoyo } from './pasivas-apoyo.js';
 
@@ -30,6 +39,7 @@ export function svEvt(k, x, y, a, b) {
   h.sev.push([h.sid, k, Math.round(x), Math.round(y), a == null ? 0 : Math.round(a), b == null ? 0 : Math.round(b)]);
   if (h.sev.length > 24) h.sev.shift();
 }
+export const svEspacios = (P) => P.sve || ESPACIOS_PASIVAS;
 // Pasivas que todavía puede aprender o subir de nivel.
 export function svLibres(P) {
   svI(P);
@@ -37,7 +47,7 @@ export function svLibres(P) {
     c = [];
   for (let i = 0; i < SVP.length; i++) {
     const l = P.sv[i] | 0;
-    if (l ? l < NIVEL_PARTIDA && !svEvo(P, i) : own < ESPACIOS_PASIVAS) c.push(i);
+    if (l ? l < NIVEL_PARTIDA && !svEvo(P, i) : own < svEspacios(P)) c.push(i);
   }
   return c;
 }
@@ -77,7 +87,8 @@ export function empezarConPasivas(P, traidas) {
   );
   if (!validas.size) return;
   svI(P);
-  P.sv = Object.fromEntries([...validas].slice(0, PASIVAS_LLEVAR));
+  P.sv = Object.fromEntries([...validas].slice(0, LLEVAR_MAXIMO));
+  P.sve = espaciosEnPartida(Object.keys(P.sv).length);
   P.sv0 = sumaNiveles(P);
   combinar(P);
 }
