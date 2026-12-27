@@ -33,6 +33,7 @@ import { alCaerDeHorda } from './hordas.js';
 import { alMorirJefe } from './jefes-mundos.js';
 import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
+import { PROB_PASIVA } from './pasivas-catalogo.js';
 import { soltar } from './suelo.js';
 
 export function usePot(P, i) {
@@ -208,7 +209,7 @@ export function killMon(m, P) {
     return;
   }
   const drop = (t, v) => dropAt(H, t, v, m.x, m.y, 34);
-  if (!D.plant && !m.pv && !m.quiet && (m.zb != null || Math.random() < 0.025)) svDrop(m);
+  if (!D.plant && !m.pv && !m.quiet && (m.zb != null || Math.random() < PROB_PASIVA)) svDrop(m);
   if (m.t === 'Y') {
     const np = [1, 2, 3, 4][H.df | 0] || 1;
     H.pl.forEach((Q, qi) => {

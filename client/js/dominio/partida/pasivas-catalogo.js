@@ -5,6 +5,8 @@ export const ESPACIOS_PASIVAS = 4,
   NIVEL_PARTIDA = 3,
   NIVEL_MAXIMO = 5,
   ROMANO = ['', 'I', 'II', 'III', 'IV', 'V'];
+// Probabilidad de que un monstruo normal suelte un «?» (los subjefes siempre; las hordas, por caídos).
+export const PROB_PASIVA = 0.02;
 // Llevar más compradas no quita lugar a las del «?»: siempre quedan al menos 2 espacios para encontrarlas.
 export const espaciosEnPartida = (traidas) => ESPACIOS_PASIVAS + Math.max(0, traidas - LLEVAR_GRATIS);
 // Fuerza de cada nivel: multiplica el daño, la curación o el escudo de la pasiva. Es lo único que crece al subir:
