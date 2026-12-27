@@ -1,4 +1,4 @@
-import { UPK } from '../objetos/cofres.js';
+import { MEJORA, UPK } from '../objetos/cofres.js';
 import { bagGive } from './botin.js';
 import { ht } from './estado.js';
 import { IMAN_ORO } from './pasivas-catalogo.js';
@@ -36,8 +36,8 @@ export function pasoBotin(h, live, dt) {
           ht(P.x, P.y - 30, g, 5);
         } else {
           P.up[d.t]++;
-          if (d.t === 'h') P.hp += 60;
-          if (d.t === 's') P.sh += 40;
+          if (d.t === 'h') P.hp += MEJORA.h;
+          if (d.t === 's') P.sh += MEJORA.s;
           ht(P.x, P.y - 30, UPK.indexOf(d.t), 6);
         }
       }
