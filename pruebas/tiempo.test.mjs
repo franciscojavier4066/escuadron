@@ -33,8 +33,8 @@ const poner = (h, t, mas) => {
 const subjefes = (h) => h.mons.filter((m) => m.furia === 1);
 
 test('más zonas y más dificultad dan más tiempo', () => {
-  assert.equal(segundosDeMision(3, 0), 8 * 60);
-  assert.equal(segundosDeMision(5, 0), 10 * 60);
+  assert.equal(segundosDeMision(3, 0), 10 * 60);
+  assert.equal(segundosDeMision(5, 0), 12 * 60);
   for (const z of [1, 3, 4, 5]) for (const d of [1, 2, 3]) assert.ok(segundosDeMision(z, d) > segundosDeMision(z, d - 1));
 });
 
