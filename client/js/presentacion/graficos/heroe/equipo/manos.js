@@ -1,3 +1,4 @@
+import { dePareja } from '../../parejas/paletas.js';
 import { pD, pP, pR } from '../../pixel.js';
 
 // Lo que va en la otra mano, dibujado desde su esquina (x, y).
@@ -53,4 +54,7 @@ export const MANOS = {
   dorbe: orbe(['#f97316', '#b91c1c', '#fde68a']),
   horbe: orbe(['#60a5fa', '#1d4ed8', '#e0f2fe']),
   orbes: orbe(['#3b0764', '#1e0538', '#c084fc'], '#f0abfc'),
+  ...dePareja('mano', ({ luz, principal, sombra, detalle }, familia) =>
+    familia === 'penumbra' ? rodela([luz, principal, detalle]) : escudo([luz, principal, sombra, detalle]),
+  ),
 };

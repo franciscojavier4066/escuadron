@@ -27,8 +27,15 @@ export function calidadDe(p, id) {
   const v = p.items[id];
   return v && typeof v === 'object' ? { q: v.q | 0, sd: v.sd | 0 } : { q: 0, sd: 0 };
 }
-export const icode = (i, q, sd) => i + 100 * q + 1000 * sd,
-  idec = (c) => ({ i: c % 100, q: Math.floor(c / 100) % 10, sd: Math.floor(c / 1000) });
+// Un objeto en un número, como viaja por la red: índice en ITEMS, calidad (0 a 9) y semilla (0 a 9999).
+// Las centenas del índice van arriba de todo: los primeros 100 objetos tienen el mismo código que antes.
+const CENTENA = 1e7;
+export const icode = (i, q, sd) => (i % 100) + 100 * q + 1000 * sd + CENTENA * Math.floor(i / 100),
+  idec = (c) => ({
+    i: (c % 100) + 100 * Math.floor(c / CENTENA),
+    q: Math.floor(c / 100) % 10,
+    sd: Math.floor(c / 1000) % 10000,
+  });
 export const DAFF = {
   dguantes: ['atk', 'crit', 'dmg', 'ls'],
   damuleto: ['hp', 'dmg', 'ls', 'sh'],

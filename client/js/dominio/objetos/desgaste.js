@@ -19,6 +19,12 @@ export const DESGASTE = {
 };
 export const desgastePorUso = (id, uso) => DESGASTE[segmentoDe(id)]?.[uso] || 0;
 
-// Como viaja por la red: un número por objeto gastado, con su índice en ITEMS (hasta 100) y los puntos perdidos.
-export const codificarDesgaste = (indice, puntos) => indice + 100 * Math.floor(puntos);
-export const leerDesgaste = (n) => ({ i: n % 100, puntos: Math.floor(n / 100) });
+// Como viaja por la red: un número por objeto gastado, con su índice en ITEMS y los puntos perdidos (hasta 999).
+// Las centenas del índice van arriba: los primeros 100 objetos tienen el mismo código que antes.
+const CENTENA = 1e5;
+export const codificarDesgaste = (indice, puntos) =>
+  (indice % 100) + 100 * Math.min(999, Math.floor(puntos)) + CENTENA * Math.floor(indice / 100);
+export const leerDesgaste = (n) => ({
+  i: (n % 100) + 100 * Math.floor(n / CENTENA),
+  puntos: Math.floor(n / 100) % 1000,
+});

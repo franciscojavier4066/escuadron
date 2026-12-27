@@ -1,3 +1,4 @@
+import { dePareja } from '../../parejas/paletas.js';
 import { pP, pR } from '../../pixel.js';
 
 // Las dos manos: [luz, principal, sombra]. `puntas` son garras o chispas que asoman.
@@ -20,4 +21,7 @@ export const GUANTES = {
   dguantes: guante(['#fbbf24', '#dc2626', '#7f1d1d'], '#fde68a'),
   hguantes: guante(['#f0f9ff', '#3b82c4', '#1e4e79'], '#e0f2fe'),
   guantesv: guante(['#facc15', '#2563eb', '#1e3a8a'], '#fef08a'),
+  ...dePareja('guantes', ({ luz, principal, sombra, detalle }, familia) =>
+    guante([luz, principal, sombra], ['chispa', 'eclipse'].includes(familia) ? detalle : null),
+  ),
 };

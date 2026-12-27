@@ -1,3 +1,4 @@
+import { dePareja } from '../../parejas/paletas.js';
 import { pP, pR } from '../../pixel.js';
 
 // Colores: [luz, principal, sombra, broche]. `borde` dice cómo termina la tela.
@@ -7,6 +8,11 @@ export const CAPAS = {
   dcapa: { c: ['#f87171', '#991b1b', '#5b1313', '#fbbf24'], borde: 'alas' },
   hcapa: { c: ['#bae6fd', '#23608f', '#163a5c', '#f0f9ff'], borde: 'carambanos' },
   mantoe: { c: ['#a5b4fc', '#4338ca', '#1e1b4b', '#e9d5ff'], borde: 'roto', motas: '#c7d2fe' },
+  ...dePareja('capa', ({ luz, principal, sombra, detalle }, familia) => ({
+    c: [luz, principal, sombra, detalle],
+    borde: { serrada: 'roto', verdugo: 'roto', rompecorazas: 'carambanos', eclipse: 'alas' }[familia] ?? 'liso',
+    motas: detalle,
+  })),
 };
 const ARRIBA = 9,
   ABAJO = 22;

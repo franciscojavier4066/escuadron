@@ -1,4 +1,5 @@
 import { PXK, pP, pR } from '../../pixel.js';
+import { CASCOS_DE_PAREJA } from './cascos-parejas.js';
 
 const puntos = (g, lista, c) => lista.forEach(([x, y]) => pP(g, x, y, c));
 // Yelmo cerrado con visera: [luz, principal, sombra, ojos].
@@ -65,4 +66,5 @@ export const CASCOS = {
     puntos(g, [[11, 3], [15, 3]], '#fb7185'); // prettier-ignore
     pP(g, 13, 3, borde ?? '#4ade80');
   },
+  ...CASCOS_DE_PAREJA,
 };

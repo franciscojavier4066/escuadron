@@ -22,6 +22,7 @@ export const KIND = {};
     mano: 'nucleo egida descudo hescudo tomo grimorio orbe dorbe horbe broquel orbes rodelao',
   };
   for (const k in K) for (const id of K[k].split(' ')) KIND[id] = k;
+  for (const it of ITEMS) if (it.tipo) KIND[it.id] = it.tipo; // las parejas de las armas ya dicen su tipo
 }
 export const KINDN = {
   casco: 'casco',

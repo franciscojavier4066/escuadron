@@ -1,3 +1,5 @@
+import { OBJETOS_DE_PAREJA } from './parejas/parejas.js';
+
 export const GEMS = {
     rf: { n: 'Piedra de reflejo', c: '#38bdf8', d: 'devuelve 15 % del daño que recibes al enemigo más cercano' },
     ve: { n: 'Piedra de veneno', c: '#4ade80', d: 'tus ataques básicos envenenan (12 % de tu ataque por segundo durante 4 s)' },
@@ -6,6 +8,7 @@ export const GEMS = {
   },
   GK = ['rf', 've', 'fu', 'vi'],
   GEMLV = 20;
+// Qué objetos tienen hueco.
 export const SOCK = {
   filo: 'arma',
   vamp: 'arma',
@@ -40,3 +43,8 @@ export const SOCK = {
   corazav: 'armadura',
   mantoe: 'armadura',
 };
+// Las armaduras, capas y escudos que hacen pareja con las armas, como los demás de la Tienda.
+for (const it of OBJETOS_DE_PAREJA) {
+  if (it.escudo) SOCK[it.id] = 'escudo';
+  else if (it.tipo === 'armadura' || it.tipo === 'capa') SOCK[it.id] = 'armadura';
+}

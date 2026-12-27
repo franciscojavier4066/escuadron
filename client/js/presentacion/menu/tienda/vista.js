@@ -8,8 +8,8 @@ import { crearTiendaVM } from './viewmodel.js';
 
 const vm = crearTiendaVM(perfil);
 
-const objetoHtml = ({ it, tipo, boton, sePuede }) =>
-  `<div class="item" style="--ic:${it.col}"><span class="gem">${itemSvg(it)}</span><span>${it.n}</span><button data-buy="${it.id}" ${sePuede ? '' : 'disabled'}>${boton}</button><small><span class="lv">Nv ${it.lv}</span> · ${tipo} · ${it.d}</small></div>`;
+const objetoHtml = ({ it, tipo, pareja, boton, sePuede }) =>
+  `<div class="item" style="--ic:${it.col}"><span class="gem">${itemSvg(it)}</span><span>${it.n}</span><button data-buy="${it.id}" ${sePuede ? '' : 'disabled'}>${boton}</button><small><span class="lv">Nv ${it.lv}</span> · ${tipo} · ${it.d}${pareja ? ` · Va con ${pareja}` : ''}</small></div>`;
 
 export function pintarTienda() {
   const { oro, segmentos, grupos } = vm.estado();
