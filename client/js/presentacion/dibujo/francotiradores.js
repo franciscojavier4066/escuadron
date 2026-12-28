@@ -118,9 +118,10 @@ function flecha(x, y, a, t, texto) {
   cx.lineWidth = 4;
   cx.strokeStyle = '#060918';
   cx.fillStyle = '#ffd5d8';
-  const tx = Math.cos(a) > 0.5 ? 20 : Math.cos(a) < -0.5 ? -20 : 0;
-  cx.strokeText(texto, tx, 42);
-  cx.fillText(texto, tx, 42);
+  const tx = Math.cos(a) > 0.5 ? 20 : Math.cos(a) < -0.5 ? -20 : 0,
+    ty = Math.sin(a) > 0.5 ? -32 : 42; // si apunta hacia abajo, el texto va arriba para no tapar la punta
+  cx.strokeText(texto, tx, ty);
+  cx.fillText(texto, tx, ty);
   cx.restore();
 }
 // En coordenadas de la pantalla: en el borde, mientras el francotirador esté fuera de la vista.
