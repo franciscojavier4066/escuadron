@@ -1,5 +1,7 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { $ } from '../comun/dom.js';
+import { llenarPantalla } from '../comun/pantalla-completa.js';
+import { tactil } from '../comun/tactil.js';
 import { drawHeroSpr } from '../graficos/heroes-sprites.js';
 import { abrirControles } from './controles/vista.js';
 import { ofrecerTutorial } from '../tutorial/tutorial.js';
@@ -81,11 +83,12 @@ export function titleImg() {
 export function closeTitle() {
   if (!TITLE) return;
   audioOn();
+  if (tactil()) llenarPantalla();
   TITLE = 0;
   $('title').style.display = 'none';
   $('menu').style.display = '';
   sfx('lvl');
-  setTimeout(() => (prof.ctl ? ofrecerTutorial() : abrirControles(true)), 250);
+  setTimeout(() => (prof.ctl || tactil() ? ofrecerTutorial() : abrirControles(true)), 250);
 }
 export function drawTitleBg(t) {
   cx.fillStyle = '#060918';

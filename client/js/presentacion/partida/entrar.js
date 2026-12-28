@@ -129,7 +129,9 @@ export function enterGame(g) {
   me.y = L.y;
   setMode('game');
   $('menu').style.display = 'none';
-  ['team', 'wave', 'bottom', 'toast', 'registro'].forEach((i) => ($(i).style.display = i === 'bottom' ? 'grid' : 'block'));
+  ['team', 'wave', 'bottom', 'toast', 'registro', 'palanca', 'girar'].forEach(
+    (i) => ($(i).style.display = i === 'bottom' ? 'grid' : 'block'),
+  );
   $('potbar').style.display = 'flex';
   armarBarra({ heroe: me.rl, musica: MUS.on, teclado: kbMode(), auto: prof.auto });
   cerrarPaneles();

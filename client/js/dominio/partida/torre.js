@@ -17,6 +17,9 @@ export function twSp(h, t, x, y, z, hm) {
   m.tz = z;
   return m;
 }
+const CERCA_HERRERO = 220;
+// ¿El héroe ya puede hablar con el herrero? `sm`: [x, y] del herrero, si ya llegó.
+export const juntoAlHerrero = (sm, { x, y }) => !!sm && Math.hypot(x - sm[0], y - sm[1]) < CERCA_HERRERO;
 export const TWN = [
   'Limpia la sala',
   'La llave',

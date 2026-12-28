@@ -12,6 +12,8 @@ import { iniciarDescripcion } from './presentacion/hud/descripcion/vista.js';
 import { iniciarEleccion } from './presentacion/hud/eleccion/vista.js';
 import { iniciarBolsa } from './presentacion/hud/inventario/vista.js';
 import { iniciarTiendaPartida } from './presentacion/hud/tienda/vista.js';
+import { iniciarTactil } from './presentacion/comun/tactil.js';
+import { iniciarControlesTactiles } from './presentacion/tactil/tactil.js';
 import { iniciarMenu, pintarMenu } from './presentacion/menu/menu.js';
 import { iniciarTitulo } from './presentacion/menu/titulo.js';
 import { iniciarEntrada } from './presentacion/partida/entrada.js';
@@ -30,6 +32,7 @@ alAvisar('perfil', () => {
   pintarMenu();
 });
 
+iniciarTactil(); // antes que los demás: decide qué controles y textos se muestran
 syncMe(); // la sala parte con la calidad, las mejoras y la efectividad guardadas
 prepararSprites();
 iniciarRecorrido(); // antes que los demás: mientras está abierto, las teclas son suyas
@@ -42,6 +45,7 @@ iniciarEleccion();
 iniciarCombinaciones();
 iniciarSalida();
 iniciarEntrada();
+iniciarControlesTactiles();
 iniciarTutorial();
 iniciarMedidas();
 pintarMenu();

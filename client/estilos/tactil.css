@@ -1,0 +1,422 @@
+/* La partida en un celular acostado: vida arriba a la izquierda, objetivo al centro, mapa a la derecha,
+   palanca bajo el pulgar izquierdo y habilidades en arco bajo el derecho. */
+body.tactil {
+  --izq: max(8px, env(safe-area-inset-left));
+  --der: max(8px, env(safe-area-inset-right));
+  --aba: max(8px, env(safe-area-inset-bottom));
+}
+body.tactil #cv {
+  touch-action: none;
+}
+body.tactil :is(.hud, #cv) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+body:not(.tactil) :is(#palanca, #girar) {
+  display: none !important; /* gana al display que se pone al entrar a la partida */
+}
+
+/* Palanca */
+#palanca {
+  left: calc(var(--izq) + 78px);
+  top: calc(100% - var(--aba) - 78px);
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border: 2px solid #ffffff55;
+  border-radius: 50%;
+  background: #0d133055;
+  opacity: 0.55;
+}
+#palanca.viva {
+  opacity: 1;
+}
+#palanca i {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: #ffb066cc;
+  box-shadow: 0 2px 8px #000a;
+}
+
+/* La barra de la PC se reparte por las esquinas: su caja llena la pantalla y no recibe toques. */
+body.tactil #bottom {
+  inset: 0;
+  width: auto;
+  transform: none;
+}
+body.tactil #bottom > * {
+  position: absolute;
+}
+body.tactil .bars {
+  top: 8px;
+  left: var(--izq);
+  width: 186px;
+  gap: 2px;
+  padding: 4px 8px;
+}
+body.tactil .bline {
+  grid-template-columns: 42px 1fr auto;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+body.tactil .bline .hpb {
+  height: 8px;
+}
+body.tactil #stats {
+  bottom: calc(var(--aba) + 50px);
+  left: 0;
+  right: 0;
+  width: min(230px, 32vw);
+  margin: 0 auto;
+}
+body.tactil .st {
+  gap: 3px;
+}
+body.tactil .st span:not(.svg) {
+  padding: 1px 6px;
+  font-size: 11px;
+}
+body.tactil .st :is(.iti, .svs.emp) {
+  display: none; /* el equipo se ve en el inventario */
+}
+body.tactil .st .svg {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body.tactil .st :is(.svs, .pai) {
+  width: 28px;
+  height: 28px;
+}
+
+/* Habilidades en arco alrededor del ataque */
+body.tactil #abil {
+  display: block;
+  right: var(--der);
+  bottom: var(--aba);
+  width: 212px;
+  height: 184px;
+  padding: 0;
+}
+body.tactil #abil > * {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+}
+body.tactil #abil .sts {
+  display: none;
+}
+body.tactil #atacar {
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 2px solid #ffb066;
+  border-radius: 50%;
+  background: #4a2c05e6;
+  font-size: 32px;
+  line-height: 1;
+}
+body.tactil #atacar:active {
+  background: #8a5410;
+}
+body.tactil .ab {
+  width: 58px;
+  height: 58px;
+  min-height: 0;
+  padding: 7px 4px 0;
+  border-radius: 50%;
+  border-width: 2px;
+}
+body.tactil .ab kbd {
+  font-size: 19px;
+  line-height: 1.1;
+}
+body.tactil .ab small {
+  font-size: 9px;
+}
+body.tactil .ab :is(.ec, .dm) {
+  display: none;
+}
+body.tactil .ab .rk {
+  gap: 1px;
+  margin-top: 1px;
+}
+body.tactil .ab .rk i {
+  width: 5px;
+}
+body.tactil .ab .cd {
+  border-radius: 0;
+}
+body.tactil .ab .t:not(:empty) {
+  border-radius: 50%;
+  background: #060918b0; /* que el número no se mezcle con la letra */
+}
+body.tactil .ab:not(.can) {
+  overflow: hidden; /* la recarga sube dentro del círculo */
+}
+body.tactil .ab .up {
+  inset: auto -4px -7px;
+  height: 18px;
+  font-size: 10px;
+  pointer-events: none; /* se toca la habilidad entera */
+}
+body.tactil #ab_q {
+  right: 92px;
+  bottom: 0;
+}
+body.tactil #ab_w {
+  right: 86px;
+  bottom: 66px;
+}
+body.tactil #ab_e {
+  right: 22px;
+  bottom: 92px;
+}
+body.tactil #ab_r {
+  right: 88px;
+  bottom: 132px;
+}
+body.tactil #abil .spl {
+  right: 158px;
+  bottom: 0;
+}
+body.tactil .ab.mini {
+  width: 50px;
+  height: 50px;
+  padding-top: 7px;
+}
+body.tactil .ab.mini kbd {
+  font-size: 16px;
+}
+body.tactil .ab.mini small {
+  font-size: 8.5px;
+}
+
+/* Pociones: abajo al centro, lejos de los pulgares */
+body.tactil #abil .pots {
+  right: 224px;
+  bottom: 0;
+  grid-template-columns: repeat(3, 42px);
+}
+body.tactil #abil .pot {
+  width: 42px;
+  height: 44px;
+  min-height: 0;
+}
+body.tactil #abil .pot kbd {
+  display: none;
+}
+
+/* Botones de arriba, bajo la vida */
+body.tactil #potbar {
+  top: 70px;
+  right: auto;
+  bottom: auto;
+  left: var(--izq);
+  flex-flow: row wrap;
+  gap: 4px;
+  width: 200px;
+}
+body.tactil .shopb {
+  width: 36px;
+  height: 38px;
+  padding: 0;
+  touch-action: none;
+}
+body.tactil .shopb::before {
+  content: attr(data-icono);
+  font-size: 18px;
+  line-height: 1;
+}
+body.tactil .shopb :is(span, kbd, #combn, #ctln) {
+  display: none;
+}
+body.tactil .shopb b {
+  right: 3px;
+  bottom: 0;
+  font-size: 11px;
+}
+body.tactil #herreroBtn {
+  width: auto;
+  padding: 0 12px;
+  border-color: #fbbf24;
+  background: #4a2c05;
+  font-size: 14px;
+}
+
+/* Equipo, objetivo, avisos y ayuda */
+body.tactil #team {
+  top: 114px;
+  left: var(--izq);
+  width: 110px;
+  gap: 3px;
+}
+body.tactil .tm {
+  padding: 2px 6px;
+  font-size: 10.5px;
+}
+body.tactil .tm .hpb {
+  height: 4px;
+  margin-top: 1px;
+}
+body.tactil .tm:only-child {
+  display: none; /* jugando solo repite tu propia vida */
+}
+body.tactil #wave {
+  top: 8px;
+  max-width: min(300px, 38vw);
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+}
+body.tactil #reloj {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+body.tactil #toast {
+  top: 62px;
+  width: min(320px, 42vw);
+  font-size: 14px;
+  line-height: 1.25;
+}
+/* Con la ayuda abierta, los avisos salen debajo del héroe. */
+body.tactil[data-tuto]:not([data-tuto='']) #toast {
+  top: 66%;
+}
+body.tactil #registro {
+  right: 0;
+  left: 0;
+  bottom: calc(var(--aba) + 84px);
+  width: min(230px, 32vw);
+  margin: 0 auto;
+}
+body.tactil #registro p {
+  padding: 2px 7px;
+  font-size: 10.5px;
+}
+body.tactil #registro p:nth-last-child(n + 3) {
+  display: none;
+}
+body.tactil #tuto:not(.fin) {
+  top: 52px;
+  left: calc(var(--izq) + 206px);
+  width: min(270px, 36vw);
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+body.tactil #tuto > b {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+body.tactil #tuto :is(p, ul) {
+  margin-bottom: 4px;
+}
+body.tactil #tuto li {
+  margin: 1px 0;
+}
+body.tactil #tuto kbd {
+  padding: 0 5px;
+  font-size: 12px;
+}
+/* El botón va al lado, bajo los de arriba: así el panel es bajo y no tapa al héroe. */
+body.tactil #tuto:not(.fin, .chico) {
+  overflow: visible;
+}
+body.tactil #tuto:not(.fin, .chico) .tub {
+  position: absolute;
+  top: 62px;
+  right: calc(100% + 10px);
+  width: max-content;
+  margin: 0;
+}
+body.tactil #tuto .btn {
+  min-height: 30px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+body.tactil #tuto.chico {
+  top: auto;
+  bottom: var(--aba);
+  left: calc(var(--izq) + 150px);
+  width: auto;
+}
+body.tactil #tuto.fin {
+  max-height: calc(100% - 16px);
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+/* Tienda, inventario y combinaciones: a la derecha, de arriba abajo */
+body.tactil :is(#gshop, #gbag, #gcomb) {
+  top: 8px;
+  right: var(--der);
+  width: min(340px, 50vw);
+  max-height: calc(100% - 16px);
+  overscroll-behavior: contain;
+}
+body.tactil :is(#gshop, #gbag, #gcomb) button {
+  min-height: 40px;
+}
+body.tactil .gsh {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  margin: -12px -12px 0;
+  padding: 8px 12px;
+  background: #0b1026;
+}
+
+/* Elegir una pasiva */
+body.tactil #svc {
+  top: 8px;
+  width: min(560px, calc(100% - 24px));
+  padding: 8px;
+  touch-action: none;
+}
+body.tactil #svc .svh {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+body.tactil #svc .svk {
+  gap: 1px;
+  padding: 6px;
+}
+body.tactil #svc .svk svg {
+  width: 30px;
+  height: 30px;
+}
+body.tactil #svc .svk kbd {
+  display: none;
+}
+
+/* En vertical no se puede jugar */
+#girar {
+  inset: 0;
+  z-index: 70;
+  place-items: center;
+  background: #060918f2;
+  pointer-events: auto;
+  text-align: center;
+  font-size: 16px;
+}
+#girar b {
+  display: block;
+  font: 700 26px 'Chakra Petch';
+  color: var(--acc2);
+}
+body.tactil #girar {
+  display: none !important;
+}
+@media (orientation: portrait) {
+  body.tactil #girar[style*='block'] {
+    display: grid !important;
+  }
+}

@@ -1,10 +1,24 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { myPeer } from '../../datos/sala.js';
 import { CURM } from '../../dominio/mundos/mapa.js';
+import { tactil } from '../comun/tactil.js';
 import { G, L, PV, mvList } from './estado.js';
 
 export const kbMode = () => prof && prof.ctl === 'teclado';
+// Sin cursor (flechas o dedo) todo apunta al enemigo más cercano y el destello va hacia donde camina.
+export const sinCursor = () => tactil() || kbMode();
 export const KEYS = new Set();
+export const PALANCA = { rumbo: null }; // { x, y } de largo 1 mientras el dedo la mueve
+const eje = (mas, menos) => (KEYS.has(mas) ? 1 : 0) - (KEYS.has(menos) ? 1 : 0);
+// Hacia dónde camina con la palanca o las flechas, o null.
+export function direccion() {
+  if (PALANCA.rumbo) return PALANCA.rumbo;
+  if (!kbMode()) return null;
+  const x = eje('ArrowRight', 'ArrowLeft'),
+    y = eje('ArrowDown', 'ArrowUp'),
+    d = Math.hypot(x, y);
+  return d ? { x: x / d, y: y / d } : null;
+}
 export function kbPt(rr) {
   let best = null,
     bd = rr || 750;

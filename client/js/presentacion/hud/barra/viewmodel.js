@@ -8,6 +8,7 @@ import { estadoDe, limitarEfectividad } from '../../../dominio/objetos/efectivid
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { juntoAlHerrero } from '../../../dominio/partida/torre.js';
 import { textoObjetivo } from './objetivo.js';
 
 // Prepara la barra de la partida. Recibe datos y devuelve datos: no toca la pantalla.
@@ -78,14 +79,14 @@ const objetos = ({ lo, lq = [] }, j) =>
     .filter((o) => o.it)
     .map((o) => ({ ...o, activo: j.nivel >= o.it.lv, estado: estadoDe(o.efectividad) }));
 
-// yo: { rl, lo, lq }   heroe: { y, cds, jcd }   recarga(k): segundos que tarda esa habilidad
-export function vistaBarra({ G, idx, heroe, yo, recarga }) {
+// yo: { rl, lo, lq }   heroe: { x, y, cds, jcd }   recarga(k): segundos que tarda esa habilidad
+export function vistaBarra({ G, idx, heroe, yo, recarga, tactil = false }) {
   const j = leerJugador(G.pl[idx]),
     fx = j.efectos,
     destello = CURM.destello * (1 - j.recargaDestello / 100);
   return {
     equipo: G.ps.map((_, i) => companero(G.pl[i], G.nm[i])),
-    objetivo: textoObjetivo(G, idx, heroe.y),
+    objetivo: textoObjetivo(G, idx, heroe.y, tactil),
     nivel: 'Nv ' + j.nivel,
     xp: { ancho: j.xp, texto: j.nivel >= MAXLV ? 'Máximo' : j.xp + ' %' },
     vida: {
@@ -102,6 +103,7 @@ export function vistaBarra({ G, idx, heroe, yo, recarga }) {
       lleno: tope(lleno * 100),
     })),
     habilidades: TECLAS.map((k) => habilidad(k, j, yo.rl, heroe.cds[k], recarga(k))),
+    herrero: juntoAlHerrero(G.sm, heroe),
     destello: {
       recarga: heroe.jcd > 0 ? pct(heroe.jcd, destello) : 0,
       texto: heroe.jcd > 0 ? Math.ceil(heroe.jcd) : '',

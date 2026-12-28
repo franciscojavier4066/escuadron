@@ -1,4 +1,5 @@
 import { me } from '../../datos/sala.js';
+import { tactil } from '../comun/tactil.js';
 import { cdLocal } from '../partida/actualizar.js';
 import { G, L, idx } from '../partida/estado.js';
 import { vistaBarra } from './barra/viewmodel.js';
@@ -21,7 +22,7 @@ export function actualizarHud(dt) {
   if (espera <= CADA) return false;
   espera = 0;
   if (!G || idx < 0) return true;
-  const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal });
+  const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal, tactil: tactil() });
   pintarBarra(barra);
   pintarReloj(G);
   pintarTiendaPartida();

@@ -1,4 +1,5 @@
 import { RUMBOS } from '../../dominio/partida/rumbo.js';
+import { tactil } from '../comun/tactil.js';
 import { G, L, idx } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
 
@@ -13,6 +14,7 @@ const ESTILO = {
   fisura: ['Fisura', '#c084fc'],
 };
 const DISTANCIA = 130,
+  DISTANCIA_TACTIL = 88, // en un celular, más cerca para que no quede bajo la ayuda
   CERCA = 280; // más cerca ya se ve en pantalla
 
 function rumbo() {
@@ -30,7 +32,7 @@ export function dibujarRumbo(t) {
     dy = r.y - L.y;
   if (Math.hypot(dx, dy) < CERCA) return;
   const a = Math.atan2(dy, dx),
-    d = DISTANCIA + Math.sin(t * 5) * 7;
+    d = (tactil() ? DISTANCIA_TACTIL : DISTANCIA) + Math.sin(t * 5) * 7;
   cx.save();
   cx.translate(L.x + Math.cos(a) * d, L.y + Math.sin(a) * d);
   cx.fillStyle = r.color;

@@ -1,15 +1,14 @@
-import { H } from '../../dominio/partida/estado.js';
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
 import { alternarCombinaciones } from '../hud/combinaciones/vista.js';
 import { elegirPasiva, eligiendoPasiva } from '../hud/eleccion/vista.js';
 import { alternarBolsa } from '../hud/inventario/vista.js';
 import { alternarTienda } from '../hud/tienda/vista.js';
-import { abrirControles, alternarAuto } from '../menu/controles/vista.js';
-import { abrirHerrero } from '../menu/herrero/vista.js';
-import { doAct, drinkPot, jump, mouseWorld, pulsarHabilidad, upAct } from './acciones.js';
+import { alternarAuto } from '../menu/controles/vista.js';
+import { doAct, drinkPot, jump, mouseWorld, upAct } from './acciones.js';
+import { alternarSalida, hablarConHerrero, usarBarra, usarBotonera } from './botones.js';
 import { KEYS, kbMode } from './controles.js';
-import { G, L, enPausa, introLock, mouse, setMarker } from './estado.js';
+import { L, enPausa, introLock, mouse, setMarker } from './estado.js';
 import { cv } from './lienzo.js';
 import { irA } from './terreno.js';
 import { musToggle } from '../sonido/musica.js';
@@ -101,46 +100,22 @@ export function iniciarEntrada() {
       e.preventDefault();
       musToggle();
     }
-    if (e.code === 'KeyF' && !e.repeat && G && G.sm && L && Math.hypot(L.x - G.sm[0], L.y - G.sm[1]) < 220) {
-      e.preventDefault();
-      abrirHerrero();
-    }
+    if (e.code === 'KeyF' && !e.repeat && hablarConHerrero()) e.preventDefault();
     if (e.code === 'Escape') {
       e.preventDefault();
-      if ($('over').style.display === 'grid') return;
-      const l = $('leave');
-      l.style.display = l.style.display === 'grid' ? 'none' : 'grid';
-      $('leaveTxt').textContent = G.tu
-        ? 'Estás en el tutorial. Puedes salir cuando quieras y repetirlo desde el menú.'
-        : H
-          ? 'Eres el anfitrión: si sales, la misión termina para todos. El juego sigue mientras este menú está abierto.'
-          : 'El juego sigue mientras este menú está abierto. Si sales, te llevas el 70 % del oro y todos los objetos que ya recogiste.';
+      alternarSalida();
     }
   });
   $('potbar').addEventListener('mousedown', (e) => {
     e.stopPropagation();
-    const b = e.target.closest('[data-dp]');
-    if (b) drinkPot(+b.dataset.dp);
-    if (e.target.closest('[data-gs]')) alternarTienda();
-    if (e.target.closest('[data-gb]')) alternarBolsa();
-    if (e.target.closest('[data-gk]')) alternarCombinaciones();
-    if (e.target.closest('[data-gm]')) musToggle();
-    if (e.target.closest('[data-ga]')) alternarAuto();
-    if (e.target.closest('[data-gc]')) abrirControles();
+    usarBotonera(e.target);
   });
   $('abil').addEventListener('mousedown', (e) => {
-    const p = e.target.closest('[data-dp]');
-    if (p) {
-      e.preventDefault();
-      e.stopPropagation();
-      drinkPot(+p.dataset.dp);
-      return;
-    }
-    const b = e.target.closest('.ab:not(.mini)'); // toda la casilla sirve, no solo el botón de arriba
-    if (!b) return;
+    const pocion = e.target.closest('[data-dp]');
+    if (!pocion && !e.target.closest('.ab:not(.mini)')) return;
     e.preventDefault();
     e.stopPropagation();
-    if (e.button === 0) pulsarHabilidad(b.id.slice(3));
+    if (pocion || e.button === 0) usarBarra(e.target);
     else pulsarMapa(e); // el clic derecho sigue moviendo al héroe aunque caiga sobre la barra
   });
   $('abil').addEventListener('contextmenu', (e) => e.preventDefault());

@@ -4,6 +4,7 @@ import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { alPulsar } from '../../comun/clics.js';
 import { $, pintarSiCambia } from '../../comun/dom.js';
+import { conTecla } from '../../comun/tactil.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { siluetaHtml } from '../../menu/equipo/silueta.js';
 import { G, idx } from '../../partida/estado.js';
@@ -25,7 +26,7 @@ export function pintarBolsa() {
   const s = vm.estado();
   pintarSiCambia(
     'gbag',
-    `<div class="gsh"><b>Inventario</b><span>Botín ${s.botin.length}/${s.espacios}</span><button type="button" data-gbx="1">Cerrar (I)</button></div><h4 class="wsh" style="margin-top:6px">Tu equipo · nivel ${s.nivel}</h4><p class="sub" style="font-size:12px;margin:0 0 6px">Las piezas grises se activan al llegar a su nivel. Para cambiarlas usa la tienda (T). Lo que usas se gasta: repáralo en Equipo al volver.</p>${siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }, true)}<h4 class="wsh" style="margin-top:10px">Botín de la misión</h4><p class="sub" style="font-size:12.5px;margin:6px 0">Empieza vacío en cada misión. Lo que recoges se guarda aquí y pasa a tu perfil al terminar, aunque pierdas. Cada objeto que cae tiene dueño: el aro de color y el nombre te dicen de quién es.${s.oroRepetidos ? ` Los repetidos te darán ${s.oroRepetidos} de oro.` : ''}</p><div class="bagg">${s.botin.map(objetoHtml).join('')}${'<div class="bagc e"></div>'.repeat(s.libres)}</div>`,
+    `<div class="gsh"><b>Inventario</b><span>Botín ${s.botin.length}/${s.espacios}</span><button type="button" data-gbx="1">${conTecla('Cerrar', 'I')}</button></div><h4 class="wsh" style="margin-top:6px">Tu equipo · nivel ${s.nivel}</h4><p class="sub" style="font-size:12px;margin:0 0 6px">Las piezas grises se activan al llegar a su nivel. Para cambiarlas usa la ${conTecla('tienda', 'T')}. Lo que usas se gasta: repáralo en Equipo al volver.</p>${siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }, true)}<h4 class="wsh" style="margin-top:10px">Botín de la misión</h4><p class="sub" style="font-size:12.5px;margin:6px 0">Empieza vacío en cada misión. Lo que recoges se guarda aquí y pasa a tu perfil al terminar, aunque pierdas. Cada objeto que cae tiene dueño: el aro de color y el nombre te dicen de quién es.${s.oroRepetidos ? ` Los repetidos te darán ${s.oroRepetidos} de oro.` : ''}</p><div class="bagg">${s.botin.map(objetoHtml).join('')}${'<div class="bagc e"></div>'.repeat(s.libres)}</div>`,
   );
 }
 export function alternarBolsa() {

@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Escuadrón 5</title>
-<meta name="claude:search" content="Juego de acción cooperativo en línea para hasta cinco jugadores, cada uno en su computadora, con controles tipo MOBA: clic derecho para moverse, clic izquierdo para atacar, Q W E R para habilidades y D para el destello (o con flechas y Espacio desde ⚙ Controles). Roles Luchador, Tanque, Soporte y Tirador explorando un mapa largo zona por zona contra subjefes y un Jefe final. Se sube del nivel 1 al 20 en cada misión, los monstruos sueltan oro y mejoras, y cada piloto guarda su historial, inventario y tienda de objetos.">
+<meta name="claude:search" content="Juego de acción cooperativo en línea para hasta cinco jugadores, cada uno en su computadora o celular, con controles tipo MOBA: clic derecho para moverse, clic izquierdo para atacar, Q W E R para habilidades y D para el destello (o con flechas y Espacio desde ⚙ Controles), y en el celular con palanca y botones táctiles. Roles Luchador, Tanque, Soporte y Tirador explorando un mapa largo zona por zona contra subjefes y un Jefe final. Se sube del nivel 1 al 20 en cada misión, los monstruos sueltan oro y mejoras, y cada piloto guarda su historial, inventario y tienda de objetos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos/base.css">
@@ -21,11 +21,13 @@
 <link rel="stylesheet" href="estilos/recorrido.css">
 <link rel="stylesheet" href="estilos/combinaciones.css">
 <link rel="stylesheet" href="estilos/efectividad.css">
+<link rel="stylesheet" href="estilos/tactil-menu.css">
+<link rel="stylesheet" href="estilos/tactil.css">
 </head>
 <body>
 <canvas id="cv" style="position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;cursor:crosshair"></canvas>
 
-<div id="title"><img id="titleImg" alt="Escuadrón 5"><p class="tsub">Cooperativo en línea · hasta 5 pilotos</p><button type="button" id="startGame">START</button><p class="thint">Pulsa Enter o haz clic</p></div>
+<div id="title"><img id="titleImg" alt="Escuadrón 5"><p class="tsub">Cooperativo en línea · hasta 5 pilotos</p><button type="button" id="startGame">START</button><p class="thint con-raton">Pulsa Enter o haz clic</p><p class="thint con-dedo">Toca START</p></div>
 <div id="abTip" style="display:none"></div>
 <div id="enc" style="display:none"><div class="encb"><div class="ench"><b>Enciclopedia</b><button type="button" id="encX" aria-label="Cerrar">✕</button></div><div class="enct" id="encTabs"></div><div class="encc" id="encC"></div></div></div>
 <div id="menu" style="display:none">
@@ -154,13 +156,16 @@
 <div class="hud" id="gcomb"></div>
 <div class="hud" id="bottom">
  <div class="st" id="stats"></div>
- <div class="bars">
+ <div class="bars" id="vitales">
   <div class="bline"><span id="lvl">Nv 1</span><div class="hpb" style="--c:#7c5cff"><i id="xpb"></i></div><span id="xpt"></span></div>
   <div class="bline"><span>Vida</span><div class="hpb" style="--c:#4ade80"><i id="hpb"></i><u id="shb"></u></div><span id="hpt"></span></div>
   <div class="bline"><span>Energía</span><div class="hpb" style="--c:#60a5fa"><i id="enb"></i></div><span id="ent"></span></div>
  </div>
  <div id="abil"></div>
 </div>
+<div id="orillas"></div>
+<div class="hud" id="palanca" aria-hidden="true"><i></i></div>
+<div class="hud" id="girar" role="status"><p><b>Gira tu celular</b>Escuadrón 5 se juega en horizontal.</p></div>
 <div class="ov" id="leave"><div class="box"><h2>Menú</h2><p class="sub" id="leaveTxt" style="margin:0"></p><div style="display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0 4px;font-size:14px"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="musChk"> Música (M)</label><label style="display:flex;gap:8px;align-items:center">Volumen <input type="range" id="musVol" min="0" max="100" step="5" style="width:150px"></label></div><div class="rowc"><button class="btn pri" id="stay">Seguir jugando</button><button class="btn" id="quit">Volver a la base</button></div></div></div>
 <div class="ov" id="over"><div class="box"><h2 id="overT"></h2><p class="sub" id="overS" style="margin:0"></p><div class="res" id="res"></div><div class="rowc"><button class="btn pri" id="back">Aceptar</button></div></div></div>
 

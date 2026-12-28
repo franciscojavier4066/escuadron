@@ -2,6 +2,7 @@ import { PASOS } from '../../dominio/entrenamiento/pasos.js';
 import { RKI, rkCap, rkPts } from '../../dominio/heroes/habilidades.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
 import { TEXTOS } from './textos.js';
+import { TEXTOS_TACTIL } from './textos-tactil.js';
 
 // Prepara lo que se muestra. No toca la pantalla: recibe datos y devuelve datos.
 const TECLAS = Object.keys(RKI);
@@ -15,7 +16,7 @@ export function mejorables(nivel, rangos) {
 export const listaTeclas = (ks) => ks.map((k) => `[${k.toUpperCase()}]`).join(' ');
 
 // tu: [paso, avance, meta, x, y, cumplido] de la partida de práctica
-export function vistaTutorial({ tu, teclado, auto, autoh, heroe, nivel, rangos, pociones, tiendaAbierta }) {
+export function vistaTutorial({ tu, teclado, tactil = false, auto, autoh, heroe, nivel, rangos, pociones, tiendaAbierta }) {
   const [i, avance, meta, , , cumplido] = tu,
     { id } = PASOS[i],
     habilidades = ROLES[heroe].ab,
@@ -24,7 +25,7 @@ export function vistaTutorial({ tu, teclado, auto, autoh, heroe, nivel, rangos, 
       titulo,
       texto,
       lista = [],
-    } = TEXTOS[id]({
+    } = (tactil ? TEXTOS_TACTIL : TEXTOS)[id]({
       teclado,
       auto,
       autoh,
