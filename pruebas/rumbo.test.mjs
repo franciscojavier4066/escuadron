@@ -83,21 +83,21 @@ test('en la Torre la flecha lleva al piso siguiente cuando se supera el reto', (
   assert.equal(rumboDe(h).id, 'subir');
 });
 
-test('el objetivo dice que hay que seguir la flecha y derrotar al jefe', () => {
+test('el objetivo dice que hay que explorar y luego buscar al jefe', () => {
   const { h } = mision(0, 4);
-  assert.match(textoObjetivo(snap(), 0, 6000), /sigue la flecha · \d\/\d grupos y sale el subjefe/);
+  assert.match(textoObjetivo(snap(), 0, 6000), /Explora la zona · \d\/\d grupos y sale el subjefe/);
   h.gz = ZN - 1;
-  assert.match(textoObjetivo(snap(), 0, 300), /sigue la flecha · \d\/\d grupos y sale el Jefe/);
+  assert.match(textoObjetivo(snap(), 0, 300), /Explora la zona · \d\/\d grupos y sale el Jefe/);
   for (const p of h.pk) p.s = p.boss ? 0 : 1;
-  assert.match(textoObjetivo(snap(), 0, 300), /Sigue la flecha y derrota al Jefe/);
+  assert.match(textoObjetivo(snap(), 0, 300), /Busca y derrota al Jefe/);
 });
 
 test('en los mapas sin Jefe propio también dice que hay que derrotar al del final', () => {
   const { h } = mision(0, 0);
   h.gz = ZN - 1;
-  assert.match(textoObjetivo(snap(), 0, 300), /sigue la flecha .* sale el jefe del mapa/);
+  assert.match(textoObjetivo(snap(), 0, 300), /Explora la zona .* sale el jefe del mapa/);
   for (const p of h.pk) p.s = p.boss ? 0 : 1;
-  assert.match(textoObjetivo(snap(), 0, 300), /Sigue la flecha y derrota al jefe del mapa: Acechador alfa/);
+  assert.match(textoObjetivo(snap(), 0, 300), /Busca y derrota al jefe del mapa: Acechador alfa/);
 });
 
 test('la ayuda explica la flecha hasta que el jugador encuentra varios grupos', () => {

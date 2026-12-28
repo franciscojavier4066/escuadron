@@ -75,7 +75,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | El Bastión Carmesí: altares, ataúdes, pozas, jaulas y eclipse | mapas en `dominio/mundos/carmesi.js`, ritmo y lugares en `dominio/mundos/terreno/` (`pozas.js`, `jaulas.js`, `eclipse.js`), reglas en `dominio/partida/carmesi/`, dibujo en `presentacion/dibujo/carmesi.js` |
 | El robo de vida de los enemigos | números en `dominio/mundos/robo.js` y `roba` de cada monstruo; reglas en `dominio/partida/carmesi/robo.js` y lo que se anuncia en `carmesi/avisos.js` |
 | El registro de mensajes de la partida | `presentacion/hud/registro/` (MVVM; los textos en `textos.js`). Los eventos que lo llenan están en `presentacion/efectos/carmesi.js` y `efectos/meteorito.js` |
-| La flecha que dice a dónde ir en la misión | a dónde apunta en `dominio/partida/rumbo.js`; cómo se ve en `presentacion/dibujo/rumbo.js` |
+| La flecha que dice a dónde ir en la misión | a dónde apunta en `dominio/partida/rumbo.js`; cuándo sale y cuánto dura en `presentacion/dibujo/turno-flecha.js`; cómo se ve en `presentacion/dibujo/rumbo.js` |
 | Un mundo nuevo | sus mapas en un archivo propio de `dominio/mundos/` que se agrega al final de `WORLDS`, sus rocas en `mundos/formas.js` y sus colores en `presentacion/graficos/ambientes.js` |
 | Los materiales que dan los mapas y cuántos hacen una piel | `dominio/mundos/materiales.js` |
 | Cómo bordea las rocas el héroe | `dominio/mundos/rodeo.js` (lo usa `presentacion/partida/terreno.js`) |
