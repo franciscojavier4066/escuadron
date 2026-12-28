@@ -16,6 +16,7 @@ import { dibujarSueloTormenta } from './tormenta.js';
 import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
 import { drawPlayer } from './jugadores.js';
+import { dibujarPistaReliquia, dibujarReliquia, dibujarReliquiaMinimapa } from './reliquia.js';
 import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
 import { dibujarFlechasFranco, dibujarFrancosMinimapa, dibujarLaseres, dibujarRifles } from './francotiradores.js';
@@ -157,6 +158,7 @@ export function drawWorld(t, dt) {
       cx.fill();
     }
     for (const c of G.ch || []) drawChest(c, t);
+    dibujarReliquia(t);
     for (const p of G.pz || []) {
       const al = Math.min(1, p[4] / 10),
         c = p[3] ? '#a3e635' : '#65a30d';
@@ -579,6 +581,7 @@ export function drawWorld(t, dt) {
     dibujarSellosMinimapa(mx, my, s, t);
     dibujarFrancosMinimapa(mx, my, s, t);
     dibujarRumboMinimapa(mx, my, s, t);
+    dibujarReliquiaMinimapa(mx, my, s, t);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
       const col = CHT[c[1]].col;
@@ -607,6 +610,7 @@ export function drawWorld(t, dt) {
       }
     });
     deadArrows(pu);
+    dibujarPistaReliquia(pu);
     dibujarFlechasFranco(pu);
   }
 }

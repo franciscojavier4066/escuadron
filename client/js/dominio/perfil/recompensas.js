@@ -5,9 +5,11 @@ import { calidadDe, idec } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
 import { GK } from '../objetos/piedras.js';
 import { desgasteDe } from '../partida/leer-resumen.js';
+import { reliquiaRecogida } from '../partida/reliquia.js';
 import { cobrarDesgaste, gastadasPuestas } from './efectividad.js';
 import { expDeMision, sumarExp } from './nivel.js';
 import { ACH, BKK, achVal } from './logros.js';
+import { anotarReliquia } from './reliquias.js';
 
 const ORO_AL_PERDER = 0.7,
   PAGO_REPETIDO = 0.3,
@@ -71,12 +73,14 @@ export function nombreMapa(g) {
   return g.cat ? CATA.n : WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.n || '';
 }
 // Pasa al perfil `p` lo que el jugador ganó en la misión `g`. `st` son sus datos en el resumen de la partida.
-// Al perder se queda con el 70 % del oro; objetos y materiales siempre completos.
+// Al perder se queda con el 70 % del oro (también el de la reliquia); objetos y materiales siempre completos.
 export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fecha }) {
   const victoria = resultado === 'Victoria',
     mapa = nombreMapa(g),
     botin = botinDe(st),
-    oro = Math.max(0, +st[8] || 0),
+    encontrada = reliquiaRecogida(g),
+    reliquia = encontrada && anotarReliquia(p, encontrada, g.df),
+    oro = Math.max(0, +st[8] || 0) + (reliquia?.oro || 0),
     completo = victoria || (g.pw == null && !!g.win),
     oroGanado = completo ? oro : Math.floor(oro * ORO_AL_PERDER);
   p.gold += oroGanado;
@@ -103,5 +107,5 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
     },
     ...p.hist,
   ].slice(0, MAX_HISTORIAL);
-  return { oro, oroGanado, abierto, logros, jugador, gastadas: gastadasPuestas(p) };
+  return { oro, oroGanado, abierto, logros, jugador, reliquia, gastadas: gastadasPuestas(p) };
 }

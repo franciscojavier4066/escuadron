@@ -16,6 +16,7 @@ import { sortearMeteorito } from './meteorito.js';
 import { sembrar } from './peste/semilla.js';
 import { empezarConPasivas } from './pasivas.js';
 import { puertos } from './puertos.js';
+import { ponerReliquia } from './reliquia.js';
 import { snap } from './resumen.js';
 import { ponerReloj } from './tiempo.js';
 
@@ -112,6 +113,7 @@ export function newHost(R) {
   }
   if (!CURM.arena) spawnChests(h);
   sembrar(h);
+  ponerReliquia(h);
   makePacks(h);
   h.meteo = sortearMeteorito();
   ponerReloj(h);

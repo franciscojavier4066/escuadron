@@ -1,3 +1,5 @@
+import { coleccionReliquias } from '../../../dominio/perfil/reliquias.js';
+
 const PESTANAS = [
   ['jug', 'Cómo se juega'],
   ['obj', 'Objetos'],
@@ -8,6 +10,7 @@ const PESTANAS = [
   ['her', 'Herrero y materiales'],
   ['mon', 'Monstruos'],
   ['map', 'Mapas'],
+  ['rel', 'Reliquias'],
   ['otr', 'Pociones, cofres y runas'],
   ['sv', 'Pasivas ?'],
 ];
@@ -28,6 +31,7 @@ export function crearEnciclopediaVM({ leer, leerCombinaciones }) {
         escamas: p.esc || 0,
         pieles: p.pie || 0,
         combinaciones: leerCombinaciones(),
+        reliquias: coleccionReliquias(p),
       };
     },
   };
