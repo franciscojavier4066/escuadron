@@ -15,6 +15,7 @@ import { ACHI, BKK } from './logros.js';
 import { LLEVAR_GRATIS } from '../partida/pasivas-catalogo.js';
 import { normExp, normPts } from './nivel.js';
 import { normPas, normPase, normPasl } from './pasivas.js';
+import { normReli } from './reliquias.js';
 
 export const defProf = () => ({
   v: 2,
@@ -32,6 +33,7 @@ export const defProf = () => ({
   exp: 0,
   pts: {},
   comb: [],
+  reli: {},
   pas: {},
   pase: LLEVAR_GRATIS,
   pasl: [],
@@ -93,6 +95,7 @@ export function normProf(p) {
     Object.entries(p.sk && typeof p.sk === 'object' ? p.sk : {}).filter(([id, k]) => SOCK[id] && GEMS[k] && r.items[id]),
   );
   r.comb = normComb(p.comb);
+  r.reli = normReli(p.reli);
   r.pas = normPas(p.pas);
   r.pase = normPase(p.pase);
   r.pasl = normPasl(p.pasl, r.pas, r.pase);

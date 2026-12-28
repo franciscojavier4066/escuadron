@@ -1022,6 +1022,9 @@ input[type='text'] {
   image-rendering: pixelated;
   flex: none;
 }
+#enc .ei.oculta img {
+  filter: brightness(0) drop-shadow(0 0 1px #94a3b8);
+}
 #enc .ei b {
   color: #e8ecff;
 }

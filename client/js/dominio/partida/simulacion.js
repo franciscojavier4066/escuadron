@@ -18,6 +18,7 @@ import { svWorld } from './pasivas.js';
 import { pasoPausa } from './eleccion.js';
 import { pasoAreas, pasoProyectiles } from './proyectiles.js';
 import { pasoBotin } from './recoger.js';
+import { pasoReliquia } from './reliquia.js';
 import { towerTick } from './torre.js';
 
 // Un paso de la partida (solo corre en la PC del anfitrión). El orden de las fases importa.
@@ -69,6 +70,7 @@ export function hostTick(dt) {
     pasoAsedio(h, live, dt);
   }
   pasoCofres(h, live, dt);
+  pasoReliquia(h, live);
   svWorld(h, dt);
   pasoQuemaduras(h, dt);
   pasoMonstruos(h, live, dt);

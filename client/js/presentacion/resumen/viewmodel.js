@@ -31,6 +31,8 @@ function textoMision(g, cobro, zonas) {
     ' Los objetos repetidos se cambian por el 30 % de su precio en oro (si el nuevo es de mejor calidad, reemplaza al tuyo).',
   ].join('');
 }
+const textoReliquia = ({ reliquia, nueva, oro }) =>
+  ` ✦ ${nueva ? 'Reliquia nueva en tu colección' : 'Reliquia encontrada'}: ${reliquia.n} (+${oro} oro, ya contado).`;
 const textoNivel = ({ subio, nivel, libres }) =>
   subio
     ? ` ⭐ ¡Subiste al nivel ${nivel} de jugador!${libres ? ` Tienes ${libres} ${libres === 1 ? 'punto' : 'puntos'} por repartir en el menú.` : ''}`
@@ -77,6 +79,7 @@ export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas, enSala }) {
     texto:
       (mapa ? mapa + ': ' : '') +
       (pvp || g.pvt > 0 ? textoEnfrentamiento(g, g.pl[yo], victoria) : textoMision(g, cobro, zonas)) +
+      (cobro?.reliquia ? textoReliquia(cobro.reliquia) : '') +
       (cobro ? textoNivel(cobro.jugador) : ''),
     tarjetas: tarjetas(st, cobro),
     objetos: botinDe(st).map(({ it, q }) => ({ it, calidad: q ? { n: QN[q], c: QC[q] } : null })),

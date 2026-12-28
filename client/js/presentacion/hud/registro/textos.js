@@ -1,3 +1,4 @@
+import { textoBono } from '../../../dominio/mundos/reliquias.js';
 import { SELLO } from '../../../dominio/mundos/robo.js';
 
 // Mensajes del robo de vida, tal como los pidió Francisco.
@@ -52,3 +53,11 @@ export const FURIA = {
   titulo: 'Furia final',
   texto: 'El jefe es más rápido y pega más fuerte, y cada segundo empeora. Los subjefes que llegan no dan nada: ¡ve por el jefe!',
 };
+// `jugador`: quién la recogió; vacío si fuiste tú.
+export const deReliquia = ({ reliquia, jugador }) => ({
+  clase: 'reliquia',
+  clave: 'reliquia',
+  importante: true,
+  titulo: 'Reliquia',
+  texto: `${jugador ? jugador + ' encontró' : 'Encontraste'} la reliquia ${reliquia.n}. Todo el equipo gana ${textoBono(reliquia)} en esta misión.`,
+});

@@ -7,6 +7,7 @@ import { comoSeJuega } from './como-se-juega.js';
 import { mapas, monstruos } from './mundo.js';
 import { calidades, objetos, piedras } from './objetos.js';
 import { herrero, otros, pasivas } from './partida.js';
+import { reliquias } from './reliquias.js';
 import { setDragon, setHielo } from './sets.js';
 import { crearEnciclopediaVM } from './viewmodel.js';
 
@@ -21,6 +22,7 @@ const SECCIONES = {
   her: herrero,
   mon: monstruos,
   map: mapas,
+  rel: reliquias,
   otr: otros,
   sv: pasivas,
 };

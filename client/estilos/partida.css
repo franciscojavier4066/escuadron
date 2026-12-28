@@ -741,6 +741,9 @@
 #registro .peligro {
   --c: #fde047;
 }
+#registro .reliquia {
+  --c: #ffe08a;
+}
 #registro .fin {
   opacity: 0;
 }
