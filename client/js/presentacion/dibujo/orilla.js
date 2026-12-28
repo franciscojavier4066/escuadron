@@ -3,7 +3,7 @@ import { WH } from '../../dominio/mundos/mapa.js';
 import { $ } from '../comun/dom.js';
 import { camX, camY } from '../partida/estado.js';
 import { H2, W } from '../partida/lienzo.js';
-import { librarPaneles } from './librar-paneles.js';
+import { librarPaneles, limiteAbajo } from './librar-paneles.js';
 
 // Paneles a los lados que taparían la flecha: la ayuda, el registro, los botones, la tienda y el inventario.
 const PANELES = ['tuto', 'registro', 'potbar', 'gshop', 'gbag'];
@@ -17,7 +17,7 @@ export const enPantalla = (wx, wy) => {
 // y sin que la tape un panel.
 export function puntoEnOrilla(wx, wy) {
   const top = 70,
-    bot = H2 - 190,
+    bot = limiteAbajo($('bottom').querySelector('.bars').getBoundingClientRect(), H2, top),
     lf = 50,
     rt = W - 50,
     cxm = W / 2,
