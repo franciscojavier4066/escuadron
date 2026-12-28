@@ -10,7 +10,7 @@ import { alternarPieza } from '../../../dominio/perfil/arsenal.js';
 const MAX_POCIONES = 3;
 
 // Tienda de la partida. `leerMision` da { oro, nivel, pociones, dificultad }; `pedirPocion` se la pide al anfitrión.
-export function crearTiendaPartidaVM({ leer, guardar, leerMision, pedirPocion }) {
+export function crearTiendaPartidaVM({ leer, guardar, leerMision, pedirPocion, tactil = () => false }) {
   const espacios = () => Math.min(leer().slots, DIF[leerMision().dificultad].sl);
   return {
     estado() {
@@ -20,7 +20,7 @@ export function crearTiendaPartidaVM({ leer, guardar, leerMision, pedirPocion })
         oro: m.oro,
         pociones: POT.map((t, i) => ({
           n: t.n,
-          nota: `${t.d} · tienes ${m.pociones[i]} · tecla ${i + 1}`,
+          nota: `${t.d} · tienes ${m.pociones[i]}${tactil() ? '' : ` · tecla ${i + 1}`}`,
           boton: m.nivel < t.lv ? 'Nivel ' + t.lv : t.p + ' oro',
           sePuede: m.nivel >= t.lv && m.oro >= t.p && m.pociones[i] < MAX_POCIONES,
         })),

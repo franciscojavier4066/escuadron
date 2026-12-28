@@ -1,6 +1,7 @@
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { alPulsar } from '../../comun/clics.js';
 import { $, pintarSiCambia } from '../../comun/dom.js';
+import { tactil } from '../../comun/tactil.js';
 import { SVI } from '../../graficos/iconos.js';
 import { pushAct } from '../../partida/acciones.js';
 import { G, idx } from '../../partida/estado.js';
@@ -17,7 +18,7 @@ const opcionHtml = (o, n) =>
   `<button type="button" class="svk" data-sv="${n}" style="--c:${o.c}"><kbd>${n + 1}</kbd>${SVI[o.i]}<b>${o.n}</b><small class="svl">${o.nota}</small><small>${o.d}</small></button>`;
 
 const ofertaHtml = ({ segundos, opciones }) =>
-  `<div class="svh">✦ Elige una pasiva${segundos ? ` <b>${segundos} s</b>` : ''}<small>${segundos ? 'No recibes daño mientras eliges. Si se acaba el tiempo, te toca la primera' : 'El juego está en pausa: elige con calma'} · teclas 1 2 3 o clic</small></div><div class="svr">${opciones.map(opcionHtml).join('')}</div>`;
+  `<div class="svh">✦ Elige una pasiva${segundos ? ` <b>${segundos} s</b>` : ''}<small>${segundos ? 'No recibes daño mientras eliges. Si se acaba el tiempo, te toca la primera' : 'El juego está en pausa: elige con calma'} · ${tactil() ? 'toca una' : 'teclas 1 2 3 o clic'}</small></div><div class="svr">${opciones.map(opcionHtml).join('')}</div>`;
 
 export function pintarEleccion() {
   const s = vm.estado();

@@ -1,13 +1,16 @@
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
 import { irA } from '../menu/pestanas/vista.js';
+import { tactil } from '../comun/tactil.js';
 import { MENU, PARTIDA } from './paradas.js';
+import { paraDedo } from './paradas-tactil.js';
 import { acomodarRecorrido, cerrarVistaRecorrido, pintarParada } from './vista.js';
 import { vistaParada } from './viewmodel.js';
 
 // Recorrido abierto: { paradas, i, modo, suelta, siguiente, alCerrar }
 let r = null;
 export const recorridoAbierto = () => !!r;
+const segunPantalla = (paradas) => (tactil() ? paraDedo(paradas) : paradas);
 
 function pintar() {
   if (r.modo === 'menu') irA(r.paradas[r.i].pestana);
@@ -27,15 +30,16 @@ export function cerrarRecorrido() {
 }
 // siguiente: botón que lleva del menú a la pantalla de partida { id, texto, hacer }
 export function recorrerMenu(siguiente) {
-  r = { paradas: MENU, i: 0, modo: 'menu', siguiente: { ...siguiente, principal: true } };
+  r = { paradas: segunPantalla(MENU), i: 0, modo: 'menu', siguiente: { ...siguiente, principal: true } };
   pintar();
 }
 export function recorrerPartida(alCerrar) {
-  r = { paradas: PARTIDA, i: 0, modo: 'game', alCerrar };
+  r = { paradas: segunPantalla(PARTIDA), i: 0, modo: 'game', alCerrar };
   pintar();
 }
 function explicar(id) {
-  r = { paradas: MENU, i: MENU.findIndex((p) => p.id === id), modo: 'menu', suelta: true };
+  const paradas = segunPantalla(MENU);
+  r = { paradas, i: paradas.findIndex((p) => p.id === id), modo: 'menu', suelta: true };
   pintar();
 }
 const ACCIONES = {

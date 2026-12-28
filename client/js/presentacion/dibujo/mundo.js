@@ -1,6 +1,6 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { clamp, rnd } from '../../dominio/comun/util.js';
-import { medidasMinimapa } from './minimapa-medidas.js';
+import { minimapaEnLienzo } from './minimapa-lugar.js';
 import { CURM, FCELL, FCOLS, FROWS, WH, ZN, gateY, mapOf } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { RIVH, inRiver, rivY, rivers } from '../../dominio/mundos/rios.js';
@@ -8,6 +8,7 @@ import { QC, idec } from '../../dominio/objetos/calidad.js';
 import { ITEMS } from '../../dominio/objetos/catalogo.js';
 import { CHT, UPG } from '../../dominio/objetos/cofres.js';
 import { $ } from '../comun/dom.js';
+import { tactil } from '../comun/tactil.js';
 import { drawRockPx, envDeco, groundPat, lavaImg } from './escenario.js';
 import { dibujarSueloTerreno, dibujarTormenta, dibujarTormentaMinimapa, dibujarViento } from './terreno.js';
 import { dibujarNubes, dibujarSueloPeste } from './peste.js';
@@ -36,8 +37,10 @@ import { FOG, reveal } from '../partida/niebla.js';
 
 // Lo que conviene encontrar en el minimapa: fisuras, altares y gólems.
 const GRANDES = { Vg: '#f0abfc', Xt: '#fde047', Xg: '#fb7185' };
-const CPAD = { t: 90, b: 220 };
+const MARGEN = { t: 90, b: 220 }, // lo que se ve más allá del mapa, para que la barra no tape al héroe
+  MARGEN_TACTIL = { t: 150, b: 90 };
 export function drawWorld(t, dt) {
+  const CPAD = tactil() ? MARGEN_TACTIL : MARGEN;
   const p = L ? { x: L.x, y: L.y } : { x: WW / 2, y: WH / 2 };
   setCamX(WW > W ? clamp(p.x - W / 2, 0, WW - W) : (WW - W) / 2);
   setCamY(WH + CPAD.t + CPAD.b > H2 ? clamp(p.y - (H2 - CPAD.b + CPAD.t) / 2, -CPAD.t, WH - H2 + CPAD.b) : (WH - H2) / 2);
@@ -534,7 +537,7 @@ export function drawWorld(t, dt) {
   if (G) dibujarEclipse(t);
   // minimapa
   if (G) {
-    const { x: mx, y: my, w: mw, h: mh } = medidasMinimapa(W, H2),
+    const { x: mx, y: my, w: mw, h: mh } = minimapaEnLienzo(),
       s = mw / WW;
     cx.fillStyle = '#0d1330d9';
     cx.fillRect(mx, my, mw, mh);
@@ -654,9 +657,10 @@ export function drawMenuBg(t) {
 }
 export function iniciarMedidas() {
   setInterval(() => {
+    if (tactil()) return; // ahí los paneles no van arriba y abajo sino en las esquinas
     const b = $('bottom');
-    if (b && b.offsetHeight) CPAD.b = b.offsetHeight + 24;
+    if (b && b.offsetHeight) MARGEN.b = b.offsetHeight + 24;
     const w = $('wave');
-    if (w && w.offsetHeight) CPAD.t = w.offsetTop + w.offsetHeight + 16;
+    if (w && w.offsetHeight) MARGEN.t = w.offsetTop + w.offsetHeight + 16;
   }, 500);
 }

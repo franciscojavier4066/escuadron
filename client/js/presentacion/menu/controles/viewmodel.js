@@ -15,12 +15,13 @@ const MODOS = [
   },
 ];
 
-// Lo que el héroe hace solo. `id` es el nombre en el perfil.
+// Lo que el héroe hace solo. `id` es el nombre en el perfil; `dt`, su explicación para quien juega con el dedo.
 const AUTOMATICOS = [
   {
     id: 'auto',
     n: 'Ataque básico automático',
     d: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse ni dejar de caminar. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. En la partida se cambia con la tecla A o el botón Auto.`,
+    dt: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos.`,
     si: 'Ataque básico automático prendido: acércate y tu héroe ataca solo',
     no: 'Ataque básico automático apagado',
   },
@@ -28,18 +29,21 @@ const AUTOMATICOS = [
     id: 'autoh',
     n: 'Habilidades automáticas',
     d: 'Tu héroe lanza solo las habilidades que ya aprendiste cuando hay a quién darle o a quién curar. Con Q W E R también las lanzas tú. Las que te mueven de lugar siempre las decides tú.',
+    dt: 'Tu héroe lanza solo las habilidades que ya aprendiste cuando hay a quién darle o a quién curar. También puedes tocarlas tú. Las que te mueven de lugar siempre las decides tú.',
     si: 'Habilidades automáticas prendidas: tu héroe las lanza solo',
-    no: 'Habilidades automáticas apagadas: lánzalas con Q W E R',
+    no: 'Habilidades automáticas apagadas: lánzalas tú',
   },
 ];
 
-export function crearControlesVM({ leer, guardar }) {
+// `tactil`: dice si se juega con el dedo; ahí no se elige entre ratón y teclado.
+export function crearControlesVM({ leer, guardar, tactil = () => false }) {
   let primeraVez = false;
   return {
     estado: () => ({
       titulo: primeraVez ? '¿Cómo quieres jugar?' : 'Controles',
       primeraVez,
-      automaticos: AUTOMATICOS.map(({ id, n, d }) => ({ id, n, d, prendido: !!leer()[id] })),
+      tactil: tactil(),
+      automaticos: AUTOMATICOS.map(({ id, n, d, dt }) => ({ id, n, d: tactil() ? dt : d, prendido: !!leer()[id] })),
       modos: MODOS.map(({ id, n, d }) => ({ id, n, d, elegido: leer().ctl === id })),
     }),
     abrir: (primera) => (primeraVez = !!primera),
@@ -48,6 +52,7 @@ export function crearControlesVM({ leer, guardar }) {
       const p = leer(),
         a = AUTOMATICOS.find((x) => x.id === id);
       p[id] = p[id] ? 0 : 1;
+      if (tactil() && !p.ctl) p.ctl = MODOS[0].id; // quien no ha elegido controles empieza siempre en automático
       guardar();
       return p[id] ? a.si : a.no;
     },

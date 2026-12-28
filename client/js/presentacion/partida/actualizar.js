@@ -14,6 +14,7 @@ import { GEMS, GK } from '../../dominio/objetos/piedras.js';
 import { POT } from '../../dominio/objetos/pociones.js';
 import { leerEnjambre } from '../../dominio/partida/leer-resumen.js';
 import { $ } from '../comun/dom.js';
+import { tactil } from '../comun/tactil.js';
 import { setToastT, toast, toastT } from '../comun/toast.js';
 import { burst, spawnFx } from '../efectos/crear.js';
 import { impactosDeLluvia } from '../efectos/lluvia-meteoritos.js';
@@ -23,7 +24,7 @@ import { svEvents } from '../hud/pasivas.js';
 import { basicoAutomatico, doAct, mouseWorld, sendAct } from './acciones.js';
 import { blancoAuto, habilidadAuto } from './automatico.js';
 import { achLive, itemLive } from './avisos.js';
-import { KEYS, kbAim, kbMode, kbPt } from './controles.js';
+import { direccion, kbAim, kbPt, sinCursor } from './controles.js';
 import { clientCata, findGame } from './entrar.js';
 import {
   FX,
@@ -120,16 +121,12 @@ export function clientTick(dt, now) {
     sfx('lvl');
   }
   if (!dead && !introLock() && !(st[14] & 4096)) {
-    if (kbMode() && KEYS.size) {
-      const dx = (KEYS.has('ArrowRight') ? 1 : 0) - (KEYS.has('ArrowLeft') ? 1 : 0),
-        dy = (KEYS.has('ArrowDown') ? 1 : 0) - (KEYS.has('ArrowUp') ? 1 : 0);
-      if (dx || dy) {
-        const d = Math.hypot(dx, dy);
-        L.face = Math.atan2(dy, dx);
-        L.tx = clamp(L.x + (dx / d) * 80, 20, WW - 20);
-        L.ty = clamp(L.y + (dy / d) * 80, 20, WH - 20);
-        L.mv = true;
-      }
+    const hacia = direccion();
+    if (hacia) {
+      L.face = Math.atan2(hacia.y, hacia.x);
+      L.tx = clamp(L.x + hacia.x * 80, 20, WW - 20);
+      L.ty = clamp(L.y + hacia.y * 80, 20, WH - 20);
+      L.mv = true;
     }
     // Con el clic derecho sostenido sigue al cursor aunque el mouse no se mueva, también después de un salto.
     if (L.rdrag && !(L.jt > 0)) irA(mouseWorld());
@@ -137,7 +134,7 @@ export function clientTick(dt, now) {
       L.wu -= dt;
       if (L.wu <= 0) {
         L.wu = 0;
-        if (kbMode()) me.a = kbAim();
+        if (sinCursor()) me.a = kbAim();
         sendAct('b');
         L.bs = Math.min(0.3, cdLocal('b') * 0.4);
       }
@@ -149,7 +146,7 @@ export function clientTick(dt, now) {
       L.vx = L.vy = 0;
       if (Math.random() < 0.8) PART.push({ x: L.x, y: L.y, vx: 0, vy: 0, t: 0.3, m: 0.3, c: SLOTC[idx] });
     } else {
-      const camina = L.mv && !(L.wu > 0) && !(L.bs > 0 && !(kbMode() && KEYS.size)) && !(st[14] & 8192),
+      const camina = L.mv && !(L.wu > 0) && !(L.bs > 0 && !hacia) && !(st[14] & 8192),
         rapidez =
           R.sp *
           (1 + 0.12 * ((st[20] || [])[5] || 0) + RUL.ms + ((st[34] || [])[0] || 0) / 100) *
@@ -165,7 +162,7 @@ export function clientTick(dt, now) {
     L.x = clamp(L.x, 20, WW - 20);
     L.y = Math.max(L.y, gateY(G.gz || 0) + 16);
     L.y = clamp(L.y, 20, WH - 20);
-    const w = kbMode() ? kbPt() : mouseWorld();
+    const w = sinCursor() ? kbPt() : mouseWorld();
     me.a = Math.atan2(w.y - L.y, w.x - L.x);
     if (L.cds.b <= 0) {
       const blanco = blancoAuto();
@@ -306,7 +303,7 @@ export function clientTick(dt, now) {
       38: ['¡Llave obtenida! Se abre el paso', '#fde68a', 22],
       39: ['¡Sello falso! Emboscada', '#ff3b5c', 24],
       40: ['¡Furia final del Señor del Abismo!', '#ff1f3d', 26],
-      41: ['¡Llegó el herrero! Acércate y pulsa F', '#fbbf24', 24],
+      41: [tactil() ? '¡Llegó el herrero! Acércate y toca su botón' : '¡Llegó el herrero! Acércate y pulsa F', '#fbbf24', 24],
       42: ['Piso superado', '#4ade80', 22],
       36: ['¡Se enfurece! Embiste más seguido', '#ff1f3d', 22],
       23: ['¡Paso abierto!', '#4ade80', 24],

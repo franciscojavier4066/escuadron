@@ -1,12 +1,16 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { WH } from '../../dominio/mundos/mapa.js';
 import { $ } from '../comun/dom.js';
+import { tactil } from '../comun/tactil.js';
 import { camX, camY } from '../partida/estado.js';
-import { H2, W } from '../partida/lienzo.js';
+import { H2, W, rectEnLienzo } from '../partida/lienzo.js';
 import { librarPaneles, limiteAbajo } from './librar-paneles.js';
 
 // Paneles a los lados que taparían la flecha: la ayuda, el registro, los botones, la tienda y el inventario.
 const PANELES = ['tuto', 'registro', 'potbar', 'gshop', 'gbag'];
+// En un celular la vida va arriba a la izquierda y las habilidades en la esquina: se esquivan como un panel más.
+const PANELES_TACTIL = [...PANELES, 'vitales', 'abil'];
+const ABAJO_TACTIL = 60;
 
 export const enPantalla = (wx, wy) => {
   const sx = wx - camX,
@@ -17,7 +21,7 @@ export const enPantalla = (wx, wy) => {
 // y sin que la tape un panel.
 export function puntoEnOrilla(wx, wy) {
   const top = 70,
-    bot = limiteAbajo($('bottom').querySelector('.bars').getBoundingClientRect(), H2, top),
+    bot = tactil() ? H2 - ABAJO_TACTIL : limiteAbajo(rectEnLienzo($('vitales')), H2, top),
     lf = 50,
     rt = W - 50,
     cxm = W / 2,
@@ -27,14 +31,14 @@ export function puntoEnOrilla(wx, wy) {
     k = Math.min((rt - cxm) / Math.abs(dx || 1e-6), (bot - cym) / Math.abs(dy || 1e-6)),
     a = Math.atan2(dy, dx),
     x = cxm + dx * k,
-    tb = $('team').getBoundingClientRect(),
+    tb = rectEnLienzo($('team')),
     mw = Math.min(200, W * 0.22);
   let y = cym + dy * k;
   if (x < tb.right + 30 && y < tb.bottom + 30) y = tb.bottom + 40;
   if (x > W - mw - 40 && y < (mw * WH) / WW + 50) y = (mw * WH) / WW + 60;
   const libre = librarPaneles(
     { x, y: Math.min(y, bot) },
-    PANELES.map((id) => $(id).getBoundingClientRect()),
+    (tactil() ? PANELES_TACTIL : PANELES).map((id) => rectEnLienzo($(id))),
     W,
     bot,
   );

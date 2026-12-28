@@ -1,0 +1,149 @@
+/* Lo que se ve según se juegue con ratón o con el dedo (body.tactil, ver presentacion/comun/tactil.js). */
+.con-dedo,
+body.tactil .con-raton {
+  display: none;
+}
+body.tactil .con-dedo:not([hidden]) {
+  display: revert;
+}
+/* Zona libre de la cámara y las esquinas redondas del celular: su tamaño lo lee partida/lienzo.js. */
+#orillas {
+  position: fixed;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  visibility: hidden;
+  pointer-events: none;
+}
+body.tactil {
+  touch-action: manipulation; /* sin zoom al tocar dos veces */
+  -webkit-tap-highlight-color: transparent;
+}
+body.tactil .wrap {
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+body.tactil #barraMision {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+body.tactil .ov .box {
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+
+/* Menú en un celular acostado: poca altura, así que todo lo fijo ocupa una sola fila. */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.tactil #title {
+    gap: 6px;
+    padding-top: 3vh;
+  }
+  body.tactil #titleImg {
+    width: min(62vw, 130vh);
+  }
+  body.tactil .tsub {
+    font-size: 13px;
+  }
+  body.tactil #startGame {
+    margin-top: 8px;
+    padding: 8px 40px;
+    font-size: 22px;
+  }
+  body.tactil .thint.con-dedo:not([hidden]) {
+    display: none;
+  }
+  body.tactil .cab {
+    flex-wrap: nowrap;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  body.tactil .cab h1 {
+    flex: none;
+    font-size: 20px;
+  }
+  body.tactil .pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  body.tactil .pill {
+    flex: none;
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  body.tactil span.pill {
+    line-height: 26px;
+  }
+  body.tactil #nivelBarra {
+    min-height: 40px;
+    margin-bottom: 8px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+  body.tactil #nivelBarra > b {
+    font-size: 16px;
+  }
+  body.tactil .pestanas {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    flex-wrap: nowrap;
+    margin-bottom: 10px;
+    background: var(--bg);
+  }
+  body.tactil .pestanas button {
+    flex: 1 1 0;
+    min-height: 42px;
+    padding: 0 4px;
+    font-size: 14px;
+  }
+  body.tactil #barraMision {
+    padding-top: 6px;
+  }
+  body.tactil #barraMision > .wrap {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  body.tactil #lobbyMsg {
+    flex: 1 1 0;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  body.tactil .acciones,
+  body.tactil .acciones .btn {
+    flex: none;
+  }
+  body.tactil .acciones .btn {
+    min-height: 44px;
+  }
+  body.tactil #enc {
+    padding: 8px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left));
+  }
+  body.tactil #enc .encb {
+    max-height: 100%;
+  }
+  body.tactil #enc .ench {
+    padding: 6px 14px;
+  }
+  body.tactil #enc .ench b {
+    font-size: 19px;
+  }
+  body.tactil #enc .ench button {
+    width: 42px;
+    height: 42px;
+  }
+  body.tactil #enc .encc {
+    padding: 10px 14px 14px;
+  }
+  body.tactil .ov h2 {
+    font-size: 26px;
+  }
+  body.tactil #recTarjeta {
+    width: min(340px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 10px 12px;
+    overflow: auto;
+  }
+  body.tactil #recTarjeta p {
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+}

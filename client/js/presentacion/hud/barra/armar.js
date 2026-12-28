@@ -4,9 +4,12 @@ import { $ } from '../../comun/dom.js';
 import { potSvg } from '../../graficos/iconos.js';
 import { costTxt } from '../../textos.js';
 
+// Lo que en la PC se hace con Esc y con F. Las habilidades y el ataque básico están en la barra de abajo.
+const soloTactil =
+  '<button type="button" class="pot shopb con-dedo" data-gp="1" title="Menú" data-icono="☰"></button><button type="button" class="pot shopb con-dedo" id="herreroBtn" data-gf="1" title="Hablar con el herrero" hidden>⚒ Herrero</button>';
 // Botones fijos de la partida: se arman una vez al entrar y barra/vista.js solo cambia sus datos.
 const botonera = (musica, teclado, auto) =>
-  `<button type="button" class="pot shopb" data-gb="1" title="Inventario (tecla I)">Inventario<kbd>I</kbd><b id="bagn">0</b></button><button type="button" class="pot shopb" data-gs="1" title="Tienda (tecla T)">Tienda<kbd>T</kbd></button><button type="button" class="pot shopb" data-gk="1" title="Combinaciones de pasivas (tecla C)">Combos<kbd>C</kbd><b id="combn"></b></button><button type="button" class="pot shopb" data-gm="1" title="Música (tecla M)">Música<kbd>M</kbd><b id="musn">${musica ? 'Sí' : 'No'}</b></button><button type="button" class="pot shopb${auto ? ' on' : ''}" id="autoBtn" data-ga="1" aria-pressed="${!!auto}" title="Ataque básico automático (tecla A)">Auto<kbd>A</kbd><b>${auto ? 'Sí' : 'No'}</b></button><button type="button" class="pot shopb" data-gc="1" title="Configuración de controles">⚙<b id="ctln">${teclado ? 'Teclado' : 'Ratón'}</b></button>`;
+  `<button type="button" class="pot shopb" data-gb="1" title="Inventario (tecla I)" data-icono="🎒"><span>Inventario</span><kbd>I</kbd><b id="bagn">0</b></button><button type="button" class="pot shopb" data-gs="1" title="Tienda (tecla T)" data-icono="🛒"><span>Tienda</span><kbd>T</kbd></button><button type="button" class="pot shopb" data-gk="1" title="Combinaciones de pasivas (tecla C)" data-icono="✦"><span>Combos</span><kbd>C</kbd><b id="combn"></b></button><button type="button" class="pot shopb con-raton" data-gm="1" title="Música (tecla M)">Música<kbd>M</kbd><b id="musn">${musica ? 'Sí' : 'No'}</b></button><button type="button" class="pot shopb con-raton${auto ? ' on' : ''}" id="autoBtn" data-ga="1" aria-pressed="${!!auto}" title="Ataque básico automático (tecla A)">Auto<kbd>A</kbd><b>${auto ? 'Sí' : 'No'}</b></button><button type="button" class="pot shopb" data-gc="1" title="Configuración de controles" data-icono="⚙"><span>⚙</span><b id="ctln">${teclado ? 'Teclado' : 'Ratón'}</b></button>${soloTactil}`;
 const pocion = (p, i) =>
   `<button type="button" class="pot" data-dp="${i}" title="${p.n} · ${p.d}"><i class="pfill" id="pf${i}" style="background:${p.col}40"></i>${potSvg(i)}<kbd>${i + 1}</kbd><b id="potn${i}">0</b></button>`;
 const habilidad = (heroe, k) =>
@@ -17,7 +20,7 @@ export function armarBarra({ heroe, musica, teclado, auto }) {
   $('abil').innerHTML =
     `<div class="sts" id="stc"></div><div class="pots">${POT.map(pocion).join('')}</div>` +
     ['q', 'w', 'e', 'r'].map((k) => habilidad(heroe, k)).join('') +
-    '<div class="spl"><div class="ab mini" id="ab_j"><kbd>D</kbd><small>Destello</small><div class="cd"></div><div class="t"></div></div></div>';
+    '<div class="spl"><div class="ab mini" id="ab_j"><kbd>D</kbd><small>Destello</small><div class="cd"></div><div class="t"></div></div></div><button type="button" class="con-dedo" id="atacar" aria-label="Atacar">⚔</button>';
 }
 export function pintarBotonAuto(prendido) {
   const b = $('autoBtn');

@@ -1,5 +1,6 @@
 import { RKI, rkPts } from '../../dominio/heroes/habilidades.js';
 import { AYUDA, CONTROLES } from './textos.js';
+import { AYUDA_TACTIL, CONTROLES_TACTIL } from './textos-tactil.js';
 import { listaTeclas, mejorables } from './viewmodel.js';
 
 // Ayuda dentro de una misión normal, para quien se saltó el tutorial. Recibe datos y devuelve datos.
@@ -33,17 +34,18 @@ function pendiente(sabe, { nivel, rangos, hayFlecha }) {
 }
 const base = { lista: [], progreso: null, contador: '', cumplido: false, fin: false, acciones: [] };
 
-export function vistaAyuda({ sabe, abierta, teclado, auto, autoh, nivel, rangos, segundos, hayFlecha }) {
+export function vistaAyuda({ sabe, abierta, teclado, tactil = false, auto, autoh, nivel, rangos, segundos, hayFlecha }) {
   if (segundos < ENTRADA) return null;
+  const tecla = tactil ? '' : ' (H)';
   if (abierta)
     return {
       ...base,
       foco: '',
-      etiqueta: `Controles · modo ${teclado ? 'Teclado' : 'Ratón'}`,
+      etiqueta: `Controles · modo ${tactil ? 'Táctil' : teclado ? 'Teclado' : 'Ratón'}`,
       titulo: 'Cómo jugar',
       texto: '',
-      lista: CONTROLES({ teclado, auto, autoh }),
-      acciones: [{ id: 'ayuda', texto: 'Cerrar (H)' }],
+      lista: (tactil ? CONTROLES_TACTIL : CONTROLES)({ teclado, auto, autoh }),
+      acciones: [{ id: 'ayuda', texto: 'Cerrar' + tecla }],
     };
   const id = pendiente(sabe, { nivel, rangos, hayFlecha }),
     porSubir = mejorables(nivel, rangos);
@@ -55,13 +57,13 @@ export function vistaAyuda({ sabe, abierta, teclado, auto, autoh, nivel, rangos,
       etiqueta: '',
       titulo: '',
       texto: '',
-      acciones: [{ id: 'ayuda', texto: '❓ Cómo jugar (H)' }],
+      acciones: [{ id: 'ayuda', texto: '❓ Cómo jugar' + tecla }],
     };
   return {
     ...base,
     foco: id,
     etiqueta: 'Cómo jugar',
-    ...AYUDA[id]({
+    ...(tactil ? AYUDA_TACTIL : AYUDA)[id]({
       teclado,
       auto,
       autoh,
@@ -69,6 +71,6 @@ export function vistaAyuda({ sabe, abierta, teclado, auto, autoh, nivel, rangos,
       mejorables: listaTeclas(porSubir),
       nuevas: listaTeclas(porSubir.filter((k) => !rangos[RKI[k]])),
     }),
-    acciones: [{ id: 'ayuda', texto: 'Ver todos los controles (H)' }],
+    acciones: [{ id: 'ayuda', texto: tactil ? 'Controles' : 'Ver todos los controles (H)' }],
   };
 }

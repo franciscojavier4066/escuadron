@@ -1,5 +1,5 @@
 import { $, esc, teclas } from '../comun/dom.js';
-import { medidasMinimapa } from '../dibujo/minimapa-medidas.js';
+import { minimapaEnPagina } from '../dibujo/minimapa-lugar.js';
 import { ubicar, unir } from './viewmodel.js';
 
 // Ilumina una parte de la pantalla y pone la explicación al lado.
@@ -12,8 +12,7 @@ const visibles = (donde) =>
 
 function rectangulos(donde) {
   if (donde !== 'minimapa') return visibles(donde);
-  const m = medidasMinimapa(innerWidth, innerHeight);
-  return [{ left: m.x, top: m.y, right: m.x + m.w, bottom: m.y + m.h }];
+  return [minimapaEnPagina()];
 }
 export function acomodarRecorrido() {
   if (!zona) return;

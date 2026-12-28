@@ -96,6 +96,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Cómo se ve un menú | su carpeta en `presentacion/menu/` |
 | La barra, tienda o inventario en partida | su carpeta en `presentacion/hud/` |
 | Los datos de un jugador que viajan por la red | `dominio/partida/resumen.js` (se escriben) y `leer-resumen.js` (se leen con nombre) |
+| Jugar con el dedo (celular) | cuándo está activo en `presentacion/comun/tactil.js`; palanca y botones en `presentacion/tactil/`; qué hace cada botón, también con el ratón, en `presentacion/partida/botones.js`; tamaño y lugar en `estilos/tactil.css` y el menú en `estilos/tactil-menu.css`; cuánto se aleja la cámara en `presentacion/partida/lienzo.js`. Un botón nuevo de la partida necesita su `data-icono`, y un texto con teclas, su versión táctil (`conTecla`, `tutorial/textos-tactil.js` y `recorrido/paradas-tactil.js`) |
 | El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |
 | La guía «¿qué es cada cosa?» | paradas y textos en `presentacion/recorrido/paradas.js`; el recuadro en `presentacion/recorrido/vista.js` |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |

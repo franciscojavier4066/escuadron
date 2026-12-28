@@ -9,6 +9,7 @@ const MENOS = Math.round((1 - AUTO_ALCANCE) * 100);
 // Lo básico de la partida, en un solo lugar.
 const TEMAS = [
   '<b>Moverte y atacar:</b> <b>clic derecho</b> moverte · <b>clic izquierdo</b> ataque básico (mantén para seguir atacando)',
+  '<b>En el celular:</b> ponlo en horizontal. Apoya el pulgar en la mitad izquierda y arrástralo para caminar; a la derecha están el ataque (<b>⚔</b>), las habilidades y el destello, y apuntan solos al enemigo más cercano. Lo demás está en los botones de arriba.',
   '<b>Habilidades:</b> <b>Q W E</b> habilidades · <b>R</b> definitiva · cada nivel da 1 punto para aprender o mejorar Q W E (hasta 5) y R (niveles 6, 11 y 16) con el <b>botón naranja</b> que sale sobre la habilidad o <b>Mayús + tecla</b> (si aún no la tienes, basta con su tecla) · un clic en una habilidad la lanza al enemigo más cercano · <b>D</b> destello en línea recta · <b>⚙ Controles</b> para jugar con las flechas',
   `<b>Nivel de jugador:</b> es permanente y se ve arriba en el menú (el nivel 1 a 20 del héroe se reinicia en cada misión). Cada misión da experiencia según el nivel que alcanzó tu héroe, más si ganas y según la dificultad. Cada nivel, hasta el ${NIVEL_JUGADOR_MAXIMO}, da 1 punto para tus estadísticas base (hasta ${MAX_POR_ESTADISTICA} en cada una).`,
   '<b>Dificultad:</b> Normal, Difícil, Experto o Diabólico (la elige el anfitrión). Más difícil = más monstruos, más fuertes, más oro y objetos de mejor calidad: Mejorado (2 estadísticas extra), Épico (3–4) y Diabólico (4 + una pasiva de equipo).',

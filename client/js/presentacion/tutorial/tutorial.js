@@ -6,6 +6,7 @@ import { setH } from '../../dominio/partida/estado.js';
 import { snap } from '../../dominio/partida/resumen.js';
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
+import { tactil } from '../comun/tactil.js';
 import { toast } from '../comun/toast.js';
 import { TITLE } from '../menu/titulo.js';
 import { autoActivo, habilidadesAuto } from '../partida/automatico.js';
@@ -99,6 +100,7 @@ export function actualizarTutorial() {
     rangos: st[24] || [0, 0, 0, 0],
     tu: G.tu,
     teclado: kbMode(),
+    tactil: tactil(),
     auto: autoActivo(),
     autoh: habilidadesAuto(),
     heroe: me.rl,

@@ -41,10 +41,10 @@ function pisoTorre([piso, tipo, quedan], sellos = [], idx) {
 }
 const conJefe = (G) => WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss;
 const ultimoEnemigo = (G) => (G.cat ? 'el Dragón' : conJefe(G) ? 'el Jefe' : 'el jefe del mapa');
-function tarea(G) {
+function tarea(G, tactil) {
   const zona = G.gz || 0,
     faltaPaso = zona < ZN - 1;
-  if (G.wt && G.sm) return '¡Victoria! Habla con el herrero (F) y luego suban a la nave';
+  if (G.wt && G.sm) return `¡Victoria! Habla con el herrero${tactil ? '' : ' (F)'} y luego suban a la nave`;
   if (G.wt) return G.pt ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba' : '¡Victoria! Suban a la nave';
   if (G.sl && G.sl[2] < 100) return `Quédate en el círculo de la semilla hasta que florezca: ${G.sl[2]} %`;
   if (CURM.fisuras && G.zp && G.zp[0] < G.zp[1]) return `Rompe las fisuras: ${G.zp[0]}/${G.zp[1]}`;
@@ -87,12 +87,12 @@ function peligro(G) {
     return V.activa ? '¡Viento eléctrico! No toques las rocas · ' : `Viento en ${Math.ceil(V.falta)} s · `;
   return V.activa ? `¡Ventisca!${CURM.viento.refugios ? ' Ve a una fogata' : ''} · ` : `Ventisca en ${Math.ceil(V.falta)} s · `;
 }
-export function textoObjetivo(G, idx, y) {
+export function textoObjetivo(G, idx, y, tactil = false) {
   if (G.tu) return 'Tutorial';
   const dificultad = G.df ? DIF[G.df].n + ' · ' : '';
   if (CURM.pvp) return dificultad + enfrentamiento(G, idx);
   if (CURM.tower && G.tw && !G.wt) return dificultad + pisoTorre(G.tw, G.se?.[2], idx);
   if (G.cam && !G.wt) return dificultad + camara(G.cam);
   const zona = Math.min(ZN, Math.max(1, ZN - Math.floor(y / ZH)));
-  return dificultad + peligro(G) + (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) + tarea(G);
+  return dificultad + peligro(G) + (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) + tarea(G, tactil);
 }

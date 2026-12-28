@@ -64,6 +64,7 @@ export function pintarBarra(v) {
   v.pociones.forEach(pintarPocion);
   v.habilidades.forEach(pintarHabilidad);
   pintarRecarga($('ab_j'), v.destello);
+  $('herreroBtn').hidden = !v.herrero;
   pintarSiCambia(
     'stats',
     `${v.efectos.map(efectoHtml).join('')}<div class="itr">${pasivasHtml(v.pasivas)}${v.tesoros.map(tesoroHtml).join('')}${v.objetos.map(objetoHtml).join('')}</div>`,

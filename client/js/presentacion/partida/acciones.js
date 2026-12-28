@@ -6,11 +6,12 @@ import { CURM } from '../../dominio/mundos/mapa.js';
 import { POT } from '../../dominio/objetos/pociones.js';
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
+import { conTecla } from '../comun/tactil.js';
 import { toast } from '../comun/toast.js';
 import { spawnFx } from '../efectos/crear.js';
 import { cdLocal } from './actualizar.js';
 import { autoActivo } from './automatico.js';
-import { kbMode, kbPt } from './controles.js';
+import { sinCursor, kbPt } from './controles.js';
 import { G, L, TXT, camX, camY, enPausa, idx, introLock, mouse, seenAct } from './estado.js';
 import { sfx } from '../sonido/efectos.js';
 
@@ -32,7 +33,7 @@ function noEnergy(k, need, have) {
   if (L) TXT.push({ x: L.x, y: L.y - 50, s: 'Sin energía', c: '#60a5fa', z: 16, t: 1, m: 1 });
   sfx('no');
 }
-// `blanco` es a dónde lanzarla; sin él, va hacia el cursor (o al más cercano con el teclado).
+// `blanco` es a dónde lanzarla; sin él, va hacia el cursor (o al más cercano si juega sin cursor).
 export function doAct(k, blanco) {
   if (mode !== 'game' || !G || G.st !== 'play' || enPausa() || introLock() || G.pl[idx][14] & 4096) return;
   const st = G.pl[idx];
@@ -63,7 +64,7 @@ export function doAct(k, blanco) {
   if (k === 'b') {
     if (autoActivo()) return; // lo da el automático, sin detener al héroe ni pegar al aire
     if (L.wu > 0) return;
-    if (!kbMode()) L.mv = false;
+    if (!sinCursor()) L.mv = false;
     const cd = cdLocal('b');
     L.cds.b = cd;
     L.wu = L.wuM = Math.min(0.22, cd * 0.3);
@@ -109,15 +110,15 @@ export function drinkPot(i) {
     return;
   }
   if (!((st[25] || [])[i] > 0)) {
-    toast('No tienes ' + POT[i].n + ': cómprala en la tienda (T)', 1.6);
+    toast('No tienes ' + POT[i].n + ': ' + conTecla('cómprala en la tienda', 'T'), 1.6);
     return;
   }
   pushAct('o' + i);
   sfx('pick');
 }
 export function sendAct(k, blanco) {
-  const w = blanco || (kbMode() ? kbPt() : mouseWorld());
-  if (blanco || kbMode()) me.a = Math.atan2(w.y - L.y, w.x - L.x);
+  const w = blanco || (sinCursor() ? kbPt() : mouseWorld());
+  if (blanco || sinCursor()) me.a = Math.atan2(w.y - L.y, w.x - L.x);
   if (k !== 'b') L.cds[k] = cdLocal(k);
   if (me.rl === 'tempo' && k !== 'b') for (const o of ['q', 'w', 'e', 'r']) if (o !== k && L.cds[o] > 0) L.cds[o] -= 1;
   if (me.rl === 'gorrak' && k === 'r') {
@@ -175,7 +176,7 @@ export function jump() {
     L.jt > 0
   )
     return;
-  const w = kbMode()
+  const w = sinCursor()
       ? { x: L.x + Math.cos(L.face ?? -Math.PI / 2) * 100, y: L.y + Math.sin(L.face ?? -Math.PI / 2) * 100 }
       : mouseWorld(),
     d = Math.hypot(w.x - L.x, w.y - L.y) || 1;

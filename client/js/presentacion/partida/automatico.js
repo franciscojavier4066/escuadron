@@ -9,7 +9,7 @@ import { CURM } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { posOf } from './actualizar.js';
 import { alcanceVisible } from '../../dominio/partida/efectos-objetos.js';
-import { kbMode } from './controles.js';
+import { sinCursor } from './controles.js';
 import { G, L, MV, PV, camX, camY, idx, mouse } from './estado.js';
 import { H2, W } from './lienzo.js';
 
@@ -36,8 +36,8 @@ function enemigos() {
 // Si mantiene el ataque (clic izquierdo o Espacio), siempre cuenta: el cursor, o hacia donde mira con teclado.
 function rumbo() {
   const cursor = () => Math.atan2(mouse.y + camY - L.y, mouse.x + camX - L.x);
-  if (L.atk) return kbMode() ? (L.face ?? -Math.PI / 2) : cursor();
-  if (!kbMode() && !ROLES[me.rl].melee) return performance.now() - mouse.t < APUNTANDO ? cursor() : null;
+  if (L.atk) return sinCursor() ? (L.face ?? -Math.PI / 2) : cursor();
+  if (!sinCursor() && !ROLES[me.rl].melee) return performance.now() - mouse.t < APUNTANDO ? cursor() : null;
   return L.mv ? Math.atan2(L.ty - L.y, L.tx - L.x) : null;
 }
 // A quién le pega solo el héroe en este momento, o null.

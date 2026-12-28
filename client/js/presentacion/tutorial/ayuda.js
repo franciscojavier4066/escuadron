@@ -1,5 +1,6 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
 import { mode } from '../comun/modo.js';
+import { tactil } from '../comun/tactil.js';
 import { autoActivo, habilidadesAuto } from '../partida/automatico.js';
 import { kbMode } from '../partida/controles.js';
 import { G, L, idx } from '../partida/estado.js';
@@ -41,6 +42,7 @@ export function ayudaDeMision() {
     sabe: leerSabe(prof),
     abierta,
     teclado: kbMode(),
+    tactil: tactil(),
     auto: autoActivo(),
     autoh: habilidadesAuto(),
     nivel: st[2],
