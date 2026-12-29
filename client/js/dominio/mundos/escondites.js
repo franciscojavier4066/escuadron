@@ -34,6 +34,18 @@ function enSuZona(p) {
   return lejos(p, inicio) > LEJOS_DEL_INICIO && (ZN < 2 || p.y > ZH); // la última zona es la del jefe
 }
 
+// Donde cabe algo que hay que ir a buscar: sin rocas ni peligros fijos encima, y con camino para llegar.
+export const sueloLibre = (p, cuerpo, mid) =>
+  !tocaRoca(p.x, p.y, cuerpo, mid) &&
+  !cercaDeFranja(p.y, cuerpo) &&
+  alcanzable(p.x, p.y, mid) &&
+  ![
+    [0, 0],
+    [cuerpo, 0],
+    [-cuerpo, 0],
+    [0, cuerpo],
+    [0, -cuerpo],
+  ].some(([a, b]) => peligroso(p.x + a, p.y + b, mid));
 export function sirveDeEscondite(p, mid, ocupados = []) {
   return (
     p.x > orilla() &&
@@ -44,16 +56,7 @@ export function sirveDeEscondite(p, mid, ocupados = []) {
     p.y % ZH < ZH - 140 &&
     delCamino(p) >= FUERA_DEL_CAMINO &&
     enSuZona(p) &&
-    !tocaRoca(p.x, p.y, CUERPO, mid) &&
-    !cercaDeFranja(p.y, CUERPO) &&
-    alcanzable(p.x, p.y, mid) &&
-    ![
-      [0, 0],
-      [CUERPO, 0],
-      [-CUERPO, 0],
-      [0, CUERPO],
-      [0, -CUERPO],
-    ].some(([a, b]) => peligroso(p.x + a, p.y + b, mid)) &&
+    sueloLibre(p, CUERPO, mid) &&
     !ocupados.some((o) => lejos(o, p) < SEPARADO)
   );
 }

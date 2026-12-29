@@ -15,6 +15,7 @@ import { makePacks } from './grupos.js';
 import { sortearMeteorito } from './meteorito.js';
 import { sembrar } from './peste/semilla.js';
 import { empezarConPasivas } from './pasivas.js';
+import { ponerPlantasEnergia } from './planta-energia.js';
 import { puertos } from './puertos.js';
 import { ponerReliquia } from './reliquia.js';
 import { snap } from './resumen.js';
@@ -116,6 +117,7 @@ export function newHost(R) {
   if (!CURM.arena) spawnChests(h);
   sembrar(h);
   ponerReliquia(h);
+  ponerPlantasEnergia(h);
   makePacks(h);
   h.meteo = sortearMeteorito();
   ponerReloj(h);
@@ -163,6 +165,7 @@ export function enterCata(h) {
   h.aw = [];
   h.dr = [];
   h.ch = [];
+  ponerPlantasEnergia(h);
   h.w = 11;
   h.t = Math.max(h.t, 7);
   ponerReloj(h);
