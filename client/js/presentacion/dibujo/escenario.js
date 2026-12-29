@@ -445,6 +445,19 @@ export function mapThumb(lay, boss, cata, wide) {
       q.fillRect(x + 2, y - 1, 5, 7);
     }
   }
+  if (lay === 'perimetro' || lay === 'muralla' || lay === 'cataclismo') {
+    // El campamento al centro y sus torres alrededor.
+    q.fillStyle = '#fbbf24';
+    q.fillRect((w >> 1) - 3, (h >> 1) - 2, 6, 5);
+    q.fillStyle = '#c2410c';
+    q.fillRect((w >> 1) - 1, (h >> 1) - 4, 2, 2);
+    q.fillStyle = '#e2e8f0';
+    const n = { perimetro: 4, muralla: 5, cataclismo: 6 }[lay];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 6.283 + 0.6;
+      q.fillRect(Math.round(w / 2 + Math.cos(a) * w * 0.2), Math.round(h / 2 + Math.sin(a) * h * 0.36) - 1, 2, 3);
+    }
+  }
   if (lay === 'raices') {
     q.strokeStyle = '#fde047';
     q.beginPath();

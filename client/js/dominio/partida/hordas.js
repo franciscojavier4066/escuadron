@@ -41,7 +41,7 @@ function alcanzar(h, live) {
     }
 }
 
-export const hayHordas = (h) => !CURM.tower && !CURM.pvp && !h.tt;
+export const hayHordas = (h) => !CURM.tower && !CURM.pvp && !CURM.vigilia && !h.tt;
 export function pasoHordas(h, live, dt) {
   if (!hayHordas(h)) return;
   if (h.ex) {

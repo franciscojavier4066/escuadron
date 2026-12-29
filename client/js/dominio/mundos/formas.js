@@ -21,4 +21,7 @@ export const FORMAS = {
   azufre: { sueltas: 6 },
   cadenas: { paredes: 3, sueltas: 4 },
   catedral: { sueltas: 5 },
+  perimetro: { sueltas: 6 },
+  muralla: { sueltas: 7 },
+  cataclismo: { sueltas: 7 },
 };

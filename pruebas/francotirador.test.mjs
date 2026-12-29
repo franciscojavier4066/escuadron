@@ -49,20 +49,20 @@ const hastaCambiar = (h, m, dt = DT) => {
 
 const MAPAS = WORLDS.flatMap((w, i) => (w.maps || []).map((m, k) => ({ m, wm: [i, k] })));
 for (const { m: mapa, wm } of MAPAS)
-  test(`${mapa.n}: ${mapa.pvp ? 'sin francotiradores' : 'exactamente 6, en puestos distintos y donde se puede llegar'}`, () => {
+  test(`${mapa.n}: ${mapa.pvp || mapa.vigilia ? 'sin francotiradores' : 'exactamente 6, en puestos distintos y donde se puede llegar'}`, () => {
     for (let s = 1; s <= 4; s++) {
       semilla(s);
       const { h, P } = partida(jugador('mago', { wm }));
       hostTick(DT);
       const L = francos(h);
-      assert.equal(L.length, mapa.pvp ? 0 : 6);
+      assert.equal(L.length, mapa.pvp || mapa.vigilia ? 0 : 6);
       L.forEach((m, i) => {
         assert.equal(m.t, varianteDe(CURM).t);
         assert.ok(sirveDePuesto(m.puesto, m.zona, h.mid), `puesto ${i}`);
         assert.ok(Math.hypot(m.x - P.x, m.y - P.y) > 350);
         for (const q of L.slice(i + 1)) assert.ok(Math.hypot(m.x - q.x, m.y - q.y) > 160);
       });
-      if (mapa.z >= 3) assert.ok(mapa.pvp || new Set(L.map((m) => m.zona)).size >= 3);
+      if (mapa.z >= 3) assert.ok(!L.length || new Set(L.map((m) => m.zona)).size >= 3);
     }
   });
 
@@ -221,7 +221,7 @@ test('cada mundo tiene su variante y su bala deja su efecto', () => {
   };
   const vistos = new Set();
   WORLDS.forEach((w, i) => {
-    if (!w.maps || w.maps[0].pvp) return;
+    if (!w.maps || w.maps[0].pvp || w.maps[0].vigilia) return;
     const { h, P, m } = duelo(0, [i, 0], 'mago');
     vistos.add(m.t);
     assert.ok(MON[m.t].franco);

@@ -2,6 +2,7 @@ import { PESTE } from './peste.js';
 import { TORMENTA } from './tormenta.js';
 import { VACIO } from './vacio.js';
 import { CARMESI } from './carmesi.js';
+import { VIGILIA } from './vigilia.js';
 import { ESQUIRLA, FRAGMENTO } from './materiales.js';
 
 export const WORLDS = [
@@ -151,6 +152,7 @@ export const WORLDS = [
   TORMENTA,
   VACIO,
   CARMESI,
+  VIGILIA,
 ];
 export const LAYN = {
     arena: 'Arena abierta',
@@ -184,6 +186,9 @@ export const LAYN = {
     azufre: 'Azufre y sangre',
     cadenas: 'Jaulas',
     catedral: 'Eclipse',
+    perimetro: 'Defensa',
+    muralla: 'Defensa por tres flancos',
+    cataclismo: 'Gran defensa',
   },
   LENN = { 1: 'Oleadas', 3: 'Corto', 4: 'Medio', 5: 'Medio', 7: 'Largo' };
 export const CATA = { n: 'Catacumba del Dragón', z: 2, lay: 'catacumba' };

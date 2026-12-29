@@ -3,6 +3,7 @@ import { MATERIALES } from '../../dominio/mundos/materiales.js';
 import { QC, QN } from '../../dominio/objetos/calidad.js';
 import { ITEM } from '../../dominio/objetos/catalogo.js';
 import { GEMS, GK } from '../../dominio/objetos/piedras.js';
+import { WORLDS } from '../../dominio/mundos/mundos.js';
 import { botinDe, nombreMapa } from '../../dominio/perfil/recompensas.js';
 
 const num = (n) => Math.round(+n || 0).toLocaleString('es-MX');
@@ -17,10 +18,16 @@ function textoEnfrentamiento(g, st, victoria) {
   const final = !victoria ? 'Te eliminaron.' : g.ps.length < 2 ? '¡Aguantaste los 3 minutos!' : '¡Fuiste el último héroe en pie!';
   return `${final} Eliminaste a ${+(st && st[37]) || 0} héroes.`;
 }
+function hastaDonde(g, zonas) {
+  if (!g.vg) return `llegaron a la zona ${g.zr || 1} de ${zonas}.`;
+  const total = WORLDS[g.wd | 0].maps[g.mp | 0].vigilia.oleadas.length,
+    cayo = !g.win && g.vg[5][0] <= 0;
+  return `${cayo ? 'cayó el campamento. Llegaron' : 'llegaron'} a la oleada ${Math.max(1, g.vg[0])} de ${total}.`;
+}
 function textoMision(g, cobro, zonas) {
   const { oro, oroGanado, abierto, logros, gastadas } = cobro || {};
   return [
-    `llegaron a la zona ${g.zr || 1} de ${zonas}.`,
+    hastaDonde(g, zonas),
     g.win ? ' ¡Mapa completado!' : '',
     abierto ? ` Se abrió: ${abierto}.` : '',
     logros?.length ? ` 🏆 Logros nuevos: ${logros.map((a) => `${a.t} (+${a.g} oro)`).join(', ')}.` : '',

@@ -14,7 +14,7 @@ import { fisurasRotas } from './vacio/fisuras.js';
 import { avanceSemilla, juntoASemilla } from './peste/semilla.js';
 
 export function makePacks(h) {
-  if (CURM.pvp || CURM.arena) {
+  if (CURM.pvp || CURM.arena || CURM.vigilia) {
     h.pk = [];
     return;
   }
@@ -66,7 +66,7 @@ export function zoneInfo(h, z) {
   return [ps.filter((p) => p.s).length, Math.ceil(ps.length * 0.6)];
 }
 export function hordeTick(h, live, dt) {
-  if (CURM.tower || CURM.pvp || CURM.arena || h.st !== 'play' || h.hd === 2) return;
+  if (CURM.tower || CURM.pvp || CURM.arena || CURM.vigilia || h.st !== 'play' || h.hd === 2) return;
   if (!h.hd) {
     if (h.t > 8 && !meteoritoOcupado(h, live) && live.some((P) => !P.dead && P.y < WH / 2)) {
       h.hd = 1;

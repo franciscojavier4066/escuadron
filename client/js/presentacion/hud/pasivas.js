@@ -7,6 +7,7 @@ import { eventoTerreno } from '../efectos/terreno.js';
 import { eventoPeste } from '../efectos/peste.js';
 import { eventoCarmesi } from '../efectos/carmesi.js';
 import { eventoVacio } from '../efectos/vacio.js';
+import { eventoVigilia } from '../efectos/vigilia.js';
 import { eventoTormenta } from '../efectos/tormenta.js';
 import { eventoFuria } from '../efectos/furia.js';
 import { eventoFranco } from '../efectos/francotirador.js';
@@ -36,6 +37,7 @@ export function svEvents() {
     else if (k[0] === 'q') eventoPeste(k, x, y);
     else if (k[0] === 'v') eventoVacio(k, x, y, a);
     else if (k[0] === 'c') eventoCarmesi(k, x, y, a, b);
+    else if (k[0] === 'k') eventoVigilia(k, x, y, a, b);
     else if (k[0] === 't') eventoTormenta(k, x, y);
     else if (k[0] === 'x') eventoTerreno(k, x, y, a, b);
     else if (k[0] === 'o') eventoObjeto(k, x, y, a, b);

@@ -1,6 +1,6 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { ease, easeIn } from '../../dominio/comun/util.js';
-import { WH } from '../../dominio/mundos/mapa.js';
+import { inicioDelMapa } from '../../dominio/mundos/mapa.js';
 import { ENVC } from './escenario.js';
 import { drawSmith } from './objetos.js';
 import { SLOTC } from '../graficos/figuras.js';
@@ -74,7 +74,7 @@ function shipPose(a, LX, LY) {
 export function drawShipFx(t) {
   const a = introAge(),
     LX = WW / 2,
-    LY = WH - 400;
+    LY = inicioDelMapa().y - 140;
   if (a >= 0 && a < 5.2) {
     const P = shipPose(a, LX, LY);
     const sh = a < 1.2 ? ease(a / 1.2) : a < 3.6 ? 1 : 1 - easeIn((a - 3.6) / 1.4);

@@ -16,6 +16,7 @@ import { ataquesGuardian } from './meteorito-guardianes.js';
 import { objetivoDe } from './objetivo.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
 import { prisa } from './tiempo.js';
+import { asediar } from './vigilia/asediar.js';
 
 // Quemaduras y veneno sobre los monstruos.
 export function pasoQuemaduras(h, dt) {
@@ -58,6 +59,7 @@ function pasoMonstruo(h, m, live, dt) {
   if (MON[m.t].stat) return;
   const D = MON[m.t];
   const T = objetivoDe(m, live);
+  if (m.asedia && asediar(h, m, T, dt)) return;
   if (!T) return;
   if (m.pvh && Math.hypot(T.x - m.x, T.y - m.y) > 620) return;
   if (m.flee > 0) {

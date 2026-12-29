@@ -8,6 +8,8 @@ import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
 import { MON } from '../../../dominio/mundos/monstruos.js';
 import { WORLDS } from '../../../dominio/mundos/mundos.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
+import { leerVigilia } from '../../../dominio/partida/vigilia/leer.js';
+import { tareaVigilia } from '../vigilia/viewmodel.js';
 import { TWN } from '../../../dominio/partida/torre.js';
 
 // Texto de arriba: qué tiene que hacer el equipo ahora. `G` es la partida, `y` la altura del héroe en el mapa.
@@ -92,6 +94,7 @@ export function textoObjetivo(G, idx, y, tactil = false) {
   const dificultad = G.df ? DIF[G.df].n + ' · ' : '';
   if (CURM.pvp) return dificultad + enfrentamiento(G, idx);
   if (CURM.tower && G.tw && !G.wt) return dificultad + pisoTorre(G.tw, G.se?.[2], idx);
+  if (G.vg) return dificultad + (G.wt ? '¡Bastión a salvo! Suban a la nave' : tareaVigilia(leerVigilia(G.vg)));
   if (G.cam && !G.wt) return dificultad + camara(G.cam);
   const zona = Math.min(ZN, Math.max(1, ZN - Math.floor(y / ZH)));
   return dificultad + peligro(G) + (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) + tarea(G, tactil);

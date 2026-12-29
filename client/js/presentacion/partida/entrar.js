@@ -1,7 +1,7 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { hostG, me, myPeer, peers, push } from '../../datos/sala.js';
 import { WW } from '../../dominio/comun/constantes.js';
-import { CURM, FCOLS, FROWS, WH, setMap, setMapCata } from '../../dominio/mundos/mapa.js';
+import { CURM, FCOLS, FROWS, WH, inicioDelMapa, setMap, setMapCata } from '../../dominio/mundos/mapa.js';
 import { runeSet } from '../../dominio/objetos/runas.js';
 import { dupInfo } from '../../dominio/partida/crear.js';
 import { pvSpots } from '../../dominio/partida/enfrentamiento.js';
@@ -88,11 +88,12 @@ export function enterGame(g) {
   me.act = [];
   me.rdy = 0;
   const a = (idx / Math.max(1, g.ps.length)) * Math.PI * 2,
+    inicio = inicioDelMapa(),
     pvp0 = CURM.pvp ? pvSpots()[Math.max(0, idx) % 5] : null;
   setFOG(new Uint8Array(FCOLS * FROWS));
   setL({
-    x: pvp0 ? pvp0[0] : WW / 2 + Math.cos(a) * 90,
-    y: pvp0 ? pvp0[1] : WH - 260 + Math.sin(a) * 90,
+    x: pvp0 ? pvp0[0] : inicio.x + Math.cos(a) * 90,
+    y: pvp0 ? pvp0[1] : inicio.y + Math.sin(a) * 90,
     tx: 0,
     ty: 0,
     mv: false,
@@ -107,7 +108,7 @@ export function enterGame(g) {
     lvl: 1,
     res: false,
   });
-  if (CURM.arena) FOG.fill(1); // la Cámara se ve entera
+  if (CURM.arena || CURM.vigilia) FOG.fill(1); // se ven enteros: hay que saber de dónde viene cada enemigo
   setFX([]);
   setTXT([]);
   setPART([]);
@@ -129,8 +130,8 @@ export function enterGame(g) {
   me.y = L.y;
   setMode('game');
   $('menu').style.display = 'none';
-  ['team', 'wave', 'bottom', 'toast', 'registro', 'palanca', 'girar'].forEach(
-    (i) => ($(i).style.display = i === 'bottom' ? 'grid' : 'block'),
+  ['team', 'wave', 'defensa', 'bottom', 'toast', 'registro', 'palanca', 'girar'].forEach(
+    (i) => ($(i).style.display = i === 'bottom' ? 'grid' : i === 'defensa' ? 'flex' : 'block'),
   );
   $('potbar').style.display = 'flex';
   armarBarra({ heroe: me.rl, musica: MUS.on, teclado: kbMode(), auto: prof.auto });

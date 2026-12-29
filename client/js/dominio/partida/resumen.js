@@ -30,6 +30,7 @@ import { infoRumbo } from './rumbo.js';
 import { infoSellos } from './sellos.js';
 import { infoTiempo } from './tiempo.js';
 import { twInfo } from './torre.js';
+import { infoVigilia } from './vigilia/vigilia.js';
 import { BKK } from '../perfil/logros.js';
 
 // La red solo manda los primeros monstruos: los jefes, los francotiradores y lo que está fijo van antes, para que siempre se vean.
@@ -55,6 +56,7 @@ export function snap() {
     ls: infoLosas(h),
     hz: infoCharcos(h),
     cam: infoArena(h),
+    vg: infoVigilia(h),
     vz: infoVacios(h),
     cq: infoToxicos(h),
     sl: infoSemilla(h),

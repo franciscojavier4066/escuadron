@@ -1,7 +1,7 @@
 import { prof, saveProf } from '../../datos/perfil-repositorio.js';
 import { hostG, me, myPeer, push, rcode, setHostG, syncMe } from '../../datos/sala.js';
 import { CURM, ZN } from '../../dominio/mundos/mapa.js';
-import { defMap } from '../../dominio/mundos/progreso.js';
+import { proximoMapa } from '../../dominio/mundos/progreso.js';
 import { endHost } from '../../dominio/partida/crear.js';
 import { H, setH } from '../../dominio/partida/estado.js';
 import { cobrarMision } from '../../dominio/perfil/recompensas.js';
@@ -29,7 +29,7 @@ function cobrar(g, st, resultado) {
     ahora: Date.now(),
     fecha: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
   });
-  if (resultado === 'Victoria' || g.cat) me.wm = defMap(prof); // propone el siguiente mapa
+  if (resultado === 'Victoria' || g.cat) me.wm = proximoMapa(prof, g.wd | 0, g.mp | 0); // propone el siguiente mapa
   saveProf();
   syncMe(); // la siguiente misión empieza con el equipo como quedó
   return cobro;
@@ -60,7 +60,7 @@ export function toMenu() {
     setH(null);
     setHostG(null);
   }
-  ['team', 'wave', 'bottom', 'toast', 'potbar', 'svc', 'registro', 'palanca', 'girar'].forEach(
+  ['team', 'wave', 'defensa', 'bottom', 'toast', 'potbar', 'svc', 'registro', 'palanca', 'girar'].forEach(
     (i) => ($(i).style.display = 'none'),
   );
   pintarPanel(null);

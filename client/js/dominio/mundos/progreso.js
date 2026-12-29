@@ -16,7 +16,11 @@ export const worldDone = (p, w) => {
 };
 export const worldOpen = (p, w) => !WORLDS[w].soon && (w === 0 || WORLDS[w].free || worldDone(p, WORLDS[w].req ?? w - 1));
 // Un mapa ya ganado sigue abierto aunque falten los de antes: así queda quien ganó el Santuario cuando era el único.
-export const mapOpen = (p, w, m) => worldOpen(p, w) && (m === 0 || wpOf(p, w)[m - 1] >= 0 || wpOf(p, w)[m] >= 0);
+// En los mundos libres (`free`) todos los mapas están abiertos: no piden nada.
+export const mapOpen = (p, w, m) =>
+  worldOpen(p, w) && (m === 0 || WORLDS[w].free || wpOf(p, w)[m - 1] >= 0 || wpOf(p, w)[m] >= 0);
+// Qué mapa se propone al terminar uno: en un mundo libre, el que sigue ahí mismo si falta ganarlo.
+export const proximoMapa = (p, w, m) => (WORLDS[w]?.free && wpOf(p, w)[m + 1] < 0 ? [w, m + 1] : defMap(p));
 export function defMap(p) {
   for (let w = 0; w < WORLDS.length; w++) {
     if (!worldOpen(p, w)) continue;

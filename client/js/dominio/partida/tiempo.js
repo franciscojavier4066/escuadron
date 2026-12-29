@@ -10,7 +10,8 @@ import { svEvt } from './pasivas.js';
 const jugadores = (h) => h.pl.filter((P) => !P.left).length;
 const alguno = (lista) => lista[Math.floor(Math.random() * lista.length)];
 
-export const tieneReloj = (h) => !CURM.tower && !CURM.pvp && !h.tt;
+// En la Torre y en Enfrentamiento no hay; en el Bastión de la Vigilia cada oleada lleva su propia cuenta.
+export const tieneReloj = (h) => !CURM.tower && !CURM.pvp && !CURM.vigilia && !h.tt;
 // Empieza a contar al aterrizar y otra vez al entrar a la Catacumba, que es otro mapa.
 export function ponerReloj(h) {
   h.limite = h.t + segundosDeMision(ZN, h.df);

@@ -49,7 +49,7 @@ function avanzarMundo(p, g) {
     primeraVez = ganados[m] < 0;
   ganados[m] = Math.max(ganados[m], g.df | 0);
   p.wp = { ...p.wp, [mundo.id]: ganados };
-  if (!primeraVez) return '';
+  if (!primeraVez || mundo.free) return ''; // en un mundo libre ya estaba todo abierto
   if (m + 1 < mundo.maps.length) return ganados[m + 1] < 0 ? mundo.maps[m + 1].n : '';
   return WORLDS.filter((x, i) => !x.soon && !x.free && i > 0 && (x.req ?? i - 1) === w)
     .map((x) => x.n)
@@ -92,14 +92,16 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
   p.tot.m++;
   if (victoria) p.tot.win++;
   p.tot.k += +st[13] || 0;
-  p.tot.best = Math.max(p.tot.best, +(g.zr || 0));
+  // Defender no es avanzar por zonas: ahí `zona` dice la oleada y no cuenta para la mejor.
+  const zona = g.vg ? g.vg[0] : +(g.zr || 0);
+  if (!g.vg) p.tot.best = Math.max(p.tot.best, zona);
   const logros = sumarLogros(p, st, ahora);
   p.hist = [
     {
       d: fecha,
       rl: heroe,
       r: resultado + (mapa ? ' · ' + mapa : ''),
-      w: +(g.zr || 0),
+      w: zona,
       lvl: +st[2] || 1,
       k: +st[13] || 0,
       g: oroGanado,

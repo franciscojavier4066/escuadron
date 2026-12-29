@@ -56,7 +56,7 @@ const eventos = (h, k) => (h.sev || []).filter((e) => e[1] === k);
 
 test('Bastión Carmesí se abre al ganar la Grieta del Vacío y no toca los perfiles guardados', () => {
   assert.equal(WORLDS[WORLDS[MUNDO].req].id, 'vacio');
-  assert.equal(MUNDO, WORLDS.length - 1);
+  assert.equal(MUNDO, 10); // su lugar no cambia: viaja por la red y se guarda la elección
   const todo = [0, 1, 2, 3, 0],
     viejo = normProf({ wp: { ceniza: todo, vacio: todo } });
   assert.deepEqual(viejo.wp.vacio, todo);
