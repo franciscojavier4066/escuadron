@@ -36,6 +36,11 @@ export const maxEn = (rl, l) => {
   const E = ENER[rl].e;
   return Math.round(E[0] + E[1] * (l - 1));
 };
+// Energía que recupera por segundo: la de su héroe y nivel, más la parte `extra` de su energía máxima (puntos y objetos).
+export const regeneracionDeEnergia = (P, extra) => {
+  const [, , base, porNivel] = ENER[P.rl].e;
+  return base + porNivel * (P.lvl - 1) + energiaMaxima(P) * extra;
+};
 export const hpCost = (rl, k, mh) => {
   const h = ENER[rl].h;
   return h ? Math.round(mh * h[k]) : 0;

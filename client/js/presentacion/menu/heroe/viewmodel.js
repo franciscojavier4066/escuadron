@@ -1,3 +1,4 @@
+import { ENER } from '../../../dominio/heroes/energia.js';
 import { CLS, CLS_IDS, ROLES, ROLE_IDS } from '../../../dominio/heroes/heroes.js';
 import { abDmgTxt, costTxt } from '../../textos.js';
 
@@ -20,7 +21,8 @@ export function crearHeroeVM({ leer, guardar }) {
     estado() {
       const { role, name } = leer(),
         rol = CLS(role),
-        R = ROLES[role];
+        R = ROLES[role],
+        [energia, , porSegundo] = ENER[role].e;
       return {
         nombre: name,
         roles: CLS_IDS.map((id) => ({
@@ -37,7 +39,7 @@ export function crearHeroeVM({ leer, guardar }) {
           elegido: id === role,
         })),
         pasiva: R.pas,
-        basico: `${R.melee ? 'Golpe cuerpo a cuerpo en cono' : 'Disparo a distancia'} · ${Math.round(R.hp)} vida · ${R.ar} armadura · ${R.mr} res. mágica`,
+        basico: `${R.melee ? 'Golpe cuerpo a cuerpo en cono' : 'Disparo a distancia'} · ${Math.round(R.hp)} vida · ${R.ar} armadura · ${R.mr} res. mágica · ${energia ? `${energia} energía, +${porSegundo} por segundo` : 'no usa energía'}`,
         habilidades: ['q', 'w', 'e', 'r'].map((k) => ({
           tecla: k.toUpperCase(),
           definitiva: k === 'r',

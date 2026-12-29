@@ -15,6 +15,7 @@ const NOMBRE = {
   cdr: ['de velocidad de habilidades', 1],
   ms: ['de velocidad de movimiento', 1],
   ten: ['de tenacidad', 1],
+  ren: ['de energía por segundo', 1],
 };
 export function describir(s) {
   const partes = Object.entries(s).map(([k, v]) => {

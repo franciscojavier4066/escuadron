@@ -47,6 +47,7 @@ export function leerJugador(st = []) {
     tesoros: lista(st[20], []),
     energia: st[21],
     energiaMax: st[22],
+    energiaPorSegundo: (st[34] || [])[3] || 0,
     rangos: st[24] || [0, 0, 0, 0],
     pociones: st[25] || [0, 0, 0],
     ataque: st[26] || 0,

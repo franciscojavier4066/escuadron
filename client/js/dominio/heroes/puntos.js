@@ -8,6 +8,7 @@ export const PUNTOS = [
   { id: 'resistencia', da: 1 },
   { id: 'critico', da: 0.005 },
   { id: 'velocidad', da: 0.005 },
+  { id: 'regeneracion', da: 0.001 }, // parte de la energía máxima por segundo
 ];
 export const MAX_POR_ESTADISTICA = 10;
 

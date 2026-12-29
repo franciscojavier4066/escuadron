@@ -100,7 +100,7 @@
 }
 .bline {
   display: grid;
-  grid-template-columns: 60px 1fr 92px;
+  grid-template-columns: 60px 1fr 140px;
   gap: 8px;
   align-items: center;
   font-variant-numeric: tabular-nums;
@@ -110,6 +110,7 @@
   margin: 0;
 }
 .bline span:last-child {
+  white-space: nowrap;
   text-align: right;
   color: var(--mute);
 }

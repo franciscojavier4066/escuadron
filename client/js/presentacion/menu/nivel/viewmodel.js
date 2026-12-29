@@ -13,6 +13,13 @@ const TEXTOS = {
   resistencia: { n: 'Res. mágica', c: '#a78bfa', base: (R) => R.mr, nota: 'Contra daño mágico' },
   critico: { n: 'Crítico', c: '#ff7a59', pct: true, base: (R) => R.crit },
   velocidad: { n: 'Velocidad', c: '#5eead4', pct: true, base: () => 0, nota: 'Caminas más rápido' },
+  regeneracion: {
+    n: 'Energía por segundo',
+    c: '#22d3ee',
+    pct: true,
+    base: (R, rol) => (ENER[rol].e[0] ? ENER[rol].e[2] / ENER[rol].e[0] : 0),
+    nota: 'De tu energía máxima',
+  },
 };
 const valor = (v, pct) => (pct ? `${num(Math.round(v * 1000) / 10)} %` : num(v));
 
@@ -23,7 +30,7 @@ export function crearNivelVM({ leer, guardar }) {
       R = ROLES[p.role],
       puntos = p.pts[id] || 0,
       deBase = base(R, p.role),
-      sinEnergia = id === 'energia' && !deBase;
+      sinEnergia = (id === 'energia' || id === 'regeneracion') && !deBase;
     return {
       id,
       n,
