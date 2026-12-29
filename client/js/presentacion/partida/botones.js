@@ -8,6 +8,7 @@ import { abrirControles, alternarAuto } from '../menu/controles/vista.js';
 import { abrirHerrero } from '../menu/herrero/vista.js';
 import { musToggle } from '../sonido/musica.js';
 import { drinkPot, jump, pulsarHabilidad } from './acciones.js';
+import { kbPt } from './controles.js';
 import { G, L } from './estado.js';
 
 // Lo que hace cada botón de la partida, venga del ratón, del dedo o de su tecla.
@@ -47,5 +48,5 @@ export function usarBarra(donde) {
     casilla = donde.closest('.ab');
   if (pocion) drinkPot(+pocion.dataset.dp);
   else if (casilla?.id === 'ab_j') jump();
-  else if (casilla) pulsarHabilidad(casilla.id.slice(3));
+  else if (casilla && L) pulsarHabilidad(casilla.id.slice(3), kbPt());
 }

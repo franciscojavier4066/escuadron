@@ -5,7 +5,7 @@ import { elegirPasiva, eligiendoPasiva } from '../hud/eleccion/vista.js';
 import { alternarBolsa } from '../hud/inventario/vista.js';
 import { alternarTienda } from '../hud/tienda/vista.js';
 import { alternarAuto } from '../menu/controles/vista.js';
-import { doAct, drinkPot, jump, mouseWorld, upAct } from './acciones.js';
+import { doAct, drinkPot, jump, mouseWorld, pulsarHabilidad } from './acciones.js';
 import { alternarSalida, hablarConHerrero, usarBarra, usarBotonera } from './botones.js';
 import { KEYS, kbMode } from './controles.js';
 import { L, enPausa, introLock, mouse, setMarker } from './estado.js';
@@ -52,10 +52,7 @@ export function iniciarEntrada() {
     const k = { KeyQ: 'q', KeyW: 'w', KeyE: 'e', KeyR: 'r' }[e.code];
     if (k) {
       e.preventDefault();
-      if (!e.repeat) {
-        if (e.shiftKey) upAct(k);
-        else doAct(k);
-      }
+      if (!e.repeat) pulsarHabilidad(k);
     }
     if (e.code === 'KeyD') {
       e.preventDefault();

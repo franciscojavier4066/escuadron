@@ -132,7 +132,7 @@ export const PARTIDA = [
     donde: ['#ab_q', '#ab_w', '#ab_e', '#ab_r'],
     titulo: 'Tus habilidades',
     texto:
-      'Pasa el cursor sobre una para ver qué hace. Si tiene un botón naranja encima, haz clic ahí para aprenderla o subirla. El número grande son los segundos que le faltan.',
+      'Pasa el cursor sobre una para ver qué hace. Si tiene un botón naranja encima, pulsa su tecla o haz clic en ella para aprenderla o subirla. El número grande son los segundos que le faltan.',
   },
   {
     id: 'destello',

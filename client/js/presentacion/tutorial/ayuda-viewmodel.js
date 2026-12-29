@@ -1,4 +1,4 @@
-import { RKI, rkPts } from '../../dominio/heroes/habilidades.js';
+import { rkPts } from '../../dominio/heroes/habilidades.js';
 import { AYUDA, CONTROLES } from './textos.js';
 import { AYUDA_TACTIL, CONTROLES_TACTIL } from './textos-tactil.js';
 import { listaTeclas, mejorables } from './viewmodel.js';
@@ -69,7 +69,6 @@ export function vistaAyuda({ sabe, abierta, teclado, tactil = false, auto, autoh
       autoh,
       puntos: rkPts(nivel, rangos),
       mejorables: listaTeclas(porSubir),
-      nuevas: listaTeclas(porSubir.filter((k) => !rangos[RKI[k]])),
     }),
     acciones: [{ id: 'ayuda', texto: tactil ? 'Controles' : 'Ver todos los controles (H)' }],
   };

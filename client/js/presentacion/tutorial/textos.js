@@ -11,7 +11,7 @@ export const AYUDA = {
   }),
   mejorar: (c) => ({
     titulo: c.puntos === 1 ? 'Tienes 1 punto de habilidad' : `Tienes ${c.puntos} puntos de habilidad`,
-    texto: `Haz clic en el botón naranja que está sobre la habilidad${c.nuevas ? `, o pulsa ${c.nuevas} para aprenderla` : `, o mantén [Mayús] y pulsa ${c.mejorables}`}. Ganas 1 punto por nivel.`,
+    texto: `Pulsa ${c.mejorables} para aprenderla o subirla, o haz clic en su botón naranja. Ganas 1 punto por nivel.`,
   }),
   atacar: (c) => ({
     titulo: 'Ataca',
@@ -39,7 +39,7 @@ export const CONTROLES = (c) => [
   c.auto
     ? 'Ataque automático: prendido, pega solo pero llega menos lejos. Se apaga con [A]'
     : '¿Que ataque solo? Prende el ataque automático con [A]',
-  'Subir una habilidad: botón naranja sobre ella, o [Mayús] + [Q] [W] [E] [R]',
+  'Subir una habilidad: si tiene el botón naranja encima, pulsa su tecla o haz clic en ella',
   c.autoh
     ? 'Habilidades automáticas: prendidas, tu héroe las lanza solo. Se apagan en [⚙]'
     : '¿Que las habilidades salgan solas? Préndelo en [⚙]',
@@ -113,7 +113,7 @@ export const TEXTOS = {
     titulo: '¡Listo para la misión!',
     texto: 'Ya sabes lo básico. Recuerda esto en las misiones:',
     lista: [
-      'Cada vez que subas de nivel, gasta tu punto con el botón naranja que sale sobre tus habilidades, o con [Mayús] + [Q] [W] [E] [R].',
+      'Cada vez que subas de nivel, gasta tu punto: pulsa la tecla de la habilidad que tenga el botón naranja encima, o haz clic en ella.',
       'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
       'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
       'Toca los «?» que sueltan los monstruos para ganar una pasiva. Con [C] ves cuáles se combinan.',
