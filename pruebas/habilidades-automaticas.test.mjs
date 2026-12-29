@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { AUTOMATICAS, habilidadAutomatica } from '../client/js/dominio/heroes/habilidades-automaticas.js';
+import { ENER, maxEn } from '../client/js/dominio/heroes/energia.js';
 import { ROLE_IDS } from '../client/js/dominio/heroes/heroes.js';
 import { hostActions } from '../client/js/dominio/partida/acciones.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
@@ -10,7 +11,8 @@ import { jugador, partida, siempre } from './ayudas.mjs';
 const TODAS = ['q', 'w', 'e', 'r'];
 const yo = (mas = {}) => ({ x: 0, y: 0, vida: 1, ...mas });
 const en = (x, mas = {}) => ({ x, y: 0, t: 'r', ...mas });
-const elige = (rl, enemigos, mas = {}) => habilidadAutomatica({ rl, yo: yo(), listas: TODAS, enemigos, ...mas });
+const elige = (rl, enemigos, mas = {}) =>
+  habilidadAutomatica({ rl, yo: yo(), listas: TODAS, aprendidas: TODAS, energia: 1e4, enemigos, ...mas });
 
 test('sin enemigos cerca, ningún héroe gasta sus habilidades', () => {
   for (const rl of ROLE_IDS) {
@@ -27,6 +29,35 @@ test('solo lanza las que están listas y no a quien no recibe daño ni a las pla
   assert.equal(elige('mago', [en(300)], { listas: ['q'] }).k, 'q');
   assert.equal(elige('mago', [en(300)], { listas: [] }), null);
   assert.equal(elige('mago', [en(300, { inv: true }), en(100, { t: 'P' })]), null);
+});
+
+test('la habilidad barata no se gasta la energía de las demás', () => {
+  const { q, w, e, r } = ENER.tirador.c,
+    cerca = [en(300), en(320)];
+  // W y E listas: no lanza Q con lo justo, junta para la que toca y al lanzarla queda para la otra.
+  assert.equal(elige('tirador', cerca, { listas: ['q', 'w', 'e'], energia: q }), null);
+  assert.equal(elige('tirador', cerca, { listas: ['q', 'w', 'e'], energia: w + e }).k, 'w');
+  // Aunque las otras se estén recargando, les guarda su energía para cuando el jugador las quiera.
+  const max = Math.max(w, e);
+  assert.equal(elige('tirador', cerca, { listas: ['q'], energia: q + max - 1 }), null);
+  assert.equal(elige('tirador', cerca, { listas: ['q'], energia: q + max }).k, 'q');
+  // Con una sola aprendida no hay nada que guardar.
+  assert.equal(elige('tirador', cerca, { listas: ['q'], aprendidas: ['q'], energia: q }).k, 'q');
+  // Con la definitiva lista, siempre queda energía para lanzarla.
+  assert.equal(elige('tirador', cerca, { listas: ['q', 'r'], energia: q + r - 1 }), null);
+  assert.equal(elige('tirador', cerca, { listas: ['q', 'r'], energia: q + r }).k, 'q');
+});
+
+test('a cualquier nivel cabe en la barra la energía que cada habilidad pide para salir sola', () => {
+  for (const rl of ROLE_IDS)
+    for (const nivel of [3, 6, 18])
+      for (const k of Object.keys(AUTOMATICAS[rl])) {
+        const listas = nivel < 6 ? ['q', 'w', 'e'] : TODAS;
+        if (!listas.includes(k)) continue;
+        const { c } = ENER[rl],
+          otras = k === 'r' ? 0 : Math.max(...listas.filter((o) => o !== k).map((o) => c[o]));
+        assert.ok(c[k] + otras <= maxEn(rl, nivel), `${rl} ${k} nivel ${nivel}`);
+      }
 });
 
 test('la definitiva espera a que haya varios enemigos o un jefe', () => {

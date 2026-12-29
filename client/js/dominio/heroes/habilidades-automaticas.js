@@ -44,11 +44,26 @@ export const AUTOMATICAS = {
 const ORDEN = ['r', 'w', 'e', 'q'];
 const VIDA_PARA_PAGAR = 0.5; // quien paga con vida no ataca solo por debajo de esto
 
+// Energía que hace falta para lanzarla sola: su costo y lo que cuesta la más cara de las otras que ya aprendió.
+// La definitiva solo se reserva cuando está recargada, y al lanzarse no guarda nada: tarda mucho y sale en el momento importante.
+// Sin esa reserva, la más barata se gasta la energía apenas alcanza y el jugador nunca puede usar las demás.
+const energiaNecesaria = (costos, k, { aprendidas, listas }) =>
+  costos[k] +
+  (k === 'r' ? 0 : Math.max(0, ...aprendidas.filter((o) => o !== k && (o !== 'r' || listas.includes(o))).map((o) => costos[o])));
+
 // Qué habilidad lanzar ahora y a dónde: { k, x, y }, o null.
 //   yo { x, y, vida }   aliados [{ x, y, vida, caido }]   vida: de 0 a 1
-//   listas    teclas aprendidas, recargadas y con energía
+//   aprendidas  teclas que ya tiene
+//   listas    las aprendidas que están recargadas, alcance o no la energía
+//   energia   la que tiene ahora
 //   enemigos  [{ x, y, t, inv }]
-export function habilidadAutomatica({ rl, yo, aliados = [], listas, enemigos }) {
+// Si la que toca aún no tiene energía, espera a juntarla en vez de gastarla en una más barata.
+export function habilidadAutomatica({ energia, ...caso }) {
+  const elegida = conveniente(caso);
+  return elegida && energia >= energiaNecesaria(ENER[caso.rl].c, elegida.k, caso) ? elegida : null;
+}
+// La primera que sirve en este momento, sin mirar la energía.
+function conveniente({ rl, yo, aliados = [], listas, enemigos }) {
   const d = (p) => Math.hypot(p.x - yo.x, p.y - yo.y),
     blancos = enemigos.filter((m) => !m.inv && !SOLO_A_MANO.includes(m.t)).sort((a, b) => d(a) - d(b));
   for (const k of ORDEN) {

@@ -1,7 +1,7 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { me, myPeer } from '../../datos/sala.js';
 import { blancoAutomatico } from '../../dominio/heroes/basico.js';
-import { ENER, hpCost } from '../../dominio/heroes/energia.js';
+import { hpCost } from '../../dominio/heroes/energia.js';
 import { habilidadAutomatica } from '../../dominio/heroes/habilidades-automaticas.js';
 import { RKI } from '../../dominio/heroes/habilidades.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
@@ -60,16 +60,16 @@ const lugar = (i) => {
 export function habilidadAuto() {
   if (!habilidadesAuto() || L.jt > 0) return null;
   const st = G.pl[idx],
-    E = ENER[me.rl],
-    listas = Object.keys(RKI).filter(
-      (k) => (st[24] || [])[RKI[k]] > 0 && !(L.cds[k] > 0) && (st[21] || 0) >= E.c[k] && st[0] > hpCost(me.rl, k, st[1]) + 1,
-    );
+    aprendidas = Object.keys(RKI).filter((k) => (st[24] || [])[RKI[k]] > 0),
+    listas = aprendidas.filter((k) => !(L.cds[k] > 0) && st[0] > hpCost(me.rl, k, st[1]) + 1);
   if (!listas.length) return null;
   return habilidadAutomatica({
     rl: me.rl,
     yo: { x: L.x, y: L.y, vida: vidaDe(st) },
     aliados: aliados(),
+    aprendidas,
     listas,
+    energia: st[21] || 0,
     enemigos: enemigos(),
   });
 }
