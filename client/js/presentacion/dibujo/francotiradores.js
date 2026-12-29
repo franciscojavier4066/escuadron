@@ -1,8 +1,7 @@
-import { FRANCO, varianteDe } from '../../dominio/mundos/francotiradores.js';
+import { FRANCO } from '../../dominio/mundos/francotiradores.js';
 import { hastaRoca } from '../../dominio/mundos/obstaculos.js';
-import { CURM } from '../../dominio/mundos/mapa.js';
 import { RIFLE } from '../graficos/francos-sprites.js';
-import { G, L, idx } from '../partida/estado.js';
+import { G, L, MV, idx } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
 import { enPantalla, puntoEnOrilla } from './orilla.js';
 
@@ -14,7 +13,7 @@ const LASER = '#ff2d3d',
 
 const miras = () => (G?.fr || []).map(([id, x, y, a, carga, quien]) => ({ id, x, y, a: a / 100, carga, quien }));
 const apuntando = () => miras().filter((m) => m.carga <= 100);
-const meApuntan = () => apuntando().filter((m) => m.quien === idx);
+const meApuntan = () => apuntando().filter((m) => m.quien === idx || m.quien < 0); // -1: le apunta a la base
 
 export function dibujarLaseres(t) {
   for (const m of apuntando()) {
@@ -64,9 +63,9 @@ function cargaSobre(m, parte, fijo) {
 }
 // El rifle gira hacia el objetivo y, al disparar, salta hacia atrás y vuelve.
 export function dibujarRifles() {
-  const im = RIFLE[varianteDe(CURM).t];
-  if (!im) return;
   for (const m of miras()) {
+    const im = RIFLE[MV.get(m.id)?.t]; // en el Bastión de la Vigilia se juntan los de todos los mundos
+    if (!im) continue;
     const golpe = m.carga > 100 ? (200 - m.carga) / 100 : 0,
       izquierda = Math.cos(m.a) < 0;
     cx.save();

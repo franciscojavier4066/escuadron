@@ -1,6 +1,6 @@
 import { mezclar } from '../../comun/util.js';
 import { METEORITOS } from '../meteoritos.js';
-import { MON } from '../monstruos.js';
+import { ENJAMBRE, MON } from '../monstruos.js';
 
 // La reserva del Bastión de la Vigilia: de aquí salen los subjefes, jefes y meteoritos de cada oleada.
 // Se arma con lo que ya existe en MON y METEORITOS: un jefe o un meteorito nuevo entra solo, sin tocar las oleadas.
@@ -10,6 +10,10 @@ const jefes = Object.keys(MON).filter((t) => MON[t].boss && !MON[t].guardian);
 
 export const JEFES = jefes.filter(esFinal);
 export const SUBJEFES = jefes.filter((t) => !esFinal(t));
+export const HORDA = ENJAMBRE;
+export const TIRADORES = Object.keys(MON).filter((t) => MON[t].franco);
+// Construcciones enemigas que sirven en cualquier mapa: raíz que cura, colmena, altar de sangre y ataúd.
+export const APOYOS = ['Po', 'Pc', 'Xt', 'Xc'];
 export const TIPOS_METEORITO = METEORITOS.map((_, i) => i);
 
 const mundoDe = (t) => MON[t]?.mundo || t;

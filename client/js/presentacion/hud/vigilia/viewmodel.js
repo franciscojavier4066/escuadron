@@ -7,11 +7,12 @@ import { PREMIOS } from '../../../dominio/partida/vigilia/premios.js';
 const cuantos = (n, uno, varios) => (n ? [`${n} ${n === 1 ? uno : varios}`] : []);
 const juntar = (partes) => partes.join(', ').replace(/, ([^,]*)$/, ' y $1');
 const porDonde = (flancos) => (flancos.length === 4 ? 'por todos lados' : `por ${juntar(flancos.map((f) => 'el ' + f))}`);
-export const textoTrae = ({ subjefes, jefes, meteoritos }) =>
+export const textoTrae = ({ subjefes, jefes, meteoritos, francos = 0 }) =>
   juntar([
     ...cuantos(jefes, 'jefe', 'jefes'),
     ...cuantos(subjefes, 'subjefe', 'subjefes'),
     ...cuantos(meteoritos, 'meteorito', 'meteoritos'),
+    ...cuantos(francos, 'francotirador', 'francotiradores'),
   ]);
 
 // Lo de arriba: qué oleada va, o por dónde viene la que sigue y qué trae.
@@ -63,7 +64,12 @@ export function avisoVigilia(k, a, b, V) {
   const e = V.estructuras[a],
     enPie = V.meteoritos.filter((m) => !m.cae).length;
   if (k === 'ko') {
-    const trae = textoTrae({ jefes: Math.floor(b / 10), subjefes: b % 10, meteoritos: V.trae.meteoritos });
+    const trae = textoTrae({
+      jefes: Math.floor(b / 10),
+      subjefes: b % 10,
+      meteoritos: V.trae.meteoritos,
+      francos: V.trae.francos,
+    });
     return {
       toast: `⚔ ¡Oleada ${a} de ${V.total}!${trae ? ` Llegan ${trae}` : ''}`,
       dura: 3,

@@ -263,6 +263,7 @@ test('alerta: una sola aunque apunten varios, y otra cuando pasa la espera', () 
   assert.equal(vm.revisar('m', [mira(1, 0, 150)], 0, 20), null, 'ya disparó');
   assert.ok(vm.revisar('m', [mira(1)], 0, 21));
   assert.ok(vm.revisar('otra', [mira(1)], 0, 22), 'otra misión empieza de cero');
+  assert.match(vm.revisar('base', [mira(1, -1)], 0, 23).texto, /a la base/);
 });
 
 // Lo que hace durante `seg` segundos, con todo el turno de los monstruos. `cada(k)` mueve al héroe.

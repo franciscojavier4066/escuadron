@@ -32,8 +32,10 @@ const VARIANTES = {
   vacio: { t: 'Fv', efecto: 'sin-escudo' },
   carmesi: { t: 'Fs', efecto: null }, // el suyo roba vida y marca (`roba` y `marca` en monstruos.js)
   abismo: { t: 'Fa', efecto: 'fuego' },
+  vigilia: { t: 'Fb', efecto: 'fuego' },
   catacumba: { t: 'Fd', efecto: 'fuego' },
 };
+export const efectoDe = (t) => Object.values(VARIANTES).find((v) => v.t === t)?.efecto;
 export const varianteDe = (mapa) => (mapa.drag ? VARIANTES.catacumba : VARIANTES[WORLDS[mapa.w]?.id]) || VARIANTES.ceniza;
 
 // En qué zona va cada uno: repartidos desde la primera hasta la última.

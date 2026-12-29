@@ -4,9 +4,11 @@ import { DIF } from '../../mundos/dificultad.js';
 import { CURM, WH, pushOut } from '../../mundos/mapa.js';
 import { MON } from '../../mundos/monstruos.js';
 import { grupoDe } from '../../mundos/poblacion.js';
-import { FLANCOS, centroVigilia } from '../../mundos/vigilia/defensa.js';
+import { FLANCOS, FRANCOS, HORDA_VIGILIA, centroVigilia } from '../../mundos/vigilia/defensa.js';
 import { spawnMon } from '../grupos.js';
 import { svEvt } from '../pasivas.js';
+import { apostar, cabeOtroFranco } from './francos.js';
+import { cabeOtroDeHorda, pasoApoyos, prepararRefuerzos } from './refuerzos.js';
 import { cabeOtroMeteorito } from './meteoritos.js';
 
 // Las oleadas: 'descanso' (se anuncia la que sigue) → 'pelea' → … → 'fin'. Una oleada acaba al limpiarla o al acabarse su
@@ -39,6 +41,8 @@ function empezar(h) {
     subjefes = Array.from({ length: O.subjefes }, V.bolsas.subjefe).map((t) => [t, C.vida.subjefe]);
   V.grandes.push(...mezclar([...jefes, ...subjefes]));
   V.porCaer += O.meteoritos;
+  V.francos += O.francos;
+  prepararRefuerzos(h, jugadores(h));
   const c = centroVigilia();
   svEvt('ko', c.x, c.y, V.ola, O.jefes * 10 + O.subjefes);
 }
@@ -54,16 +58,21 @@ function puntoDe(flanco) {
     y: clamp(c.y + dy * LEJOS + (dy ? 0 : ancho), 60, WH - 60),
   };
 }
+const algunLado = (V) => V.lados[Math.floor(Math.random() * V.lados.length)];
 function salir(h, t, vida = 1) {
-  const p = puntoDe(h.vg.lados[Math.floor(Math.random() * h.vg.lados.length)]);
+  const p = puntoDe(algunLado(h.vg));
   spawnMon(t);
   const m = Object.assign(h.mons[h.mons.length - 1], p, { asedia: 1, oleada: 1, ola: 1 });
-  m.hp *= vida;
-  m.mh *= vida;
+  // Con más de tres héroes no basta con mandar más: también llegan más fuertes.
+  const f = 1 + CURM.vigilia.grupoGrande * Math.max(0, jugadores(h) - 3);
+  m.hp *= vida * f;
+  m.mh *= vida * f;
+  m.dmg *= f;
   pushOut(m, m.r, h.mid);
   return m;
 }
-const vivos = (h, grandes) => h.mons.filter((m) => m.ola && m.hp > 0 && !!MON[m.t].boss === grandes).length;
+const vivos = (h, grandes) => h.mons.filter((m) => m.ola && m.hp > 0 && !!MON[m.t].boss === grandes && !MON[m.t].enjambre).length;
+const vivosDeHorda = (h) => h.mons.filter((m) => m.ola && m.hp > 0 && MON[m.t].enjambre).length;
 const cabeOtroGrande = (h) => vivos(h, true) < CURM.vigilia.grandesJuntos;
 
 function hacerSalir(h, dt) {
@@ -73,6 +82,12 @@ function hacerSalir(h, dt) {
     salir(h, V.cola.pop());
     V.sale = ENTRE_COMUNES;
   }
+  V.saleHorda = (V.saleHorda || 0) - dt;
+  if (V.horda.length && V.saleHorda <= 0 && cabeOtroDeHorda(h, jugadores(h))) {
+    const m = salir(h, V.horda.shift());
+    if (m.id % HORDA_VIGILIA.asedian) m.asedia = 0;
+    V.saleHorda = ENTRE_COMUNES;
+  }
   V.saleGrande = (V.saleGrande || 0) - dt;
   if (V.grandes.length && V.saleGrande <= 0 && cabeOtroGrande(h)) {
     const [t, vida] = V.grandes.shift(),
@@ -80,6 +95,19 @@ function hacerSalir(h, dt) {
     V.saleGrande = ENTRE_GRANDES;
     svEvt('kj', m.x, m.y, Object.keys(MON).indexOf(t), FLANCOS.indexOf(V.lados[0]));
   }
+}
+// Los francotiradores no cuentan para acabar la oleada: siguen disparando, también en el descanso, hasta que los cazan.
+function llegaFranco(h, dt) {
+  const V = h.vg;
+  V.saleFranco = (V.saleFranco || 0) - dt;
+  if (!V.francos || V.saleFranco > 0 || !cabeOtroFranco(h)) return;
+  const flanco = algunLado(V);
+  spawnMon(V.bolsas.tirador());
+  const m = Object.assign(h.mons[h.mons.length - 1], puntoDe(flanco), { oleada: 1 });
+  pushOut(m, m.r, h.mid);
+  apostar(h, m, flanco);
+  V.francos--;
+  V.saleFranco = FRANCOS.entre;
 }
 // Devuelve true cuando se sobrevivió a la última.
 export function pasoOleadas(h, dt) {
@@ -90,9 +118,18 @@ export function pasoOleadas(h, dt) {
     return false;
   }
   hacerSalir(h, dt);
+  llegaFranco(h, dt);
+  pasoApoyos(h, dt);
   const ultima = V.ola === oleadasDelMapa().length,
     faltaCaer = V.porCaer > 0 && cabeOtroMeteorito(h),
-    limpia = !V.cola.length && !V.grandes.length && !faltaCaer && !vivos(h, true) && !vivos(h, false);
+    limpia =
+      !V.cola.length &&
+      !V.horda.length &&
+      !vivosDeHorda(h) &&
+      !V.grandes.length &&
+      !faltaCaer &&
+      !vivos(h, true) &&
+      !vivos(h, false);
   // La última no termina hasta que llegaron todos los jefes y meteoritos que le tocan.
   const sobrevivida = V.t <= 0 && (!ultima || (!V.grandes.length && !faltaCaer));
   if (!limpia && !sobrevivida) return false;
@@ -101,4 +138,5 @@ export function pasoOleadas(h, dt) {
   svEvt('kf', centroVigilia().x, centroVigilia().y, V.ola);
   return false;
 }
-export const quedanDeOleada = (h) => h.vg.cola.length + h.vg.grandes.length + vivos(h, true) + vivos(h, false);
+export const quedanDeOleada = (h) =>
+  h.vg.cola.length + h.vg.horda.length + h.vg.grandes.length + vivosDeHorda(h) + vivos(h, true) + vivos(h, false);

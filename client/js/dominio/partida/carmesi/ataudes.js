@@ -6,11 +6,14 @@ import { llamarEn, repartirFijos } from '../terreno/estructuras.js';
 export const ATAUD = { cerca: 210, aviso: 0.9, vampiros: 2, radio: 100 };
 const SEPARADOS = 520;
 
-export function pasoAtaudes(h, live, dt) {
+function repartir(h) {
   if (!CURM.ataudes) return;
   const z = Math.min(h.gz || 0, ZN - 1);
   h.ataudes = h.ataudes || [];
   h.ataudes[z] = h.ataudes[z] || repartirFijos(h, 'Xc', z, CURM.ataudes, SEPARADOS);
+}
+export function pasoAtaudes(h, live, dt) {
+  repartir(h);
   h.emboscadas = h.emboscadas || [];
   for (const m of h.mons) {
     if (m.t !== 'Xc' || m.hp <= 0 || !live.some((P) => !P.bd && Math.hypot(P.x - m.x, P.y - m.y) < ATAUD.cerca)) continue;

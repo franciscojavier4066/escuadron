@@ -17,7 +17,12 @@ export function leerVigilia(vg) {
     quedan,
     flancos: FLANCOS.filter((_, k) => lados & (1 << k)),
     // Lo que trae la oleada que se pelea o, en el descanso, la que sigue.
-    trae: { subjefes: sigue?.subjefes || 0, jefes: sigue?.jefes || 0, meteoritos: sigue?.meteoritos || 0 },
+    trae: {
+      subjefes: sigue?.subjefes || 0,
+      jefes: sigue?.jefes || 0,
+      meteoritos: sigue?.meteoritos || 0,
+      francos: sigue?.francos || 0,
+    },
     estructuras: estructurasDelMapa().map((e, i) => {
       const [vida, estado, tiro] = E.slice(i * 3, i * 3 + 3);
       return {
