@@ -49,12 +49,12 @@ function tarea(G, tactil) {
   if (G.sl && G.sl[2] < 100) return `Quédate en el círculo de la semilla hasta que florezca: ${G.sl[2]} %`;
   if (CURM.fisuras && G.zp && G.zp[0] < G.zp[1]) return `Rompe las fisuras: ${G.zp[0]}/${G.zp[1]}`;
   if (G.zp && G.zp[0] < G.zp[1])
-    return `Explora la zona: sigue la flecha · ${G.zp[0]}/${G.zp[1]} grupos y sale ${faltaPaso ? 'el subjefe' : ultimoEnemigo(G)}`;
-  if (faltaPaso) return `Sigue la flecha y derrota al subjefe ${zona + 1} para abrir el paso`;
-  if (G.cat) return 'Sigue la flecha y derrota al Dragón';
-  if (conJefe(G)) return 'Sigue la flecha y derrota al Jefe';
+    return `Explora la zona · ${G.zp[0]}/${G.zp[1]} grupos y sale ${faltaPaso ? 'el subjefe' : ultimoEnemigo(G)}`;
+  if (faltaPaso) return `Busca y derrota al subjefe ${zona + 1} para abrir el paso`;
+  if (G.cat) return 'Busca y derrota al Dragón';
+  if (conJefe(G)) return 'Busca y derrota al Jefe';
   const ultimo = subjefeDe(CURM, ZN - 1);
-  return `Sigue la flecha y derrota al jefe del mapa: ${ultimo === 'S' ? 'Acechador' : MON[ultimo].n} alfa`;
+  return `Busca y derrota al jefe del mapa: ${ultimo === 'S' ? 'Acechador' : MON[ultimo].n} alfa`;
 }
 function camara([ola, quedan, , descanso, falta]) {
   const total = oleadasDe(CURM.arena),

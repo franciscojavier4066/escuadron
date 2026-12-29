@@ -28,9 +28,9 @@ export const AYUDA = {
       : `Pulsa la tecla de la habilidad que aprendiste, o haz clic en ella${c.teclado ? '' : '. Con la tecla apuntas con el cursor'}. Gasta energía y luego se recarga.`,
   }),
   avanzar: () => ({
-    titulo: 'Sigue la flecha',
+    titulo: 'Avanza por el mapa',
     texto:
-      'Te lleva a los enemigos. Encuentra varios grupos y sale el subjefe: derrótalo para abrir el paso. Al final te espera el Jefe; véncelo para ganar.',
+      'Una flecha te indica el camino unos segundos. Encuentra varios grupos y sale el subjefe: derrótalo para abrir el paso. Al final te espera el Jefe; véncelo para ganar.',
   }),
 };
 export const CONTROLES = (c) => [

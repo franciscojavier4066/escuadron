@@ -1,9 +1,13 @@
+import { ZH } from '../../dominio/mundos/mapa.js';
 import { RUMBOS } from '../../dominio/partida/rumbo.js';
 import { tactil } from '../comun/tactil.js';
 import { G, L, idx } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
+import { enPantalla } from './orilla.js';
+import { nuevoTurno, turnoDeFlecha } from './turno-flecha.js';
 
 // Flecha junto a tu héroe hacia lo que sigue en la misión. `G.rb` = [índice en RUMBOS, x, y].
+// No está siempre: cuándo sale y cuánto dura lo decide turno-flecha.js.
 const ESTILO = {
   explorar: ['Enemigos', '#ffd166'],
   subjefe: ['Subjefe', '#ff7a1a'],
@@ -13,21 +17,39 @@ const ESTILO = {
   semilla: ['Semilla', '#a3e635'],
   fisura: ['Fisura', '#c084fc'],
 };
+const AVISO = ['Avanza', '#ffd166'];
 const DISTANCIA = 130,
   DISTANCIA_TACTIL = 88, // en un celular, más cerca para que no quede bajo la ayuda
   CERCA = 280; // más cerca ya se ve en pantalla
 
-function rumbo() {
-  const [i, x, y] = G?.rb || [],
-    [nombre, color] = ESTILO[RUMBOS[i]] || [];
-  return nombre ? { x, y, nombre, color } : null;
-}
+let mision = null, // { mid, turno }
+  flecha = null; // la de este cuadro, también para el minimapa
+
 // Si tú o un compañero cayó, lo primero es revivir: esa flecha ya existe.
 const alguienCaido = () => G.pl.some((st) => st[6] && !st[15]);
 
+function elegir() {
+  if (!G || !L || !G.pl[idx]) return null;
+  if (mision?.mid !== G.mid) mision = { mid: G.mid, turno: nuevoTurno() };
+  const [i, x, y] = G.rb || [],
+    destino = ESTILO[RUMBOS[i]] ? { id: RUMBOS[i], x, y } : null,
+    r = turnoDeFlecha(mision.turno, {
+      t: G.ht2 || 0,
+      etapa: G.gz || 0,
+      zona: Math.floor(L.y / ZH),
+      yo: L,
+      destino,
+      enVista: !!destino && enPantalla(x, y),
+      ocupada: alguienCaido(),
+    });
+  if (!r) return null;
+  const [nombre, color] = r.aviso ? AVISO : ESTILO[r.id];
+  return { ...r, nombre, color };
+}
+
 export function dibujarRumbo(t) {
-  const r = rumbo();
-  if (!r || !L || !G.pl[idx] || alguienCaido()) return;
+  const r = (flecha = elegir());
+  if (!r) return;
   const dx = r.x - L.x,
     dy = r.y - L.y;
   if (Math.hypot(dx, dy) < CERCA) return;
@@ -61,8 +83,8 @@ export function dibujarRumbo(t) {
   cx.restore();
 }
 export function dibujarRumboMinimapa(mx, my, s, t) {
-  const r = rumbo();
-  if (!r) return;
+  const r = flecha;
+  if (!r || r.aviso) return;
   cx.strokeStyle = r.color;
   cx.lineWidth = 2;
   cx.beginPath();

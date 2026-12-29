@@ -17,8 +17,8 @@ export const AYUDA_TACTIL = {
       : 'Toca la habilidad que aprendiste. Gasta energía y luego se recarga.',
   }),
   avanzar: () => ({
-    titulo: 'Sigue la flecha',
-    texto: 'Te lleva a los enemigos. Vence al subjefe para abrir el paso; al final te espera el Jefe.',
+    titulo: 'Avanza por el mapa',
+    texto: 'Una flecha te guía unos segundos. Vence al subjefe para abrir el paso; al final te espera el Jefe.',
   }),
 };
 export const CONTROLES_TACTIL = (c) => [
