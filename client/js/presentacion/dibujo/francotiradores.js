@@ -20,7 +20,7 @@ export function dibujarLaseres(t) {
   for (const m of apuntando()) {
     const parte = m.carga / 100,
       fijo = parte >= FRANCO.fija,
-      largo = hastaRoca(m.x, m.y, m.a, FRANCO.alcance * 1.25, G.mid),
+      largo = hastaRoca(m.x, m.y, m.a, FRANCO.tiro, G.mid),
       mio = m.quien === idx;
     cx.save();
     cx.translate(m.x, m.y - HOMBRO);

@@ -1,16 +1,16 @@
 import { WW } from '../comun/constantes.js';
 import { FRANCO, varianteDe, zonasDeFrancos } from '../mundos/francotiradores.js';
-import { CURM, WH, ZH, ZN, pushOut } from '../mundos/mapa.js';
+import { CURM, WH, ZH, ZN, gateY, pushOut } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
 import { hastaRoca, tapado } from '../mundos/obstaculos.js';
-import { buscarPuesto } from '../mundos/puestos-de-tiro.js';
+import { buscarPuesto, puestoTras } from '../mundos/puestos-de-tiro.js';
 import { addCold, addFire, addPoison, descargar, romperEscudos } from './estados-alterados.js';
 import { nivelDeZona, spawnMon } from './grupos.js';
 import { svEvt } from './pasivas.js';
 import { avanzar } from './saltos.js';
 
 // El francotirador camina a su puesto (MOVE), apunta con el láser (AIM), dispara (FIRE) y cambia de lugar mientras
-// recarga (REPOSITION). Corre en la PC del anfitrión; los demás ven lo que arma `infoFrancos`.
+// recarga (REPOSITION). Al primer héroe que ve lo persigue (`caza`) hasta que uno de los dos caiga. Corre en la PC del anfitrión; los demás ven lo que arma `infoFrancos`.
 export const ESTADO = { MOVE: 'MOVE', AIM: 'AIM', FIRE: 'FIRE', REPOSITION: 'REPOSITION' };
 const SIN_TIRO = 2.5; // segundos sin poder ver al héroe que tiene cerca antes de buscar otro puesto
 
@@ -62,28 +62,38 @@ export function pasoFrancotiradores(h) {
 }
 
 const alAlcance = (m, P) => !P.dead && !P.left && !P.bd && lejos(m, P) < FRANCO.alcance;
-// El héroe más cercano al que le puede dar. Provocar manda, como con los demás enemigos.
+// A quién le puede dar: al que persigue o, si no persigue a nadie, al más cercano. Provocar manda, como con los demás enemigos.
 function blanco(h, m, live) {
   const ve = (P) => alAlcance(m, P) && !tapado(m.x, m.y, P.x, P.y, h.mid);
   if (m.taunt > 0 && m.tp && ve(m.tp)) return m.tp;
+  if (m.caza) return ve(m.caza) ? m.caza : null;
   return live.filter(ve).reduce((a, P) => (!a || lejos(m, P) < lejos(m, a) ? P : a), null);
 }
 function buscarOtro(h, m) {
   const ocupados = francos(h)
     .filter((q) => q !== m)
     .map((q) => q.puesto);
+  if (m.caza) {
+    // Si no hay dónde pararse con tiro limpio, va derecho hacia él.
+    m.puesto = puestoTras({ presa: m.caza, desde: m, mid: h.mid, arriba: Math.max(0, gateY(h.gz)), ocupados }) || { x: m.caza.x, y: m.caza.y };
+    return;
+  }
   m.puesto =
     buscarPuesto({ zona: m.zona, lado: m.lado, mid: h.mid, ocupados, desde: { x: m.x, y: m.y, min: 220, max: 650 } }) || m.puesto;
 }
 function caminar(h, m, dt) {
+  const P = m.caza;
+  // Oculto (`bd`) no sabe dónde está: lo espera donde lo vio.
+  if (P && !P.bd && lejos(m.puesto, P) > FRANCO.pierde) buscarOtro(h, m);
   if (lejos(m, m.puesto) < 12) return true;
-  avanzar(h, m, m.puesto.x, m.puesto.y, m.sp * (m.slow > 0 ? 0.5 : 1), dt);
+  const v = P && lejos(m, P) > FRANCO.pierde ? FRANCO.carrera : m.sp;
+  avanzar(h, m, m.puesto.x, m.puesto.y, v * (m.slow > 0 ? 0.5 : 1), dt);
   return false;
 }
 function disparar(h, m) {
   const c = Math.cos(m.ta),
     s = Math.sin(m.ta),
-    largo = hastaRoca(m.x, m.y, m.ta, FRANCO.alcance * 1.25, h.mid),
+    largo = hastaRoca(m.x, m.y, m.ta, FRANCO.tiro, h.mid),
     { efecto } = varianteDe(CURM);
   h.ep.push({
     x: m.x,
@@ -105,16 +115,19 @@ function disparar(h, m) {
 const TURNO = {
   [ESTADO.MOVE](h, m, live, dt) {
     m.et += dt;
-    if (!caminar(h, m, dt) && m.et < FRANCO.camino) return;
+    const llego = caminar(h, m, dt);
+    // Quien ya persigue a alguien no espera a llegar: apunta en cuanto lo tiene a tiro.
+    if (!llego && !m.caza && m.et < FRANCO.camino) return;
     const P = blanco(h, m, live);
     if (P) {
       m.presa = P;
+      m.caza ||= P;
       m.ta = Math.atan2(P.y - m.y, P.x - m.x);
       m.ciego = 0;
       cambiar(m, ESTADO.AIM);
       return;
     }
-    m.ciego = live.some((Q) => alAlcance(m, Q)) ? (m.ciego || 0) + dt : 0;
+    m.ciego = (m.caza ? [m.caza] : live).some((Q) => alAlcance(m, Q)) ? (m.ciego || 0) + dt : 0;
     if (m.ciego < SIN_TIRO) return;
     m.ciego = 0;
     m.et = 0;
@@ -155,6 +168,7 @@ export function turnoFranco(h, m, live, dt) {
     }
     return;
   }
+  if (m.caza && (m.caza.dead || m.caza.left)) m.caza = null;
   TURNO[m.estado](h, m, live, dt);
 }
 
