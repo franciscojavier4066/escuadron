@@ -1,6 +1,6 @@
 import { CURM, ZN } from '../../mundos/mapa.js';
 import { FLANCOS, centroVigilia } from '../../mundos/vigilia/defensa.js';
-import { crearBolsa } from '../../mundos/vigilia/reserva.js';
+import { APOYOS, HORDA, TIRADORES, crearBolsa } from '../../mundos/vigilia/reserva.js';
 import { botinMapa } from '../botin-mapa.js';
 import { endHost } from '../crear.js';
 import { svEvt } from '../pasivas.js';
@@ -9,7 +9,7 @@ import { infoMeteoritos, pasoMeteoritos } from './meteoritos.js';
 import { descansar, oleadasDelMapa, pasoOleadas, quedanDeOleada } from './oleadas.js';
 
 // Bastión de la Vigilia. Corre en la PC del anfitrión. `h.vg` guarda las estructuras (E), la oleada, los meteoritos en
-// el mapa (mets), los que faltan por caer (porCaer) y las bolsas de donde salen jefes, subjefes y tipos de meteorito.
+// el mapa (mets), los que faltan por caer (porCaer), los francotiradores que faltan por llegar (francos) y las bolsas de donde salen jefes, subjefes y tipos de meteorito.
 export function ponerVigilia(h) {
   h.vg = null;
   const C = CURM.vigilia;
@@ -22,7 +22,17 @@ export function ponerVigilia(h) {
     cola: [],
     grandes: [],
     porCaer: 0,
-    bolsas: { subjefe: crearBolsa(C.subjefes), jefe: crearBolsa(C.jefes), meteorito: crearBolsa(C.meteoritos) },
+    francos: 0,
+    horda: [],
+    apoyos: 0,
+    bolsas: {
+      subjefe: crearBolsa(C.subjefes),
+      jefe: crearBolsa(C.jefes),
+      meteorito: crearBolsa(C.meteoritos),
+      horda: crearBolsa(HORDA),
+      tirador: crearBolsa(TIRADORES),
+      apoyo: crearBolsa(APOYOS),
+    },
   };
   descansar(h.vg, C.primero);
 }

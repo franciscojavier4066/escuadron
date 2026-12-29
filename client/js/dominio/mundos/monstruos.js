@@ -467,6 +467,7 @@ export const MON = {
   Fs: { n: 'Francotirador Carmesí', ...FRANCOTIRADOR, col: '#f43f5e', roba: 0.4, marca: 5 },
   Fa: { n: 'Francotirador del Abismo', ...FRANCOTIRADOR, col: '#e11d48' },
   Fd: { n: 'Francotirador Dracónico', ...FRANCOTIRADOR, col: '#ef4444' },
+  Fb: { n: 'Francotirador Sitiador', ...FRANCOTIRADOR, col: '#fbbf24' },
 };
 // Los que viajan aparte por la red, donde el tipo es su lugar en esta lista.
 export const ENJAMBRE = Object.keys(MON).filter((t) => MON[t].enjambre);

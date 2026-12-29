@@ -16,11 +16,14 @@ export const DEFENSA = {
   meteoritos: TIPOS_METEORITO,
   descanso: 10, // segundos entre oleadas
   primero: 14, // antes de la primera
-  cuantos: [8, 4], // enemigos comunes por oleada: base y por héroe
-  crece: 0.1, // cuántos más en cada oleada
-  juntos: 20, // comunes vivos a la vez; los demás esperan su turno
+  cuantos: [10, 6], // enemigos comunes por oleada: base y por héroe
+  grupoGrande: 0.2, // vida y daño extra de los de oleada por cada héroe después del tercero
+  crece: 0.14, // cuántos más en cada oleada
+  juntos: 24, // comunes vivos a la vez; los demás esperan su turno
   grandesJuntos: 3, // subjefes y jefes vivos a la vez
   meteoritosJuntos: 1,
+  apoyos: 1, // construcciones enemigas por oleada, desde la segunda
+  francosJuntos: 2, // francotiradores vivos a la vez
   vida: { subjefe: 0.5, jefe: 0.4 }, // parte de su vida normal: aquí llegan varios juntos
 };
 // Cómo se dañan, se reparan y disparan las estructuras.
@@ -35,6 +38,16 @@ export const ESTRUCTURA = {
 };
 // A quién atacan los que asedian: a la estructura más cercana, salvo que un héroe se les ponga enfrente.
 export const ASEDIO_CAMPO = { heroe: 210, jefe: 480, directos: 3 }; // uno de cada `directos` va derecho al campamento
+
+// Francotiradores que sitian la base desde fuera del alcance de las torres.
+export const FRANCOS = {
+  puesto: [820, 1100], // distancia al campamento
+  torre: 500, // y a cualquier torre
+  separados: 260,
+  cambia: 180, // cuánto se mueve, al menos, después de disparar
+  estructura: 1.6, // cuánto más daño le hace su bala a una estructura
+  entre: 4, // segundos entre la llegada de uno y otro
+};
 
 // La roca de aquí no se abre al bajar de vida: llama enemigos sin parar hasta que la rompen.
 export const PERSISTENTE = {
@@ -52,6 +65,17 @@ export const PERSISTENTE = {
   oro: 60,
   premios: { pasiva: 0.4, objeto: 0.3 }, // lo que falta para 1 es reparación y oro
 };
+
+// La horda que llega con cada oleada: todos los enemigos pequeños de las demás misiones, por turnos.
+export const HORDA_VIGILIA = {
+  tipos: 3, // cuántos tipos distintos trae cada oleada
+  cuantos: [6, 3], // base y por héroe
+  crece: 0.1, // cuántos más en cada oleada
+  juntos: [8, 3], // vivos a la vez: base y por héroe
+  asedian: 2, // uno de cada tantos va por las estructuras; los demás, por los héroes
+};
+// Las construcciones que levantan los enemigos en los flancos.
+export const APOYOS_ENEMIGOS = { desde: 2, juntos: 2, entre: 6, lejos: [720, 980] };
 
 export const centroVigilia = () => ({ x: WW / 2, y: WH / 2 });
 export const FLANCOS = ['norte', 'este', 'sur', 'oeste'];

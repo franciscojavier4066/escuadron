@@ -91,6 +91,7 @@ const DONDE = {
   Fs: 'Bastión Carmesí. Su bala te deja la marca sangrienta y se cura con lo que te quita.',
   Fa: 'Torre del Abismo. Su bala te quema.',
   Fd: 'Catacumba del Dragón. Su bala te quema.',
+  Fb: 'Bastión de la Vigilia, donde también llegan los de todos los mundos. Le dispara de lejos a los héroes y a las estructuras. Su bala te quema.',
   Gc: 'Une a los enemigos cercanos como el Gólem de Sangre, golpea a su alrededor robando vida y llama acólitos.',
   Gb: 'Pisotón de fuego y brasas que caen sobre cada héroe.',
   Ge: 'Abanico de cristales que te enfría y golpe helado a su alrededor.',
@@ -100,10 +101,10 @@ const DONDE = {
 };
 const hordas = () => {
   const [a, b, c] = HORDAS.pasivas;
-  return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento ni en el Bastión de la Vigilia, y la Torre del Abismo tiene su propio asedio.</p>`;
+  return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento. En el Bastión de la Vigilia llegan con cada oleada, y la Torre del Abismo tiene su propio asedio.</p>`;
 };
 const francotiradores = () =>
-  `<h4>Francotiradores</h4><p class="in">En cada mapa hay ${FRANCO.porMapa}, repartidos por las zonas; los que derrotas no vuelven. El que ya te vio no te pierde: te sigue y te dispara hasta que uno de los dos caiga. Te apuntan de lejos con un láser rojo durante ${FRANCO.apunta.join(' / ')} segundos, según la dificultad. Cuando el láser se pone claro ya no te sigue: hazte a un lado, cúbrete tras una roca o usa el destello. Si no lo ves, la flecha roja del borde dice dónde está. Después de disparar tarda en recargar: es el momento de ir por él. Aturdirlo le corta el disparo. No hay en Enfrentamiento ni en el Bastión de la Vigilia.</p>`;
+  `<h4>Francotiradores</h4><p class="in">En cada mapa hay ${FRANCO.porMapa}, repartidos por las zonas; los que derrotas no vuelven. El que ya te vio no te pierde: te sigue y te dispara hasta que uno de los dos caiga. Te apuntan de lejos con un láser rojo durante ${FRANCO.apunta.join(' / ')} segundos, según la dificultad. Cuando el láser se pone claro ya no te sigue: hazte a un lado, cúbrete tras una roca o usa el destello. Si no lo ves, la flecha roja del borde dice dónde está. Después de disparar tarda en recargar: es el momento de ir por él. Aturdirlo le corta el disparo. No hay en Enfrentamiento. En el Bastión de la Vigilia llegan con las oleadas, se quedan lejos de las torres y, si no ven a nadie, le disparan a la base.</p>`;
 const pct = (v) => Math.round(v * 100);
 const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>

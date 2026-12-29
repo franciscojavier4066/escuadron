@@ -7,9 +7,20 @@ import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { CATA, WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { mapOpen, proximoMapa, worldOpen } from '../client/js/dominio/mundos/progreso.js';
 import { FLANCOS, PERSISTENTE, centroVigilia, flancoDe } from '../client/js/dominio/mundos/vigilia/defensa.js';
-import { JEFES, SUBJEFES, crearBolsa, mezclarPorMundo } from '../client/js/dominio/mundos/vigilia/reserva.js';
-import { hayFrancos } from '../client/js/dominio/partida/francotirador.js';
+import {
+  APOYOS,
+  HORDA,
+  JEFES,
+  SUBJEFES,
+  TIRADORES,
+  crearBolsa,
+  mezclarPorMundo,
+} from '../client/js/dominio/mundos/vigilia/reserva.js';
+import { FRANCO } from '../client/js/dominio/mundos/francotiradores.js';
+import { FRANCOS } from '../client/js/dominio/mundos/vigilia/defensa.js';
+import { esFranco, hayFrancos } from '../client/js/dominio/partida/francotirador.js';
 import { dmgMon, killMon } from '../client/js/dominio/partida/dano.js';
+import { dejarFijo } from '../client/js/dominio/partida/grupos.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
 import { hostTick } from '../client/js/dominio/partida/simulacion.js';
 import { golpearEstructura } from '../client/js/dominio/partida/vigilia/estructuras.js';
@@ -330,6 +341,121 @@ test('los jefes de oleada no suman logros ni materiales de su jefe', () => {
   assert.ok(!P.bk && !h.ex);
 });
 
+test('en el modo salen todos los enemigos del juego, menos los que son parte de otro mapa', () => {
+  // La planta cura a los héroes; el obelisco, la sierpe y la fisura son piezas de la Torre, los ríos y la Grieta.
+  // El doble y el cáliz los llaman la Sombra y el Señor de la Sangre, que aquí sí salen.
+  const deOtroMapa = ['P', 'O', 'Si', 'Vg'],
+    losLlaman = { Cl: 'So', Xz: 'XS' },
+    salen = new Set([...JEFES, ...SUBJEFES, ...HORDA, ...APOYOS, ...TIRADORES]);
+  for (const t of MAPAS.flatMap((m) => m.mon.flat())) salen.add(t);
+  for (const M of METEORITOS) for (const t of [M.roca, M.guardian, ...M.crias]) salen.add(t);
+  for (const [t, quien] of Object.entries(losLlaman)) if (salen.has(quien)) salen.add(t);
+  assert.deepEqual(
+    Object.keys(MON).filter((t) => !salen.has(t)),
+    deOtroMapa,
+  );
+});
+
+test('en el último mapa de verdad aparecen la horda, los tiradores y las construcciones, todos', () => {
+  const { h } = mision(2, ['tanque', 'mago'], 11),
+    vistos = new Set(),
+    edad = new Map();
+  pasar(h, 900, () => {
+    firme(h);
+    for (const m of [...h.mons]) {
+      vistos.add(m.t);
+      edad.set(m, (edad.get(m) || 0) + DT);
+      if (edad.get(m) > 3 && !m.plant && m.hp > 0) killMon(m, h.pl[0]);
+    }
+  });
+  const faltan = [...HORDA, ...APOYOS, ...TIRADORES, ...MAPAS[2].mon.flat()].filter((t) => !vistos.has(t));
+  assert.deepEqual(faltan, []);
+});
+
+test('la colmena y el ataúd hacen lo suyo aquí, y las construcciones no frenan la oleada', () => {
+  const { h } = mision(0);
+  pasar(h, 16, () => firme(h));
+  h.mons = [];
+  Object.assign(h.vg, { cola: [], horda: [], grandes: [], porCaer: 0 });
+  Object.assign(dejarFijo(h, 'Pc', 1200, 900), { apoyo: 1, suelta: 1 });
+  pasar(h, 1.5);
+  assert.ok(
+    h.mons.some((m) => m.t === 'z'),
+    'la colmena suelta zumbadores',
+  );
+  assert.equal(h.vg.fase, 'descanso');
+  dejarFijo(h, 'Xc', h.pl[0].x + 60, h.pl[0].y);
+  pasar(h, 2);
+  assert.ok(
+    h.mons.some((m) => m.t === 'Xv'),
+    'del ataúd salen vampiros',
+  );
+});
+
+test('los francotiradores llegan con las oleadas y se apuestan en su flanco, lejos de las torres', () => {
+  MAPAS.forEach((mapa, i) => {
+    const { h } = mision(i, ['tanque', 'mago'], 5),
+      c = centroVigilia(),
+      vistos = new Map();
+    let juntos = 0;
+    pasar(h, 170, () => {
+      firme(h);
+      const L = h.mons.filter((m) => esFranco(m) && m.hp > 0);
+      juntos = Math.max(juntos, L.length);
+      for (const m of L) vistos.set(m.id, m);
+    });
+    assert.ok(vistos.size >= 2, mapa.n);
+    assert.ok(juntos <= CURM.vigilia.francosJuntos);
+    for (const m of vistos.values()) {
+      assert.ok(mapa.vigilia.flancos?.includes(m.sitio) ?? true);
+      assert.equal(flancoDe(m.puesto.x, m.puesto.y), m.sitio);
+      assert.ok(Math.hypot(m.puesto.x - c.x, m.puesto.y - c.y) >= FRANCOS.puesto[0] - 1);
+      for (const e of h.vg.E.slice(1)) assert.ok(Math.hypot(m.puesto.x - e.x, m.puesto.y - e.y) >= FRANCOS.torre);
+    }
+  });
+});
+
+test('sin héroes a la vista le disparan a la base, y un héroe cerca les roba la mira', () => {
+  const { h, presencia } = mision(0),
+    mover = (P, i, x, y) => {
+      Object.assign(P, { x, y, hp: 1e6, dead: 0 });
+      Object.assign(presencia[i], { x, y });
+    };
+  pasar(h, 75, () => firme(h));
+  const m = h.mons.find(esFranco);
+  assert.ok(m, 'ya llegó uno');
+  h.mons = [m];
+  h.vg.cola = [];
+  const lejos = () => {
+    h.mons = h.mons.filter((q) => q === m);
+    h.pl.forEach((P, i) => mover(P, i, 60, m.y > WH / 2 ? 80 : WH - 80));
+  };
+  Object.assign(m, { x: m.puesto.x, y: m.puesto.y });
+  firme(h);
+  for (let t = 0; t < 14; t += DT) {
+    lejos();
+    h.vg.t = 30;
+    h.vg.francos = 0;
+    m.hp = m.mh;
+    hostTick(DT);
+    if (m.presa?.campamento != null && m.estado === 'AIM') assert.ok(snap().fr.every((f) => f[5] === -1));
+  }
+  assert.ok(m.presa.campamento != null, 'le apunta a una estructura');
+  assert.ok(
+    h.vg.E.some((e) => e.hp < e.mh),
+    'y le da',
+  );
+  assert.ok(Math.hypot(m.x - m.puesto.x, m.y - m.puesto.y) < FRANCO.alcance);
+  for (let t = 0; t < 14 && !h.pl.includes(m.presa); t += DT) {
+    mover(h.pl[0], 0, m.x + (m.x > 1200 ? -300 : 300), m.y);
+    h.vg.t = 30;
+    m.hp = m.mh;
+    hostTick(DT);
+  }
+  assert.equal(m.presa, h.pl[0]);
+  assert.ok(!m.caza, 'no lo persigue: se queda en su flanco');
+});
+
 test('por la red viaja completo y corto, también con 5 pilotos en el último mapa', () => {
   const { h } = mision(2, ['tanque', 'mago', 'soporte', 'sable', 'kael'], 9);
   let mayor = 0;
@@ -368,7 +494,7 @@ test('HUD: anuncia la oleada que sigue, cuenta el tiempo y marca lo que está ba
   const { h } = mision(1);
   pasar(h, 2);
   let V = leerVigilia(snap().vg);
-  assert.match(tareaVigilia(V), /^Oleada 1 de 7 por el (norte|este|oeste) · 1 meteorito$/);
+  assert.match(tareaVigilia(V), /^Oleada 1 de 7 por el (norte|este|oeste) · 1 meteorito y 1 francotirador$/);
   assert.deepEqual(relojDeOleada(V), { texto: `0:${String(V.segundos).padStart(2, '0')}`, estado: 'poco' });
   golpearEstructura(h, h.vg.E[2], h.vg.E[2].mh);
   golpearEstructura(h, h.vg.E[3], 1e9);

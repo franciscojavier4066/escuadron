@@ -19,7 +19,7 @@ const cubierto = (p, mid) => mapOf(mid).some((o) => lejos(o, p) < o.r + COBERTUR
 const enArena = (p) => !CURM.arena || lejos(p, centroArena()) < Math.min(...CURM.arena.radios) * 0.85;
 
 // Dónde se puede parar: ni en una roca, ni en el agua, ni donde un héroe no pueda llegar.
-const seParaEn = (p, mid) =>
+export const seParaEn = (p, mid) =>
   p.x > 60 &&
   p.x < WW - 60 &&
   enArena(p) &&

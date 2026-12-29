@@ -8,6 +8,8 @@ const AVISO = {
   titulo: 'Francotirador',
   texto: '¡Alerta! Te está disparando un francotirador.',
 };
+// En el Bastión de la Vigilia, cuando no ven a ningún héroe, le disparan a la base (`quien` es -1).
+const A_LA_BASE = { ...AVISO, clave: 'francotirador-base', texto: 'Le está disparando a la base desde lejos. ¡Sal a cazarlo!' };
 export function crearAlertaFrancoVM() {
   let mision = null,
     antes = new Set(),
@@ -21,12 +23,12 @@ export function crearAlertaFrancoVM() {
         antes = new Set();
         ultimo = -Infinity;
       }
-      const ids = (miras || []).filter(([, , , , carga, quien]) => quien === yo && carga <= 100).map(([id]) => id),
-        nuevos = ids.some((id) => !antes.has(id));
-      antes = new Set(ids);
+      const mias = (miras || []).filter(([, , , , carga, quien]) => (quien === yo || quien < 0) && carga <= 100),
+        nuevos = mias.some(([id]) => !antes.has(id));
+      antes = new Set(mias.map(([id]) => id));
       if (!nuevos || ahora - ultimo < ALERTA.cada) return null;
       ultimo = ahora;
-      return AVISO;
+      return mias.some((m) => m[5] === yo) ? AVISO : A_LA_BASE;
     },
   };
 }

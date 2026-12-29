@@ -35,6 +35,14 @@ import { BKK } from '../perfil/logros.js';
 
 // La red solo manda los primeros monstruos: los jefes, los francotiradores y lo que está fijo van antes, para que siempre se vean.
 const turno = (m) => (MON[m.t].boss || m.fijo || MON[m.t].franco ? 0 : 1);
+const VIAJAN = 32;
+// Si no caben todos, se quedan fuera los más lejanos a cualquier héroe: nadie recibe golpes de uno que no ve.
+function losQueViajan(h) {
+  const L = sinEnjambre(h).filter((m) => !dormido(h, m)),
+    vivos = h.pl.filter((P) => !P.left),
+    cerca = new Map(L.length > VIAJAN ? L.map((m) => [m, Math.min(...vivos.map((P) => Math.hypot(P.x - m.x, P.y - m.y)))]) : []);
+  return L.sort((a, b) => turno(a) - turno(b) || (cerca.get(a) ?? 0) - (cerca.get(b) ?? 0)).slice(0, VIAJAN);
+}
 export function snap() {
   const h = H,
     wm = h.mons.filter((m) => !m.gd).length;
@@ -159,25 +167,21 @@ export function snap() {
       .slice(0, 8)
       .map((c) => [c.id, c.tr, Math.round(c.x), Math.round(c.y), c.s, Math.round((c.p / 1.5) * 100)]),
     en: infoEnjambre(h),
-    m: sinEnjambre(h)
-      .filter((m) => !dormido(h, m))
-      .sort((a, b) => turno(a) - turno(b))
-      .slice(0, 32)
-      .map((m) => [
-        m.id,
-        m.t,
-        Math.round(m.x),
-        Math.round(m.y),
-        Math.max(1, Math.ceil((m.hp / m.mh) * 100)),
-        m.stun > 0 ? 1 : 0,
-        m.slow > 0 ? 1 : 0,
-        m.tel > 0 ? Math.round(m.ta * 100) : null,
-        m.ph2 ? 1 : 0,
-        m.fly > 0 || m.sub > 0 ? (m.sub > 0 && m.sub < 0.8 ? 2 : 1) : 0, // 2: está por asomar
-        m.brt > 0 ? Math.round(m.ta * 100) : null,
-        ...(enSalto(m) || m.esc > 0 ? [alturaSalto(m)] : []),
-        ...(m.esc > 0 ? [Math.ceil((m.esc / m.escM) * 100)] : []),
-      ]),
+    m: losQueViajan(h).map((m) => [
+      m.id,
+      m.t,
+      Math.round(m.x),
+      Math.round(m.y),
+      Math.max(1, Math.ceil((m.hp / m.mh) * 100)),
+      m.stun > 0 ? 1 : 0,
+      m.slow > 0 ? 1 : 0,
+      m.tel > 0 ? Math.round(m.ta * 100) : null,
+      m.ph2 ? 1 : 0,
+      m.fly > 0 || m.sub > 0 ? (m.sub > 0 && m.sub < 0.8 ? 2 : 1) : 0, // 2: está por asomar
+      m.brt > 0 ? Math.round(m.ta * 100) : null,
+      ...(enSalto(m) || m.esc > 0 ? [alturaSalto(m)] : []),
+      ...(m.esc > 0 ? [Math.ceil((m.esc / m.escM) * 100)] : []),
+    ]),
     ep: h.ep
       .filter((p) => !p.bala)
       .slice(0, 24)

@@ -1,5 +1,5 @@
 import { WW } from '../comun/constantes.js';
-import { FRANCO, varianteDe, zonasDeFrancos } from '../mundos/francotiradores.js';
+import { FRANCO, efectoDe, varianteDe, zonasDeFrancos } from '../mundos/francotiradores.js';
 import { CURM, WH, ZH, ZN, gateY, pushOut } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
 import { hastaRoca, tapado } from '../mundos/obstaculos.js';
@@ -8,6 +8,7 @@ import { addCold, addFire, addPoison, descargar, romperEscudos } from './estados
 import { nivelDeZona, spawnMon } from './grupos.js';
 import { svEvt } from './pasivas.js';
 import { avanzar } from './saltos.js';
+import { balaASitio, esEstructura, estructuraATiro, puestoDeSitio } from './vigilia/francos.js';
 
 // El francotirador camina a su puesto (MOVE), apunta con el láser (AIM), dispara (FIRE) y cambia de lugar mientras
 // recarga (REPOSITION). Al primer héroe que ve lo persigue (`caza`) hasta que uno de los dos caiga. Corre en la PC del anfitrión; los demás ven lo que arma `infoFrancos`.
@@ -20,6 +21,7 @@ const segun = (h, lista) => lista[h.df | 0];
 const francos = (h) => h.mons.filter((m) => esFranco(m) && m.hp > 0);
 // Los de una zona a la que todavía no se puede pasar esperan quietos, y no viajan por la red.
 export const dormido = (h, m) => esFranco(m) && m.zona > h.gz;
+// En el Bastión de la Vigilia llegan con las oleadas (vigilia/francos.js) y no se reparten por el mapa.
 export const hayFrancos = (h) => !CURM.pvp && !CURM.vigilia && !h.tt;
 
 const EFECTO = {
@@ -67,9 +69,14 @@ function blanco(h, m, live) {
   const ve = (P) => alAlcance(m, P) && !tapado(m.x, m.y, P.x, P.y, h.mid);
   if (m.taunt > 0 && m.tp && ve(m.tp)) return m.tp;
   if (m.caza) return ve(m.caza) ? m.caza : null;
-  return live.filter(ve).reduce((a, P) => (!a || lejos(m, P) < lejos(m, a) ? P : a), null);
+  const P = live.filter(ve).reduce((a, Q) => (!a || lejos(m, Q) < lejos(m, a) ? Q : a), null);
+  return P || (m.sitio ? estructuraATiro(h, m) : null);
 }
 function buscarOtro(h, m) {
+  if (m.sitio) {
+    m.puesto = puestoDeSitio(h, m);
+    return;
+  }
   const ocupados = francos(h)
     .filter((q) => q !== m)
     .map((q) => q.puesto);
@@ -96,21 +103,22 @@ function caminar(h, m, dt) {
 function disparar(h, m) {
   const c = Math.cos(m.ta),
     s = Math.sin(m.ta),
-    largo = hastaRoca(m.x, m.y, m.ta, FRANCO.tiro, h.mid),
-    { efecto } = varianteDe(CURM);
+    sitio = esEstructura(m.presa) ? balaASitio(m, m.presa) : null,
+    largo = sitio?.largo ?? hastaRoca(m.x, m.y, m.ta, FRANCO.tiro, h.mid);
   h.ep.push({
     x: m.x,
     y: m.y,
     vx: c * FRANCO.bala,
     vy: s * FRANCO.bala,
     t: largo / FRANCO.bala,
-    dmg: m.dmg,
+    dmg: sitio?.dmg ?? m.dmg,
+    est: sitio?.est,
     tope: FRANCO.tope,
     fis: 1,
     el: 0,
     de: m,
     bala: 1, // la pantalla la dibuja con el evento: va muy rápido para seguirla por la red
-    alDar: EFECTO[efecto],
+    alDar: EFECTO[efectoDe(m.t)],
   });
   svEvt('rf', m.x, m.y, m.ta * 100, largo);
 }
@@ -124,7 +132,7 @@ const TURNO = {
     const P = blanco(h, m, live);
     if (P) {
       m.presa = P;
-      m.caza ||= P;
+      if (!m.sitio) m.caza ||= P; // el que sitia no se mueve de su flanco
       m.ta = Math.atan2(P.y - m.y, P.x - m.x);
       m.ciego = 0;
       cambiar(m, ESTADO.AIM);
@@ -139,7 +147,7 @@ const TURNO = {
   [ESTADO.AIM](h, m, live, dt) {
     const P = m.presa,
       dura = segun(h, FRANCO.apunta);
-    if (P.dead || P.left || P.bd) {
+    if (P.dead || P.left || P.bd || (esEstructura(P) && P.hp <= 0)) {
       cambiar(m, ESTADO.MOVE);
       return;
     }

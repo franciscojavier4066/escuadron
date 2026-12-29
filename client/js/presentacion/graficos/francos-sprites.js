@@ -12,6 +12,7 @@ const COLORES = {
   Fs: ['#8f1d2f', '#5a0f1d', '#fecdd3', '#3b0d14'],
   Fa: ['#4a1626', '#2b0b16', '#ff5a5f', '#1f1013'],
   Fd: ['#b4371f', '#74200f', '#fde047', '#3f1d14'],
+  Fb: ['#a16207', '#5f3a06', '#fef08a', '#3a2408'],
 };
 export const RIFLE = {};
 

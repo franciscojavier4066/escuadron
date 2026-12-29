@@ -15,8 +15,7 @@ function ponerColmenas(h, n) {
   }
 }
 export function pasoColmenas(h, live, dt) {
-  if (!CURM.colmenas || !h.cam) return;
-  if (h.cam.fase === 'pelea' && h.colmenaOla !== h.cam.ola) {
+  if (CURM.colmenas && h.cam?.fase === 'pelea' && h.colmenaOla !== h.cam.ola) {
     h.colmenaOla = h.cam.ola;
     ponerColmenas(h, CURM.colmenas[h.cam.ola - 1]);
   }
