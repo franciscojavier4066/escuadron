@@ -1,4 +1,4 @@
-// Decide cuándo avisar que un francotirador te apunta. Con los tres a la vez, o seguidos, avisa una sola vez.
+// Decide cuándo avisar que un francotirador te apunta. Con varios a la vez, o seguidos, avisa una sola vez.
 export const ALERTA = { cada: 8 }; // segundos entre un aviso y otro
 
 const AVISO = {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FRANCO, varianteDe } from '../client/js/dominio/mundos/francotiradores.js';
-import { CURM, mapOf } from '../client/js/dominio/mundos/mapa.js';
+import { CURM, WH, ZH, mapOf } from '../client/js/dominio/mundos/mapa.js';
 import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { sirveDePuesto } from '../client/js/dominio/mundos/puestos-de-tiro.js';
@@ -49,35 +49,35 @@ const hastaCambiar = (h, m, dt = DT) => {
 
 const MAPAS = WORLDS.flatMap((w, i) => (w.maps || []).map((m, k) => ({ m, wm: [i, k] })));
 for (const { m: mapa, wm } of MAPAS)
-  test(`${mapa.n}: ${mapa.pvp ? 'sin francotiradores' : 'exactamente 3, en puestos distintos y donde se puede llegar'}`, () => {
+  test(`${mapa.n}: ${mapa.pvp ? 'sin francotiradores' : 'exactamente 6, en puestos distintos y donde se puede llegar'}`, () => {
     for (let s = 1; s <= 4; s++) {
       semilla(s);
       const { h, P } = partida(jugador('mago', { wm }));
       hostTick(DT);
       const L = francos(h);
-      assert.equal(L.length, mapa.pvp ? 0 : 3);
+      assert.equal(L.length, mapa.pvp ? 0 : 6);
       L.forEach((m, i) => {
         assert.equal(m.t, varianteDe(CURM).t);
         assert.ok(sirveDePuesto(m.puesto, m.zona, h.mid), `puesto ${i}`);
         assert.ok(Math.hypot(m.x - P.x, m.y - P.y) > 350);
-        for (const q of L.slice(i + 1)) assert.ok(Math.hypot(m.x - q.x, m.y - q.y) > 250);
+        for (const q of L.slice(i + 1)) assert.ok(Math.hypot(m.x - q.x, m.y - q.y) > 160);
       });
-      if (mapa.z >= 3) assert.equal(new Set(L.map((m) => m.zona)).size, mapa.pvp ? 0 : 3);
+      if (mapa.z >= 3) assert.ok(mapa.pvp || new Set(L.map((m) => m.zona)).size >= 3);
     }
   });
 
-test('siguen siendo 3 al avanzar la partida, los que caen no vuelven y la Catacumba trae los suyos', () => {
+test('siguen siendo 6 al avanzar la partida, los que caen no vuelven y la Catacumba trae los suyos', () => {
   const { h, P } = mision([0, 4], 2);
   for (let k = 0; k < 40; k++) hostTick(DT);
-  assert.equal(francos(h).length, 3);
+  assert.equal(francos(h).length, 6);
   killMon(francos(h)[0], P);
   for (let k = 0; k < 40; k++) hostTick(DT);
-  assert.equal(francos(h).length, 2);
+  assert.equal(francos(h).length, 5);
   enterCata(h);
   pasoFrancotiradores(h);
   assert.deepEqual(
     francos(h).map((m) => m.t),
-    ['Fd', 'Fd', 'Fd'],
+    Array(6).fill('Fd'),
   );
 });
 
@@ -251,7 +251,7 @@ test('por la red viaja a quién apunta y cuánto lleva cargado, y la bala no se 
   assert.equal(snap().ep.length, 0);
 });
 
-test('alerta: una sola aunque apunten los tres, y otra cuando pasa la espera', () => {
+test('alerta: una sola aunque apunten varios, y otra cuando pasa la espera', () => {
   const vm = crearAlertaFrancoVM(),
     mira = (id, quien = 0, carga = 10) => [id, 0, 0, 0, carga, quien];
   assert.equal(vm.revisar('m', null, 0, 0), null);
@@ -263,4 +263,74 @@ test('alerta: una sola aunque apunten los tres, y otra cuando pasa la espera', (
   assert.equal(vm.revisar('m', [mira(1, 0, 150)], 0, 20), null, 'ya disparó');
   assert.ok(vm.revisar('m', [mira(1)], 0, 21));
   assert.ok(vm.revisar('otra', [mira(1)], 0, 22), 'otra misión empieza de cero');
+});
+
+// Lo que hace durante `seg` segundos, con todo el turno de los monstruos. `cada(k)` mueve al héroe.
+const correr = (h, seg, cada = () => {}) => {
+  for (let k = 0; k < seg / DT; k++) {
+    h.t += DT;
+    cada(k);
+    pasoMonstruos(h, h.pl, DT);
+  }
+};
+const disparos = (h) => h.sev.filter((e) => e[1] === 'rf').length;
+
+test('el que ya vio a un héroe no lo pierde: lo sigue de zona en zona y le vuelve a disparar', () => {
+  const { h, P, m } = duelo();
+  h.gz = 2;
+  h.hordas = null;
+  hastaCambiar(h, m);
+  assert.equal(m.caza, P);
+  P.x = 1200;
+  P.y = m.y - 2600;
+  assert.ok(Math.hypot(P.x - m.x, P.y - m.y) > 2500);
+  h.sev = [];
+  let tiros = 0;
+  correr(h, 40, () => {
+    P.hp = 1e6;
+    if (!h.sev.length) return;
+    tiros += disparos(h);
+    h.sev = [];
+  });
+  assert.ok(Math.hypot(P.x - m.x, P.y - m.y) < FRANCO.alcance);
+  assert.ok(tiros >= 3, `${tiros} disparos`);
+});
+
+test('huir corriendo no basta: lo alcanza cuando se detiene', () => {
+  const { h, P, m } = duelo();
+  h.gz = 2;
+  hastaCambiar(h, m);
+  correr(h, 12, () => (P.y -= 235 * DT));
+  assert.ok(Math.hypot(P.x - m.x, P.y - m.y) < 2000);
+  correr(h, 8);
+  assert.ok(Math.hypot(P.x - m.x, P.y - m.y) < FRANCO.alcance);
+});
+
+test('persigue al que vio primero aunque otro esté más cerca, y lo suelta cuando cae', () => {
+  const { h, m } = duelo(0, [0, 1], 'mago', 'tanque'),
+    [A, B] = h.pl;
+  hastaCambiar(h, m);
+  assert.equal(m.caza, A);
+  B.x = m.x + 100;
+  Object.assign(m, { estado: ESTADO.MOVE, et: 0 });
+  turnoFranco(h, m, h.pl, DT);
+  assert.equal(m.presa, A);
+  A.dead = 1;
+  turnoFranco(h, m, h.pl, DT);
+  assert.equal(m.caza, null);
+  m.et = FRANCO.camino;
+  turnoFranco(h, m, h.pl, DT);
+  assert.equal(m.caza, B);
+});
+
+test('no cruza un portón cerrado por perseguir y busca un puesto con tiro limpio', () => {
+  for (let s = 1; s <= 10; s++) {
+    semilla(s);
+    const { h, P, m } = duelo();
+    hastaCambiar(h, m);
+    P.y = WH - ZH + 80;
+    correr(h, 15, () => (P.hp = 1e6));
+    assert.ok(m.y > WH - ZH && m.y < WH, `semilla ${s}`);
+    assert.ok(Math.hypot(m.puesto.x - P.x, m.puesto.y - P.y) <= FRANCO.pierde);
+  }
 });

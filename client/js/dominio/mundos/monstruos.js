@@ -458,7 +458,7 @@ export const MON = {
     vuela: 1,
     roba: 1.5,
   },
-  // Francotiradores: tres por mapa, uno distinto por mundo (francotiradores.js; cómo pelean: partida/francotirador.js).
+  // Francotiradores: seis por mapa, uno distinto por mundo (francotiradores.js; cómo pelean: partida/francotirador.js).
   Fc: { n: 'Francotirador de Ceniza', ...FRANCOTIRADOR, col: '#fb923c' },
   Fp: { n: 'Francotirador de la Peste', ...FRANCOTIRADOR, col: '#a3e635' },
   Fg: { n: 'Francotirador Glacial', ...FRANCOTIRADOR, col: '#38bdf8' },
