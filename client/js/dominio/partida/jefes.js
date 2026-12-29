@@ -81,7 +81,7 @@ export function llamarAyudantes(h, m, dt) {
       m.hw = 2.5;
     }
     m.hw -= dt;
-    if (m.hw <= 0 && sinEnjambre(h).length < 44) {
+    if (m.hw <= 0 && sinEnjambre(h).length < (h.vg ? 28 : 44)) {
       const n = h.pl.filter((P) => !P.left).length,
         fin = !!m.fin,
         z = m.zb != null ? m.zb : ZN - 1,

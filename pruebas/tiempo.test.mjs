@@ -38,14 +38,14 @@ test('más zonas y más dificultad dan más tiempo', () => {
   for (const z of [1, 3, 4, 5]) for (const d of [1, 2, 3]) assert.ok(segundosDeMision(z, d) > segundosDeMision(z, d - 1));
 });
 
-test('todas las misiones tienen reloj; la Torre y Enfrentamiento no', () => {
+test('todas las misiones tienen reloj; la Torre, Enfrentamiento y el Bastión de la Vigilia no', () => {
   WORLDS.forEach((w, i) =>
     w.maps?.forEach((m, k) => {
       const { h } = mision([i, k], ['mago'], 1);
-      assert.equal(infoTiempo(h), m.tower || m.pvp ? 0 : segundosDeMision(m.z, 1), m.n);
+      assert.equal(infoTiempo(h), m.tower || m.pvp || m.vigilia ? 0 : segundosDeMision(m.z, 1), m.n);
       h.t = 5000;
       pasar(h, 5);
-      assert.equal(!!h.furia, !m.tower && !m.pvp, m.n);
+      assert.equal(!!h.furia, !m.tower && !m.pvp && !m.vigilia, m.n);
       for (const s of subjefes(h)) assert.ok(MON[s.t].boss, m.n);
     }),
   );
@@ -134,7 +134,7 @@ test('con la furia al máximo, el jefe se sigue viendo en el envío más chico',
 test('la partida completa aguanta la furia en todos los mapas', () => {
   WORLDS.forEach((w, i) =>
     w.maps?.forEach((m, k) => {
-      if (m.tower || m.pvp) return;
+      if (m.tower || m.pvp || m.vigilia) return;
       const { h, P } = mision([i, k]);
       h.t = h.limite;
       for (let n = 0; n < 600; n++) {

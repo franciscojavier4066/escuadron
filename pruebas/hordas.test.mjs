@@ -38,11 +38,11 @@ test('salen sin parar hasta el tope, vuelven a salir al caer y cada vez son más
   assert.ok(topeHorda(h) > antes);
 });
 
-test('hay hordas en todas las misiones y sus tipos existen; no en la Torre ni en Enfrentamiento', () => {
+test('hay hordas en todas las misiones y sus tipos existen; no en la Torre, en Enfrentamiento ni donde se defiende por oleadas', () => {
   WORLDS.forEach((w, i) =>
     w.maps?.forEach((m, k) => {
       const { h } = mision([i, k], 'mago');
-      assert.equal(hayHordas(h), !m.tower && !m.pvp, m.n);
+      assert.equal(hayHordas(h), !m.tower && !m.pvp && !m.vigilia, m.n);
       pasar(h, 5);
       assert.equal(cuantosEnjambre(h) > 0, hayHordas(h), m.n);
       for (let z = 0; z < m.z; z++) assert.ok(tiposDeHorda(CURM, z, m.z).every((t) => ENJAMBRE.includes(t)));

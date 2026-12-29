@@ -706,6 +706,88 @@
   border-radius: 4px;
   padding: 0 2px;
 }
+/* Campamento, torres y meteoritos del Bastión de la Vigilia, bajo el objetivo. */
+#defensa {
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  background: #0d1330d9;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 700 12px 'Chakra Petch';
+  white-space: nowrap;
+}
+#defensa:empty {
+  visibility: hidden;
+}
+#defensa span {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 30px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+#defensa i {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #060918;
+  overflow: hidden;
+}
+#defensa u {
+  display: block;
+  height: 100%;
+  background: #4ade80;
+}
+#defensa .campamento {
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  min-width: 170px;
+}
+#defensa .campamento i {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 9px;
+}
+#defensa .campamento small {
+  justify-self: end;
+}
+#defensa .poca u {
+  background: #ff5a5f;
+}
+#defensa .repara {
+  border-color: #4ade80;
+}
+#defensa .atacada {
+  border-color: #ff3b5c;
+  background: #ff3b5c40;
+}
+#defensa .caida {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+#defensa .caida u {
+  background: #7dd3fc;
+}
+#defensa .met {
+  min-width: 24px;
+  color: var(--c);
+}
+#defensa .met u {
+  background: var(--c);
+}
+#defensa .cae {
+  border: 1px dashed var(--c);
+}
+#defensa:not(:empty) + #toast {
+  top: 108px;
+}
 #toast {
   top: 64px;
   left: 50%;

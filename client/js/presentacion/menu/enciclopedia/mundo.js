@@ -1,3 +1,4 @@
+import { PERSISTENTE } from '../../../dominio/mundos/vigilia/defensa.js';
 import { MON } from '../../../dominio/mundos/monstruos.js';
 import { HORDAS } from '../../../dominio/mundos/hordas.js';
 import { ASEDIO } from '../../../dominio/mundos/asedio.js';
@@ -99,10 +100,10 @@ const DONDE = {
 };
 const hordas = () => {
   const [a, b, c] = HORDAS.pasivas;
-  return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento, y la Torre del Abismo tiene su propio asedio.</p>`;
+  return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento ni en el Bastión de la Vigilia, y la Torre del Abismo tiene su propio asedio.</p>`;
 };
 const francotiradores = () =>
-  `<h4>Francotiradores</h4><p class="in">En cada mapa hay ${FRANCO.porMapa}, repartidos por las zonas; los que derrotas no vuelven. El que ya te vio no te pierde: te sigue y te dispara hasta que uno de los dos caiga. Te apuntan de lejos con un láser rojo durante ${FRANCO.apunta.join(' / ')} segundos, según la dificultad. Cuando el láser se pone claro ya no te sigue: hazte a un lado, cúbrete tras una roca o usa el destello. Si no lo ves, la flecha roja del borde dice dónde está. Después de disparar tarda en recargar: es el momento de ir por él. Aturdirlo le corta el disparo. No hay en Enfrentamiento.</p>`;
+  `<h4>Francotiradores</h4><p class="in">En cada mapa hay ${FRANCO.porMapa}, repartidos por las zonas; los que derrotas no vuelven. El que ya te vio no te pierde: te sigue y te dispara hasta que uno de los dos caiga. Te apuntan de lejos con un láser rojo durante ${FRANCO.apunta.join(' / ')} segundos, según la dificultad. Cuando el láser se pone claro ya no te sigue: hazte a un lado, cúbrete tras una roca o usa el destello. Si no lo ves, la flecha roja del borde dice dónde está. Después de disparar tarda en recargar: es el momento de ir por él. Aturdirlo le corta el disparo. No hay en Enfrentamiento ni en el Bastión de la Vigilia.</p>`;
 const pct = (v) => Math.round(v * 100);
 const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>
@@ -116,7 +117,7 @@ const meteoritos = () =>
     .replace(
       /, (\d+)$/,
       ' o $1',
-    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en las arenas de oleadas ni en la Catacumba del Dragón. En la Torre del Abismo son distintos: llueven meteoritos pequeños durante toda la subida, quitan ${ASEDIO.meteoritos.dano.map(pct).join(' / ')} % de tu vida según la dificultad, te dejan quemándote y no dan nada.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
+    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en las arenas de oleadas ni en la Catacumba del Dragón. En la Torre del Abismo son distintos: llueven meteoritos pequeños durante toda la subida, quitan ${ASEDIO.meteoritos.dano.map(pct).join(' / ')} % de tu vida según la dificultad, te dejan quemándote y no dan nada. En el Bastión de la Vigilia son persistentes: el enemigo especial sale al caer, y la roca sigue llamando enemigos cada ${PERSISTENTE.cada} segundos hasta que la rompes. Al romperla da una pasiva ? para cada quien, un objeto, o reparación y oro.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
 export const monstruos = () => {
   return `<p class="in">Todos los monstruos y dónde aparecen.</p><div class="eg">${Object.entries(MON)
     .filter(([, m]) => !m.meteo && !m.guardian)
@@ -128,6 +129,11 @@ export const monstruos = () => {
 
 const jefeDe = (m) => {
   if (m.pvp) return 'Todos contra todos';
+  if (m.vigilia) {
+    const suma = (k) => m.vigilia.oleadas.reduce((a, o) => a + o[k], 0),
+      jefes = suma('jefes');
+    return `${suma('subjefes')} subjefes${jefes ? ` y ${jefes} jefes` : ''} de todos los mundos`;
+  }
   if (m.arena) return `Mini-jefe: ${MON[m.arena.jefe].n}`;
   return `Jefe: ${m.boss ? MON[m.bt || 'J'].n : m.sub ? `${MON[subjefeDe(m, m.z - 1)].n} alfa` : 'Acechador gigante'}`;
 };
@@ -144,7 +150,7 @@ const premioDe = (m) => {
   return `Al ganar: ${m.oro[0]} a ${m.oro[1]} de oro extra en Normal${material}.`;
 };
 const mapaHtml = (m, w) =>
-  `<div class="ei" style="--ic:${w.col}"><img class="mth" src="${mapThumb(m.lay, m.boss ? 1 : 0)}" alt=""><div><b>${m.n}</b><small>${LAYN[m.lay] || m.lay} · ${m.z === 1 ? '1 arena' : m.z + ' zonas'} · ${jefeDe(m)}</small>${[
+  `<div class="ei" style="--ic:${w.col}"><img class="mth" src="${mapThumb(m.lay, m.boss ? 1 : 0)}" alt=""><div><b>${m.n}</b><small>${LAYN[m.lay] || m.lay} · ${m.vigilia ? m.vigilia.oleadas.length + ' oleadas' : m.z === 1 ? '1 arena' : m.z + ' zonas'} · ${jefeDe(m)}</small>${[
     m.boss && !m.bt && 'Desde Difícil abre el portal a la Catacumba del Dragón.',
     m.d && m.d + '.',
     premioDe(m),
@@ -155,7 +161,7 @@ const mapaHtml = (m, w) =>
 const catacumba = () =>
   `<div class="ei" style="--ic:#ef4444"><img class="mth" src="${mapThumb('valle', 0, 1)}" alt=""><div><b>${CATA.n}</b><small>Mapa secreto · 2 zonas · Jefe: Dragón de la Catacumba</small><small>${W('Entrada: portal tras vencer al Coloso en Difícil o más.')}</small></div></div>`;
 export const mapas = () =>
-  `<p class="in">Mundos y mapas. Ganar un mapa abre el siguiente.</p>${WORLDS.map(
+  `<p class="in">Mundos y mapas. Ganar un mapa abre el siguiente, salvo en Enfrentamiento y el Bastión de la Vigilia, que están abiertos desde el inicio.</p>${WORLDS.map(
     (w, i) =>
       `<h4 style="color:${w.col}">${w.n}${w.soon ? ' · próximamente' : ''}</h4>${w.maps ? `<p class="in">${w.d}</p><div class="eg">${w.maps.map((m) => mapaHtml(m, w)).join('')}${i ? '' : catacumba()}</div>` : ''}`,
   ).join('')}`;

@@ -2,7 +2,7 @@ import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
 import { energiaMaxima } from '../heroes/energia.js';
 import { CLS, ROLES } from '../heroes/heroes.js';
-import { CURM, WH, ZN, setMap, setMapCata } from '../mundos/mapa.js';
+import { CURM, WH, ZN, inicioDelMapa, setMap, setMapCata } from '../mundos/mapa.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { mkIt } from '../objetos/equipo.js';
 import { normRu, runeSet } from '../objetos/runas.js';
@@ -19,12 +19,14 @@ import { puertos } from './puertos.js';
 import { ponerReliquia } from './reliquia.js';
 import { snap } from './resumen.js';
 import { ponerReloj } from './tiempo.js';
+import { ponerVigilia } from './vigilia/vigilia.js';
 
 export function newHost(R) {
   {
     const wm = Array.isArray(R[0]?.s.wm) ? R[0].s.wm : [0, 0];
     setMap(wm[0] | 0, wm[1] | 0);
   }
+  const inicio = inicioDelMapa();
   const pl = R.map((r, i) => {
     const P = {
       peer: r.peer,
@@ -53,8 +55,7 @@ export function newHost(R) {
       seq: 0,
       cd: {},
       lastHit: -9,
-      x: WW / 2,
-      y: WH - 260,
+      ...inicio,
       j: 0,
       left: 0,
       miss: 0,
@@ -111,6 +112,7 @@ export function newHost(R) {
       P.y = sp[i % 5][1];
     });
   }
+  ponerVigilia(h);
   if (!CURM.arena) spawnChests(h);
   sembrar(h);
   ponerReliquia(h);

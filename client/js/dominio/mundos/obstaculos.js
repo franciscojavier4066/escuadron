@@ -1,5 +1,5 @@
 import { WW } from '../comun/constantes.js';
-import { WH, mapOf } from './mapa.js';
+import { WH, inicioDelMapa, mapOf } from './mapa.js';
 
 // Preguntas sobre las rocas del mapa. No mueven nada: solo responden.
 const SOLIDO = 0.97;
@@ -46,7 +46,8 @@ function calcularAlcance(mid) {
       for (let i = Math.max(0, Math.floor((b.x - m) / CEL)); i <= Math.min(co - 1, Math.floor((b.x + m) / CEL)); i++)
         if (Math.hypot((i + 0.5) * CEL - b.x, (j + 0.5) * CEL - b.y) < m) tapa[j * co + i] = 1;
   }
-  const inicio = Math.floor((WH - 260) / CEL) * co + Math.floor(WW / 2 / CEL),
+  const desde = inicioDelMapa(),
+    inicio = Math.floor(desde.y / CEL) * co + Math.floor(desde.x / CEL),
     cola = [inicio];
   ok[inicio] = 1;
   while (cola.length) {

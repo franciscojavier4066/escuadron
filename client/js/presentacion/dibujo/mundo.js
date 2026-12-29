@@ -20,7 +20,8 @@ import { dibujarPistaReliquia, dibujarReliquia, dibujarReliquiaMinimapa } from '
 import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
 import { dibujarFlechasFranco, dibujarFrancosMinimapa, dibujarLaseres, dibujarRifles } from './francotiradores.js';
-import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito } from './meteorito.js';
+import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito, meteoritosDe } from './meteorito.js';
+import { dibujarDisparosTorres, dibujarEstructuras, dibujarFlechasVigilia, dibujarVigiliaMinimapa } from './vigilia.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
 import { drawMonster } from './monstruos.js';
 import { drawShipFx } from './nave.js';
@@ -135,7 +136,8 @@ export function drawWorld(t, dt) {
       cx.fillText('Revivir a ' + String(G.nm[i]).slice(0, 16), s[17], s[18] + 150);
     });
     dibujarSueloSellos(t);
-    dibujarSueloMeteorito(G.me, t, dt);
+    for (const me of meteoritosDe(G)) dibujarSueloMeteorito(me, t, dt);
+    dibujarEstructuras(t);
     for (const a of G.aw) {
       if (a[6]) {
         drawMeteor(a, t);
@@ -292,6 +294,7 @@ export function drawWorld(t, dt) {
     dibujarLaseres(t);
     for (const v of MV.values()) drawMonster(v, t);
     dibujarRifles();
+    dibujarDisparosTorres(t);
     for (const e of G.ep) {
       if (e[3]) {
         drawBoulder(e[0], e[1], t);
@@ -435,7 +438,7 @@ export function drawWorld(t, dt) {
     cx.restore();
     cx.globalAlpha = 1;
   }
-  if (G) dibujarCaida(G.me, t);
+  if (G) for (const me of meteoritosDe(G)) dibujarCaida(me, t);
   dibujarTormenta(t);
   if (G && L) dibujarNubes(p, t);
   if (marker && marker.t > 0) {
@@ -576,7 +579,8 @@ export function drawWorld(t, dt) {
         MON[v.t].boss || GRANDES[v.t] ? 6 : 3,
       );
     }
-    dibujarMeteoritoMinimapa(G.me, mx, my, s, t);
+    dibujarVigiliaMinimapa(mx, my, s, t);
+    for (const me of meteoritosDe(G)) dibujarMeteoritoMinimapa(me, mx, my, s, t);
     dibujarTormentaMinimapa(mx, my, s);
     dibujarSellosMinimapa(mx, my, s, t);
     dibujarFrancosMinimapa(mx, my, s, t);
@@ -612,6 +616,7 @@ export function drawWorld(t, dt) {
     deadArrows(pu);
     dibujarPistaReliquia(pu);
     dibujarFlechasFranco(pu);
+    dibujarFlechasVigilia(pu);
   }
 }
 export function drawMenuBg(t) {

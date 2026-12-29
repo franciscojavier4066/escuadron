@@ -15,6 +15,7 @@ import { RAYOS } from './terreno/rayos.js';
 import { NUBES } from './terreno/nubes.js';
 import { LOSAS, cercaDeFranja } from './terreno/losas.js';
 import { VIENTO, fogatas } from './terreno/viento.js';
+import { DEFENSA, centroVigilia, estorbaDefensa } from './vigilia/defensa.js';
 import { zonasLisas } from './terreno/lisas.js';
 import { pvSpots } from '../partida/enfrentamiento.js';
 
@@ -67,6 +68,7 @@ export function setMap(w, m) {
     fisuras: D.fisuras || 0, // cuántas hay que romper en cada zona
     brotes: D.brotes ? 1 : 0,
     semilla: D.semilla ? 1 : 0,
+    vigilia: D.vigilia ? { ...DEFENSA, ...D.vigilia } : null,
     colmenas: D.colmenas || null, // cuántas en cada oleada de su arena
     mon: D.mon || null,
     horda: D.horda || null,
@@ -82,6 +84,12 @@ export function setMap(w, m) {
   };
   MAPC = { mid: null, ob: [] };
 }
+// Dónde empieza el equipo: abajo del mapa o, si hay que defender, junto al campamento.
+export function inicioDelMapa() {
+  if (!CURM.vigilia) return { x: WW / 2, y: WH - 260 };
+  const c = centroVigilia();
+  return { x: c.x, y: c.y + 190 };
+}
 export const zi = (z) => Math.min(4, Math.round((z * 4) / Math.max(1, ZN - 1)));
 export const gateY = (g) => (g >= ZN - 1 ? -1e9 : WH - (g + 1) * ZH);
 function makeMap(mid) {
@@ -89,8 +97,10 @@ function makeMap(mid) {
     r = (a, b) => a + R() * (b - a),
     ob = [],
     lay = CURM.lay;
+  const inicio = inicioDelMapa();
   const ok = (o) => {
-    if (Math.hypot(o.x - WW / 2, o.y - (WH - 260)) < o.r + 340) return false;
+    if (Math.hypot(o.x - inicio.x, o.y - inicio.y) < o.r + 340) return false;
+    if (CURM.vigilia) return !estorbaDefensa(o);
     if (o.y < o.r + 700 && Math.abs(o.x - WW / 2) < 700) return false;
     for (let g = 1; g < ZN; g++) if (Math.abs(o.y - (WH - g * ZH)) < o.r + 200) return false;
     return o.x > 40 && o.x < WW - 40 && o.y > 40 && o.y < WH - 40;

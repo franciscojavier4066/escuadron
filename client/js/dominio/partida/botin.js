@@ -1,7 +1,7 @@
 import { WW } from '../comun/constantes.js';
 import { clamp, rnd } from '../comun/util.js';
 import { DIF } from '../mundos/dificultad.js';
-import { CURM, WH, ZH, ZN, gateY, mapOf, zi } from '../mundos/mapa.js';
+import { CURM, WH, ZH, ZN, gateY, inicioDelMapa, mapOf, zi } from '../mundos/mapa.js';
 import { ZCH } from '../mundos/monstruos.js';
 import { icode } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
@@ -13,10 +13,13 @@ import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
 import { soltar } from './suelo.js';
 
+const COFRES_VISTOS = 8; // los que manda la red; donde todo el mapa está abierto no puede haber más
 export function spawnChests(h) {
-  const ob = mapOf(h.mid);
+  const ob = mapOf(h.mid),
+    inicio = inicioDelMapa();
   for (let z = 0; z < ZN; z++)
     for (const tr of ZCH[zi(z)]) {
+      if (CURM.vigilia && h.ch.length >= COFRES_VISTOS) return;
       const y0 = WH - (z + 1) * ZH + 220,
         y1 = WH - z * ZH - 220;
       let best = null,
@@ -24,7 +27,7 @@ export function spawnChests(h) {
       for (let k = 0; k < 80; k++) {
         const x = rnd(170, WW - 170),
           y = rnd(y0, y1);
-        if (Math.hypot(x - WW / 2, y - (WH - 260)) < 600) continue;
+        if (Math.hypot(x - inicio.x, y - inicio.y) < 600) continue;
         if (CURM.pvp && pvSpots().some(([a, b]) => Math.hypot(a - x, b - y) < 750)) continue;
         if (ob.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 150)) continue;
         const oc = h.ch.filter((c) => c.s < 3),
@@ -39,11 +42,12 @@ export function spawnChests(h) {
     }
 }
 export function spawnPlant(h) {
-  const ob = mapOf(h.mid);
+  const ob = mapOf(h.mid),
+    inicio = inicioDelMapa();
   let x,
     y,
     k = 0;
-  const gy = Math.max(200, gateY(h.gz || 0) + 200);
+  const gy = CURM.vigilia ? inicio.y - ZH * 0.7 : Math.max(200, gateY(h.gz || 0) + 200);
   do {
     x = rnd(200, WW - 200);
     y = rnd(gy, Math.min(WH - 200, gy + ZH * 1.4));
@@ -53,7 +57,7 @@ export function spawnPlant(h) {
     (ob.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 80) ||
       h.ch.some((c) => Math.hypot(c.x - x, c.y - y) < 260) ||
       h.mons.some((m) => m.plant && Math.hypot(m.x - x, m.y - y) < 700) ||
-      Math.hypot(x - WW / 2, y - (WH - 260)) < 260)
+      Math.hypot(x - inicio.x, y - inicio.y) < 260)
   );
   const hp = 150 + 25 * h.w;
   h.mons.push({

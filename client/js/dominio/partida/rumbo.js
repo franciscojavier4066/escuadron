@@ -17,7 +17,7 @@ export function rumboDe(h) {
     desde = centro(vivos),
     jefe = h.mons.find((m) => m.fin && m.hp > 0);
   if (jefe) return { id: 'jefe', x: jefe.x, y: jefe.y };
-  if (CURM.arena) return null; // en las arenas los enemigos llegan solos
+  if (CURM.arena || CURM.vigilia) return null; // en las arenas los enemigos llegan solos
   if (CURM.tower && z < ZN - 1) return h.tw?.z === z ? null : { id: 'subir', x: desde.x, y: WH - (z + 0.4) * ZH };
   const subjefe = h.mons.find((m) => m.zb === z && m.hp > 0);
   if (subjefe) return { id: 'subjefe', x: subjefe.x, y: subjefe.y };

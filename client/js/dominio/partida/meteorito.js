@@ -25,10 +25,10 @@ const JUNTOS = 450, // distancia para contar a dos héroes como grupo
   TOPE_MONSTRUOS = 40;
 
 // Al empezar se decide si caerá, cuál y en qué parte del recorrido. En Enfrentamiento ya caen los suyos,
-// en la Torre los del asedio (asedio.js),
+// en la Torre los del asedio (asedio.js), en el Bastión de la Vigilia los suyos (vigilia/meteoritos.js)
 // y en la Cámara del Núcleo Helado taparía casi todo el círculo.
 export function sortearMeteorito() {
-  if (CURM.pvp || CURM.tower || CURM.arena || Math.random() >= METEO.prob) return null;
+  if (CURM.pvp || CURM.tower || CURM.arena || CURM.vigilia || Math.random() >= METEO.prob) return null;
   return { tipo: Math.floor(Math.random() * METEORITOS.length), fase: 'espera', y: WH * (1 - rnd(0.12, 0.7)) };
 }
 
@@ -44,7 +44,7 @@ export function centroDelGrupo(live) {
 }
 
 // El lugar libre más cercano: fuera de rocas y ríos, de este lado del paso y donde se pueda llegar.
-function lugarDeCaida(h, c) {
+export function lugarDeCaida(h, c) {
   const rad = MON.Mb.r,
     arriba = Math.max(0, gateY(h.gz)) + rad + 60,
     sirve = (x, y) =>
@@ -78,7 +78,7 @@ export function meteoritoOcupado(h, live) {
 }
 
 // Pone un monstruo del meteorito. La roca y su guardián van primero en la lista: la red solo manda los primeros.
-function poner(h, t, x, y) {
+export function poner(h, t, x, y) {
   spawnMon(t);
   const m = h.mons.pop();
   if (MON[t].meteo) Object.assign(m, { x, y, px: x, py: y, fijo: 1 });
@@ -99,7 +99,7 @@ const EFECTO = {
   descarga: (P) => descargar(P, 0.5),
   marca: (P) => marcar(P, 8),
 };
-function impacto(h, M, live) {
+export function impacto(h, M, live) {
   const T = METEORITOS[M.tipo];
   for (const P of live) {
     if (P.dead || P.j || P.bd || P.bf.inv > 0 || Math.hypot(P.x - M.x, P.y - M.y) >= METEO.radio) continue;
@@ -114,7 +114,7 @@ function drenar(h, M, P, vida) {
   if (m) anotarRobo(h, M.m, P, curarMonstruo(m, vida * METEO.drena * (1 - frenoDeRobo(P))));
 }
 // El suelo alrededor de la roca quema a quien se queda, como los ríos helados.
-function sueloArdiente(h, M, live, dt) {
+export function sueloArdiente(h, M, live, dt) {
   M.tic = (M.tic || 0) - dt;
   if (M.tic > 0) return;
   M.tic = 0.5;

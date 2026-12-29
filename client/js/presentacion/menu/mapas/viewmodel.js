@@ -47,12 +47,13 @@ const material = (m) => {
   const [cual, min, max] = m.mat;
   return `Desde Difícil da ${min} a ${max} ${MATERIALES[cual].varios}: en la Forja se funden en pieles de hielo`;
 };
-// La Torre y Enfrentamiento no tienen reloj.
+// La Torre, Enfrentamiento y el Bastión de la Vigilia no tienen reloj.
 const tiempo = (m, dificultad) => {
-  if (m.tower || m.pvp) return '';
+  if (m.tower || m.pvp || m.vigilia) return '';
   const min = String(segundosDeMision(m.z, dificultad) / 60).replace('.', ',');
   return `Tiempo en ${DIF[dificultad].n}: ${min} min; si se acaba, empieza la furia final`;
 };
+const extension = (m) => (m.vigilia ? `${m.vigilia.oleadas.length} oleadas` : m.z === 1 ? '1 arena' : m.z + ' zonas');
 const PVP = 'Todos contra todos. El último héroe en pie gana. Si juegas solo es práctica: aguanta 3 minutos.';
 
 export function crearMapasVM({ leer, leerSala, cambiar }) {
@@ -84,7 +85,7 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
       elegido: i === e.mapa,
       sePuede: e.puedoElegir && abierto,
       abierto,
-      nota: `${LENN[m.z]} · ${m.z === 1 ? '1 arena' : m.z + ' zonas'} · ${LAYN[m.lay]}`,
+      nota: `${LENN[m.z]} · ${extension(m)} · ${LAYN[m.lay]}`,
       detalles: [m.pvp && PVP, tiempo(m, e.dificultad), m.d, material(m), jefe?.texto].filter(Boolean),
       ganado: DIF.map((d, k) => ({ n: d.n, c: mejor >= k ? d.col : '' })),
     };

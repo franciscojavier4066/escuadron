@@ -12,6 +12,7 @@ import { pintarBolsa } from './inventario/vista.js';
 import { pintarRegistro } from './registro/vista.js';
 import { pintarReloj } from './reloj/vista.js';
 import { pintarTiendaPartida } from './tienda/vista.js';
+import { pintarDefensa } from './vigilia/vista.js';
 
 const CADA = 0.1; // segundos entre un repintado y otro
 let espera = 0;
@@ -25,6 +26,7 @@ export function actualizarHud(dt) {
   const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal, tactil: tactil() });
   pintarBarra(barra);
   pintarReloj(G);
+  pintarDefensa(G);
   pintarTiendaPartida();
   pintarBolsa();
   pintarEleccion();

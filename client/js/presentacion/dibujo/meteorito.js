@@ -10,10 +10,17 @@ import { cx } from '../partida/lienzo.js';
 
 const PIXEL = 4,
   ROCA = 36 * PIXEL;
-// Avance de la caída (0 a 1). El del anfitrión llega a saltos: aquí corre parejo y solo se corrige si se separa.
-let caida = { x: null, y: null, p: 0 };
-function avance([, x, y, , p], dt) {
-  if (caida.x !== x || caida.y !== y) caida = { x, y, p: p / 100 };
+// Los que hay en el mapa: el de la misión (`me`) o, en el Bastión de la Vigilia, todos los persistentes (`vg`).
+export const meteoritosDe = (G) => (G.vg ? G.vg[6] : G.me ? [G.me] : []);
+
+// Avance de la caída (0 a 1) de cada uno, por su lugar. El del anfitrión llega a saltos: aquí corre parejo y solo se
+// corrige si se separa.
+const caidas = new Map();
+const lugar = ([, x, y]) => x + ',' + y;
+function avance(me, dt) {
+  const p = me[4];
+  if (!caidas.has(lugar(me))) caidas.set(lugar(me), { p: p / 100 });
+  const caida = caidas.get(lugar(me));
   caida.p = Math.min(1, caida.p + dt / METEO.aviso);
   if (Math.abs(caida.p - p / 100) > 0.12) caida.p = p / 100;
   return caida.p;
@@ -70,8 +77,8 @@ function sueloArdiente(x, y, pal, t) {
 }
 // Lo que va pegado al suelo: aviso, cráter y zona que quema. Se dibuja debajo de héroes y monstruos.
 export function dibujarSueloMeteorito(me, t, dt) {
-  if (!me) return;
   const [tipo, x, y, fase] = me;
+  if (fase) caidas.delete(lugar(me));
   cx.save();
   if (fase === 0) aviso(x, y, avance(me, dt), t);
   else {
@@ -84,7 +91,8 @@ export function dibujarSueloMeteorito(me, t, dt) {
 }
 // La roca en el aire, con su estela. Se dibuja encima de todo.
 export function dibujarCaida(me, t) {
-  if (!me || me[3] !== 0) return;
+  const caida = caidas.get(lugar(me));
+  if (me[3] !== 0 || !caida) return;
   const [tipo, x, y] = me,
     T = METEORITOS[tipo],
     pal = PALM[T.id],
@@ -131,7 +139,7 @@ export function dibujarCaida(me, t) {
 }
 // En el minimapa: un aro que late mientras cae o sigue en pie. `s` es la escala.
 export function dibujarMeteoritoMinimapa(me, mx, my, s, t) {
-  if (!me || me[3] > 1) return;
+  if (me[3] > 1) return;
   cx.strokeStyle = me[3] ? METEORITOS[me[0]].col : '#ff3b5c';
   cx.lineWidth = 2;
   circulo(mx + me[1] * s, my + me[2] * s, 5 + 4 * ((t * 1.5) % 1));

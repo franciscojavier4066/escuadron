@@ -20,7 +20,7 @@ const segun = (h, lista) => lista[h.df | 0];
 const francos = (h) => h.mons.filter((m) => esFranco(m) && m.hp > 0);
 // Los de una zona a la que todavía no se puede pasar esperan quietos, y no viajan por la red.
 export const dormido = (h, m) => esFranco(m) && m.zona > h.gz;
-export const hayFrancos = (h) => !CURM.pvp && !h.tt;
+export const hayFrancos = (h) => !CURM.pvp && !CURM.vigilia && !h.tt;
 
 const EFECTO = {
   fuego: (P) => addFire(P),
@@ -75,7 +75,10 @@ function buscarOtro(h, m) {
     .map((q) => q.puesto);
   if (m.caza) {
     // Si no hay dónde pararse con tiro limpio, va derecho hacia él.
-    m.puesto = puestoTras({ presa: m.caza, desde: m, mid: h.mid, arriba: Math.max(0, gateY(h.gz)), ocupados }) || { x: m.caza.x, y: m.caza.y };
+    m.puesto = puestoTras({ presa: m.caza, desde: m, mid: h.mid, arriba: Math.max(0, gateY(h.gz)), ocupados }) || {
+      x: m.caza.x,
+      y: m.caza.y,
+    };
     return;
   }
   m.puesto =

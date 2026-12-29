@@ -73,6 +73,20 @@ Object.assign(AMBIENTES, {
 });
 for (const k of ['cripta', 'claustro', 'azufre', 'cadenas', 'catedral'])
   Object.assign(AMBIENTES[k], { roca: GOTICO, deco: DECO_GOTICO, aviso: '#fde047' });
+// Tierra pisada de un campamento, de la tarde a la noche del último asalto.
+const MURALLA = ['#0f1116', '#33363f', '#4f5461', '#717888', '#adb4c4'],
+  DECO_CAMPO = [
+    ['tuft', 'moho'],
+    ['peb', 'pizarra'],
+    ['bone', 'bone'],
+    ['peb', 'pizarra'],
+  ];
+Object.assign(AMBIENTES, {
+  perimetro: { suelo: { b: ['#1f2216', '#242819', '#1b1e13'], sp: ['#343a23', '#42492c'], dk: '#101209', em: '#fbbf24' } },
+  muralla: { suelo: { b: ['#26201a', '#2c251e', '#211b16'], sp: ['#3f352a', '#504334'], dk: '#130f0b', em: '#fbbf24' } },
+  cataclismo: { suelo: { b: ['#211a24', '#271f2b', '#1c161f'], sp: ['#3a2d3f', '#4a3344'], dk: '#0f0b11', em: '#fb923c' } },
+});
+for (const k of ['perimetro', 'muralla', 'cataclismo']) Object.assign(AMBIENTES[k], { roca: MURALLA, deco: DECO_CAMPO });
 // Con qué color se avisa el peligro en ese suelo, si no es el rojo de siempre.
 export const avisoDeSuelo = (lay) => AMBIENTES[lay]?.aviso;
 export const PALETAS_DECO = {

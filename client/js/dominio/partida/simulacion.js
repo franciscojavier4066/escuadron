@@ -20,6 +20,7 @@ import { pasoAreas, pasoProyectiles } from './proyectiles.js';
 import { pasoBotin } from './recoger.js';
 import { pasoReliquia } from './reliquia.js';
 import { towerTick } from './torre.js';
+import { pasoVigilia } from './vigilia/vigilia.js';
 
 // Un paso de la partida (solo corre en la PC del anfitrión). El orden de las fases importa.
 export function hostTick(dt) {
@@ -76,6 +77,7 @@ export function hostTick(dt) {
   pasoMonstruos(h, live, dt);
   pasoProyectiles(h, live, dt);
   pasoAreas(h, live, dt);
+  if (h.vg && pasoVigilia(h, live, dt)) return;
   h.mons = h.mons.filter((m) => m.hp > 0 && !m.pv);
   if (h.tt) pasoEntrenamiento(h, dt);
   pasoBotin(h, live, dt);

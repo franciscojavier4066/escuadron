@@ -21,7 +21,7 @@ function observar(rangos) {
     recorrido: mision.recorrido,
     ataco: L.cds.b > 0,
     uso: ['q', 'w', 'e', 'r'].some((k) => L.cds[k] > 0),
-    avanzo: G.gz > 0 || G.zp?.[0] >= GRUPOS_VISTOS,
+    avanzo: (!G.vg && G.gz > 0) || G.zp?.[0] >= GRUPOS_VISTOS,
     subidas,
   };
 }

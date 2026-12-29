@@ -6,8 +6,8 @@ import { camX, camY } from '../partida/estado.js';
 import { H2, W, rectEnLienzo } from '../partida/lienzo.js';
 import { librarPaneles, limiteAbajo } from './librar-paneles.js';
 
-// Paneles a los lados que taparían la flecha: la ayuda, el registro, los botones, la tienda y el inventario.
-const PANELES = ['tuto', 'registro', 'potbar', 'gshop', 'gbag'];
+// Paneles a los lados que taparían la flecha: la ayuda, las barras del bastión, el registro, los botones, la tienda y el inventario.
+const PANELES = ['tuto', 'defensa', 'registro', 'potbar', 'gshop', 'gbag'];
 // En un celular la vida va arriba a la izquierda y las habilidades en la esquina: se esquivan como un panel más.
 const PANELES_TACTIL = [...PANELES, 'vitales', 'abil'];
 const ABAJO_TACTIL = 60;

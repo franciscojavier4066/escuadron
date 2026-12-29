@@ -65,7 +65,7 @@ test('en cada mapa hay flecha al empezar, menos donde los enemigos ya están enc
       mision(w, m);
       for (let i = 0; i < 3; i++) hostTick(0.05);
       const g = snap(),
-        quieto = M.arena || M.pvp || M.tower;
+        quieto = M.arena || M.pvp || M.tower || M.vigilia;
       assert.equal(!!g.rb, !quieto, `${W.n} · ${M.n}`);
       if (g.rb) assert.ok(RUMBOS[g.rb[0]] && g.rb[1] >= 0 && g.rb[2] >= 0 && g.rb[2] <= WH, `${W.n} · ${M.n}`);
     }),

@@ -37,6 +37,7 @@ import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
 import { PROB_PASIVA, PROB_PASIVA_SUBJEFE } from './pasivas-catalogo.js';
 import { soltar } from './suelo.js';
+import { botinDeOleada } from './vigilia/premios.js';
 
 export function usePot(P, i) {
   const S = pstats(P),
@@ -173,8 +174,8 @@ export function killMon(m, P) {
   }
   const D = MON[m.t],
     xp = Math.round(D.xp * (1 + 0.08 * (H.w - 1)) * Math.max(1.5, 5 / ZN));
-  // Los de la furia final no dan nada: si no, convendría pasarse del tiempo.
-  if (m.furia) {
+  // Los de la furia final y los que llama un meteorito persistente no dan nada: si no, convendría pasarse del tiempo.
+  if (m.furia || m.sinBotin) {
     if (P) P.kills++;
     alMorirJefe(H, m);
     return;
@@ -187,6 +188,11 @@ export function killMon(m, P) {
   }
   for (const Q of H.pl) if (!Q.left && (!CURM.pvp || Q === P)) giveXp(Q, Q === P ? xp * 1.3 : xp);
   if (P) P.kills++;
+  if (m.oleada && (D.boss || D.meteo)) {
+    alMorirJefe(H, m);
+    botinDeOleada(H, m);
+    return;
+  }
   {
     const c =
       m.zb != null
