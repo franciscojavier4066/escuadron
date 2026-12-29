@@ -14,6 +14,7 @@ import { autoActivo } from './automatico.js';
 import { sinCursor, kbPt } from './controles.js';
 import { G, L, TXT, camX, camY, enPausa, idx, introLock, mouse, seenAct } from './estado.js';
 import { sfx } from '../sonido/efectos.js';
+import { conPendientes } from './subidas.js';
 
 export function mouseWorld() {
   return { x: mouse.x + camX, y: mouse.y + camY };
@@ -22,6 +23,7 @@ export function limPt(x, y, tx, ty, r) {
   const d = Math.hypot(tx - x, ty - y);
   return d > r ? { x: x + ((tx - x) / d) * r, y: y + ((ty - y) / d) * r } : { x: tx, y: ty };
 }
+const rangosAhora = () => conPendientes(G.pl[idx][24] || [0, 0, 0, 0], L?.subidas || {}, performance.now());
 function noEnergy(k, need, have) {
   toast(`Energía insuficiente para ${ROLES[me.rl].ab[k][0]}: necesitas ${need} y tienes ${have}`, 1.8);
   const el = $('ab_' + k);
@@ -38,15 +40,13 @@ export function doAct(k, blanco) {
   if (mode !== 'game' || !G || G.st !== 'play' || enPausa() || introLock() || G.pl[idx][14] & 4096) return;
   const st = G.pl[idx];
   if (st[6]) return;
-  if (k !== 'b' && !(st[24] || [])[RKI[k]]) {
-    // Pulsar una habilidad que aún no tiene la aprende: así nadie se queda sin saber cómo.
-    if (!upAct(k))
-      toast(
-        k === 'r' && st[2] < 6
-          ? 'La definitiva se aprende en nivel 6'
-          : 'Aún no la aprendes: sube de nivel para ganar un punto de habilidad',
-        1.8,
-      );
+  if (k !== 'b' && !rangosAhora()[RKI[k]]) {
+    toast(
+      k === 'r' && st[2] < 6
+        ? 'La definitiva se aprende en nivel 6'
+        : 'Aún no la aprendes: sube de nivel para ganar un punto de habilidad',
+      1.8,
+    );
     return;
   }
   if (L.cds[k] > 0) return;
@@ -73,9 +73,9 @@ export function doAct(k, blanco) {
   }
   sendAct(k, blanco);
 }
-// Clic en la casilla de la barra: la sube si hay un punto; si no, la lanza al enemigo más cercano.
-export function pulsarHabilidad(k) {
-  if (!upAct(k) && L) doAct(k, kbPt());
+// Su tecla, un clic o un toque en su casilla: si hay un punto la aprende o la sube; si no, la lanza.
+export function pulsarHabilidad(k, blanco) {
+  if (!upAct(k)) doAct(k, blanco);
 }
 // Golpe del automático: sale al instante y no detiene al héroe, así que siempre le llega a quien eligió.
 export function basicoAutomatico(blanco) {
@@ -92,11 +92,12 @@ export function pushAct(k) {
   push(true);
 }
 // Devuelve si la pudo subir.
-export function upAct(k) {
-  if (mode !== 'game' || !G || G.st !== 'play') return false;
+function upAct(k) {
+  if (mode !== 'game' || !G || !L || G.st !== 'play') return false;
   const st = G.pl[idx],
-    rk = st[24] || [0, 0, 0, 0];
+    rk = rangosAhora();
   if (rkPts(st[2], rk) <= 0 || rk[RKI[k]] >= rkCap(st[2], k)) return false;
+  (L.subidas ||= {})[k] = { rango: rk[RKI[k]] + 1, t: performance.now() };
   pushAct('u' + k);
   sfx('ab');
   return true;
