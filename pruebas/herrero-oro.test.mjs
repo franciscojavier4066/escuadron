@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { costoReparar } from '../client/js/dominio/perfil/efectividad.js';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { cobrarMision } from '../client/js/dominio/perfil/recompensas.js';
 import { crearHerreroVM } from '../client/js/presentacion/menu/herrero/viewmodel.js';
@@ -56,10 +57,12 @@ test('herrero: si no alcanza ni con los dos, no cobra nada', () => {
 });
 
 test('herrero: también repara con el oro de la misión', () => {
-  const { p, vm } = enLaTorre({ gold: 0, dur: { filo: 0 } }, 60);
+  const { p, m, vm } = enLaTorre({ gold: 0, dur: { filo: 0 } }),
+    costo = costoReparar(p, 'filo');
+  m.mision.oro = costo; // justo lo que cuesta
   assert.equal(vm.estado().objetos[0].reparar.falta, 0);
   assert.equal(vm.reparar('filo'), true);
-  assert.deepEqual([p.gold, vm.oroGastado('m1'), vm.estado().oro.total, p.dur], [0, 60, 0, {}]);
+  assert.deepEqual([p.gold, vm.oroGastado('m1'), vm.estado().oro.total, p.dur], [0, costo, 0, {}]);
 });
 
 test('herrero: con la misión ya cobrada solo queda el oro del perfil', () => {

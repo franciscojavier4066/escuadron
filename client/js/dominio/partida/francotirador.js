@@ -110,7 +110,7 @@ function disparar(h, m) {
     y: m.y,
     vx: c * FRANCO.bala,
     vy: s * FRANCO.bala,
-    t: largo / FRANCO.bala,
+    t: (sitio?.vuelo ?? largo) / FRANCO.bala,
     dmg: sitio?.dmg ?? m.dmg,
     est: sitio?.est,
     tope: FRANCO.tope,

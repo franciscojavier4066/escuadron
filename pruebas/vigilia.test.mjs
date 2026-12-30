@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { WW } from '../client/js/dominio/comun/constantes.js';
 import { ajustarEnvio } from '../client/js/datos/ajustar-envio.js';
 import { CURM, WH, inicioDelMapa, mapOf } from '../client/js/dominio/mundos/mapa.js';
 import { METEORITOS } from '../client/js/dominio/mundos/meteoritos.js';
+import { tapado } from '../client/js/dominio/mundos/obstaculos.js';
 import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { CATA, WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { mapOpen, proximoMapa, worldOpen } from '../client/js/dominio/mundos/progreso.js';
@@ -50,6 +52,13 @@ const pasar = (h, segundos, cada = () => {}) => {
   }
 };
 const eventos = (h, k) => (h.sev || []).filter((e) => e[1] === k);
+// Un punto a `d` px de `m` sin rocas en medio: las rocas cambian en cada partida. Nada si `m` va saltando una.
+const aLaVista = (h, m, d) => {
+  for (let a = 0; a < 2 * Math.PI; a += 0.1) {
+    const p = { x: m.x + Math.cos(a) * d, y: m.y + Math.sin(a) * d };
+    if (p.x > 40 && p.x < WW - 40 && p.y > 40 && p.y < WH - 40 && !tapado(m.x, m.y, p.x, p.y, h.mid)) return p;
+  }
+};
 const firme = (h) => {
   for (const e of h.vg.E) e.hp = e.mh;
 };
@@ -447,13 +456,36 @@ test('sin héroes a la vista le disparan a la base, y un héroe cerca les roba l
   );
   assert.ok(Math.hypot(m.x - m.puesto.x, m.y - m.puesto.y) < FRANCO.alcance);
   for (let t = 0; t < 14 && !h.pl.includes(m.presa); t += DT) {
-    mover(h.pl[0], 0, m.x + (m.x > 1200 ? -300 : 300), m.y);
+    const p = aLaVista(h, m, 300);
+    if (p) mover(h.pl[0], 0, p.x, p.y);
     h.vg.t = 30;
     m.hp = m.mh;
     hostTick(DT);
   }
   assert.equal(m.presa, h.pl[0]);
   assert.ok(!m.caza, 'no lo persigue: se queda en su flanco');
+});
+
+test('la bala del francotirador siempre le da a la torre, esté a la distancia que esté', () => {
+  const { h } = mision(0);
+  pasar(h, 75, () => firme(h));
+  const m = h.mons.find(esFranco),
+    torre = h.vg.E.find((e) => !e.campamento);
+  for (let d = 400; d < 460; d += 3) {
+    h.mons = [m];
+    h.ep = [];
+    h.vg.cola = [];
+    firme(h);
+    const { x, y } = aLaVista(h, torre, d);
+    Object.assign(m, { x, y, presa: torre, ta: Math.atan2(torre.y - y, torre.x - x), estado: 'AIM', et: 99, hp: m.mh });
+    h.pl.forEach((P) => Object.assign(P, { x: 60, y: 80 }));
+    for (let t = 0; t < 0.6; t += DT) {
+      h.vg.t = 30;
+      h.vg.francos = 0;
+      hostTick(DT);
+    }
+    assert.ok(torre.hp < torre.mh, `a ${d} px`);
+  }
 });
 
 test('por la red viaja completo y corto, también con 5 pilotos en el último mapa', () => {
