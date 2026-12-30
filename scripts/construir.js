@@ -1,5 +1,6 @@
 // Junta los módulos de client/ para publicar:
 //   dist/web/     index.html + juego.js + juego.css (GitHub Pages y servidor propio)
+//   dist/android/ lo mismo que web, con las letras incluidas, para la app (solo si hay E5_SERVIDOR)
 //   dist/claude/  un solo index.html con todo adentro (artefacto de Claude)
 const fs = require('fs');
 const path = require('path');
@@ -12,9 +13,11 @@ const SALIDA = path.join(RAIZ, 'dist');
 const pagina = fs.readFileSync(path.join(CLIENTE, 'index.html'), 'utf8');
 const ESTILOS = /(<link rel="stylesheet" href="estilos\/[^"]+">\s*)+/;
 const GUION = '<script type="module" src="js/principal.js"></script>';
+const LETRAS = /(<link [^>]*fonts\.googleapis\.com[^>]*>\s*)+/;
 const COMPARTIR = '<!-- compartir -->';
 for (const [nombre, ok] of [
   ['los estilos', ESTILOS.test(pagina)],
+  ['las letras de Google', LETRAS.test(pagina)],
   ['el script', pagina.includes(GUION)],
   ['la marca de compartir', pagina.includes(COMPARTIR)],
 ])
@@ -65,3 +68,35 @@ escribir(
     '<claude-share></claude-share>',
   ),
 );
+
+// La app de Android no depende de la red para jugar solo: lleva las letras adentro. El servidor de salas es obligatorio,
+// porque su página no sale de él. Ver docs/android.md.
+const LETRAS_APP = [
+  ['chakra-petch', 'Chakra Petch', [500, 700]],
+  ['inter', 'Inter', [400, 600]],
+];
+if (SERVIDOR) {
+  const app = path.join(SALIDA, 'android');
+  const caras = [];
+  fs.mkdirSync(path.join(app, 'letras'), { recursive: true });
+  for (const [paquete, familia, pesos] of LETRAS_APP)
+    for (const peso of pesos) {
+      const archivo = `${paquete}-latin-${peso}-normal.woff2`;
+      fs.copyFileSync(
+        path.join(RAIZ, 'node_modules', '@fontsource', paquete, 'files', archivo),
+        path.join(app, 'letras', archivo),
+      );
+      caras.push(
+        `@font-face{font-family:'${familia}';font-weight:${peso};font-display:swap;src:url(letras/${archivo}) format('woff2')}`,
+      );
+    }
+  escribir(path.join(app, 'juego.js'), js);
+  escribir(path.join(app, 'juego.css'), `${caras.join('\n')}\n${css}`);
+  escribir(
+    path.join(app, 'index.html'),
+    armar(`${servidor}<link rel="stylesheet" href="juego.css">\n`, '<script defer src="juego.js"></script>', '').replace(
+      LETRAS,
+      '',
+    ),
+  );
+}

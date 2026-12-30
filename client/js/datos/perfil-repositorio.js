@@ -1,3 +1,4 @@
+import { guardar, leer } from './almacen.js';
 import { avisar } from './avisos.js';
 import { usar } from './conexion/index.js';
 import { calidadDe } from '../dominio/objetos/calidad.js';
@@ -11,7 +12,7 @@ let db = null,
   edited = false;
 export let prof = defProf();
 try {
-  const s = localStorage.getItem(PKEY);
+  const s = leer(PKEY);
   if (s) prof = normProf(JSON.parse(s));
 } catch (e) {}
 let cBusy = false,
@@ -33,9 +34,7 @@ async function cloudSave() {
 }
 export function saveProf() {
   edited = true;
-  try {
-    localStorage.setItem(PKEY, JSON.stringify(prof));
-  } catch (e) {}
+  guardar(PKEY, JSON.stringify(prof));
   if (db && uid && cloudOk) cloudSave();
 }
 export async function connectDb() {

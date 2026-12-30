@@ -1,4 +1,5 @@
 // Punto de entrada: une las capas y arranca el juego.
+import { LUGAR } from './datos/almacen.js';
 import { alAvisar } from './datos/avisos.js';
 import { connectDb } from './datos/perfil-repositorio.js';
 import { connectRoom, presOf, publicarPartida, syncMe } from './datos/sala.js';
@@ -25,9 +26,11 @@ import { iniciarMusica } from './presentacion/sonido/musica.js';
 import { iniciarTutorial } from './presentacion/tutorial/tutorial.js';
 
 conectarPuertos({ leerJugador: presOf, publicar: publicarPartida });
-alAvisar('guardado', (enLinea) => {
-  $('savePill').textContent = enLinea ? 'Guardado en línea' : 'Guardado en este navegador';
-});
+const pintarGuardado = (enLinea) => {
+  $('savePill').textContent = enLinea ? 'Guardado en línea' : `Guardado en ${LUGAR}`;
+};
+pintarGuardado(false);
+alAvisar('guardado', pintarGuardado);
 alAvisar('perfil', () => {
   syncMe();
   pintarMenu();
