@@ -329,11 +329,12 @@ body.tactil #defensa:not(:empty) + #toast {
 body.tactil[data-tuto]:not([data-tuto='']) #toast {
   top: 66%;
 }
+/* Justo encima de las pociones: más arriba taparía la vida y la energía del héroe. */
 body.tactil #registro {
   right: 0;
   left: 0;
-  bottom: calc(var(--aba) + 84px);
-  width: min(230px, 32vw);
+  bottom: calc(var(--aba) + 50px);
+  width: min(300px, 45vw);
   margin: 0 auto;
 }
 body.tactil #registro p {
