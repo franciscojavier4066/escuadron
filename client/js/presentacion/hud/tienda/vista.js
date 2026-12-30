@@ -8,6 +8,7 @@ import { toast } from '../../comun/toast.js';
 import { potSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { pushAct } from '../../partida/acciones.js';
+import { oroGastado } from '../../menu/herrero/vista.js';
 import { G, idx } from '../../partida/estado.js';
 import { sfx } from '../../sonido/efectos.js';
 import { abrirPanel, cerrarPanel, estaAbierto } from '../paneles.js';
@@ -19,7 +20,10 @@ const vm = crearTiendaPartidaVM({
     saveProf();
     syncMe();
   },
-  leerMision: () => ({ ...leerJugador(G.pl[idx]), dificultad: G.df | 0 }),
+  leerMision() {
+    const j = leerJugador(G.pl[idx]);
+    return { ...j, oro: Math.max(0, j.oro - oroGastado(G.mid)), dificultad: G.df | 0 };
+  },
   tactil,
   pedirPocion: (i) => pushAct('k' + i),
 });
@@ -34,7 +38,7 @@ export function pintarTiendaPartida() {
   const s = vm.estado();
   pintarSiCambia(
     'gshop',
-    `<div class="gsh"><b>Tienda</b><span>Oro ${s.oro}</span><button type="button" data-gx="1">${conTecla('Cerrar', 'T')}</button></div><h4>Pociones (máx. 3 de cada una)</h4>${s.pociones.map(pocionHtml).join('')}<h4>Tus objetos (${s.usados}/${s.espacios} espacios)</h4>${s.grupos.map((g) => `<h5 class="segt">${g.n}</h5>${g.objetos.map(objetoHtml).join('')}`).join('') || '<p class="sub">Aún no tienes objetos.</p>'}`,
+    `<div class="gsh"><b>Tienda</b><span>Oro de la misión ${s.oro}</span><button type="button" data-gx="1">${conTecla('Cerrar', 'T')}</button></div><h4>Pociones (máx. 3 de cada una)</h4>${s.pociones.map(pocionHtml).join('')}<h4>Tus objetos (${s.usados}/${s.espacios} espacios)</h4>${s.grupos.map((g) => `<h5 class="segt">${g.n}</h5>${g.objetos.map(objetoHtml).join('')}`).join('') || '<p class="sub">Aún no tienes objetos.</p>'}`,
   );
 }
 export function alternarTienda() {

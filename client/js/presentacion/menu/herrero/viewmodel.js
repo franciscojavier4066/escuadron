@@ -2,14 +2,17 @@ import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { kindTxt } from '../../../dominio/objetos/equipo.js';
 import { MATS, smCost } from '../../../dominio/objetos/mejora.js';
 import { estadoDe } from '../../../dominio/objetos/efectividad.js';
-import { costoReparar, efectividadDe, reparar } from '../../../dominio/perfil/efectividad.js';
+import { costoReparar, efectividadDe } from '../../../dominio/perfil/efectividad.js';
 import {
+  SIN_MISION,
   alcanza,
   compararNiveles,
   disponibles,
   faltaParaMejorar,
   fueraDeLaMochila,
   mejorar,
+  quedaOroDeLaMision,
+  repararConHerrero,
   sinGastar,
 } from '../../../dominio/perfil/herrero.js';
 import { ESTADISTICAS, textoEstadistica } from '../equipo/estadisticas.js';
@@ -39,7 +42,8 @@ const cambios = (p, id, de, a) =>
 
 // La casilla del herrero pasa por tres fases: 'elegir', 'forjando' (ya se cobró y se sabe el resultado, pero no se dice)
 // y 'resultado'. Así, cerrar la ventana a media forja no cambia la suerte ni pierde nada.
-// `leerMision` da { mid, materiales, desgaste } de la partida actual, o null fuera de ella.
+// `leerMision` da { mid, oro, materiales, desgaste } de la partida actual, o null fuera de ella
+// o cuando lo ganado ya pasó al perfil.
 export function crearHerreroVM({ leer, guardar, leerMision }) {
   let gasto = sinGastar(),
     mensaje = '',
@@ -48,9 +52,9 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
     resultado = null;
   function conseguido() {
     const m = leerMision();
-    if (!m) return [0, 0, 0, 0];
+    if (!m) return SIN_MISION;
     if (gasto.mid !== m.mid) gasto = sinGastar(m.mid);
-    return m.materiales;
+    return { oro: m.oro, materiales: m.materiales };
   }
   const perdido = () => leerMision()?.desgaste ?? {};
   function objeto(p, it, hay) {
@@ -67,14 +71,20 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       equipado: p.lo.includes(it.id),
       efectividad,
       estado: estadoDe(efectividad),
-      reparar: precio ? { costo: precio, falta: Math.max(0, precio - p.gold) } : null,
+      reparar: precio ? { costo: precio, falta: Math.max(0, precio - hay.oro) } : null,
       siguiente: costo && {
         nivel: nivel + 1,
         exito: Math.round(costo.p * 100),
-        oro: { pide: costo.g, alcanza: p.gold >= costo.g },
-        materiales: costo.m.map(([i, n]) => ({ i, n: MATS[i].n, pide: n, hay: hay[i], alcanza: hay[i] >= n })),
-        falta: textoFalta(faltaParaMejorar(p, costo, hay)),
-        sePuede: alcanza(p, costo, hay),
+        oro: { pide: costo.g, alcanza: hay.oro >= costo.g },
+        materiales: costo.m.map(([i, n]) => ({
+          i,
+          n: MATS[i].n,
+          pide: n,
+          hay: hay.materiales[i],
+          alcanza: hay.materiales[i] >= n,
+        })),
+        falta: textoFalta(faltaParaMejorar(costo, hay)),
+        sePuede: alcanza(costo, hay),
       },
     };
   }
@@ -96,8 +106,8 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
           cambios: cambios(p, elegido, puesto.nivel, puesto.siguiente?.nivel ?? puesto.nivel),
           siFalla: puesto.siguiente?.exito < 100 ? Math.max(0, puesto.nivel - 1) : null,
         },
-        oro: p.gold,
-        materiales: MATS.map((m, i) => ({ n: m.n, hay: hay[i] })),
+        oro: { total: hay.oro, guardado: p.gold, deLaMision: quedaOroDeLaMision(gasto, tomado) },
+        materiales: MATS.map((m, i) => ({ n: m.n, hay: hay.materiales[i] })),
         porConseguir: porConseguir(puesto ? [puesto] : objetos, fueraDeLaMochila(p, gasto)),
         objetos,
       };
@@ -124,7 +134,8 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
     },
     reparar(id) {
       if (fase === 'forjando') return false;
-      const r = reparar(leer(), id, perdido());
+      const tomado = conseguido(), // antes de leer `gasto`: en otra misión empieza de cero
+        r = repararConHerrero(leer(), id, perdido(), gasto, tomado);
       if (!r.ok) return false;
       guardar();
       mensaje = `🔧 ${ITEM[id].n} vuelve al 100 % por ${r.costo} de oro.`;
@@ -135,7 +146,8 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       if (fase === 'forjando') return null;
       const p = leer(),
         antes = (p.up || {})[id] | 0,
-        r = mejorar(p, id, gasto, conseguido());
+        tomado = conseguido(),
+        r = mejorar(p, id, gasto, tomado);
       if (!r) return null;
       guardar();
       fase = 'forjando';
@@ -159,5 +171,7 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
     },
     // Lo que ya se usó de los materiales conseguidos en esa misión: no se entrega otra vez al terminar.
     gastado: (mid) => (gasto.mid === mid ? gasto.ru : [0, 0, 0, 0]),
+    // Lo mismo con el oro. La tienda y la barra de la partida también lo descuentan.
+    oroGastado: (mid) => (gasto.mid === mid ? gasto.oro : 0),
   };
 }

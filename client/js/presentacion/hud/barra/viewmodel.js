@@ -82,8 +82,8 @@ const objetos = ({ lo, lq = [] }, j) =>
     .filter((o) => o.it)
     .map((o) => ({ ...o, activo: j.nivel >= o.it.lv, estado: estadoDe(o.efectividad) }));
 
-// yo: { rl, lo, lq }   heroe: { x, y, cds, jcd }   recarga(k): segundos que tarda esa habilidad
-export function vistaBarra({ G, idx, heroe, yo, recarga, tactil = false }) {
+// yo: { rl, lo, lq }   heroe: { x, y, cds, jcd }   recarga(k): segundos que tarda esa habilidad   oroGastado: el de la misión que ya usó con el herrero
+export function vistaBarra({ G, idx, heroe, yo, recarga, oroGastado = 0, tactil = false }) {
   const j = leerJugador(G.pl[idx]),
     fx = j.efectos,
     destello = CURM.destello * (1 - j.recargaDestello / 100);
@@ -121,7 +121,7 @@ export function vistaBarra({ G, idx, heroe, yo, recarga, tactil = false }) {
       .filter(Boolean),
     objetos: objetos(yo, j),
     estadisticas: [
-      { icono: 'oro', n: 'Oro de la misión', v: j.oro, c: '#ffd166' },
+      { icono: 'oro', n: 'Oro de la misión', v: Math.max(0, j.oro - oroGastado), c: '#ffd166' },
       { icono: 'cri', n: 'Crítico', v: j.critico + '%', c: '#ff7a59' },
       { icono: 'arm', n: 'Armadura', v: j.armadura, c: '#cbd5e1' },
       { icono: 'res', n: 'Resistencia mágica', v: j.resistencia, c: '#a78bfa' },
