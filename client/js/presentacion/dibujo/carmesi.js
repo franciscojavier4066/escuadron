@@ -70,7 +70,7 @@ function vinculo(v, t) {
   cx.lineDashOffset = t * 60;
   for (const q of MV.values()) {
     const D = MON[q.t];
-    if (q === v || D.stat || D.plant || D.enjambre || Math.hypot(q.x - v.x, q.y - v.y) > r) continue;
+    if (q === v || D.stat || D.enjambre || Math.hypot(q.x - v.x, q.y - v.y) > r) continue;
     cx.globalAlpha = 0.7;
     cx.beginPath();
     cx.moveTo(v.x, v.y);

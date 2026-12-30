@@ -1,0 +1,24 @@
+import { ht } from './estado.js';
+
+// Subir a la nave de extracción. Donde hay herrero (la Torre del Abismo) nadie sube sin confirmarlo: el jefe cae justo
+// donde aterriza la nave y, si se subiera solo por estar ahí, ya no se podría mejorar nada.
+export const ATERRIZA = 2; // segundos que tarda en bajar; antes de eso el reloj de la nave va en negativo
+const LLEGA_TORRE = 5; // segundos desde que cae el jefe hasta que se puede subir en la Torre
+const PUERTA = { abajo: 130, radio: 120 };
+
+// Con qué empieza el reloj de la nave al caer el jefe.
+export const relojInicial = (torre) => (torre ? ATERRIZA - LLEGA_TORRE : 0);
+
+// Segundos del reloj en los que la nave se va sola. Con herrero y un solo jugador espera sin límite: nadie más la necesita.
+export function limiteDeNave({ herrero, portal, jugadores }) {
+  if (herrero) return jugadores > 1 ? 180 : Infinity;
+  return portal ? 34 : 24;
+}
+export const enLaPuerta = (nave, { x, y }) => Math.hypot(x - nave.x, y - (nave.y + PUERTA.abajo)) < PUERTA.radio;
+
+const puedeSubir = (e, P) => e.t > ATERRIZA && !e.go && !P.dead && !P.left && !P.bd && enLaPuerta(e, P);
+export function abordar(h, P) {
+  if (!h.ex || !puedeSubir(h.ex, P)) return;
+  P.bd = 1;
+  ht(P.x, P.y - 30, 0, 26);
+}

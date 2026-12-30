@@ -41,7 +41,7 @@ function ganar(h) {
   h.vg.fase = 'fin';
   h.vg.mets = [];
   // Todo se calma y llega la nave.
-  h.mons = h.mons.filter((m) => m.plant || m.gd);
+  h.mons = h.mons.filter((m) => m.gd);
   h.ep = [];
   h.aw = [];
   h.ex = { x: c.x, y: c.y - 330, t: 0, go: 0 };

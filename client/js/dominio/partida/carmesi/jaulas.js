@@ -40,7 +40,7 @@ export function pasoJaulas(h, live, dt) {
   if (h.jprox > 0 || h.jaula) return;
   // Solo caen durante una pelea.
   const enPelea = live.filter((P) =>
-    sinEnjambre(h).some((m) => m.hp > 0 && !m.plant && !MON[m.t].stat && Math.hypot(m.x - P.x, m.y - P.y) < PELEA),
+    sinEnjambre(h).some((m) => m.hp > 0 && !MON[m.t].stat && Math.hypot(m.x - P.x, m.y - P.y) < PELEA),
   );
   if (!enPelea.length) return;
   lanzarJaula(h, enPelea[Math.floor(Math.random() * enPelea.length)]);

@@ -4,7 +4,6 @@ import { WH, gateY, pushOut } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
 import { tapado } from '../mundos/obstaculos.js';
 import { esEnjambre } from './enjambre.js';
-import { spawnPlant } from './botin.js';
 import { dmgPlayer, killMon } from './dano.js';
 import { pst } from './estado.js';
 import { addCold, addFire } from './estados-alterados.js';
@@ -39,10 +38,9 @@ export function pasoQuemaduras(h, dt) {
 // Turno de un monstruo: elegir objetivo, moverse, atacar y, si es jefe, sus ataques propios.
 function pasoMonstruo(h, m, live, dt) {
   if (m.hp <= 0 || m.pv) return;
-  if (m.plant || m.fijo) {
+  if (m.fijo) {
     m.x = m.px;
     m.y = m.py;
-    if (m.plant) return;
   }
   m.stun -= dt;
   m.slow -= dt;
@@ -119,13 +117,6 @@ function pasoMonstruo(h, m, live, dt) {
 export function pasoMonstruos(h, live, dt) {
   for (const m of h.mons) pasoMonstruo(h, m, live, dt * prisa(h, m));
   separarMonstruos(h);
-  if (h.mons.filter((m) => m.plant).length < 2) {
-    h.prt -= dt;
-    if (h.prt <= 0) {
-      h.prt = 40;
-      spawnPlant(h);
-    }
-  } else h.prt = 40;
 }
 // Que no se encimen ni atraviesen rocas o portones. Los que vuelan o van saltando sí pasan sobre las rocas.
 function separarMonstruos(h) {
@@ -151,7 +142,7 @@ function separarMonstruos(h) {
       }
     }
   for (const m of h.mons) {
-    if (m.plant || m.fijo) {
+    if (m.fijo) {
       m.x = m.px;
       m.y = m.py;
       continue;
@@ -159,6 +150,6 @@ function separarMonstruos(h) {
     if (!vuela(m) && !enSalto(m)) pushOut(m, m.r, h.mid);
     m.x = clamp(m.x, m.r, WW - m.r);
     // Un francotirador (`zona`) puede estar esperando en una zona que todavía no se abre.
-    m.y = clamp(m.y, Math.max(m.r, m.plant ? 0 : gateY(Math.max(h.gz, m.zona || 0)) + m.r), WH - m.r);
+    m.y = clamp(m.y, Math.max(m.r, gateY(Math.max(h.gz, m.zona || 0)) + m.r), WH - m.r);
   }
 }

@@ -5,9 +5,8 @@ export const AUTO_ALCANCE = 0.85;
 // `mas`: lo que alargan los proyectiles sus objetos; no cuenta cuerpo a cuerpo.
 export const alcanceBasico = (rl, auto, mas = 1) => ROLES[rl].rng * (auto ? AUTO_ALCANCE : 1) * (ROLES[rl].melee ? 1 : mas);
 
-// Plantas (curan a quien las rompe) y el doble de la Sombra (explota):
-// los decide el jugador.
-export const SOLO_A_MANO = ['P', 'Cl'];
+// El doble de la Sombra explota al romperse: lo decide el jugador.
+export const SOLO_A_MANO = ['Cl'];
 
 const MARGEN = 20;
 const APUNTA = 0.6; // radianes a cada lado del rumbo que cuentan como «hacia ahí»

@@ -166,7 +166,7 @@ export function svTick(P, dt, h) {
     ok = DK;
   setDK('sv');
   const tg = h.mons.filter(
-    (m) => m.hp > 0 && !m.plant && m.pv !== P && !(m.fly > 0) && !(m.sub > 0) && !MON[m.t].clon && Math.abs(m.y - P.y) < 800,
+    (m) => m.hp > 0 && m.pv !== P && !(m.fly > 0) && !(m.sub > 0) && !MON[m.t].clon && Math.abs(m.y - P.y) < 800,
   );
   const near = (r) => {
     let b = null,
@@ -263,7 +263,7 @@ export function svWorld(h, dt) {
       if (p.tk > 0) continue;
       p.tk = 0.25;
       for (const m of h.mons) {
-        if (m.hp <= 0 || m.plant || m.pv || Math.hypot(m.x - p.x, m.y - p.y) > p.r + m.r * 0.5) continue;
+        if (m.hp <= 0 || m.pv || Math.hypot(m.x - p.x, m.y - p.y) > p.r + m.r * 0.5) continue;
         psnM(m, p.P, p.d);
         if (p.k) burnM(m, p.P, p.d * 0.6);
       }

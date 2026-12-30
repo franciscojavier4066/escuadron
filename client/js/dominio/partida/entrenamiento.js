@@ -20,7 +20,6 @@ export function crearEntrenamiento({ peer, s }, paso = 0) {
   h.mons = [];
   h.hd = 2; // sin horda
   h.meteo = null; // sin meteorito
-  h.prt = Infinity; // sin plantas
   h.plantas = [];
   svI(h.pl[0]); // las casillas «?» se ven desde el inicio
   h.tt = {};

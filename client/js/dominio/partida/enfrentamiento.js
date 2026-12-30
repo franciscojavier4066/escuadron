@@ -76,7 +76,7 @@ export function pvTick(h, live, dt) {
   h.w = 1 + Math.floor(h.t / 40);
   const n = h.pl.filter((P) => !P.left).length,
     tgt = 8 + 4 * n,
-    ms = h.mons.filter((m) => !m.pv && !m.plant && !m.gd);
+    ms = h.mons.filter((m) => !m.pv && !m.gd);
   T.sp -= dt;
   if (T.sp <= 0 && ms.length < tgt) {
     T.sp = 3.5;

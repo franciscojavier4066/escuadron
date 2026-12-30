@@ -17,7 +17,7 @@ import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
 import { dibujarEvoluciones } from './evoluciones.js';
 import { drawPlayer } from './jugadores.js';
-import { dibujarPlantasEnergia, dibujarPlantasEnergiaMinimapa } from './planta-energia.js';
+import { dibujarPlantas, dibujarPlantasMinimapa } from './plantas.js';
 import { dibujarPistaReliquia, dibujarReliquia, dibujarReliquiaMinimapa } from './reliquia.js';
 import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
@@ -162,7 +162,7 @@ export function drawWorld(t, dt) {
       cx.fill();
     }
     for (const c of G.ch || []) drawChest(c, t);
-    dibujarPlantasEnergia(t);
+    dibujarPlantas(t);
     dibujarReliquia(t);
     for (const p of G.pz || []) {
       const al = Math.min(1, p[4] / 10),
@@ -575,7 +575,7 @@ export function drawWorld(t, dt) {
       cx.stroke();
     }
     for (const v of MV.values()) {
-      cx.fillStyle = MON[v.t].plant ? '#4ade80' : MON[v.t].boss ? '#ff7a1a' : GRANDES[v.t] || '#ff5a5f';
+      cx.fillStyle = MON[v.t].boss ? '#ff7a1a' : GRANDES[v.t] || '#ff5a5f';
       cx.fillRect(
         mx + v.x * s - 1.5,
         my + v.y * s - 1.5,
@@ -590,7 +590,7 @@ export function drawWorld(t, dt) {
     dibujarFrancosMinimapa(mx, my, s, t);
     dibujarRumboMinimapa(mx, my, s, t);
     dibujarReliquiaMinimapa(mx, my, s, t);
-    dibujarPlantasEnergiaMinimapa(mx, my, s);
+    dibujarPlantasMinimapa(mx, my, s);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
       const col = CHT[c[1]].col;

@@ -32,7 +32,7 @@ export function pasoViento(h, live, dt) {
     if (live.length && CURM.viento.trae) emboscada(h, live, CURM.viento.trae);
   }
   for (const m of h.mons) {
-    if (m.fijo || m.plant || m.sal > 0 || MON[m.t].pesado || MON[m.t].boss || enFogata(h.mid, m.x, m.y)) continue;
+    if (m.fijo || m.sal > 0 || MON[m.t].pesado || MON[m.t].boss || enFogata(h.mid, m.x, m.y)) continue;
     m.x += V.dx * CURM.viento.monstruo * dt;
     m.y += V.dy * CURM.viento.monstruo * dt;
   }

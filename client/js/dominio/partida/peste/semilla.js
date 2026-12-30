@@ -42,9 +42,7 @@ export function pasoSemilla(h, live, dt) {
   s.sig -= dt;
   if (s.sig > 0) return;
   const n = h.pl.filter((P) => !P.left).length,
-    encima = sinEnjambre(h).filter(
-      (m) => m.hp > 0 && !m.plant && !MON[m.t].stat && Math.hypot(m.x - s.x, m.y - s.y) < 700,
-    ).length;
+    encima = sinEnjambre(h).filter((m) => m.hp > 0 && !MON[m.t].stat && Math.hypot(m.x - s.x, m.y - s.y) < 700).length;
   // Con mucha pelea encima la siguiente oleada espera.
   if (encima > 2 + 2 * n) return;
   s.sig = SEMILLA.oleada;

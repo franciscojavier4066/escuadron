@@ -75,7 +75,7 @@ function completar(mapa, n = 3) {
     for (const m of h.mons) if (MON[m.t].guardian) visto.guardianes.add(m.t);
     for (const m of [...h.mons]) {
       edad.set(m, (edad.get(m) || 0) + DT);
-      if (edad.get(m) > (MON[m.t].boss || MON[m.t].meteo ? 12 : 3) && !m.plant && m.hp > 0) killMon(m, h.pl[0]);
+      if (edad.get(m) > (MON[m.t].boss || MON[m.t].meteo ? 12 : 3) && m.hp > 0) killMon(m, h.pl[0]);
     }
     if (h.ex) h.pl.forEach((P) => Object.assign(P, { x: h.ex.x, y: h.ex.y + 130 }));
   });
@@ -342,9 +342,9 @@ test('los jefes de oleada no suman logros ni materiales de su jefe', () => {
 });
 
 test('en el modo salen todos los enemigos del juego, menos los que son parte de otro mapa', () => {
-  // La planta cura a los héroes; el obelisco, la sierpe y la fisura son piezas de la Torre, los ríos y la Grieta.
+  // El obelisco, la sierpe y la fisura son piezas de la Torre, los ríos y la Grieta.
   // El doble y el cáliz los llaman la Sombra y el Señor de la Sangre, que aquí sí salen.
-  const deOtroMapa = ['P', 'O', 'Si', 'Vg'],
+  const deOtroMapa = ['O', 'Si', 'Vg'],
     losLlaman = { Cl: 'So', Xz: 'XS' },
     salen = new Set([...JEFES, ...SUBJEFES, ...HORDA, ...APOYOS, ...TIRADORES]);
   for (const t of MAPAS.flatMap((m) => m.mon.flat())) salen.add(t);
@@ -365,7 +365,7 @@ test('en el último mapa de verdad aparecen la horda, los tiradores y las constr
     for (const m of [...h.mons]) {
       vistos.add(m.t);
       edad.set(m, (edad.get(m) || 0) + DT);
-      if (edad.get(m) > 3 && !m.plant && m.hp > 0) killMon(m, h.pl[0]);
+      if (edad.get(m) > 3 && m.hp > 0) killMon(m, h.pl[0]);
     }
   });
   const faltan = [...HORDA, ...APOYOS, ...TIRADORES, ...MAPAS[2].mon.flat()].filter((t) => !vistos.has(t));

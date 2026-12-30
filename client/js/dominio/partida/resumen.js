@@ -26,7 +26,7 @@ import { RECETAS } from './evoluciones-catalogo.js';
 import { svEspacios, svOn } from './pasivas.js';
 import { enPausa, tiempoEleccion } from './eleccion.js';
 import { alturaSalto, enSalto } from './saltos.js';
-import { infoPlantasEnergia } from './planta-energia.js';
+import { infoPlantas } from './plantas.js';
 import { infoReliquia } from './reliquia.js';
 import { infoRumbo } from './rumbo.js';
 import { infoSellos } from './sellos.js';
@@ -73,7 +73,7 @@ export function snap() {
     ja: infoJaula(h),
     fr: infoFrancos(h),
     rq: infoReliquia(h),
-    pe: infoPlantasEnergia(h),
+    pe: infoPlantas(h),
     tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,

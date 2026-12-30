@@ -279,7 +279,6 @@ export function clientTick(dt, now) {
       10: [PAS[v] ? PAS[v][0] + ': ' + PAS[v][1] : '', PAS[v]?.[2] || '#fff', 17],
       11: ['Escudo por ' + v + ' s', '#38bdf8', 17],
       12: ['¡Guardianes!', '#ff5a5f', 20],
-      13: ['¡Curación para el equipo!', '#4ade80', 20],
       14: ['¡Corazón de piedra!', '#38bdf8', 18],
       15: ['Esquivado', '#e8ecff', 15],
       16: ['Escudo automático', '#38bdf8', 16],
