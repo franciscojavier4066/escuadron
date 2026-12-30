@@ -30,6 +30,7 @@ Abre http://localhost:8080 en dos ventanas para probar el multijugador. No hace 
 | `npm test` | Pruebas de daño, niveles, botín y partidas completas |
 | `npm run check` | Revisa que cada archivo respete su capa |
 | `npm run build` | Crea `dist/web/` (GitHub Pages y servidor) y `dist/claude/index.html` (artefacto de Claude, un solo archivo) |
+| `npm run build:android` | Además crea `dist/android/`, el juego para la app de Android ([docs/android.md](docs/android.md)) |
 | `npm run format` | Da formato al código |
 
 ## Ramas

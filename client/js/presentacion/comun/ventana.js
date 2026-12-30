@@ -15,6 +15,8 @@ export function iniciarVentana() {
     if (e.target.id === 'enc') cerrarVentana();
   });
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && $('enc').style.display !== 'none') cerrarVentana();
+    if (e.key !== 'Escape' || $('enc').style.display === 'none') return;
+    e.preventDefault(); // la app de Android sabe así que «atrás» ya sirvió para cerrar algo
+    cerrarVentana();
   });
 }
