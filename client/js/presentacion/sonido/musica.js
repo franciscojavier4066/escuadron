@@ -1,3 +1,4 @@
+import { guardar, leer } from '../../datos/almacen.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
@@ -7,21 +8,8 @@ import { G, L } from '../partida/estado.js';
 import { actx, despertarAudio } from './efectos.js';
 
 export const MUS = {
-  on: (() => {
-    try {
-      return localStorage.getItem('e5.mus') !== '0';
-    } catch (e) {
-      return true;
-    }
-  })(),
-  vol: (() => {
-    try {
-      const v = localStorage.getItem('e5.vol');
-      return v == null ? 0.6 : +v;
-    } catch (e) {
-      return 0.6;
-    }
-  })(),
+  on: leer('e5.mus') !== '0',
+  vol: +(leer('e5.vol') ?? 0.6),
   cur: null,
   want: null,
   g: null,
@@ -169,10 +157,8 @@ export function musApply() {
   const t = actx.currentTime;
   MUS.g.gain.cancelScheduledValues(t);
   MUS.g.gain.setTargetAtTime(MUS.sw ? 0 : musLevel(), t, 0.15);
-  try {
-    localStorage.setItem('e5.mus', MUS.on ? '1' : '0');
-    localStorage.setItem('e5.vol', String(MUS.vol));
-  } catch (e) {}
+  guardar('e5.mus', MUS.on ? '1' : '0');
+  guardar('e5.vol', String(MUS.vol));
   musUI();
 }
 export function musToggle() {

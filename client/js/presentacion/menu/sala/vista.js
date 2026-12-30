@@ -3,6 +3,7 @@ import { MODO } from '../../../datos/conexion/configuracion.js';
 import { crearCodigo, me, push, rcode, room0, roomState, setNet, setRcode } from '../../../datos/sala.js';
 import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
+import { copiarTexto } from '../../comun/portapapeles.js';
 import { mode } from '../../comun/modo.js';
 import { pintarEscuadron } from '../escuadron/vista.js';
 import { crearSalaVM } from './viewmodel.js';
@@ -53,7 +54,7 @@ function unirse() {
 }
 async function copiar(b) {
   try {
-    await navigator.clipboard.writeText(rcode);
+    await copiarTexto(rcode);
     b.textContent = '¡Copiado!';
     setTimeout(() => (b.textContent = 'Copiar código'), 1500);
   } catch (_) {
