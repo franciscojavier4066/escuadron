@@ -64,11 +64,12 @@ export function leerJugador(st = []) {
       marca: fx[11] || 0,
       sello: fx[12] || 0,
     },
-    // niveles: [[pasiva, nivel]…], evoluciones: [índice…], oferta: [pasiva…] o null, tiempo para elegir (0: sin límite), turno: número de la oferta
+    // niveles: [[pasiva, nivel]…], evoluciones: [combinación…], supremas: [receta de evolución…], oferta: [pasiva…] o null, tiempo para elegir (0: sin límite), turno: número de la oferta
     pasivas: pasivas
       ? {
           niveles: pasivas[0],
           evoluciones: pasivas[1] || [],
+          supremas: lista(pasivas[6], []),
           oferta: lista(pasivas[2], null),
           tiempo: pasivas[3],
           turno: pasivas[4] | 0,

@@ -15,6 +15,7 @@ import { dibujarNubes, dibujarSueloPeste } from './peste.js';
 import { dibujarSueloTormenta } from './tormenta.js';
 import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
+import { dibujarEvoluciones } from './evoluciones.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarPlantas, dibujarPlantasMinimapa } from './plantas.js';
 import { dibujarPistaReliquia, dibujarReliquia, dibujarReliquiaMinimapa } from './reliquia.js';
@@ -349,6 +350,7 @@ export function drawWorld(t, dt) {
       if (!o) return;
       const pp = posOf(i),
         tt = performance.now() / 1000;
+      dibujarEvoluciones(o[4], pp, tt);
       if (o[0] || o[1]) {
         const n = o[1] ? 6 : o[0],
           r = o[1] ? 120 : 95,

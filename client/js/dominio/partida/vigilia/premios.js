@@ -5,7 +5,7 @@ import { PERSISTENTE } from '../../mundos/vigilia/defensa.js';
 import { UPK } from '../../objetos/cofres.js';
 import { dropAt, itemCode, trimDr } from '../botin.js';
 import { ht } from '../estado.js';
-import { svDrop, svLibres, svPara } from '../pasivas.js';
+import { svDrop, svLeSirve, svPara } from '../pasivas.js';
 import { repararTodas } from './estructuras.js';
 
 // Lo que dan los jefes y meteoritos de una oleada. Llegan muchos, así que cada uno da menos que en su propio mundo
@@ -26,7 +26,7 @@ export function botinDeOleada(h, m) {
 export function premiarRoca(h, M, azar = Math.random()) {
   const { premios, repara, oro } = PERSISTENTE,
     equipo = h.pl.filter((P) => !P.left);
-  if (azar < premios.pasiva && equipo.some((P) => svLibres(P).length)) {
+  if (azar < premios.pasiva && equipo.some((P) => svLeSirve(P))) {
     for (const P of equipo) svPara(P, M.x, M.y);
     return 0;
   }

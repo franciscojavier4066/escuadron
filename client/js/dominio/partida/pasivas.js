@@ -21,9 +21,14 @@ import {
   espaciosEnPartida,
 } from './pasivas-catalogo.js';
 import { SEGUNDOS_ELECCION, pasoEleccion } from './eleccion.js';
+import { recetaDeOferta, OFERTA_EVOLUCION } from './evoluciones-catalogo.js';
+import { evolucionar, recetasPosibles, yaEvoluciono } from './evoluciones.js';
 import { pasivasDeApoyo } from './pasivas-apoyo.js';
+import { pasivasEvolucionadas } from './pasivas-evolucionadas.js';
+import { orbitar } from './pasivas-orbita.js';
 
-const svEvo = (P, i) => !!P.se && P.se.some((e) => SVE[e].a === i || SVE[e].b === i);
+// ¿Esa pasiva ya está unida a otra, en una combinación o en una evolución?
+const svEvo = (P, i) => (!!P.se && P.se.some((e) => SVE[e].a === i || SVE[e].b === i)) || yaEvoluciono(P, i);
 export const svOn = (P, i) => (P.sv && P.sv[i] | 0 && !svEvo(P, i) ? FUERZA[P.sv[i]] : 0);
 // Una combinación hecha con pasivas compradas de nivel IV o V pega más que la de nivel III.
 const fuerzaCombo = (P, e) => ((FUERZA[P.sv[SVE[e].a]] + FUERZA[P.sv[SVE[e].b]]) / 2) * FUERZA_COMBO;
@@ -54,8 +59,13 @@ export function svLibres(P) {
   }
   return c;
 }
+// Evoluciones que puede elegir: solo cuando ya no queda ninguna pasiva por aprender ni por subir.
+const evolucionesLibres = (P) => (svLibres(P).length ? [] : recetasPosibles(P, (i) => !svEvo(P, i)));
+// ¿Le sirve otro «?»? Si no, se le vuelve oro.
+export const svLeSirve = (P) => svLibres(P).length > 0 || evolucionesLibres(P).length > 0;
 export function svOffer(P) {
-  const c = svLibres(P);
+  const libres = svLibres(P),
+    c = libres.length ? libres : evolucionesLibres(P);
   if (!c.length) {
     const g = 100 + 20 * P.lvl;
     P.gold += g;
@@ -99,13 +109,24 @@ export function svPick(P, n) {
   if (!P.so) return;
   const i = P.so[n] ?? P.so[0];
   P.so = null;
+  if (recetaDeOferta(i)) {
+    evolucionar(P, i - OFERTA_EVOLUCION);
+    svEvt('ev', P.x, P.y, H.pl.indexOf(P), i - OFERTA_EVOLUCION);
+    siguienteOferta(P);
+    return;
+  }
   P.sv[i] = Math.max(P.sv[i] | 0, Math.min(NIVEL_PARTIDA, (P.sv[i] | 0) + 1));
   svEvt('p', P.x, P.y, H.pl.indexOf(P), i);
   for (const e of combinar(P)) svEvt('e', P.x, P.y, H.pl.indexOf(P), e);
-  if (P.sq > 0) {
-    P.sq--;
-    svOffer(P);
-  }
+  // La primera evolución llega en cuanto todas están al máximo; las siguientes, con otro «?».
+  if (evolucionesLibres(P).length) svOffer(P);
+  else siguienteOferta(P);
+}
+// Si recogió otro «?» mientras elegía, le toca ahora.
+function siguienteOferta(P) {
+  if (!(P.sq > 0)) return;
+  P.sq--;
+  svOffer(P);
 }
 const sumaNiveles = (P) => Object.values(P.sv).reduce((a, b) => a + b, 0);
 // El «?» le toca a quien menos ha recogido. Lo comprado en el menú no cuenta: comprar no te quita «?».
@@ -114,7 +135,7 @@ export function svDrop(m) {
   if (!c.length) return;
   const sc = (P) => {
       svI(P);
-      return sumaNiveles(P) - (P.sv0 | 0) + (P.sq | 0) + (P.so ? 1 : 0) + (P.svd | 0);
+      return sumaNiveles(P) - (P.sv0 | 0) + (P.su?.length | 0) + (P.sq | 0) + (P.so ? 1 : 0) + (P.svd | 0);
     },
     mn = Math.min(...c.map(sc)),
     b = c.filter((P) => sc(P) === mn),
@@ -170,6 +191,7 @@ export function svTick(P, dt, h) {
   };
   h.pz = h.pz || [];
   h.svp = h.svp || [];
+  const paso = { h, dt, S, B, cd, cercanos: tg };
   let l = svOn(P, 0);
   if (l && cd('pz', 0.6)) h.pz.push({ x: P.x, y: P.y, r: 38, t: 2.6, k: 0, P, d: B * 0.3 * l });
   if (E(0) && cd('pz2', 0.5)) h.pz.push({ x: P.x, y: P.y, r: 60, t: 3, k: 1, P, d: B * 0.6 * 2.2 * fuerzaCombo(P, 0) });
@@ -207,25 +229,15 @@ export function svTick(P, dt, h) {
       dmgMon(m, B * 1.6 * fuerzaCombo(P, 1), P, S);
     }
   }
-  const ob = E(2)
-    ? [6, 120, 4.2, B * 0.9 * fuerzaCombo(P, 2)]
-    : svOn(P, 4)
-      ? [RITMO.cuchillas, 95, 3.2, B * 0.4 * svOn(P, 4)]
-      : null;
-  if (ob && cd('ob', 0.1)) {
-    P.oh = P.oh || {};
-    for (let k = 0; k < ob[0]; k++) {
-      const a = h.t * ob[2] + (k * 6.283) / ob[0],
-        bx = P.x + Math.cos(a) * ob[1],
-        by = P.y + Math.sin(a) * ob[1];
-      for (const m of tg) {
-        if (Math.hypot(m.x - bx, m.y - by) > 22 + m.r || h.t - (P.oh[m.id] ?? -9) < 0.5) continue;
-        P.oh[m.id] = h.t;
-        if (E(2)) burnM(m, P, B * 0.2 * fuerzaCombo(P, 2));
-        dmgMon(m, ob[3], P, S);
-      }
-    }
-  }
+  const cuchillas = svOn(P, 4);
+  if ((E(2) || cuchillas) && cd('ob', 0.1))
+    orbitar(
+      P,
+      paso,
+      E(2)
+        ? { cuantas: 6, radio: 120, giro: 4.2, dano: B * 0.9 * fuerzaCombo(P, 2), quema: B * 0.2 * fuerzaCombo(P, 2) }
+        : { cuantas: RITMO.cuchillas, radio: 95, giro: 3.2, dano: B * 0.4 * cuchillas },
+    );
   l = svOn(P, 5);
   if (l && cd('es', 0.5)) for (const m of tg) if (Math.hypot(m.x - P.x, m.y - P.y) < 46 + m.r) dmgMon(m, B * 0.35 * l, P, S);
   if (E(3) && cd('co', 0.5))
@@ -236,7 +248,8 @@ export function svTick(P, dt, h) {
       }
   l = svOn(P, 7);
   if (l) heal(P, S.maxhp * 0.004 * l * dt, false);
-  pasivasDeApoyo(P, { S, B, cd, cercanos: tg });
+  pasivasDeApoyo(P, paso);
+  pasivasEvolucionadas(P, paso);
   setDK(ok);
 }
 export function svWorld(h, dt) {

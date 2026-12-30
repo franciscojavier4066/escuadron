@@ -7,6 +7,7 @@ import { PAS } from '../../../dominio/objetos/cofres.js';
 import { estadoDe, limitarEfectividad } from '../../../dominio/objetos/efectividad.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
+import { EVOLUCIONES, RECETAS } from '../../../dominio/partida/evoluciones-catalogo.js';
 import { SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
 import { juntoAlHerrero } from '../../../dominio/partida/torre.js';
 import { textoObjetivo } from './objetivo.js';
@@ -59,16 +60,18 @@ function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }) {
     furia > 0 && { id: 'furia', texto: `Furia ${s(furia)} s` },
   ].filter(Boolean);
 }
-// Una combinación ocupa los dos espacios de las pasivas que la formaron.
+// Una combinación o una evolución ocupa los dos espacios de las pasivas que la formaron.
 function pasivas(p) {
   if (!p) return null;
   const evoluciones = p.evoluciones.map((e) => ({ e, ...SVE[e] })),
-    unidas = new Set(evoluciones.flatMap((E) => [E.a, E.b])),
+    supremas = p.supremas.map((r) => ({ ...RECETAS[r], ...EVOLUCIONES[RECETAS[r].u] })),
+    unidas = new Set([...evoluciones, ...supremas].flatMap((E) => [E.a, E.b])),
     sueltas = p.niveles.filter(([i]) => !unidas.has(i)).map(([i, nivel]) => ({ i, nivel, ...SVP[i] }));
   return {
     evoluciones,
+    supremas,
     sueltas,
-    libres: Math.max(0, p.espacios - evoluciones.length * 2 - sueltas.length),
+    libres: Math.max(0, p.espacios - (evoluciones.length + supremas.length) * 2 - sueltas.length),
   };
 }
 

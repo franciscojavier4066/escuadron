@@ -16,7 +16,7 @@ const PESTANAS = [
 ];
 
 // Qué pestaña está abierta y lo que el jugador ya tiene; los textos fijos están en cada sección.
-export function crearEnciclopediaVM({ leer, leerCombinaciones }) {
+export function crearEnciclopediaVM({ leer, leerCombinaciones, leerEvoluciones = () => [] }) {
   let abierta = PESTANAS[0][0];
   return {
     abrir: (id) => (abierta = id || abierta),
@@ -31,6 +31,7 @@ export function crearEnciclopediaVM({ leer, leerCombinaciones }) {
         escamas: p.esc || 0,
         pieles: p.pie || 0,
         combinaciones: leerCombinaciones(),
+        evoluciones: leerEvoluciones(),
         reliquias: coleccionReliquias(p),
       };
     },

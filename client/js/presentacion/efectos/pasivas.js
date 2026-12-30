@@ -1,10 +1,12 @@
 import { FX } from '../partida/estado.js';
 import { bolt, pxb } from './crear.js';
+import { GOLPES } from './evoluciones.js';
 import { PAL } from './paletas.js';
 
 // Lo que se ve de las pasivas de área y de supervivencia. Todos los jugadores reciben los mismos eventos del anfitrión.
 export function eventoPasiva(k, x, y, a, b) {
-  if (k === 'so') {
+  if (GOLPES[k]) GOLPES[k](x, y, a, b);
+  else if (k === 'so') {
     FX.push({ k: 'wave', x, y, r: a, t: 0.45, m: 0.45, pal: PAL.arcane });
     pxb(x, y, PAL.arcane, 18, a * 2, 0.4, { dr: 3 });
   } else if (k === 'se') {
