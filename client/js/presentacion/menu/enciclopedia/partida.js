@@ -13,7 +13,7 @@ import { SEGUNDOS_ELECCION } from '../../../dominio/partida/eleccion.js';
 import { chestImg } from '../../dibujo/objetos.js';
 import { plantaEnergiaImg } from '../../graficos/planta-energia-sprites.js';
 import { SVI, matSvg, potSvg } from '../../graficos/iconos.js';
-import { filasHtml } from '../../hud/combinaciones/filas.js';
+import { evolucionesHtml, filasHtml } from '../../hud/combinaciones/filas.js';
 
 export const herrero = (s) => {
   return `<p class="in">El herrero aparece en lo alto de la Torre del Abismo al vencer al Señor del Abismo (pulsa F junto a él). Mejora cualquier objeto tuyo hasta +9: cada nivel da +7 % a todas sus estadísticas (+9 = +63 %); la velocidad que quita no aumenta. Si falla, el objeto no se rompe pero baja un nivel, y pierdes el oro y los materiales. Antes de entrar a la torre, elige en la mochila qué materiales llevas (6 espacios de 10).</p><div class="eg">${MATS.map((m, i) => `<div class="ei" style="--ic:${m.c}">${matSvg(i, 34)}<div><b>${m.n}</b> <small style="display:inline;color:#4ade80">· Tienes ${s.materiales[i]}</small><small>Lo suelta: ${m.w}</small></div></div>`).join('')}</div><h4 class="wsh">Costo de cada mejora</h4><div class="eg">${UPC.slice(
@@ -33,7 +33,7 @@ export const pasivas = (s) => {
       (P0, i) =>
         `<div class="ach" style="border-color:${P0.c}"><span style="width:34px;height:34px;display:inline-block">${SVI[i]}</span><div><b style="color:${P0.c}">${P0.n}</b><small>${P0.d}</small></div></div>`,
     ).join('') +
-    `</div><h4>Combinaciones</h4><p class="in">Hay parejas de pasivas que, con las dos en nivel III o más, se unen en una más fuerte. Se revelan aquí y en la partida (tecla C) cuando las consigues.</p>${filasHtml(s.combinaciones)}`
+    `</div><h4>Combinaciones</h4><p class="in">Hay parejas de pasivas que, con las dos en nivel III o más, se unen en una más fuerte. Se revelan aquí y en la partida (tecla C) cuando las consigues.</p>${filasHtml(s.combinaciones)}<h4>Evoluciones</h4><p class="in">Cuando todos tus espacios están llenos y todas tus pasivas están a nivel III o más, dos de ellas se juntan en una mucho mejor. Eliges la primera en ese momento y cada ? siguiente te ofrece otra. Las combinaciones también evolucionan. Si ya no queda ninguna para ti, el ? te da oro.</p>${evolucionesHtml(s.evoluciones)}`
   );
 };
 

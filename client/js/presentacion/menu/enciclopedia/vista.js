@@ -11,7 +11,11 @@ import { reliquias } from './reliquias.js';
 import { setDragon, setHielo } from './sets.js';
 import { crearEnciclopediaVM } from './viewmodel.js';
 
-const vm = crearEnciclopediaVM({ leer: perfil.leer, leerCombinaciones: () => combinaciones.estado().filas });
+const vm = crearEnciclopediaVM({
+  leer: perfil.leer,
+  leerCombinaciones: () => combinaciones.estado().filas,
+  leerEvoluciones: () => combinaciones.estado().evoluciones.filas,
+});
 const SECCIONES = {
   jug: comoSeJuega,
   obj: objetos,

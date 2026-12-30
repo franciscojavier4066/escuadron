@@ -72,6 +72,18 @@
   border-color: #facc15;
   box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent);
 }
+.cbe.fam {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.cbe.fam .cbi {
+  width: 36px;
+  height: 36px;
+}
+#gcomb .gsh.evo {
+  margin-top: 14px;
+}
 .cbi.no {
   border-style: dashed;
   border-color: #3a4060;

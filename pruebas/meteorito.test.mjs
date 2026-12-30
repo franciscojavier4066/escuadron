@@ -183,9 +183,9 @@ test('al pegarle van saliendo monstruos y al final su enemigo especial, que no d
   }
 });
 
-test('quien ya tiene todas sus pasivas al máximo recibe un objeto, no oro', () => {
+test('quien ya no puede subir ni evolucionar pasivas recibe un objeto, no oro', () => {
   const { h, P } = listo(0, jugador('mago'));
-  Object.assign(P, { sv: { 0: 3, 1: 3, 2: 3, 3: 3 }, se: [], sq: 0 });
+  Object.assign(P, { sv: { 0: 3, 1: 3, 2: 3, 3: 3 }, se: [], su: [0, 1], sq: 0 });
   for (let k = 0; k < 20; k++) {
     h.dr = [];
     spawnMon('Gb');

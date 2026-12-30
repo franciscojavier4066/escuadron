@@ -71,7 +71,8 @@ test('barra: una combinación ocupa dos espacios de pasivas', () => {
 
 test('elegir pasiva: solo lo que ya se ve, una vez, y vuelve a salir con otra oferta aunque sea igual', () => {
   let p;
-  const ofrecer = (oferta, turno, tiempo = 0) => (p = { niveles: [[1, 2]], evoluciones: [], oferta, tiempo, turno });
+  const ofrecer = (oferta, turno, tiempo = 0) =>
+    (p = { niveles: [[1, 2]], evoluciones: [], supremas: [], oferta, tiempo, turno });
   const enviados = [],
     vm = crearEleccionVM({ leer: () => p, enviar: (n) => enviados.push(n) });
   ofrecer([1, 4, 6], 1);

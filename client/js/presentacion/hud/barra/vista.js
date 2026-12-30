@@ -1,5 +1,6 @@
 import { ROMANO } from '../../../dominio/partida/pasivas-catalogo.js';
 import { $, esc, pintarSiCambia } from '../../comun/dom.js';
+import { ICONOS_EVOLUCION } from '../../graficos/evoluciones-iconos.js';
 import { SLOTC } from '../../graficos/figuras.js';
 import { PASI, STI, SVEI, SVI } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
@@ -19,7 +20,7 @@ const companeroHtml = (c, i) =>
 const efectoHtml = (e) => `<span style="${EFECTOS[e.id]}">${e.texto}</span>`;
 const pasivasHtml = (p) =>
   p
-    ? `<span class="svg">${p.evoluciones.map((E) => `<b class="svs evo" style="--ic:${E.c}" title="★ ${E.n}: ${E.d}">${SVEI[E.e]}<i>★</i></b>`).join('')}${p.sueltas.map((s) => `<b class="svs" style="--ic:${s.c}" title="${s.n} nivel ${s.nivel}: ${s.d}">${SVI[s.i]}<i>${ROMANO[s.nivel]}</i></b>`).join('')}${'<b class="svs emp" title="Espacio libre para una pasiva: recoge un ?">?</b>'.repeat(p.libres)}</span>`
+    ? `<span class="svg">${p.supremas.map((E) => `<b class="svs evo sup" style="--ic:${E.c}" title="★★ ${E.n}: ${E.d}">${ICONOS_EVOLUCION[E.u]}<i>★★</i></b>`).join('')}${p.evoluciones.map((E) => `<b class="svs evo" style="--ic:${E.c}" title="★ ${E.n}: ${E.d}">${SVEI[E.e]}<i>★</i></b>`).join('')}${p.sueltas.map((s) => `<b class="svs" style="--ic:${s.c}" title="${s.n} nivel ${s.nivel}: ${s.d}">${SVI[s.i]}<i>${ROMANO[s.nivel]}</i></b>`).join('')}${'<b class="svs emp" title="Espacio libre para una pasiva: recoge un ?">?</b>'.repeat(p.libres)}</span>`
     : '';
 const tesoroHtml = (t) =>
   `<b class="pai" style="--ic:${t.c}" title="${t.n}: ${t.d}${t.veces > 1 ? ' (×' + t.veces + ')' : ''} · bonificación de tesoro">${PASI[t.k]}${t.veces > 1 ? `<i>×${t.veces}</i>` : ''}</b>`;

@@ -579,6 +579,10 @@
   border-color: #facc15;
   box-shadow: 0 0 10px color-mix(in srgb, var(--ic) 60%, transparent);
 }
+.st .svs.sup {
+  background: color-mix(in srgb, var(--ic) 30%, #0d1330);
+  box-shadow: 0 0 14px var(--ic);
+}
 .st .svs.evo i {
   color: #facc15;
 }
@@ -627,6 +631,14 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+}
+/* Las evoluciones pueden ser 1, 2 o 3: se centran. */
+#svc .svr.evo {
+  grid-template-columns: repeat(var(--n), minmax(0, 210px));
+  justify-content: center;
+}
+#svc .svr.evo .svk {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--c) 55%, transparent);
 }
 #svc .svk {
   position: relative;

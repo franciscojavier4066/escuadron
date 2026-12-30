@@ -22,6 +22,7 @@ import { infoToxicos } from './peste/charcos.js';
 import { infoJaula } from './carmesi/jaulas.js';
 import { infoSemilla } from './peste/semilla.js';
 import { RITMO } from './pasivas-catalogo.js';
+import { RECETAS } from './evoluciones-catalogo.js';
 import { svEspacios, svOn } from './pasivas.js';
 import { enPausa, tiempoEleccion } from './eleccion.js';
 import { alturaSalto, enSalto } from './saltos.js';
@@ -150,7 +151,15 @@ export function snap() {
         P.mat || [0, 0, 0, 0],
         P.pk | 0,
         P.sv
-          ? [Object.entries(P.sv).map(([i, l]) => [+i, l]), P.se, P.so || 0, tiempoEleccion(h, P), P.son | 0, svEspacios(P)]
+          ? [
+              Object.entries(P.sv).map(([i, l]) => [+i, l]),
+              P.se,
+              P.so || 0,
+              tiempoEleccion(h, P),
+              P.son | 0,
+              svEspacios(P),
+              P.su || [],
+            ]
           : 0,
         P.mtr || 0,
         infoDesgaste(P),
@@ -158,7 +167,13 @@ export function snap() {
     }),
     so: h.pl.map((P) =>
       P.sv && !P.dead && !P.left
-        ? [svOn(P, 4) ? RITMO.cuchillas : 0, P.se.includes(2) ? 1 : 0, P.se.includes(3) ? 1 : 0, svOn(P, 5) ? 1 : 0]
+        ? [
+            svOn(P, 4) ? RITMO.cuchillas : 0,
+            P.se.includes(2) ? 1 : 0,
+            P.se.includes(3) ? 1 : 0,
+            svOn(P, 5) ? 1 : 0,
+            (P.su || []).map((r) => RECETAS[r].u),
+          ]
         : 0,
     ),
     eo: h.pl.map(efectosVisibles),

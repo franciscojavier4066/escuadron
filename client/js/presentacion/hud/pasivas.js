@@ -14,6 +14,7 @@ import { eventoFranco } from '../efectos/francotirador.js';
 import { eventoMeteorito } from '../efectos/meteorito.js';
 import { eventoObjeto } from '../efectos/objetos.js';
 import { eventoPasiva } from '../efectos/pasivas.js';
+import { celebrarEvolucion } from '../efectos/evoluciones.js';
 import { eventoPlantaEnergia } from '../efectos/planta-energia.js';
 import { eventoReliquia } from '../efectos/reliquia.js';
 import { PAL } from '../efectos/paletas.js';
@@ -45,6 +46,7 @@ export function svEvents() {
     else if (k[0] === 's') eventoPasiva(k, x, y, a, b);
     else if (k === 'lr') eventoReliquia(x, y, a);
     else if (k === 'le') eventoPlantaEnergia(x, y, a);
+    else if (k === 'ev') celebrarEvolucion(x, y, a, b);
     else if (k === 'b') {
       bolt(x + rnd(-30, 30), y - 260, x, y, '#fde047', 0.25);
     } else if (k === 'g') {
@@ -75,7 +77,7 @@ export function svEvents() {
     } else if (k === 'e') {
       const E0 = SVE[b];
       if (a === idx && E0) {
-        toast(`★ ¡Evolución! ${E0.n}`, 2.6);
+        toast(`★ ¡Combinación! ${E0.n}`, 2.6);
         sfx('lvl');
       }
       FX.push(

@@ -86,6 +86,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Dónde queda lo que cae al suelo | `dominio/partida/suelo.js` |
 | Daño, botín o pasivas del «?» | `dominio/partida/` (nombres y combinaciones en `pasivas-catalogo.js`) |
 | Las pasivas que se compran en el menú: costos, niveles y cuántas se llevan | `dominio/perfil/pasivas.js` (fuerza de cada nivel en `dominio/partida/pasivas-catalogo.js`; pantalla en `presentacion/menu/pasivas/`) |
+| Las evoluciones de pasivas (dos al máximo se juntan en una mejor): cuáles hay, de qué parejas salen y cuánto pegan | cuáles y sus parejas en `dominio/partida/evoluciones-catalogo.js`, cuándo se puede en `dominio/partida/evoluciones.js`, lo que hace cada una y sus números en `dominio/partida/pasivas-evolucionadas.js`. Icono en `presentacion/graficos/evoluciones-iconos.js`, golpes en `presentacion/efectos/evoluciones.js` y lo que rodea al héroe en `presentacion/dibujo/evoluciones.js`. Una pasiva nueva necesita su familia, para que con 4 al máximo siempre haya una evolución (lo exige `pruebas/evoluciones.test.mjs`) |
 | Onda de choque, Estrella fugaz, Drenaje vital y Escudo de luz | `dominio/partida/pasivas-apoyo.js` (lo que se ve: `presentacion/efectos/pasivas.js`) |
 | Elegir una pasiva: pausa si juegas solo, inmunidad y segundos con amigos | `dominio/partida/eleccion.js` (panel en `presentacion/hud/eleccion/`) |
 | El diccionario de combinaciones | `presentacion/hud/combinaciones/` y `dominio/perfil/combinaciones.js` |
