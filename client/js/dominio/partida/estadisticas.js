@@ -11,7 +11,7 @@ export function pstats(P) {
   const R = ROLES[P.rl],
     l = P.lvl,
     act = (P.it || P.lo.map((id) => ({ lv: ITEM[id].lv, s: ITEM[id].s }))).filter((x) => x.lv <= l).map((x) => x.s),
-    sum = (k) => act.reduce((a, s) => a + (s[k] || 0), P.bonoReliquia?.[k] || 0),
+    sum = (k) => act.reduce((a, s) => a + (s[k] || 0), (P.bonoReliquia?.[k] || 0) + (P.bonoMascota?.[k] || 0)),
     tk = P.bf.taunt > 0 ? 30 : 0,
     pa = P.pa || [0, 0, 0, 0, 0, 0],
     rs = P.rs || new Set(),

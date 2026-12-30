@@ -12,6 +12,8 @@ import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { H } from './estado.js';
 import { makePacks } from './grupos.js';
+import { ponerAlimento } from './mascotas/botin.js';
+import { traerMascota } from './mascotas/traer.js';
 import { sortearMeteorito } from './meteorito.js';
 import { sembrar } from './peste/semilla.js';
 import { empezarConPasivas } from './pasivas.js';
@@ -70,6 +72,7 @@ export function newHost(R) {
     P.ips = new Set();
     P.pts = leerPuntosDeMision(r.s.pts);
     empezarConPasivas(P, r.s.pas);
+    traerMascota(P, r.s.msc);
     P.hp = pstats(P).maxhp;
     P.en = energiaMaxima(P);
     return P;
@@ -117,6 +120,7 @@ export function newHost(R) {
   sembrar(h);
   ponerReliquia(h);
   ponerPlantas(h);
+  ponerAlimento(h);
   makePacks(h);
   h.meteo = sortearMeteorito();
   ponerReloj(h);
@@ -163,6 +167,7 @@ export function enterCata(h) {
   h.dr = [];
   h.ch = [];
   ponerPlantas(h);
+  h.alimento = [];
   h.w = 11;
   h.t = Math.max(h.t, 7);
   ponerReloj(h);

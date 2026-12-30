@@ -20,7 +20,7 @@ const NOMBRE = {
 export function describir(s) {
   const partes = Object.entries(s).map(([k, v]) => {
     const [texto, porcentaje] = NOMBRE[k],
-      n = Math.abs(porcentaje ? Math.round(v * 100) : v);
+      n = Math.abs(porcentaje ? Math.round(v * 1000) / 10 : v);
     return `${v < 0 ? '−' : '+'}${n}${porcentaje ? ' %' : ''} ${texto}`;
   });
   return partes.length > 1 ? `${partes.slice(0, -1).join(', ')} y ${partes.at(-1)}` : partes[0];

@@ -13,6 +13,7 @@ import { gastarAlCaminar } from './desgaste.js';
 import { dotTick } from './estados-alterados.js';
 import { pasoAgua } from './terreno/agua.js';
 import { spinTick } from './habilidades.js';
+import { pasoMascota } from './mascotas/ataque.js';
 import { svTick } from './pasivas.js';
 import { puertos } from './puertos.js';
 
@@ -43,6 +44,7 @@ export function pasoJugador(h, P, dt) {
     }
   }
   svTick(P, dt, h);
+  pasoMascota(h, P, dt);
   if (P.swp) spinTick(P, dt);
   else {
     P.miss += dt;

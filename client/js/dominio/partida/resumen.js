@@ -17,6 +17,7 @@ import { infoVacios } from './vacio/zonas.js';
 import { dormido, infoFrancos } from './francotirador.js';
 import { infoLosas } from './terreno/losas.js';
 import { zoneInfo } from './grupos.js';
+import { infoAlimento, infoParaMascotas } from './mascotas/botin.js';
 import { infoMeteorito } from './meteorito.js';
 import { infoToxicos } from './peste/charcos.js';
 import { infoJaula } from './carmesi/jaulas.js';
@@ -74,6 +75,7 @@ export function snap() {
     fr: infoFrancos(h),
     rq: infoReliquia(h),
     pe: infoPlantas(h),
+    al: infoAlimento(h),
     tu: infoEntrenamiento(h),
     pw: h.pw != null ? h.pw : null,
     pvt: CURM.pvp ? Math.round(h.t) : 0,
@@ -163,6 +165,7 @@ export function snap() {
           : 0,
         P.mtr || 0,
         infoDesgaste(P),
+        infoParaMascotas(P),
       ];
     }),
     so: h.pl.map((P) =>

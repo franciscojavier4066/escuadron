@@ -8,6 +8,7 @@ import { iniciarHerrero } from './herrero/vista.js';
 import { pintarHistorial } from './historial/vista.js';
 import { iniciarInventario, pintarInventario } from './inventario/vista.js';
 import { iniciarLogros } from './logros/vista.js';
+import { iniciarMascotas, pintarMascotas } from './mascotas/vista.js';
 import { iniciarNivel, pintarNivel } from './nivel/vista.js';
 import { iniciarPasivas, pintarPasivas } from './pasivas/vista.js';
 import { iniciarPestanas } from './pestanas/vista.js';
@@ -21,6 +22,7 @@ export function pintarMenu() {
   pintarNombre();
   pintarNivel();
   pintarHeroe();
+  pintarMascotas();
   pintarEquipo();
   pintarRunas();
   pintarPasivas();
@@ -35,6 +37,7 @@ export function iniciarMenu() {
   iniciarSala();
   iniciarVentana();
   iniciarHeroe(pintarEscuadron);
+  iniciarMascotas();
   iniciarNivel();
   iniciarEquipo();
   iniciarInventario();

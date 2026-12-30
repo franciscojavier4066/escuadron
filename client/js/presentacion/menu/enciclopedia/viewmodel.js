@@ -11,6 +11,7 @@ const PESTANAS = [
   ['mon', 'Monstruos'],
   ['map', 'Mapas'],
   ['rel', 'Reliquias'],
+  ['masc', 'Mascotas'],
   ['otr', 'Pociones, cofres y runas'],
   ['sv', 'Pasivas ?'],
 ];
@@ -33,6 +34,7 @@ export function crearEnciclopediaVM({ leer, leerCombinaciones, leerEvoluciones =
         combinaciones: leerCombinaciones(),
         evoluciones: leerEvoluciones(),
         reliquias: coleccionReliquias(p),
+        mascotas: p.masc,
       };
     },
   };

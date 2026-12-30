@@ -5,6 +5,7 @@ import { combinaciones } from '../../hud/combinaciones/modelo.js';
 import { perfil } from '../perfil.js';
 import { comoSeJuega } from './como-se-juega.js';
 import { mapas, monstruos } from './mundo.js';
+import { mascotas } from './mascotas.js';
 import { calidades, objetos, piedras } from './objetos.js';
 import { herrero, otros, pasivas } from './partida.js';
 import { reliquias } from './reliquias.js';
@@ -27,6 +28,7 @@ const SECCIONES = {
   mon: monstruos,
   map: mapas,
   rel: reliquias,
+  masc: mascotas,
   otr: otros,
   sv: pasivas,
 };

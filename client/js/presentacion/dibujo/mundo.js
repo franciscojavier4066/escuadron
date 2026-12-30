@@ -19,6 +19,7 @@ import { dibujarEvoluciones } from './evoluciones.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarVitales } from './vitales.js';
 import { dibujarPlantas, dibujarPlantasMinimapa } from './plantas.js';
+import { dibujarAlimento, dibujarAlimentoMinimapa, dibujarMascotas } from './mascotas.js';
 import { dibujarPistaReliquia, dibujarReliquia, dibujarReliquiaMinimapa } from './reliquia.js';
 import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
@@ -164,6 +165,7 @@ export function drawWorld(t, dt) {
     }
     for (const c of G.ch || []) drawChest(c, t);
     dibujarPlantas(t);
+    dibujarAlimento(t);
     dibujarReliquia(t);
     for (const p of G.pz || []) {
       const al = Math.min(1, p[4] / 10),
@@ -321,6 +323,7 @@ export function drawWorld(t, dt) {
       cx.fill();
     }
     cx.shadowBlur = 0;
+    dibujarMascotas(t, dt);
     G.ps.forEach((_, i) => drawPlayer(i, posOf(i), t));
     dibujarSellosLlevados(t);
     for (const p of G.sp || []) {
@@ -593,6 +596,7 @@ export function drawWorld(t, dt) {
     dibujarRumboMinimapa(mx, my, s, t);
     dibujarReliquiaMinimapa(mx, my, s, t);
     dibujarPlantasMinimapa(mx, my, s);
+    dibujarAlimentoMinimapa(mx, my, s);
     for (const c of G.ch || []) {
       if (c[4] === 3 || !FOG[Math.floor(c[3] / FCELL) * FCOLS + Math.floor(c[2] / FCELL)]) continue;
       const col = CHT[c[1]].col;

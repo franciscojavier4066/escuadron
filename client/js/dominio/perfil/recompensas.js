@@ -5,8 +5,10 @@ import { calidadDe, idec } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
 import { GK } from '../objetos/piedras.js';
 import { desgasteDe } from '../partida/leer-resumen.js';
+import { leerParaMascotas } from '../partida/mascotas/botin.js';
 import { reliquiaRecogida } from '../partida/reliquia.js';
 import { cobrarDesgaste, gastadasPuestas } from './efectividad.js';
+import { cobrarMascotas } from './mascotas.js';
 import { expDeMision, sumarExp } from './nivel.js';
 import { ACH, BKK, achVal } from './logros.js';
 import { anotarReliquia } from './reliquias.js';
@@ -86,6 +88,7 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
   p.gold += oroGanado;
   guardarMateriales(p, st, gastados);
   cobrarDesgaste(p, desgasteDe(st));
+  const mascotas = cobrarMascotas(p, leerParaMascotas(st), { fue: !WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.pvp });
   botin.forEach((o) => guardarObjeto(p, o));
   const abierto = (victoria || g.cat) && WORLDS[g.wd | 0]?.maps ? avanzarMundo(p, g) : '';
   const jugador = sumarExp(p, expDeMision({ nivelHeroe: +st[2] || 1, victoria: completo, dificultad: g.df | 0 }));
@@ -109,5 +112,5 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
     },
     ...p.hist,
   ].slice(0, MAX_HISTORIAL);
-  return { oro, oroGanado, abierto, logros, jugador, reliquia, gastadas: gastadasPuestas(p) };
+  return { oro, oroGanado, abierto, logros, jugador, reliquia, mascotas, gastadas: gastadasPuestas(p) };
 }

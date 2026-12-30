@@ -1,0 +1,157 @@
+/* Mascotas, en la sección Héroe del menú. */
+.box.otra {
+  margin-top: 16px;
+}
+#mascotas img {
+  flex: none;
+  image-rendering: pixelated;
+}
+.mad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--deep);
+}
+.mad span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mad .btn {
+  padding: 8px 12px;
+  font-size: 14.5px;
+}
+.mag {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+}
+.maf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--deep);
+}
+.maf.on,
+.maf.huevo {
+  border-color: var(--c);
+}
+.maf.falta img {
+  filter: brightness(0) invert(0.32);
+}
+.mac {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mac b {
+  display: block;
+  font: 700 17px/1.2 'Chakra Petch';
+  color: var(--c);
+}
+.maf.falta .mac b {
+  color: var(--mute);
+}
+.maf small {
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.mac small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+}
+.maf p {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.man {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+.man span {
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.man i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.man i.on {
+  background: var(--c);
+}
+.mah {
+  position: relative;
+  overflow: hidden;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.mah i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #b45309;
+}
+.mah span {
+  position: relative;
+  display: block;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 22px;
+}
+.mah.vacia {
+  background: #7f1d1d;
+}
+.mab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mab .btn {
+  flex: 1 1 40%;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+.mab .ancho {
+  flex-basis: 100%;
+}
+.mab [aria-pressed='true'] {
+  border-color: var(--c);
+}
+.tiembla {
+  animation: tiembla 1.6s infinite;
+  transform-origin: 50% 90%;
+}
+@keyframes tiembla {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  70%,
+  90% {
+    transform: rotate(-9deg);
+  }
+  80% {
+    transform: rotate(9deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiembla {
+    animation: none;
+  }
+}
