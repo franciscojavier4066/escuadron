@@ -53,10 +53,10 @@ body.tactil .bars {
   display: none; /* el nivel, la vida y la energía van en el héroe: dibujo/vitales.js */
 }
 body.tactil #stats {
-  bottom: calc(var(--aba) + 50px);
+  bottom: calc(var(--aba) + 46px);
   left: 0;
   right: 0;
-  width: min(230px, 32vw);
+  width: min(300px, 45vw);
   margin: 0 auto;
 }
 body.tactil .st {
@@ -75,8 +75,8 @@ body.tactil .st .svg {
   border: 0;
 }
 body.tactil .st :is(.svs, .pai) {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
 }
 
 /* Habilidades en arco alrededor del ataque */
@@ -341,18 +341,30 @@ body.tactil #defensa:not(:empty) + #toast {
 body.tactil[data-tuto]:not([data-tuto='']) #toast {
   top: 66%;
 }
-/* Justo encima de las pociones: más arriba taparía la vida y la energía del héroe. */
+/* Sobre las pociones, tus pasivas y los efectos (veneno, fuego…), sin llegar a la vida del héroe: sube según lo que haya. */
 body.tactil #registro {
+  --pasivas: 0px;
+  --efectos: 0px;
   right: 0;
   left: 0;
-  bottom: calc(var(--aba) + 50px);
+  bottom: calc(var(--aba) + 50px + var(--pasivas) + var(--efectos));
   width: min(300px, 45vw);
   margin: 0 auto;
+}
+body.tactil:has(#stats :is(.svs:not(.emp), .pai)) #registro {
+  --pasivas: 18px;
+}
+body.tactil:has(#stats > span) #registro {
+  --efectos: 23px;
+}
+body.tactil:has(#stats > span:nth-of-type(3)) #registro {
+  --efectos: 47px;
 }
 body.tactil #registro p {
   padding: 2px 7px;
   font-size: 10.5px;
 }
+body.tactil:has(#stats :is(.svs:not(.emp), .pai), #stats > span) #registro p:nth-last-child(n + 2),
 body.tactil #registro p:nth-last-child(n + 3) {
   display: none;
 }
