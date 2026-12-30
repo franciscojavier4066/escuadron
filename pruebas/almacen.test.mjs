@@ -16,7 +16,7 @@ test('almacén: en la app usa la base de datos de Android', async () => {
   assert.equal(leer('x'), null);
   guardar('x', '1');
   assert.equal(leer('x'), '1');
-  assert.equal(LUGAR, 'este teléfono');
+  assert.equal(LUGAR, 'este dispositivo');
 });
 
 test('almacén: sin permiso para guardar, el juego sigue', async () => {
