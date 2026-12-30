@@ -11,7 +11,7 @@ function srand(seed) {
     return s / 4294967296;
   };
 }
-const envKey = () => (CURM.drag ? 'cata' : CURM.lay || 'valle');
+export const ambienteActual = () => (CURM.drag ? 'cata' : CURM.lay || 'valle');
 const HELADOS = ['hielo', 'cristal', 'caverna', 'puente', 'camara'];
 const ENVP = {
   valle: { b: ['#171a2e', '#1b1f36', '#14172a'], sp: ['#262b4a', '#2e3456'], dk: '#0d0f1e', em: '#9a3412' },
@@ -27,7 +27,7 @@ const ENVP = {
   torre: { b: ['#1c0b16', '#220d1b', '#180912'], sp: ['#3b1230', '#4a1739'], dk: '#0d0409', em: '#e11d48', slab: 1 },
   cata: { b: ['#241012', '#2a1214', '#1f0d0f'], sp: ['#3a1618', '#451a1a'], dk: '#120506', em: '#f97316', brick: 1 },
 };
-function groundTileL(k) {
+export function losaDeSuelo(k) {
   if (ENVC['l' + k]) return ENVC['l' + k];
   const P = AMBIENTES[k]?.suelo || ENVP[k] || ENVP.valle,
     N = 32,
@@ -101,20 +101,6 @@ function groundTileL(k) {
   }
   return (ENVC['l' + k] = c);
 }
-export function groundPat() {
-  const k = envKey();
-  if (!ENVC['g' + k]) {
-    const c = groundTileL(k),
-      S = 4,
-      b = document.createElement('canvas');
-    b.width = b.height = 32 * S;
-    const bq = b.getContext('2d');
-    bq.imageSmoothingEnabled = false;
-    bq.drawImage(c, 0, 0, 32 * S, 32 * S);
-    ENVC['g' + k] = cx.createPattern(b, 'repeat');
-  }
-  return ENVC['g' + k];
-}
 const DSPR = {
   peb: ['..........', '...aa.....', '..abba....', '..abcba.aa', '...aaa.abb', '........aa'],
   bone: ['.a......a.', 'aba....aba', '.abbbbbba.', 'aba....aba', '.a......a.'],
@@ -186,10 +172,13 @@ function dImg(t, p) {
   return (ENVC[k] = c);
 }
 export function envDeco() {
-  const k = envKey() + WH;
+  const k = ambienteActual() + WH;
   if (ENVC.dk === k) return ENVC.dl;
   const R = srand(WH * 7 + k.length * 131),
-    L0 = AMBIENTES[envKey()]?.deco || DSET_ENV[HELADOS.includes(envKey()) ? 'hielo' : envKey()] || DSET_ENV.valle,
+    L0 =
+      AMBIENTES[ambienteActual()]?.deco ||
+      DSET_ENV[HELADOS.includes(ambienteActual()) ? 'hielo' : ambienteActual()] ||
+      DSET_ENV.valle,
     n = Math.round((WW * WH) / 52000),
     a = [];
   for (let i = 0; i < n; i++) {
@@ -201,7 +190,7 @@ export function envDeco() {
   return a;
 }
 function rockImg(o) {
-  const k = envKey();
+  const k = ambienteActual();
   if (o._im && o._k === k) return o._im;
   const S = 4,
     cata = k === 'cata',
@@ -326,7 +315,7 @@ export function mapThumb(lay, boss, cata, wide) {
   c.height = h;
   const q = c.getContext('2d'),
     R = srand(k.length * 53 + lay.charCodeAt(0));
-  for (let gx = 0; gx < w; gx += 32) q.drawImage(groundTileL(tk), gx, 0);
+  for (let gx = 0; gx < w; gx += 32) q.drawImage(losaDeSuelo(tk), gx, 0);
   const rc = AMBIENTES[tk]
     ? [0, 2, 4].map((i) => AMBIENTES[tk].roca[i])
     : tk === 'cata'
