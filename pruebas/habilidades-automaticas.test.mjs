@@ -25,10 +25,10 @@ test('las que mueven al héroe no salen solas', () => {
   assert.deepEqual([AUTOMATICAS.voltra.e, AUTOMATICAS.sable.w, AUTOMATICAS.gorrak.r], [undefined, undefined, undefined]);
 });
 
-test('solo lanza las que están listas y no a quien no recibe daño ni a las plantas', () => {
+test('solo lanza las que están listas y no a quien no recibe daño ni al doble de la Sombra', () => {
   assert.equal(elige('mago', [en(300)], { listas: ['q'] }).k, 'q');
   assert.equal(elige('mago', [en(300)], { listas: [] }), null);
-  assert.equal(elige('mago', [en(300, { inv: true }), en(100, { t: 'P' })]), null);
+  assert.equal(elige('mago', [en(300, { inv: true }), en(100, { t: 'Cl' })]), null);
 });
 
 test('la habilidad barata no se gasta la energía de las demás', () => {

@@ -7,7 +7,7 @@ import { ITEM } from '../objetos/catalogo.js';
 import { mkIt } from '../objetos/equipo.js';
 import { normRu, runeSet } from '../objetos/runas.js';
 import { leerPuntosDeMision } from '../perfil/nivel.js';
-import { bagGive, spawnChests, spawnPlant } from './botin.js';
+import { bagGive, spawnChests } from './botin.js';
 import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { H } from './estado.js';
@@ -15,7 +15,7 @@ import { makePacks } from './grupos.js';
 import { sortearMeteorito } from './meteorito.js';
 import { sembrar } from './peste/semilla.js';
 import { empezarConPasivas } from './pasivas.js';
-import { ponerPlantasEnergia } from './planta-energia.js';
+import { ponerPlantas } from './plantas.js';
 import { puertos } from './puertos.js';
 import { ponerReliquia } from './reliquia.js';
 import { snap } from './resumen.js';
@@ -93,7 +93,6 @@ export function newHost(R) {
     ch: [],
     id: 1,
     win: 0,
-    prt: 40,
   };
   h.gz = 0;
   h.wt = 0;
@@ -117,12 +116,10 @@ export function newHost(R) {
   if (!CURM.arena) spawnChests(h);
   sembrar(h);
   ponerReliquia(h);
-  ponerPlantasEnergia(h);
+  ponerPlantas(h);
   makePacks(h);
   h.meteo = sortearMeteorito();
   ponerReloj(h);
-  spawnPlant(h);
-  spawnPlant(h);
   return h;
 }
 // héroes repetidos (pedido de Francisco): cada copia extra del mismo héroe hace a los monstruos más fuertes
@@ -165,7 +162,7 @@ export function enterCata(h) {
   h.aw = [];
   h.dr = [];
   h.ch = [];
-  ponerPlantasEnergia(h);
+  ponerPlantas(h);
   h.w = 11;
   h.t = Math.max(h.t, 7);
   ponerReloj(h);
@@ -184,7 +181,6 @@ export function enterCata(h) {
     P.bf = {};
   });
   makePacks(h);
-  spawnPlant(h);
   puertos.publicar(snap());
 }
 export function endHost(win) {

@@ -118,13 +118,13 @@ export function drawMonster(v, t) {
           : ((v.p2 && MSPR[v.t + '2']) || SP)[
               Math.floor(t * (D.fly || v.fl ? 12 : v.t === 'D' || v.t === 'Y' || D.meteo ? 3 : 4) + (((v.x * 7) | 0) % 3)) % 2
             ],
-      sz = r * ({ z: 2.9, J: 2.5, S: 2.6, P: 2.2, D: 2.9, Y: 2.9, w: 2.6, m: 2.9, k: 2.6, O: 2.6, A: 2.6 }[v.t] || 2.7),
+      sz = r * ({ z: 2.9, J: 2.5, S: 2.6, D: 2.9, Y: 2.9, w: 2.6, m: 2.9, k: 2.6, O: 2.6, A: 2.6 }[v.t] || 2.7),
       fy = D.vuela ? (D.fly ? 0 : 6) + Math.sin(t * 6) * 3 : alto;
     cx.imageSmoothingEnabled = false;
     if (D.clon) cx.globalAlpha = 0.45 + 0.1 * Math.sin(t * 9);
     cx.drawImage(fr, -sz / 2, -sz / 2 - fy, sz, sz);
     cx.globalAlpha = 1;
-    if (v.t === 'P' || D.stat) {
+    if (D.stat) {
       cx.font = '700 11px "Chakra Petch",sans-serif';
       cx.textAlign = 'center';
       cx.fillStyle = c;
@@ -297,48 +297,7 @@ export function drawMonster(v, t) {
     cx.fillStyle = '#060918';
     cx.fill();
   }
-  if (v.t === 'P' && !SP) {
-    cx.restore();
-    cx.save();
-    cx.translate(v.x, v.y);
-    const pu = 1 + Math.sin(t * 3) * 0.06;
-    cx.strokeStyle = c;
-    cx.lineWidth = 2.2;
-    cx.lineCap = 'round';
-    cx.lineJoin = 'round';
-    cx.shadowColor = c;
-    cx.shadowBlur = 12;
-    for (let k = 0; k < 5; k++) {
-      const a = -Math.PI / 2 + (k - 2) * 0.45 + Math.sin(t * 2 + k) * 0.05;
-      cx.beginPath();
-      cx.moveTo(0, 14);
-      cx.quadraticCurveTo(Math.cos(a) * 10, 14 + Math.sin(a) * 14, Math.cos(a) * 24 * pu, 10 + Math.sin(a) * 24 * pu);
-      cx.stroke();
-      cx.beginPath();
-      cx.ellipse(Math.cos(a) * 24 * pu, 10 + Math.sin(a) * 24 * pu, 6, 3, a, 0, 7);
-      cx.fillStyle = c + '55';
-      cx.fill();
-      cx.stroke();
-    }
-    cx.beginPath();
-    cx.arc(0, -6, 8 * pu, 0, 7);
-    cx.fillStyle = c + '66';
-    cx.fill();
-    cx.stroke();
-    cx.fillStyle = '#fff';
-    cx.fillRect(-1.5, -11, 3, 10);
-    cx.fillRect(-5, -7.5, 10, 3);
-    cx.shadowBlur = 0;
-    cx.beginPath();
-    cx.moveTo(-12, 16);
-    cx.lineTo(12, 16);
-    cx.stroke();
-    cx.font = '700 11px "Chakra Petch",sans-serif';
-    cx.textAlign = 'center';
-    cx.fillStyle = c;
-    cx.fillText('Planta curativa', 0, 32);
-  }
-  if (!SP && v.t !== 'J' && v.t !== 'h' && v.t !== 'P') {
+  if (!SP && v.t !== 'J' && v.t !== 'h') {
     cx.fillStyle = '#fff';
     cx.beginPath();
     cx.arc(-r * 0.25, -r * 0.15, 2.4, 0, 7);
@@ -352,7 +311,7 @@ export function drawMonster(v, t) {
   const bw = D.boss ? 120 : Math.max(28, r * 2);
   cx.fillStyle = '#24305e';
   cx.fillRect(v.x - bw / 2, v.y - r - 12, bw, 4);
-  cx.fillStyle = D.plant ? '#4ade80' : D.boss ? '#ff7a1a' : '#ff5a5f';
+  cx.fillStyle = D.boss ? '#ff7a1a' : '#ff5a5f';
   cx.fillRect(v.x - bw / 2, v.y - r - 12, (bw * v.hp) / 100, 4);
   if (v.st) {
     cx.fillStyle = '#ffd166';

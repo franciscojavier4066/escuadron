@@ -14,7 +14,7 @@ import { eventoFranco } from '../efectos/francotirador.js';
 import { eventoMeteorito } from '../efectos/meteorito.js';
 import { eventoObjeto } from '../efectos/objetos.js';
 import { eventoPasiva } from '../efectos/pasivas.js';
-import { eventoPlantaEnergia } from '../efectos/planta-energia.js';
+import { eventoPlanta } from '../efectos/plantas.js';
 import { eventoReliquia } from '../efectos/reliquia.js';
 import { PAL } from '../efectos/paletas.js';
 import { FX, G, idx, setShake } from '../partida/estado.js';
@@ -44,7 +44,7 @@ export function svEvents() {
     else if (k[0] === 'o') eventoObjeto(k, x, y, a, b);
     else if (k[0] === 's') eventoPasiva(k, x, y, a, b);
     else if (k === 'lr') eventoReliquia(x, y, a);
-    else if (k === 'le') eventoPlantaEnergia(x, y, a);
+    else if (k === 'le') eventoPlanta(x, y, a, b);
     else if (k === 'b') {
       bolt(x + rnd(-30, 30), y - 260, x, y, '#fde047', 0.25);
     } else if (k === 'g') {

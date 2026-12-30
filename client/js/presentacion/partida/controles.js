@@ -23,7 +23,6 @@ export function kbPt(rr) {
   let best = null,
     bd = rr || 750;
   for (const v of mvList()) {
-    if (v.t === 'P') continue;
     const d = Math.hypot(v.x - L.x, v.y - L.y);
     if (d < bd) {
       bd = d;
@@ -48,7 +47,6 @@ export function kbAim() {
   let best = null,
     bd = 650;
   for (const v of mvList()) {
-    if (v.t === 'P') continue;
     const d = Math.hypot(v.x - L.x, v.y - L.y);
     if (d < bd) {
       bd = d;

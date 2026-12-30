@@ -42,7 +42,6 @@ export function masHerido(h, x, y, radio, menos) {
       m !== menos &&
       m.hp > 0 &&
       m.hp < m.mh &&
-      !m.plant &&
       !m.pv &&
       !MON[m.t].stat &&
       !esEnjambre(m) &&

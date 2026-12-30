@@ -39,9 +39,9 @@ test('ataca al más cercano que alcanza y a nadie si están lejos', () => {
   assert.equal(blancoAutomatico(heroe('tirador'), []), null);
 });
 
-test('no gasta plantas ni sellos: esos los decide el jugador', () => {
+test('no revienta al doble de la Sombra: ese lo decide el jugador', () => {
   const m = en(200);
-  assert.equal(blancoAutomatico(heroe('mago'), [en(50, { t: 'P' }), en(60, { t: 'Cl' }), m]), m);
+  assert.equal(blancoAutomatico(heroe('mago'), [en(60, { t: 'Cl' }), m]), m);
 });
 
 test('da prioridad a quien está hacia donde se apunta, y si ahí no hay nadie sigue atacando al más cercano', () => {
@@ -106,10 +106,10 @@ test('los básicos que llegan juntos por la red no se pierden, pero no se pega m
   assert.ok(n <= Math.ceil(9.4 / (cd * 0.8)) + 1, String(n));
 });
 
-test('manteniendo el ataque sí se puede elegir un sello o una planta al apuntarles', () => {
-  const planta = en(60, { t: 'P' }),
+test('manteniendo el ataque sí se puede elegir al doble de la Sombra al apuntarle', () => {
+  const doble = en(60, { t: 'Cl' }),
     m = en(-70);
-  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: 0, aMano: true }), [planta, m]), planta);
-  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: 0 }), [planta, m]), m);
-  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: Math.PI / 2, aMano: true }), [planta, m]), m);
+  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: 0, aMano: true }), [doble, m]), doble);
+  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: 0 }), [doble, m]), m);
+  assert.equal(blancoAutomatico(heroe('tirador', { rumbo: Math.PI / 2, aMano: true }), [doble, m]), m);
 });

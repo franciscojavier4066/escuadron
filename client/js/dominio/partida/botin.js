@@ -41,48 +41,6 @@ export function spawnChests(h) {
       h.ch.push({ id: h.id++, tr, x: best.x, y: best.y, s: 0, p: 0, life: 0 });
     }
 }
-export function spawnPlant(h) {
-  const ob = mapOf(h.mid),
-    inicio = inicioDelMapa();
-  let x,
-    y,
-    k = 0;
-  const gy = CURM.vigilia ? inicio.y - ZH * 0.7 : Math.max(200, gateY(h.gz || 0) + 200);
-  do {
-    x = rnd(200, WW - 200);
-    y = rnd(gy, Math.min(WH - 200, gy + ZH * 1.4));
-    k++;
-  } while (
-    k < 80 &&
-    (ob.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 80) ||
-      h.ch.some((c) => Math.hypot(c.x - x, c.y - y) < 260) ||
-      (h.plantas || []).some((l) => Math.hypot(l.x - x, l.y - y) < 260) ||
-      h.mons.some((m) => m.plant && Math.hypot(m.x - x, m.y - y) < 700) ||
-      Math.hypot(x - inicio.x, y - inicio.y) < 260)
-  );
-  const hp = 150 + 25 * h.w;
-  h.mons.push({
-    id: h.id++,
-    t: 'P',
-    x,
-    y,
-    px: x,
-    py: y,
-    hp,
-    mh: hp,
-    r: 22,
-    sp: 0,
-    dmg: 0,
-    cd: 99,
-    stun: 0,
-    slow: 0,
-    taunt: 0,
-    tp: null,
-    spc: 99,
-    gd: -1,
-    plant: 1,
-  });
-}
 function lootOwner(h) {
   const c = h.pl.map((P, i) => [P, i]).filter(([P]) => !P.left);
   if (!c.length) return -1;

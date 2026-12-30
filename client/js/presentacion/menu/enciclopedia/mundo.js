@@ -35,7 +35,6 @@ const DONDE = {
   z: 'Grupos de monstruos de todos los mapas. Muy rápido y vuela.',
   b: 'Grupos de monstruos de todos los mapas y la Catacumba.',
   h: 'Grupos de monstruos de todos los mapas y la Catacumba. Su hechizo es mágico.',
-  P: 'Por todo el mapa. Rómpela a golpes: cura a todo el equipo.',
   S: 'Subjefe: cuida el paso al final de cada zona. En los mapas sin Coloso, uno más grande es el jefe final.',
   J: 'Jefe final del Trono del Coloso (Valle Ceniza). Al vencerlo en Difícil o más se abre el portal a la Catacumba.',
   w: 'Catacumba del Dragón y meteorito de brasa. Escupe fuego de lejos.',

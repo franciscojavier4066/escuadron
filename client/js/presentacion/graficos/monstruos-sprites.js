@@ -293,18 +293,6 @@ function pMon(t, f) {
     pP(g, 8, 7, '#e8ecff');
     pP(g, 34, 7, '#e8ecff');
   }
-  if (t === 'P') {
-    g = pxGrid(22);
-    for (let k = 0; k < 5; k++) {
-      const a = -Math.PI / 2 + (k - 2) * 0.5 + (f ? 0.06 : 0);
-      for (let d = 2; d < 9; d++)
-        pP(g, Math.round(11 + Math.cos(a) * d), Math.round(14 + Math.sin(a) * d), d > 5 ? '#22c55e' : '#15803d');
-    }
-    pR(g, 10, 14, 12, 20, '#166534');
-    pR(g, 6, 20, 16, 20, '#3f2a14');
-    pD(g, 11, 9, 3, '#f472b6', '#db2777');
-    pD(g, 11, 9, 1, '#fde68a');
-  }
   if (t === 'D') {
     g = pxGrid(48);
     const wu = f === 1 ? -4 : f === 2 ? 2 : 0,
@@ -369,7 +357,7 @@ function pMon(t, f) {
 }
 export const MSPR = {};
 export function buildMonSprites() {
-  for (const t of ['r', 'e', 'b', 'h', 'z', 'S', 'J', 'P', 'D', 'w', 'Y', 'i', 'f', 'm', 'k', 'O', 'A']) {
+  for (const t of ['r', 'e', 'b', 'h', 'z', 'S', 'J', 'D', 'w', 'Y', 'i', 'f', 'm', 'k', 'O', 'A']) {
     MSPR[t] =
       t === 'D' || t === 'Y'
         ? [pCanvas(pMon(t, 0)), pCanvas(pMon(t, 1)), pCanvas(pMon(t, 2))]

@@ -1,7 +1,7 @@
 import { ENER } from '../../../dominio/heroes/energia.js';
 import { ROLES } from '../../../dominio/heroes/heroes.js';
 import { PUNTOS } from '../../../dominio/heroes/puntos.js';
-import { PLANTA_ENERGIA } from '../../../dominio/mundos/plantas-energia.js';
+import { PLANTA_ENERGIA, TOMAR_PLANTA } from '../../../dominio/mundos/plantas.js';
 import { ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { REGENERA, REGENERA_SET } from '../../../dominio/objetos/regeneracion.js';
 
@@ -11,7 +11,8 @@ const NORMALES = ITEMS.filter((it) => it.s.ren && !it.set)
   .map((it) => it.n)
   .join(', ');
 const POR_PUNTO = PUNTOS.find((p) => p.id === 'regeneracion').da;
-const { tarda, energia, vida, brota } = PLANTA_ENERGIA;
+const { energia, vida, brota } = PLANTA_ENERGIA,
+  { tarda } = TOMAR_PLANTA;
 
 // La explicación de cómo se recupera la energía, para el héroe elegido (pedido de Francisco). Los números salen de las reglas.
 export function recuperarEnergia(rol) {

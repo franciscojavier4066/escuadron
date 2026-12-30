@@ -25,7 +25,7 @@ export function pasoPozas(h, live, dt) {
   h.pozT = POZA.cada;
   for (const m of h.mons) {
     const D = MON[m.t];
-    if (m.hp <= 0 || m.hp >= m.mh || m.plant || D.stat || vuela(m) || !pozaEn(h.mid, m.x, m.y)?.sangre) continue;
+    if (m.hp <= 0 || m.hp >= m.mh || D.stat || vuela(m) || !pozaEn(h.mid, m.x, m.y)?.sangre) continue;
     curarMonstruo(m, m.mh * (D.boss ? POZA.curaJefe : POZA.cura) * POZA.cada);
   }
 }

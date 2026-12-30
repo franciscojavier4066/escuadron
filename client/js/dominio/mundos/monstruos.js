@@ -10,7 +10,6 @@ export const MON = {
   z: { n: 'Zumbador', hp: 38, sp: 175, r: 12, dmg: 8, ty: 'f', rng: 22, cd: 0.7, xp: 7, col: '#facc15', fly: 1, vuela: 1 },
   b: { n: 'Bruto', hp: 260, sp: 62, r: 26, dmg: 34, ty: 'f', rng: 40, cd: 1.6, xp: 38, col: '#ff9f43' },
   h: { n: 'Hechicero', hp: 120, sp: 70, r: 18, dmg: 46, ty: 'm', rng: 400, cd: 3.2, xp: 30, col: '#4cc9f0', caster: 1 },
-  P: { n: 'Planta curativa', hp: 150, sp: 0, r: 22, dmg: 0, ty: 'f', rng: 0, cd: 99, xp: 0, col: '#4ade80', plant: 1 },
   S: { n: 'Acechador del paso', hp: 1500, sp: 62, r: 44, dmg: 52, ty: 'f', rng: 100, cd: 1.84, xp: 220, col: '#fb7185', boss: 1 },
   D: {
     n: 'Dragón de la Catacumba',
