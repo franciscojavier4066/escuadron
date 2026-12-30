@@ -30,7 +30,10 @@ export function recuperarEnergia(rol) {
     titulo: 'Cómo se recupera la energía',
     intro: `Se recupera sola todo el tiempo: ${hn} empieza la misión con ${porSegundo} por segundo, y sube con cada nivel. Puedes acelerarla de tres formas:`,
     formas: [
-      { n: 'Puntos de nivel', d: `cada punto en «Energía por segundo» suma ${pct(POR_PUNTO)} de tu energía máxima cada segundo.` },
+      {
+        n: 'Puntos de nivel',
+        d: `cada punto en «Energía por segundo» suma ${pct(POR_PUNTO)} de tu energía máxima cada segundo.`,
+      },
       {
         n: 'Anillo y amuleto',
         d: `los normales dan ${pct(REGENERA)} de tu energía máxima por segundo (${NORMALES}) y los de Dragón y Hielo, ${pct(REGENERA_SET)}. Con anillo y amuleto de set son ${pct(REGENERA_SET * 2)}: si tienes ${EJEMPLO} de energía máxima, ${EJEMPLO * REGENERA_SET * 2} más por segundo.`,
