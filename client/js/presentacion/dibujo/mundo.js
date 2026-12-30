@@ -9,7 +9,8 @@ import { ITEMS } from '../../dominio/objetos/catalogo.js';
 import { CHT, UPG } from '../../dominio/objetos/cofres.js';
 import { $ } from '../comun/dom.js';
 import { tactil } from '../comun/tactil.js';
-import { drawRockPx, envDeco, groundPat, lavaImg } from './escenario.js';
+import { drawRockPx, envDeco, lavaImg } from './escenario.js';
+import { dibujarSuelo } from './suelo.js';
 import { dibujarSueloTerreno, dibujarTormenta, dibujarTormentaMinimapa, dibujarViento } from './terreno.js';
 import { dibujarNubes, dibujarSueloPeste } from './peste.js';
 import { dibujarSueloTormenta } from './tormenta.js';
@@ -63,8 +64,7 @@ export function drawWorld(t, dt) {
   cx.fillRect(0, 0, W, H2);
   cx.save();
   cx.translate(-camX + sx, -camY + sy);
-  cx.fillStyle = groundPat();
-  cx.fillRect(0, 0, WW, WH);
+  dibujarSuelo();
   cx.imageSmoothingEnabled = false;
   if (CURM.drag) {
     const LI = lavaImg();

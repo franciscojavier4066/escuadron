@@ -109,6 +109,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Jugar con el dedo (celular) | cuándo está activo en `presentacion/comun/tactil.js`; palanca y botones en `presentacion/tactil/`; qué hace cada botón, también con el ratón, en `presentacion/partida/botones.js`; tamaño y lugar en `estilos/tactil.css` y el menú en `estilos/tactil-menu.css`; cuánto se aleja la cámara en `presentacion/partida/lienzo.js`; nivel, vida y energía sobre el héroe en `presentacion/dibujo/vitales.js`. Un botón nuevo de la partida necesita su `data-icono`, y un texto con teclas, su versión táctil (`conTecla`, `tutorial/textos-tactil.js` y `recorrido/paradas-tactil.js`) |
 | El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |
 | La guía «¿qué es cada cosa?» | paradas y textos en `presentacion/recorrido/paradas.js`; el recuadro en `presentacion/recorrido/vista.js` |
+| El suelo del mapa | sus colores en `presentacion/graficos/ambientes.js` y `dibujo/escenario.js`; cómo se pinta en `presentacion/dibujo/suelo.js`. En `dibujo/` no se usa `createPattern`: en algunos celulares deja la partida a 6 cuadros por segundo (lo exige `pruebas/suelo.test.mjs`) |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |
 
 ## Variables compartidas
