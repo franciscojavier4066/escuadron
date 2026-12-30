@@ -90,6 +90,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Elegir una pasiva: pausa si juegas solo, inmunidad y segundos con amigos | `dominio/partida/eleccion.js` (panel en `presentacion/hud/eleccion/`) |
 | El diccionario de combinaciones | `presentacion/hud/combinaciones/` y `dominio/perfil/combinaciones.js` |
 | Comprar, equipar, forjar, piedras o mochila | `dominio/perfil/arsenal.js` |
+| La nave de salida: cuánto tarda, cuánto espera y quién confirma antes de subir | `dominio/partida/abordar.js` y `nave.js`; la pregunta «¿Ya te quieres ir?» (solo donde hay herrero) en `presentacion/hud/subir/` (MVVM) y su dibujo en `presentacion/dibujo/nave.js` |
 | El herrero | `dominio/perfil/herrero.js` y `presentacion/menu/herrero/` |
 | El nivel del jugador: experiencia, niveles y puntos | `dominio/perfil/nivel.js` (qué estadísticas suben y cuánto da cada punto: `dominio/heroes/puntos.js`; pantalla en `presentacion/menu/nivel/`) |
 | Lo que ganas al terminar una misión | `dominio/perfil/recompensas.js` (la pantalla final en `presentacion/resumen/`) |

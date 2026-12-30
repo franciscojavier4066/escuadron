@@ -416,6 +416,13 @@ body.tactil #svc .svk kbd {
   display: none;
 }
 
+/* Subir a la nave */
+body.tactil #subir {
+  top: 8px;
+  padding: 10px;
+  touch-action: none;
+}
+
 /* En vertical no se puede jugar */
 #girar {
   inset: 0;

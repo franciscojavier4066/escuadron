@@ -623,6 +623,34 @@
     0 0 30px #facc1544,
     0 0 0 100vmax #06091899;
 }
+#subir {
+  display: none;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 24px));
+  padding: 10px 14px;
+  text-align: center;
+  background: #0b1026f2;
+  border: 2px solid #4ade80;
+  border-radius: 14px;
+  pointer-events: auto;
+  z-index: 7;
+}
+#subir b {
+  font: 700 18px 'Chakra Petch';
+  color: #4ade80;
+}
+#subir p {
+  margin: 6px 0 10px;
+  font-size: 14px;
+}
+#subir .rowc {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+}
 #svc .svr {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

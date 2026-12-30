@@ -11,6 +11,7 @@ import { avisarFrancotirador } from './francotirador/avisos.js';
 import { pintarBolsa } from './inventario/vista.js';
 import { pintarRegistro } from './registro/vista.js';
 import { pintarReloj } from './reloj/vista.js';
+import { pintarSubir } from './subir/vista.js';
 import { pintarTiendaPartida } from './tienda/vista.js';
 import { pintarDefensa } from './vigilia/vista.js';
 
@@ -30,6 +31,7 @@ export function actualizarHud(dt) {
   pintarTiendaPartida();
   pintarBolsa();
   pintarEleccion();
+  pintarSubir();
   avisarFrancotirador();
   pintarRegistro();
   avisarDesgaste(barra.objetos); // después: al empezar otra misión el registro se vacía
