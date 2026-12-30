@@ -53,7 +53,7 @@ body.tactil .bars {
   display: none; /* el nivel, la vida y la energía van en el héroe: dibujo/vitales.js */
 }
 body.tactil #stats {
-  bottom: calc(var(--aba) + 48px);
+  bottom: calc(var(--aba) + 46px);
   left: 0;
   right: 0;
   width: min(300px, 45vw);
@@ -75,8 +75,8 @@ body.tactil .st .svg {
   border: 0;
 }
 body.tactil .st :is(.svs, .pai) {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 /* Habilidades en arco alrededor del ataque */
@@ -352,7 +352,7 @@ body.tactil #registro {
   margin: 0 auto;
 }
 body.tactil:has(#stats :is(.svs:not(.emp), .pai)) #registro {
-  --pasivas: 27px;
+  --pasivas: 18px;
 }
 body.tactil:has(#stats > span) #registro {
   --efectos: 23px;
@@ -364,7 +364,7 @@ body.tactil #registro p {
   padding: 2px 7px;
   font-size: 10.5px;
 }
-body.tactil:has(#stats :is(.svs:not(.emp), .pai, span:nth-of-type(3))) #registro p:nth-last-child(n + 2),
+body.tactil:has(#stats :is(.svs:not(.emp), .pai), #stats > span) #registro p:nth-last-child(n + 2),
 body.tactil #registro p:nth-last-child(n + 3) {
   display: none;
 }
