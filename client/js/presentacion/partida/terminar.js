@@ -9,7 +9,7 @@ import { sigueEnEscuadron } from '../../dominio/sala/escuadron.js';
 import { $ } from '../comun/dom.js';
 import { setMode } from '../comun/modo.js';
 import { cerrarPaneles } from '../hud/paneles.js';
-import { materialesGastados } from '../menu/herrero/vista.js';
+import { materialesGastados, oroGastado } from '../menu/herrero/vista.js';
 import { irA } from '../menu/pestanas/vista.js';
 import { pintarMenu } from '../menu/menu.js';
 import { vistaResumen } from '../resumen/viewmodel.js';
@@ -26,6 +26,7 @@ function cobrar(g, st, resultado) {
     resultado,
     heroe: me.rl,
     gastados: materialesGastados(g.mid),
+    oroGastado: oroGastado(g.mid),
     ahora: Date.now(),
     fecha: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
   });

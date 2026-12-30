@@ -73,14 +73,15 @@ export function nombreMapa(g) {
   return g.cat ? CATA.n : WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.n || '';
 }
 // Pasa al perfil `p` lo que el jugador ganó en la misión `g`. `st` son sus datos en el resumen de la partida.
+// `gastados` y `oroGastado` son los materiales y el oro de la misión que ya usó con el herrero: no se entregan otra vez.
 // Al perder se queda con el 70 % del oro (también el de la reliquia); objetos y materiales siempre completos.
-export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fecha }) {
+export function cobrarMision(p, { g, st, resultado, heroe, gastados, oroGastado = 0, ahora, fecha }) {
   const victoria = resultado === 'Victoria',
     mapa = nombreMapa(g),
     botin = botinDe(st),
     encontrada = reliquiaRecogida(g),
     reliquia = encontrada && anotarReliquia(p, encontrada, g.df),
-    oro = Math.max(0, +st[8] || 0) + (reliquia?.oro || 0),
+    oro = Math.max(0, (+st[8] || 0) - oroGastado) + (reliquia?.oro || 0),
     completo = victoria || (g.pw == null && !!g.win),
     oroGanado = completo ? oro : Math.floor(oro * ORO_AL_PERDER);
   p.gold += oroGanado;
@@ -109,5 +110,5 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
     },
     ...p.hist,
   ].slice(0, MAX_HISTORIAL);
-  return { oro, oroGanado, abierto, logros, jugador, reliquia, gastadas: gastadasPuestas(p) };
+  return { oro, oroGanado, oroGastado, abierto, logros, jugador, reliquia, gastadas: gastadasPuestas(p) };
 }

@@ -25,7 +25,7 @@ function hastaDonde(g, zonas) {
   return `${cayo ? 'cayó el campamento. Llegaron' : 'llegaron'} a la oleada ${Math.max(1, g.vg[0])} de ${total}.`;
 }
 function textoMision(g, cobro, zonas) {
-  const { oro, oroGanado, abierto, logros, gastadas } = cobro || {};
+  const { oro, oroGanado, oroGastado, abierto, logros, gastadas } = cobro || {};
   return [
     hastaDonde(g, zonas),
     g.win ? ' ¡Mapa completado!' : '',
@@ -34,6 +34,7 @@ function textoMision(g, cobro, zonas) {
     oroGanado < oro
       ? ` Como no ganaron, te quedas con el 70 % del oro (${oroGanado} de ${oro}; ${oro - oroGanado} perdidos). Tus objetos, escamas, pieles y piedras se guardan completos.`
       : ' Te quedas con todo el oro y tus objetos ya están guardados.',
+    oroGastado ? ` ⚒ Con el herrero usaste ${num(oroGastado)} de oro de esta misión (ya descontado).` : '',
     gastadas?.length ? ` 🔧 Repara en Equipo: ${gastadas.map((x) => `${ITEM[x.id].n} (${x.efectividad} %)`).join(', ')}.` : '',
     ' Los objetos repetidos se cambian por el 30 % de su precio en oro (si el nuevo es de mejor calidad, reemplaza al tuyo).',
   ].join('');

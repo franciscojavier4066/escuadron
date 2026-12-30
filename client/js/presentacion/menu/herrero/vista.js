@@ -9,7 +9,7 @@ import { toast } from '../../comun/toast.js';
 import { abrirVentana } from '../../comun/ventana.js';
 import { matSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
-import { G, idx } from '../../partida/estado.js';
+import { G, done, idx } from '../../partida/estado.js';
 import { sfx } from '../../sonido/efectos.js';
 import { barraEfectividad, claseEfectividad, textoEfectividad } from '../equipo/efectividad.js';
 import { escenaHtml, forjar, resultadoHtml, sonarResultado } from './escena.js';
@@ -17,9 +17,14 @@ import { crearHerreroVM } from './viewmodel.js';
 
 const TITULO = 'Herrero';
 function leerMision() {
-  if (!G) return null;
+  if (!G || done.has(G.mid)) return null; // al terminar, lo ganado ya está en el perfil
   const materiales = G.pl[idx]?.[36];
-  return { mid: G.mid, materiales: Array.isArray(materiales) ? materiales : [0, 0, 0, 0], desgaste: desgasteDe(G.pl[idx]) };
+  return {
+    mid: G.mid,
+    oro: G.pl[idx]?.[8] | 0,
+    materiales: Array.isArray(materiales) ? materiales : [0, 0, 0, 0],
+    desgaste: desgasteDe(G.pl[idx]),
+  };
 }
 const vm = crearHerreroVM({
   leer: () => prof,
@@ -52,13 +57,15 @@ const panelHtml = (o) =>
 
 const objetoHtml = ({ ficha: f, siguiente }, elegido) =>
   `<button type="button" class="ig ${f.equipado ? 'eq' : ''} ${f.id === elegido ? 'sel' : ''} ${claseEfectividad(f.estado)} ${siguiente?.sePuede ? 'listo' : ''}" style="--ic:${f.calidad?.c ?? f.it.col}" data-smpon="${f.id}" data-arrastra="${f.id}" title="${f.it.n}${f.mejora ? ' +' + f.mejora : ''} · ${f.tipo} · Nivel ${f.it.lv}${f.equipado ? ' · equipado' : ''}${siguiente?.sePuede ? ' · se puede mejorar' : ''}">${itemSvg(f.it, 38)}<i>Nv ${f.it.lv}</i>${f.mejora ? `<em>+${f.mejora}</em>` : ''}${f.equipado ? '<b>✔</b>' : ''}${barraEfectividad(f)}</button>`;
+const oroHtml = (o) =>
+  `<span>Oro: <b>${o.total}</b>${o.deLaMision ? ` <small>(${o.guardado} guardado + ${o.deLaMision} de esta misión)</small>` : ''}</span>`;
 
 function pintar() {
   const s = vm.estado(),
     bajado = document.querySelector('.fr-objetos')?.scrollTop ?? 0;
   abrirVentana(
     TITULO,
-    `<div class="smh"><span>Oro: <b>${s.oro}</b></span>${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje && !s.resultado ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="fragua"><div class="fr-objetos"><h4>Tus objetos</h4>${s.objetos.length ? `<div class="igrid">${s.objetos.map((o) => objetoHtml(o, s.elegido?.it.id)).join('')}</div><small class="fr-nota">Punto verde: ya lo puedes mejorar.</small>` : '<p class="in">Aún no tienes objetos.</p>'}</div>${escenaHtml(s.elegido, s.resultado ? (s.resultado.exito ? 'alto' : 'triste') : 'quieto')}<div class="fr-panel">${panelHtml(s.elegido)}${conseguirHtml(s.porConseguir)}</div>${s.resultado ? resultadoHtml(s.resultado) : ''}</div>`,
+    `<div class="smh">${oroHtml(s.oro)}${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje && !s.resultado ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="fragua"><div class="fr-objetos"><h4>Tus objetos</h4>${s.objetos.length ? `<div class="igrid">${s.objetos.map((o) => objetoHtml(o, s.elegido?.it.id)).join('')}</div><small class="fr-nota">Punto verde: ya lo puedes mejorar.</small>` : '<p class="in">Aún no tienes objetos.</p>'}</div>${escenaHtml(s.elegido, s.resultado ? (s.resultado.exito ? 'alto' : 'triste') : 'quieto')}<div class="fr-panel">${panelHtml(s.elegido)}${conseguirHtml(s.porConseguir)}</div>${s.resultado ? resultadoHtml(s.resultado) : ''}</div>`,
   );
   document.querySelector('.fr-objetos').scrollTop = bajado;
 }
@@ -96,6 +103,7 @@ function cambiar(hecho, sonido) {
 const poner = (id) => cambiar(vm.poner(id), 'pick');
 const quitar = () => cambiar(vm.quitar());
 export const materialesGastados = vm.gastado;
+export const oroGastado = vm.oroGastado;
 export function iniciarHerrero() {
   alPulsar('enc', {
     smrep: (id) => cambiar(vm.reparar(id), 'lvl'),
