@@ -9,6 +9,7 @@ import { cobrarMision } from '../client/js/dominio/perfil/recompensas.js';
 import { vistaBarra } from '../client/js/presentacion/hud/barra/viewmodel.js';
 import { descripcionHabilidad } from '../client/js/presentacion/hud/descripcion/viewmodel.js';
 import { crearEleccionVM } from '../client/js/presentacion/hud/eleccion/viewmodel.js';
+import { oroPorRepetido } from '../client/js/dominio/objetos/precios.js';
 import { crearBolsaVM } from '../client/js/presentacion/hud/inventario/viewmodel.js';
 import { crearTiendaPartidaVM } from '../client/js/presentacion/hud/tienda/viewmodel.js';
 import { vistaResumen } from '../client/js/presentacion/resumen/viewmodel.js';
@@ -111,7 +112,7 @@ test('inventario de la partida: distingue nuevo, mejor y repetido', () => {
     s = crearBolsaVM({ leer: () => p, leerMision: () => ({ nivel: 3, botin, heroe: 'mago' }) }).estado();
   assert.deepEqual(
     s.botin.map((b) => b.nota.split(' · ')[1]),
-    [`+${Math.floor(ITEMS[i].p * 0.3)} oro`, 'Mejor', 'Nuevo', `+${Math.floor(ITEMS[c].p * 0.3)} oro`],
+    [`+${oroPorRepetido(ITEMS[i])} oro`, 'Mejor', 'Nuevo', `+${oroPorRepetido(ITEMS[c])} oro`],
   );
   assert.equal(s.libres, 12);
 });
@@ -145,7 +146,7 @@ test('recompensas: al perder 70 % del oro, los objetos completos y ningún mapa'
   const p = normProf({ gold: 0, items: { filo: 1 } }),
     G = mision((P) => Object.assign(P, { gold: 101, found: [icode(indice('filo'), 0, 0)] })),
     cobro = cobrar(p, G, 'Derrota');
-  assert.equal(p.gold, 70 + Math.floor(ITEMS[indice('filo')].p * 0.3));
+  assert.equal(p.gold, 70 + oroPorRepetido(ITEMS[indice('filo')]));
   assert.deepEqual([cobro.abierto, p.wp.ceniza[0], p.hist[0].g], ['', -1, 70]);
   const v = vistaResumen({ g: G, yo: 0, resultado: 'Derrota', cobro, pvp: false, zonas: 3 });
   assert.match(v.texto, /70 % del oro \(70 de 101; 31 perdidos\)/);

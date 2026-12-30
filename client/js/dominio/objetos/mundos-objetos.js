@@ -1,4 +1,5 @@
 import { PESO } from './peso.js';
+import { PRECIO_MUNDO } from './precios.js';
 import { TENACIDAD } from './tenacidad.js';
 
 // Objetos con efecto propio de los mundos Cuenca de Peste, Cumbre de Tormenta, Grieta del Vacío y Bastión Carmesí
@@ -161,7 +162,7 @@ export const OBJETOS_DE_MUNDO = [
     s: { sh: 180, ar: 16, ms: PESO[0] },
     d: `+180 de escudo, +16 de armadura y −1 % de velocidad de movimiento. Recibes ${pct(E.rodelao.reduce)} menos de daño de cada golpe y los enemigos te roban ${pct(E.rodelao.freno)} menos de vida`,
   },
-].map((it) => ({ ...it, p: 1400, nobuy: 1 }));
+].map((it) => ({ ...it, p: PRECIO_MUNDO, nobuy: 1 }));
 
 // De dónde sale, para mostrarlo en la Enciclopedia. `abierto`: si su mundo ya se puede jugar.
 export function dondeCae(it, abierto) {

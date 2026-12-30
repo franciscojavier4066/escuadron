@@ -4,6 +4,7 @@ import { wpOf } from '../mundos/progreso.js';
 import { calidadDe, idec } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
 import { GK } from '../objetos/piedras.js';
+import { oroPorRepetido } from '../objetos/precios.js';
 import { desgasteDe } from '../partida/leer-resumen.js';
 import { leerParaMascotas } from '../partida/mascotas/botin.js';
 import { reliquiaRecogida } from '../partida/reliquia.js';
@@ -14,7 +15,6 @@ import { ACH, BKK, achVal } from './logros.js';
 import { anotarReliquia } from './reliquias.js';
 
 const ORO_AL_PERDER = 0.7,
-  PAGO_REPETIDO = 0.3,
   MAX_HISTORIAL = 15;
 const entre = (n, max) => Math.max(0, Math.min(max, +n || 0));
 const lista = (v) => (Array.isArray(v) ? v : []);
@@ -30,7 +30,7 @@ function guardarObjeto(p, { it, q, sd }) {
     p.items[it.id] = q ? { q, sd } : 1;
     delete p.dur[it.id]; // la pieza nueva llega al 100 %
   }
-  if (!nuevo) p.gold += Math.floor(it.p * PAGO_REPETIDO);
+  if (!nuevo) p.gold += oroPorRepetido(it);
 }
 function guardarMateriales(p, st, gastados) {
   const materiales = lista(st[36]);
@@ -75,14 +75,15 @@ export function nombreMapa(g) {
   return g.cat ? CATA.n : WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.n || '';
 }
 // Pasa al perfil `p` lo que el jugador ganó en la misión `g`. `st` son sus datos en el resumen de la partida.
+// `gastados` y `oroGastado` son los materiales y el oro de la misión que ya usó con el herrero: no se entregan otra vez.
 // Al perder se queda con el 70 % del oro (también el de la reliquia); objetos y materiales siempre completos.
-export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fecha }) {
+export function cobrarMision(p, { g, st, resultado, heroe, gastados, oroGastado = 0, ahora, fecha }) {
   const victoria = resultado === 'Victoria',
     mapa = nombreMapa(g),
     botin = botinDe(st),
     encontrada = reliquiaRecogida(g),
     reliquia = encontrada && anotarReliquia(p, encontrada, g.df),
-    oro = Math.max(0, +st[8] || 0) + (reliquia?.oro || 0),
+    oro = Math.max(0, (+st[8] || 0) - oroGastado) + (reliquia?.oro || 0),
     completo = victoria || (g.pw == null && !!g.win),
     oroGanado = completo ? oro : Math.floor(oro * ORO_AL_PERDER);
   p.gold += oroGanado;
@@ -112,5 +113,15 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, ahora, fech
     },
     ...p.hist,
   ].slice(0, MAX_HISTORIAL);
-  return { oro, oroGanado, abierto, logros, jugador, reliquia, mascotas, gastadas: gastadasPuestas(p) };
+  return {
+    oro,
+    oroGanado,
+    oroGastado,
+    abierto,
+    logros,
+    jugador,
+    reliquia,
+    mascotas,
+    gastadas: gastadasPuestas(p),
+  };
 }

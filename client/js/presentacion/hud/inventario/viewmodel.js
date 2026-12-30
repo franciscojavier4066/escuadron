@@ -1,10 +1,10 @@
 import { QC, QN, calidadDe, idec } from '../../../dominio/objetos/calidad.js';
 import { ITEMS } from '../../../dominio/objetos/catalogo.js';
+import { oroPorRepetido } from '../../../dominio/objetos/precios.js';
 import { segunCalidad } from '../../../dominio/objetos/segun-calidad.js';
 import { aspectoPerfil, casillasEquipo } from '../../menu/equipo/viewmodel.js';
 
-const ESPACIOS = 16,
-  PAGO_REPETIDO = 0.3;
+const ESPACIOS = 16;
 
 // Inventario de la partida. `leerMision` da { nivel, botin, heroe, piezas }; `piezas` es cuántas cuentan en esa misión.
 export function crearBolsaVM({ leer, leerMision }) {
@@ -14,7 +14,7 @@ export function crearBolsaVM({ leer, leerMision }) {
     return objetos.map(({ it, q }) => {
       const nuevo = !p.items[it.id] && !vistos.has(it.id),
         mejor = !nuevo && q > (vistos.has(it.id) ? 0 : calidadDe(p, it.id).q),
-        oro = nuevo || mejor ? 0 : Math.floor(it.p * PAGO_REPETIDO);
+        oro = nuevo || mejor ? 0 : oroPorRepetido(it);
       if (nuevo || mejor) vistos.add(it.id);
       return {
         it: segunCalidad(it, q),

@@ -13,6 +13,7 @@ import { pintarRegistro } from './registro/vista.js';
 import { pintarReloj } from './reloj/vista.js';
 import { pintarSubir } from './subir/vista.js';
 import { pintarTiendaPartida } from './tienda/vista.js';
+import { oroGastado } from '../menu/herrero/vista.js';
 import { pintarDefensa } from './vigilia/vista.js';
 
 const CADA = 0.1; // segundos entre un repintado y otro
@@ -24,7 +25,7 @@ export function actualizarHud(dt) {
   if (espera <= CADA) return false;
   espera = 0;
   if (!G || idx < 0) return true;
-  const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal, tactil: tactil() });
+  const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal, oroGastado: oroGastado(G.mid), tactil: tactil() });
   pintarBarra(barra);
   pintarReloj(G);
   pintarDefensa(G);

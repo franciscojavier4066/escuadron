@@ -43,6 +43,7 @@ export function apostar(h, m, flanco) {
   Object.assign(m, { sitio: flanco, zona: 0, estado: 'MOVE', et: 0 });
   m.puesto = puestoDeSitio(h, m);
 }
-// Cómo le pega su bala a una estructura.
-export const balaASitio = (m, e) => ({ est: e, dmg: m.dmg * FRANCOS.estructura, largo: lejos(m, e) });
+// Cómo le pega su bala a una estructura. `largo` es lo que se dibuja; `vuelo` pasa del centro, porque en cada paso la bala
+// avanza más que el radio de una torre y, si se acabara justo ahí, a veces no la tocaría.
+export const balaASitio = (m, e) => ({ est: e, dmg: m.dmg * FRANCOS.estructura, largo: lejos(m, e), vuelo: lejos(m, e) + e.r });
 export const esEstructura = (o) => o.campamento != null;

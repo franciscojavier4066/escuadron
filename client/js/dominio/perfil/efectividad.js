@@ -1,9 +1,9 @@
 import { ITEM } from '../objetos/catalogo.js';
 import { EFECTIVIDAD_MAX, estadoDe, limitarEfectividad } from '../objetos/efectividad.js';
+import { PARTE_AL_REPARAR } from '../objetos/precios.js';
 
 // Efectividad de los objetos del perfil. `p.dur` solo guarda los gastados: { id: 0 a 99 }; los demás están al 100 %.
 // `perdido` son los puntos que cada objeto lleva perdidos en la misión actual ({} fuera de ella).
-const PARTE_DEL_PRECIO = 0.2; // reparar de 0 a 100 % cuesta el 20 % de lo que vale el objeto
 
 export const normDur = (dur, items) =>
   Object.fromEntries(
@@ -17,7 +17,7 @@ export const efectividadGuardada = (p, id) => p.dur?.[id] ?? EFECTIVIDAD_MAX;
 export const efectividadDe = (p, id, perdido = {}) => limitarEfectividad(efectividadGuardada(p, id) - (perdido[id] | 0));
 
 export const costoReparar = (p, id, perdido) =>
-  Math.ceil((ITEM[id].p * PARTE_DEL_PRECIO * (EFECTIVIDAD_MAX - efectividadDe(p, id, perdido))) / EFECTIVIDAD_MAX);
+  Math.ceil((ITEM[id].p * PARTE_AL_REPARAR * (EFECTIVIDAD_MAX - efectividadDe(p, id, perdido))) / EFECTIVIDAD_MAX);
 
 export function reparar(p, id, perdido = {}) {
   if (!p.items[id]) return { ok: false, costo: 0, falta: 0 };
