@@ -2,6 +2,7 @@ import { ENER } from '../../../dominio/heroes/energia.js';
 import { ROLES } from '../../../dominio/heroes/heroes.js';
 import { MAX_POR_ESTADISTICA, PUNTOS } from '../../../dominio/heroes/puntos.js';
 import { moverPunto, nivelDe, puntosLibres } from '../../../dominio/perfil/nivel.js';
+import { recuperarEnergia } from './recuperar-energia.js';
 
 const num = (n) => n.toLocaleString('es-MX');
 // `base`: lo que el héroe tiene en el nivel 1, sin objetos.
@@ -63,6 +64,7 @@ export function crearNivelVM({ leer, guardar }) {
             ? 'Ya repartiste todos tus puntos'
             : `Te faltan ${num(pide - lleva)} de experiencia para otro punto`,
         heroe: ROLES[p.role].hn,
+        energia: recuperarEnergia(p.role),
         fichas: PUNTOS.map((x) => ficha(p, libres, x)),
       };
     },
