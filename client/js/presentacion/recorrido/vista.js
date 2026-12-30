@@ -1,9 +1,11 @@
 import { $, esc, teclas } from '../comun/dom.js';
 import { minimapaEnPagina } from '../dibujo/minimapa-lugar.js';
+import { vitalesEnPagina } from '../dibujo/vitales.js';
 import { ubicar, unir } from './viewmodel.js';
 
 // Ilumina una parte de la pantalla y pone la explicación al lado.
 let zona = null;
+const EN_LIENZO = { minimapa: minimapaEnPagina, heroe: vitalesEnPagina }; // lo que no es un elemento de la página
 const visibles = (donde) =>
   donde
     .map((s) => document.querySelector(s))
@@ -11,8 +13,7 @@ const visibles = (donde) =>
     .map((e) => e.getBoundingClientRect());
 
 function rectangulos(donde) {
-  if (donde !== 'minimapa') return visibles(donde);
-  return [minimapaEnPagina()];
+  return EN_LIENZO[donde] ? [EN_LIENZO[donde]()] : visibles(donde);
 }
 export function acomodarRecorrido() {
   if (!zona) return;
@@ -33,7 +34,7 @@ export function pintarParada(v) {
       .join('') +
     '</div>';
   $('rec').style.display = 'block';
-  if (zona !== 'minimapa') {
+  if (!EN_LIENZO[zona]) {
     const el = document.querySelector(zona[0]),
       alto = el?.getBoundingClientRect().height || 0;
     // Lo que no cabe en pantalla se muestra desde su inicio.

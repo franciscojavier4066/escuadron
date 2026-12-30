@@ -8,8 +8,8 @@ import { librarPaneles, limiteAbajo } from './librar-paneles.js';
 
 // Paneles a los lados que taparían la flecha: la ayuda, las barras del bastión, el registro, los botones, la tienda y el inventario.
 const PANELES = ['tuto', 'defensa', 'registro', 'potbar', 'gshop', 'gbag'];
-// En un celular la vida va arriba a la izquierda y las habilidades en la esquina: se esquivan como un panel más.
-const PANELES_TACTIL = [...PANELES, 'vitales', 'abil'];
+// En un celular las habilidades van en la esquina: se esquivan como un panel más.
+const PANELES_TACTIL = [...PANELES, 'abil'];
 const ABAJO_TACTIL = 60;
 
 export const enPantalla = (wx, wy) => {

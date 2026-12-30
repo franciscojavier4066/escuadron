@@ -35,7 +35,10 @@ export const TEXTOS_TACTIL = {
     titulo: 'Úsala',
     texto: `Toca [${c.aprendida.tecla}] para lanzar «${c.aprendida.nombre}» al más cercano. Gasta energía y luego se recarga.`,
   }),
-  nivel: () => ({ titulo: 'Sube de nivel', texto: 'Derrota a 3 monstruos. Cada uno llena la barra morada.' }),
+  nivel: () => ({
+    titulo: 'Sube de nivel',
+    texto: 'Derrota a 3 monstruos. Cada uno llena el aro morado de tu nivel, sobre tu héroe.',
+  }),
   mejorar: (c) => ({ titulo: 'Cada nivel te da 1 punto', texto: `Aprende otra habilidad: toca ${c.mejorables}.` }),
   destello: () => ({
     titulo: 'Esquiva con el destello',

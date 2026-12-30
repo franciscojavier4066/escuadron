@@ -1,4 +1,4 @@
-/* La partida en un celular acostado: vida arriba a la izquierda, objetivo al centro, mapa a la derecha,
+/* La partida en un celular acostado: botones arriba a la izquierda, objetivo al centro, mapa a la derecha,
    palanca bajo el pulgar izquierdo y habilidades en arco bajo el derecho. */
 body.tactil {
   --izq: max(8px, env(safe-area-inset-left));
@@ -50,20 +50,7 @@ body.tactil #bottom > * {
   position: absolute;
 }
 body.tactil .bars {
-  top: 8px;
-  left: var(--izq);
-  width: 186px;
-  gap: 2px;
-  padding: 4px 8px;
-}
-body.tactil .bline {
-  grid-template-columns: 42px 1fr auto;
-  gap: 5px;
-  font-size: 11px;
-  line-height: 1.3;
-}
-body.tactil .bline .hpb {
-  height: 8px;
+  display: none; /* el nivel, la vida y la energía van en el héroe: dibujo/vitales.js */
 }
 body.tactil #stats {
   bottom: calc(var(--aba) + 50px);
@@ -245,9 +232,9 @@ body.tactil #abil .pot kbd {
   display: none;
 }
 
-/* Botones de arriba, bajo la vida */
+/* Botones de arriba */
 body.tactil #potbar {
-  top: 70px;
+  top: 8px;
   right: auto;
   bottom: auto;
   left: var(--izq);
@@ -284,7 +271,7 @@ body.tactil #herreroBtn {
 
 /* Equipo, objetivo, avisos y ayuda */
 body.tactil #team {
-  top: 114px;
+  top: 52px;
   left: var(--izq);
   width: 110px;
   gap: 3px;
@@ -384,7 +371,7 @@ body.tactil #tuto:not(.fin, .chico) {
 }
 body.tactil #tuto:not(.fin, .chico) .tub {
   position: absolute;
-  top: 62px;
+  top: 0;
   right: calc(100% + 10px);
   width: max-content;
   margin: 0;
