@@ -3,7 +3,17 @@ import { kindTxt } from '../../../dominio/objetos/equipo.js';
 import { MATS, smCost } from '../../../dominio/objetos/mejora.js';
 import { estadoDe } from '../../../dominio/objetos/efectividad.js';
 import { costoReparar, efectividadDe, reparar } from '../../../dominio/perfil/efectividad.js';
-import { alcanza, disponibles, faltaParaMejorar, fueraDeLaMochila, mejorar, sinGastar } from '../../../dominio/perfil/herrero.js';
+import {
+  alcanza,
+  compararNiveles,
+  disponibles,
+  faltaParaMejorar,
+  fueraDeLaMochila,
+  mejorar,
+  sinGastar,
+} from '../../../dominio/perfil/herrero.js';
+import { ESTADISTICAS, textoEstadistica } from '../equipo/estadisticas.js';
+import { fichaObjeto } from '../inventario/ficha.js';
 
 const unir = (partes) => partes.join(', ').replace(/, ([^,]*)$/, ' y $1');
 function textoFalta({ oro, materiales }) {
@@ -17,10 +27,25 @@ function porConseguir(objetos, fuera) {
   return [...faltan].sort().map((i) => ({ i, n: MATS[i].n, donde: MATS[i].w, guardados: fuera[i] }));
 }
 
+// Las estadísticas de un nivel a otro, ya escritas. `cambia` es falso en lo que el herrero no mejora.
+const cambios = (p, id, de, a) =>
+  compararNiveles(p, id, de, a).map(([k, antes, despues]) => ({
+    n: ESTADISTICAS[k]?.[0] ?? k,
+    antes: textoEstadistica(k, antes),
+    despues: textoEstadistica(k, despues),
+    diferencia: textoEstadistica(k, despues - antes),
+    cambia: Math.abs(despues - antes) > 1e-9,
+  }));
+
+// La casilla del herrero pasa por tres fases: 'elegir', 'forjando' (ya se cobró y se sabe el resultado, pero no se dice)
+// y 'resultado'. Así, cerrar la ventana a media forja no cambia la suerte ni pierde nada.
 // `leerMision` da { mid, materiales, desgaste } de la partida actual, o null fuera de ella.
 export function crearHerreroVM({ leer, guardar, leerMision }) {
   let gasto = sinGastar(),
-    mensaje = '';
+    mensaje = '',
+    elegido = null,
+    fase = 'elegir',
+    resultado = null;
   function conseguido() {
     const m = leerMision();
     if (!m) return [0, 0, 0, 0];
@@ -36,6 +61,7 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       precio = costoReparar(p, it.id, gastado);
     return {
       it,
+      ficha: fichaObjeto(p, it, gastado),
       nivel,
       tipo: kindTxt(it.id),
       equipado: p.lo.includes(it.id),
@@ -59,30 +85,77 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
         hay = disponibles(p, gasto, tomado),
         objetos = ITEMS.filter((it) => p.items[it.id])
           .sort((a, b) => p.lo.includes(b.id) - p.lo.includes(a.id) || b.lv - a.lv)
-          .map((it) => objeto(p, it, hay));
+          .map((it) => objeto(p, it, hay)),
+        puesto = objetos.find((o) => o.it.id === elegido) ?? null;
       return {
+        fase,
         mensaje,
+        resultado: fase === 'resultado' ? resultado : null,
+        elegido: puesto && {
+          ...puesto,
+          cambios: cambios(p, elegido, puesto.nivel, puesto.siguiente?.nivel ?? puesto.nivel),
+          siFalla: puesto.siguiente?.exito < 100 ? Math.max(0, puesto.nivel - 1) : null,
+        },
         oro: p.gold,
         materiales: MATS.map((m, i) => ({ n: m.n, hay: hay[i] })),
-        porConseguir: porConseguir(objetos, fueraDeLaMochila(p, gasto)),
+        porConseguir: porConseguir(puesto ? [puesto] : objetos, fueraDeLaMochila(p, gasto)),
         objetos,
       };
     },
-    abrir: () => (mensaje = ''),
+    // Vuelve a empezar con la casilla vacía. Si se cerró a media forja, dice cómo quedó.
+    abrir() {
+      if (fase !== 'forjando') mensaje = '';
+      fase = 'elegir';
+      elegido = resultado = null;
+    },
+    poner(id) {
+      if (fase === 'forjando' || !leer().items[id]) return false;
+      elegido = id;
+      fase = 'elegir';
+      mensaje = '';
+      return true;
+    },
+    quitar() {
+      if (fase === 'forjando' || !elegido) return false;
+      elegido = null;
+      fase = 'elegir';
+      mensaje = '';
+      return true;
+    },
     reparar(id) {
+      if (fase === 'forjando') return false;
       const r = reparar(leer(), id, perdido());
       if (!r.ok) return false;
       guardar();
       mensaje = `🔧 ${ITEM[id].n} vuelve al 100 % por ${r.costo} de oro.`;
       return true;
     },
+    // Cobra y decide en el momento; la vista llama a `revelar` cuando termina la animación.
     mejorar(id) {
-      const tomado = conseguido(),
-        r = mejorar(leer(), id, gasto, tomado);
+      if (fase === 'forjando') return null;
+      const p = leer(),
+        antes = (p.up || {})[id] | 0,
+        r = mejorar(p, id, gasto, conseguido());
       if (!r) return null;
       guardar();
+      fase = 'forjando';
+      resultado = {
+        exito: r.exito,
+        it: ITEM[id],
+        antes,
+        nivel: r.nivel,
+        cambios: cambios(p, id, antes, r.nivel).filter((c) => c.cambia),
+      };
       mensaje = r.exito ? `✔ ¡Éxito! ${ITEM[id].n} ahora es +${r.nivel}.` : `✖ Falló. ${ITEM[id].n} bajó a +${r.nivel}.`;
       return r;
+    },
+    revelar() {
+      if (fase === 'forjando') fase = 'resultado';
+    },
+    seguir() {
+      if (fase !== 'resultado') return;
+      fase = 'elegir';
+      mensaje = '';
     },
     // Lo que ya se usó de los materiales conseguidos en esa misión: no se entrega otra vez al terminar.
     gastado: (mid) => (gasto.mid === mid ? gasto.ru : [0, 0, 0, 0]),

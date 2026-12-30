@@ -399,9 +399,47 @@ test('herrero: gasta primero lo de la misión y al fallar baja un nivel', () => 
   siempre(0);
   assert.deepEqual(vm.mejorar('filo'), { exito: true, nivel: 3 });
   assert.deepEqual([p.gold, p.mat, vm.gastado('m1')], [4500, [4, 0, 0, 5], [2, 0, 0, 2]]);
+  vm.revelar();
   siempre(0.99);
   assert.equal(vm.mejorar('filo'), null); // +4 pide cristales de escarcha y no hay
   assert.deepEqual(vm.gastado('otra'), [0, 0, 0, 0]);
+});
+
+test('herrero: la casilla muestra qué sube, qué no cambia y qué pasa si falla', () => {
+  const { puerto } = conPerfil({ gold: 5000, items: { filo: { q: 2, sd: 7 }, coraza: 1 }, up: { filo: 2 } }),
+    vm = crearHerreroVM({ ...puerto, leerMision: () => ({ mid: 'm1', materiales: [9, 0, 0, 9] }) });
+  assert.equal(vm.estado().elegido, null);
+  assert.equal(vm.poner('daga'), false, 'no lo tiene');
+  vm.poner('filo');
+  const { cambios, siFalla } = vm.estado().elegido,
+    ataque = cambios.find((c) => c.n === 'Ataque');
+  assert.deepEqual([ataque.cambia, ataque.diferencia, siFalla], [true, '+1.3', 1]); // 7 % de los 18 de base
+  assert.ok(cambios.some((c) => !c.cambia)); // los extras de la calidad
+  vm.poner('coraza'); // la primera mejora nunca falla y el peso no crece
+  const coraza = vm.estado().elegido;
+  assert.deepEqual([coraza.siFalla, coraza.cambios.find((c) => c.n === 'Vel. de movimiento').cambia], [null, false]);
+  vm.quitar();
+  assert.equal(vm.estado().elegido, null);
+});
+
+test('herrero: cobra al empezar, no dice el resultado hasta el final y cerrar no cambia la suerte', () => {
+  const { p, puerto } = conPerfil({ gold: 5000, items: { filo: 1, coraza: 1 }, up: { filo: 2 } }),
+    vm = crearHerreroVM({ ...puerto, leerMision: () => ({ mid: 'm1', materiales: [9, 0, 0, 9] }) });
+  vm.poner('filo');
+  siempre(0.99);
+  vm.mejorar('filo');
+  assert.deepEqual([p.gold, p.up.filo, vm.estado().fase, vm.estado().resultado], [4500, 1, 'forjando', null]);
+  assert.deepEqual([vm.mejorar('filo'), vm.poner('coraza'), vm.quitar()], [null, false, false]);
+  vm.revelar();
+  const { exito, antes, nivel } = vm.estado().resultado;
+  assert.deepEqual([exito, antes, nivel], [false, 2, 1]);
+  vm.seguir();
+  assert.deepEqual([vm.estado().fase, vm.estado().elegido.nivel], ['elegir', 1]);
+  siempre(0);
+  vm.mejorar('filo');
+  vm.abrir(); // cerró la ventana a media forja y volvió
+  assert.deepEqual([vm.estado().fase, vm.estado().elegido, p.up.filo], ['elegir', null, 2]);
+  assert.match(vm.estado().mensaje, /Éxito.*\+2/);
 });
 
 test('controles: solo la primera vez pide seguir con el tutorial', () => {

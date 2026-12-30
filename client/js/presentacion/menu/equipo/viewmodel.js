@@ -8,28 +8,9 @@ import { comprarEspacio, quitarPieza } from '../../../dominio/perfil/arsenal.js'
 import { porReparar, repararPuesto } from '../../../dominio/perfil/efectividad.js';
 import { conEfectividad } from '../../../dominio/objetos/efectividad.js';
 import { fichaObjeto } from '../inventario/ficha.js';
+import { ESTADISTICAS } from './estadisticas.js';
 
 const CASILLAS = ['casco', 'arma', 'guantes', 'cinturon', 'amuleto', 'mano', 'anillo', 'capa', 'armadura', 'botas'];
-// [nombre, es porcentaje, decimales]
-const ESTADISTICAS = {
-  hp: ['Vida'],
-  atk: ['Ataque'],
-  ar: ['Armadura'],
-  mr: ['Res. mágica'],
-  sh: ['Escudo'],
-  crit: ['Crítico', 1],
-  dmg: ['Daño', 1],
-  ls: ['Robo de vida', 1],
-  cdr: ['Vel. de habilidades', 1],
-  jump: ['Recarga del destello', 1],
-  ap: ['Poder de habilidad'],
-  mpen: ['Pen. mágica'],
-  apen: ['Pen. de armadura'],
-  ms: ['Vel. de movimiento', 1],
-  as: ['Vel. de ataque', 1],
-  ten: ['Tenacidad', 1],
-  ren: ['Energía por segundo', 1, 1],
-};
 
 // Las 10 casillas alrededor del héroe. En partida, `nivel` dice cuáles piezas ya están activas y `perdido` lo que se gastaron.
 export function casillasEquipo(p, nivel, perdido) {
