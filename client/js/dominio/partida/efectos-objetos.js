@@ -159,24 +159,7 @@ export function alAcertarBasico(P, m, S) {
   if (lleva(P, 'guantesv')) cargarVoltaje(P, m, S);
 }
 
-// Orbe de Singularidad: habilidades con área redonda (héroe + tecla), las que crecen y atraen.
-export const AREA_REDONDA = [
-  'luchadorr',
-  'soporteq',
-  'soportee',
-  'tiradore',
-  'tiradorr',
-  'kaelq',
-  'gorrake',
-  'gorrakr',
-  'tempoq',
-  'tempor',
-  'sablee',
-  'magoq',
-  'magoe',
-  'magor',
-  'voltraw',
-];
+// Orbe de Singularidad: crece las habilidades con área redonda (`redonda` en el catálogo) y las hace atraer.
 export const tamanoDeArea = (P) => (lleva(P, 'orbes') ? EFECTO.orbes.area : 1);
 // Acerca a los enemigos comunes al centro. A jefes, guardianes, lo que no se mueve y héroes no los mueve.
 export function atraer(P, x, y, r) {

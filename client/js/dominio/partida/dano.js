@@ -3,6 +3,7 @@ import { clamp, rnd } from '../comun/util.js';
 import { energiaMaxima } from '../heroes/energia.js';
 import { RKI } from '../heroes/habilidades.js';
 import { CLS } from '../heroes/heroes.js';
+import { KITS } from '../heroes/kits/index.js';
 import { giveXp } from '../heroes/niveles.js';
 import { DIF } from '../mundos/dificultad.js';
 import { CURM, WH, ZN } from '../mundos/mapa.js';
@@ -25,6 +26,8 @@ import {
   poderDePocion,
 } from './efectos-objetos.js';
 import { pvHit } from './enfrentamiento.js';
+import { HERIDA, ROTURA, falla } from './habilidades/control.js';
+import { absorberEnDomo, bloquearConCorteza, devolverConVelo, repartirVinculo } from './habilidades/defensas.js';
 import { pstats } from './estadisticas.js';
 import { DK, DOTF, FC, H, PVC, ht, pst, setDK } from './estado.js';
 import { addPoison, clearDots } from './estados-alterados.js';
@@ -66,6 +69,7 @@ export function heal(Q, amt, show) {
     pst(Q).hl += h;
     if (show && h >= 5) ht(Q.x, Q.y - 26, h, 2);
   }
+  repartirVinculo(Q, amt, show);
 }
 export function revive(Q, f) {
   Q.dead = 0;
@@ -101,6 +105,9 @@ export function dmgMon(m, amt, P, S) {
   }
   if (P && H.pl.some((B) => !B.dead && !B.left && B.ips?.has('estandarte') && Math.hypot(B.x - P.x, B.y - P.y) < 350))
     amt *= 1.08;
+  if (P?.bf.est > 0) amt *= 1 + KITS.luchador.w.dano;
+  if (m.her > 0) amt *= HERIDA;
+  if (m.rota > 0 && P && !['soporte', 'mago'].includes(CLS(P.rl))) amt *= ROTURA;
   if (P) amt *= extraEnCharco(P, m);
   if (m.pv) {
     pvHit(m, amt, P, S);
@@ -135,7 +142,6 @@ export function dmgMon(m, amt, P, S) {
   }
   const cr = FC || Math.random() < S.crit;
   amt = Math.round(amt * (cr ? 1.75 : 1));
-  if (P && P.bf && P.bf.pact > 0) P.pdmg = (P.pdmg || 0) + amt;
   // Escudo de escarcha del Tejedor de Hielo.
   if (m.esc > 0) {
     const u = Math.min(m.esc, amt);
@@ -324,6 +330,10 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     alEsquivar(Q);
     return;
   }
+  if (!DOTF && falla(golpe?.de || golpe?.por)) {
+    ht(Q.x, Q.y - 30, 0, 15);
+    return;
+  }
   const S = pstats(Q),
     def = type === 't' ? 0 : type === 'm' ? S.mr : S.ar;
   {
@@ -332,11 +342,6 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
       fv = DOTF ? 1 : parteDeVerdadero(Q);
     amt = (((amt - tr) * 100) / (100 + Math.max(0, def))) * (type === 't' ? fv : 1) + tr * fv;
   }
-  if (
-    !DOTF &&
-    H.pl.some((B) => B.bf.bast > 0 && !B.dead && !B.left && (!CURM.pvp || B === Q) && Math.hypot(B.x - Q.x, B.y - Q.y) < 260)
-  )
-    amt *= 0.5;
   if (!DOTF && Q.rl === 'tanque' && !(Q.egc > H.t)) {
     amt *= 0.5;
     Q.egc = H.t + 10;
@@ -352,6 +357,11 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   if (cr) {
     amt = conCritico(amt, S.maxhp);
     alRecibirCritico(Q, S);
+  }
+  if (!DOTF) {
+    if (bloquearConCorteza(Q, amt, S.maxhp)) return;
+    amt = absorberEnDomo(Q, amt);
+    if (!(amt > 0)) return;
   }
   amt = Math.round(amt);
   const escudo = (Q.tsh || 0) + (Q.sh || 0);
@@ -372,7 +382,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   gastar(Q, 'golpe', amt / S.maxhp);
   alRecibirGolpe(Q, S, escudo, !DOTF);
   if (golpe?.de) alGolpearHeroe(H, golpe, Q, S, { recibio: amt, perdio, fisico: type === 'f' });
-  if (Q.hp < 1 && Q.bf.pact > 0) Q.hp = 1;
+  devolverConVelo(Q, perdio);
   if (!DOTF && Q.gs && Q.gs.rf && amt > 0) {
     let bm = null,
       bd = 340;

@@ -4,6 +4,7 @@ import { aspectoJugador } from '../partida/aspecto.js';
 import { G, introAge } from '../partida/estado.js';
 import { dibujarMarca } from './carmesi.js';
 import { cx } from '../partida/lienzo.js';
+import { dibujarEstados } from './estados-heroe.js';
 import { llevaVitales } from './vitales.js';
 
 export function drawPlayer(i, p, t) {
@@ -26,25 +27,6 @@ export function drawPlayer(i, p, t) {
     return;
   }
   const b = st[14];
-  if (b & 8) {
-    cx.fillStyle = c + '14';
-    cx.strokeStyle = c + '66';
-    cx.lineWidth = 2;
-    cx.beginPath();
-    cx.arc(p.x, p.y, 260, 0, 7);
-    cx.fill();
-    cx.stroke();
-    cx.strokeStyle = c + 'dd';
-    cx.lineWidth = 5;
-    cx.lineCap = 'round';
-    for (let q = 0; q < 3; q++) {
-      const a0 = t * 9 + q * 2.094;
-      cx.beginPath();
-      cx.arc(p.x, p.y, 72, a0, a0 + 1.1);
-      cx.stroke();
-    }
-    cx.lineCap = 'butt';
-  }
   if (b & 4) {
     cx.strokeStyle = '#ff6b6b88';
     cx.lineWidth = 2;
@@ -59,13 +41,6 @@ export function drawPlayer(i, p, t) {
     cx.lineWidth = 2.5;
     cx.beginPath();
     cx.arc(p.x, p.y, 26, 0, 7);
-    cx.stroke();
-  }
-  if (b & 1024) {
-    cx.strokeStyle = '#ff3b5c';
-    cx.lineWidth = 3;
-    cx.beginPath();
-    cx.arc(p.x, p.y, 30 + Math.sin(t * 10) * 3, 0, 7);
     cx.stroke();
   }
   {
@@ -147,14 +122,7 @@ export function drawPlayer(i, p, t) {
       }
     }
   }
-  if (b & 128) {
-    cx.strokeStyle = '#facc15aa';
-    cx.lineWidth = 2;
-    cx.beginPath();
-    cx.arc(p.x, p.y, 24, 0, 7);
-    cx.stroke();
-  }
-  if (b & 17) {
+  if (b & 1) {
     cx.strokeStyle = '#ffb066';
     cx.lineWidth = 2;
     cx.beginPath();
@@ -225,7 +193,7 @@ export function drawPlayer(i, p, t) {
   cx.save();
   cx.translate(p.x, p.y);
   const sc = (p.j ? 1.35 : 1) * 0.5;
-  cx.scale((Math.cos(p.a || 0) < 0 ? -sc : sc) * (b & 8 ? Math.cos(t * 14) : b & 16384 ? Math.cos(t * 30) : 1), sc);
+  cx.scale((Math.cos(p.a || 0) < 0 ? -sc : sc) * (b & 16384 ? Math.cos(t * 30) : 1), sc);
   if (b & 32 && Math.floor(t * 10) % 2) cx.globalAlpha = 0.4;
   {
     const po = poseOf(i, rl, p, t);
@@ -243,6 +211,7 @@ export function drawPlayer(i, p, t) {
   }
   cx.restore();
   cx.globalAlpha = 1;
+  dibujarEstados(p, b, t);
   if (llevaVitales(i)) return; // su nivel y sus barras van encima de todo: dibujarVitales
   cx.font = '600 12px Inter,sans-serif';
   cx.textAlign = 'center';

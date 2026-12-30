@@ -1,0 +1,55 @@
+// Égida, tanque de escudo: frena de frente lo que venga y cubre a su escuadrón.
+export default {
+  q: {
+    n: 'Embate de escudo',
+    cd: 7,
+    en: 35,
+    vida: 0.05,
+    prep: 0.15,
+    largo: 190,
+    apertura: 0.75,
+    empuja: 120,
+    aturde: 0.4,
+    dmg: [1.5, 42, 8],
+    d: 'Golpeas en cono con el escudo: dañas a los enemigos de enfrente y los empujas lejos de tu equipo.',
+  },
+  w: {
+    n: 'Bastión resonante',
+    cd: 14,
+    en: 40,
+    vida: 0.035,
+    prep: 0.15,
+    dura: 3.5,
+    arco: 1.05,
+    radio: 54,
+    escudo: 0.15,
+    dmg: [0.8, 30, 6],
+    d: (a) =>
+      `Levantas el escudo ${a.dura} s: los proyectiles que lleguen de frente rebotan contra los enemigos. También ganas un escudo de ${a.escudo * 100} % de tu vida.`,
+  },
+  e: {
+    n: 'Marcha férrea',
+    cd: 12,
+    en: 40,
+    vida: 0.035,
+    prep: 0.15,
+    dura: 4,
+    velocidad: 0.15,
+    radio: 320,
+    provoca: 3,
+    d: (a) =>
+      `Durante ${a.dura} s tu equipo no pesa, corres ${a.velocidad * 100} % más y nada te hace lento. Los enemigos cercanos van por ti ${a.provoca} s y ganas +30 de defensas.`,
+  },
+  r: {
+    n: 'Ciudadela',
+    cd: 60,
+    en: 85,
+    vida: 0.085,
+    prep: 0.3,
+    radio: 250,
+    dura: 7,
+    absorbe: 0.9,
+    d: (a) =>
+      `Levantas un domo de ${a.dura} s donde estás. Absorbe todo el daño que reciban los pilotos dentro, hasta ${a.absorbe * 100} % de tu vida máxima; luego se rompe.`,
+  },
+};

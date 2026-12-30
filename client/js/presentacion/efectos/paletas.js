@@ -20,7 +20,7 @@ export const PALM = {
   vacio: PAL.arcane,
   carmesi: PAL.blood,
 };
-export const HPAL = {
+const HPAL = {
     luchador: 'fire',
     kael: 'blood',
     tanque: 'ice',
@@ -32,14 +32,17 @@ export const HPAL = {
     mago: 'fire',
     voltra: 'storm',
   },
+  // Las habilidades cuyo elemento no es el de su héroe.
   APAL = {
-    tanquee: 'blood',
-    soportew: 'ice',
+    tanquee: 'steel',
+    gorrakw: 'nature',
+    soporteq: 'gold',
     soportee: 'ice',
+    soporter: 'gold',
     tempoe: 'gold',
+    tiradorw: 'nature',
     tiradorr: 'fire',
-    sablee: 'fire',
-    luchadorw: 'gold',
-    tanquer: 'steel',
+    sabler: 'blood',
   };
+export const paletaDe = (rl, k) => PAL[APAL[rl + k] || HPAL[rl]];
 export const palOf = (f) => f.pal || [shade(f.c, 1.6), shade(f.c, 1.2), f.c, shade(f.c, 0.5)];

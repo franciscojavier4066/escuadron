@@ -16,7 +16,7 @@ export const psnM = (m, P, v) => {
   };
 export const DOTM = () => [1, 1.15, 1.3, 1.5][H.df | 0] || 1;
 export function addPoison(Q, m) {
-  if (Q.dead || Q.left) return;
+  if (Q.dead || Q.left || Q.bf.rocio > 0) return;
   const nw = !(Q.psn > 0);
   Q.vs = Math.min(3, (nw ? 0 : Q.vs || 0) + 1);
   Q.psn = 6;
@@ -24,7 +24,7 @@ export function addPoison(Q, m) {
   if (nw || Q.vs === 3) ht(Q.x, Q.y - 50, Q.vs, 18);
 }
 export function addFire(Q, m) {
-  if (Q.dead || Q.left) return;
+  if (Q.dead || Q.left || Q.bf.rocio > 0) return;
   const nw = !(Q.ft > 0);
   Q.ft = 3;
   Q.fm = Math.max(nw ? 0 : Q.fm || 0, m || 1);
@@ -32,9 +32,9 @@ export function addFire(Q, m) {
 }
 // Lo que dura un control sobre el jugador después de su tenacidad.
 const conTenacidad = (P, t) => t * (1 - pstats(P).ten);
-// Deja lento al jugador `t` segundos. El set de Hielo completo es inmune. `origen`: 'charco' si lo frena un charco.
+// Deja lento al jugador `t` segundos. El set de Hielo completo y la Marcha férrea lo evitan. `origen`: 'charco' si lo frena un charco.
 export function frenar(P, t, origen) {
-  if (P.hset >= 10) return;
+  if (P.hset >= 10 || P.bf.marcha > 0) return;
   if (origen === 'charco') t *= lentitudEnCharco(P);
   P.bf.lag = Math.max(P.bf.lag || 0, conTenacidad(P, t));
 }
@@ -49,7 +49,7 @@ export function romperEscudos(P) {
   if (tenia) alRomperEscudo(P, pstats(P));
 }
 export function addCold(Q, m) {
-  if (Q.dead || Q.left || Q.hset >= 10) return;
+  if (Q.dead || Q.left || Q.hset >= 10 || Q.bf.rocio > 0) return;
   const nw = !(Q.ct > 0);
   Q.ct = 4;
   Q.cm = Math.max(nw ? 0 : Q.cm || 0, m || 1);

@@ -1,12 +1,14 @@
 import { WW } from '../comun/constantes.js';
 import { CURM, WH, mapOf } from '../mundos/mapa.js';
-import { MON } from '../mundos/monstruos.js';
 import { dmgMon, dmgPlayer } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { dejarToxico } from './peste/charcos.js';
 import { alEsquivar, atraer } from './efectos-objetos.js';
 import { ht, setDK } from './estado.js';
 import { addCold, addFire, addPoison, descargar, frenar, romperEscudos } from './estados-alterados.js';
+import { aturdir } from './habilidades/control.js';
+import { enCirculo } from './habilidades/objetivos.js';
+import { interceptar, ritmoDeProyectil } from './habilidades/proyectiles.js';
 import { svEvt } from './pasivas.js';
 import { dejarCharco } from './terreno/charcos.js';
 import { dejarVacio } from './vacio/zonas.js';
@@ -52,9 +54,12 @@ export function pasoProyectiles(h, live, dt) {
   for (const p of h.ep) {
     const pasos = Math.max(1, Math.ceil((Math.hypot(p.vx, p.vy) * dt) / PASO));
     for (let k = 0; k < pasos && (k === 0 || p.t > 0); k++) {
-      p.x += (p.vx * dt) / pasos;
-      p.y += (p.vy * dt) / pasos;
-      p.t -= dt / pasos;
+      const { x, y } = p,
+        paso = (dt / pasos) * ritmoDeProyectil(p);
+      p.x += p.vx * paso;
+      p.y += p.vy * paso;
+      p.t -= paso;
+      if (!p.big && interceptar(h, p, x, y, live)) continue;
       if (p.big) rodar(p, live);
       else volar(h, p, live);
     }
@@ -71,7 +76,7 @@ export function pasoProyectiles(h, live, dt) {
     )
     .slice(-30);
 }
-// Áreas avisadas en el suelo y disparos con retraso (R de Sable).
+// Áreas avisadas en el suelo: las de los enemigos y las de los héroes (`ally`).
 export function pasoAreas(h, live, dt) {
   for (const a of h.aw) {
     a.t -= dt;
@@ -80,11 +85,11 @@ export function pasoAreas(h, live, dt) {
       if (a.vacio) dejarVacio(h, a.x, a.y, Math.min(90, Math.round(a.r * 0.8)));
       if (a.toxico) dejarToxico(h, a.x, a.y, Math.min(80, Math.round(a.r * 0.75)));
       if (a.ally) {
-        setDK('r');
+        setDK(a.k || 'r');
         const S = pstats(a.own);
         for (const m of h.mons)
-          if (m.hp > 0 && Math.hypot(m.x - a.x, m.y - a.y) < a.r + m.r) {
-            if (a.st) m.stun = Math.max(m.stun, a.st * (MON[m.t].boss ? 0.35 : 1));
+          if (m.hp > 0 && m.pv !== a.own && enCirculo(m, { x: a.x, y: a.y, radio: a.r, radio0: a.r0 })) {
+            if (a.st) aturdir(m, a.st);
             dmgMon(m, a.dmg, a.own, S);
           }
         atraer(a.own, a.x, a.y, a.r);
@@ -109,26 +114,4 @@ export function pasoAreas(h, live, dt) {
     }
   }
   h.aw = h.aw.filter((a) => a.t > 0);
-  if (h.sq && h.sq.length) {
-    for (const q of h.sq) {
-      q.t -= dt;
-      if (q.t <= 0 && !q.done) {
-        q.done = 1;
-        const P = q.P,
-          S = pstats(P),
-          ca = Math.cos(q.a),
-          sa = Math.sin(q.a);
-        setDK('r');
-        for (const m of h.mons) {
-          if (m.hp <= 0) continue;
-          const dx = m.x - P.x,
-            dy = m.y - P.y,
-            u = dx * ca + dy * sa,
-            v = Math.abs(-dx * sa + dy * ca);
-          if (u > -m.r && u < 2600 && v < 20 + m.r) dmgMon(m, q.d, P, S);
-        }
-      }
-    }
-    h.sq = h.sq.filter((q) => !q.done);
-  }
 }

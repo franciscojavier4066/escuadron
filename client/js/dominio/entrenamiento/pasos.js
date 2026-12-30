@@ -40,7 +40,7 @@ export const PASOS = [
     id: 'destello',
     meta: 1,
     // Algunas habilidades también desplazan al héroe: esas no cuentan como destello.
-    avance: (h, P) => (P.j && !usoDespuesDe(P, ['q', 'w', 'e', 'r'], h.t - 0.6) ? 1 : 0),
+    avance: (h, P) => (P.j && !usoDespuesDe(P, ['q', 'w', 'e', 'r'], h.t - 1) ? 1 : 0),
   },
   {
     id: 'pocion',

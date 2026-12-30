@@ -14,7 +14,7 @@ import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { setDK } from '../client/js/dominio/partida/estado.js';
 import { addPoison, descargar, dotTick, frenar, romperEscudos } from '../client/js/dominio/partida/estados-alterados.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
-import { cast } from '../client/js/dominio/partida/habilidades.js';
+import { pasoLances, preparar } from '../client/js/dominio/partida/habilidades/lanzar.js';
 import { hostTick } from '../client/js/dominio/partida/simulacion.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
@@ -41,6 +41,11 @@ function enemigo(h, dx, dy = 0, mas = {}) {
   const m = Object.assign(h.mons.at(-1), { hp: 1e6, mh: 1e6, x: h.pl[0].x + dx, y: h.pl[0].y + dy, ...mas });
   return m;
 }
+// Lanza la habilidad y le deja hacer efecto.
+const cast = (P, k, x, y) => {
+  preparar(P, k, x, y);
+  pasoLances(P, 1);
+};
 const basico = (m, P) => {
     setDK('b');
     dmgMon(m, 100, P, { ...pstats(P), crit: 0, ls: 0 });
@@ -195,7 +200,7 @@ test('Filo de Peste: hasta 3 cargas de veneno y 15 % más en charcos', () => {
 test('Orbe de Singularidad: áreas 10 % más grandes que atraen a los comunes, no a los jefes', () => {
   const probar = (...lo) => {
     const { h, P } = heroe('mago', ...lo),
-      r = 110,
+      r = 115,
       borde = enemigo(h, 300 + r * 1.05 + 14, 0, { r: 14 }),
       comun = enemigo(h, 380),
       jefe = enemigo(h, 300, 60);

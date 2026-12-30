@@ -5,14 +5,15 @@ import { CURM, WH } from '../mundos/mapa.js';
 import { FOGATA, enFogata } from '../mundos/terreno/viento.js';
 import { GEMLV } from '../objetos/piedras.js';
 import { hostActions } from './acciones.js';
-import { dmgMon, heal, revive } from './dano.js';
+import { heal, revive } from './dano.js';
 import { activarEfectos } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
-import { DK, ht, pst, setDK, setPVC } from './estado.js';
+import { ht, pst, setPVC } from './estado.js';
 import { gastarAlCaminar } from './desgaste.js';
 import { dotTick } from './estados-alterados.js';
 import { pasoAgua } from './terreno/agua.js';
-import { spinTick } from './habilidades.js';
+import { spinTick } from './habilidades/giro.js';
+import { pasoLances } from './habilidades/lanzar.js';
 import { pasoMascota } from './mascotas/ataque.js';
 import { svTick } from './pasivas.js';
 import { puertos } from './puertos.js';
@@ -27,6 +28,7 @@ export function pasoJugador(h, P, dt) {
       const { x, y } = P;
       P.x = clamp(Number.isFinite(+s.x) ? +s.x : P.x, 0, WW);
       P.y = clamp(Number.isFinite(+s.y) ? +s.y : P.y, 0, WH);
+      P.mira = Number.isFinite(+s.a) ? +s.a : P.mira || 0;
       gastarAlCaminar(P, x, y);
     }
     {
@@ -38,6 +40,7 @@ export function pasoJugador(h, P, dt) {
       const ow = P.shd;
       if (ow) ow.hp = -1;
       setPVC(P);
+      pasoLances(P, dt);
       hostActions(P, s);
       setPVC(null);
       if (ow) ow.hp = Math.max(1, P.hp);
@@ -54,19 +57,6 @@ export function pasoJugador(h, P, dt) {
     }
   }
   for (const k in P.bf) P.bf[k] -= dt;
-  if (P.bf.bast > 0 && !P.dead) {
-    P.bsp = (P.bsp || 0) - dt;
-    if (P.bsp <= 0) {
-      P.bsp = 0.5;
-      const S = pstats(P),
-        A = S.atk + S.ap,
-        ok = DK;
-      setDK('r');
-      for (const m of h.mons)
-        if (m.hp > 0 && Math.hypot(m.x - P.x, m.y - P.y) < 170 + m.r) dmgMon(m, A * 0.35 + 10 + 3 * P.lvl, P, S);
-      setDK(ok);
-    }
-  }
   P.ips = new Set((P.it || []).filter((x) => x.ps && x.lv <= P.lvl).map((x) => x.ps));
   activarEfectos(P);
   P.dset = (P.it || []).filter((x) => x.set === 'dragon' && x.lv <= P.lvl).length;
@@ -104,10 +94,6 @@ export function pasoJugador(h, P, dt) {
         }
       ht(P.x, P.y - 44, 0, 16);
     }
-  }
-  if (P.pon && !(P.bf.pact > 0)) {
-    P.pon = 0;
-    if (!P.dead) heal(P, (P.pdmg || 0) * 0.3, true);
   }
   if (!(P.bf.tsh > 0)) P.tsh = 0;
   const S = pstats(P);

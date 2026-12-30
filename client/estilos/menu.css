@@ -246,7 +246,7 @@ input[type='text'] {
 }
 .kit div {
   display: grid;
-  grid-template-columns: 34px 1fr;
+  grid-template-columns: 52px 1fr;
   gap: 10px;
   align-items: start;
   font-size: 14px;
@@ -263,6 +263,46 @@ input[type='text'] {
 .kit .ult kbd {
   border-color: var(--acc);
   color: var(--acc2);
+}
+.kit .hic {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #ff7a1a66;
+  border-radius: 8px;
+}
+.kit .hic svg {
+  display: block;
+  border-radius: 6px;
+}
+.kit .hic kbd {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  min-width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+.kit .ult .hic {
+  border-color: #ffd166;
+}
+.kit small {
+  display: block;
+  color: #93c5fd;
+  font-size: 12px;
+}
+.kit small.td {
+  color: #fbbf24;
+}
+.ehero {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ehero small {
+  display: block;
+  font-weight: 400;
+  color: var(--mute);
 }
 .kit b {
   display: block;
@@ -785,7 +825,7 @@ input[type='text'] {
 #abTip {
   position: fixed;
   z-index: 70;
-  max-width: 300px;
+  width: min(320px, calc(100vw - 16px));
   padding: 10px 12px;
   border-radius: 10px;
   background: #0b1020f2;
@@ -795,6 +835,21 @@ input[type='text'] {
   box-shadow: 0 6px 24px #000a;
   font-size: 13px;
   line-height: 1.35;
+}
+#abTip i {
+  float: left;
+  width: 48px;
+  height: 48px;
+  margin: 0 10px 4px 0;
+  border: 2px solid #ff7a1a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#abTip i svg {
+  display: block;
+}
+#abTip p {
+  clear: both;
 }
 #abTip b {
   display: block;

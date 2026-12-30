@@ -1,6 +1,7 @@
 // Ayudas para probar las reglas sin navegador ni red.
 import { newHost } from '../client/js/dominio/partida/crear.js';
 import { setH } from '../client/js/dominio/partida/estado.js';
+import { spawnMon } from '../client/js/dominio/partida/grupos.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { conectarPuertos } from '../client/js/dominio/partida/puertos.js';
 
@@ -25,3 +26,10 @@ export function partida(...jugadores) {
   conectarPuertos({ leerJugador: (id) => presencia[+id.slice(1)], publicar: (g) => publicados.push(g) });
   return { h, presencia, publicados, P: h.pl[0], S: pstats(h.pl[0]) };
 }
+
+// Pone un monstruo común a esa distancia del héroe, con vida de sobra.
+export function enemigo(h, P, dx, dy = 0, mas = {}) {
+  spawnMon('r');
+  return Object.assign(h.mons.at(-1), { x: P.x + dx, y: P.y + dy, hp: 1e6, mh: 1e6, sp: 0, dmg: 0, ...mas });
+}
+export const perdio = (m) => m.mh - m.hp;

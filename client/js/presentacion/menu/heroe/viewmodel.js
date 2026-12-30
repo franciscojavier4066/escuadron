@@ -1,4 +1,5 @@
 import { ENER } from '../../../dominio/heroes/energia.js';
+import { KITS, TECLAS } from '../../../dominio/heroes/kits/index.js';
 import { CLS, CLS_IDS, ROLES, ROLE_IDS } from '../../../dominio/heroes/heroes.js';
 import { abDmgTxt, costTxt } from '../../textos.js';
 
@@ -10,6 +11,22 @@ const QUE_HACE = {
   tirador: 'Dispara de lejos',
   mago: 'Magia en grupo',
 };
+
+// Las cuatro habilidades de un héroe, tal como las cuentan el selector y la Enciclopedia.
+export const fichasDeHabilidades = (heroe) =>
+  TECLAS.map((k) => {
+    const { n, cd, d } = KITS[heroe][k];
+    return {
+      heroe,
+      k,
+      tecla: k.toUpperCase(),
+      definitiva: k === 'r',
+      titulo: n,
+      nota: [`${cd} s`, costTxt(heroe, k), k === 'r' && 'desde nivel 6'].filter(Boolean).join(' · '),
+      texto: d,
+      dano: abDmgTxt(heroe, k),
+    };
+  });
 
 export function crearHeroeVM({ leer, guardar }) {
   function elegir(id) {
@@ -40,12 +57,7 @@ export function crearHeroeVM({ leer, guardar }) {
         })),
         pasiva: R.pas,
         basico: `${R.melee ? 'Golpe cuerpo a cuerpo en cono' : 'Disparo a distancia'} · ${Math.round(R.hp)} vida · ${R.ar} armadura · ${R.mr} res. mágica · ${energia ? `${energia} energía, +${porSegundo} por segundo` : 'no usa energía'}`,
-        habilidades: ['q', 'w', 'e', 'r'].map((k) => ({
-          tecla: k.toUpperCase(),
-          definitiva: k === 'r',
-          titulo: `${R.ab[k][0]} · ${R.ab[k][1]} s · ${costTxt(role, k)}${k === 'r' ? ' · nivel 6' : ''}`,
-          texto: R.ab[k][2] + abDmgTxt(role, k),
-        })),
+        habilidades: fichasDeHabilidades(role),
       };
     },
     elegirHeroe: elegir,

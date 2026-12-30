@@ -3,6 +3,7 @@ import { ENJAMBRE, MON } from '../../dominio/mundos/monstruos.js';
 import { SVE, SVP } from '../../dominio/partida/pasivas-catalogo.js';
 import { toast } from '../comun/toast.js';
 import { bolt, pxb } from '../efectos/crear.js';
+import { eventoHabilidad } from '../efectos/habilidades/index.js';
 import { eventoTerreno } from '../efectos/terreno.js';
 import { eventoPeste } from '../efectos/peste.js';
 import { eventoCarmesi } from '../efectos/carmesi.js';
@@ -34,7 +35,8 @@ export function svEvents() {
   for (const e of ev) {
     if (e[0] <= SVLAST) continue;
     const [, k, x, y, a, b] = e;
-    if (k[0] === 'm') eventoMeteorito(k, x, y, a);
+    if (k[0] === 'z') eventoHabilidad(k, x, y, a, b);
+    else if (k[0] === 'm') eventoMeteorito(k, x, y, a);
     else if (k[0] === 'f') eventoFuria(k, a);
     else if (k[0] === 'r') eventoFranco(k, x, y, a, b);
     else if (k[0] === 'q') eventoPeste(k, x, y);

@@ -17,6 +17,7 @@ const deco = Array.from({ length: 22 }, () => ({
   v: Array.from({ length: 11 }, () => rnd(0.7, 1.12)),
 }));
 export let ANIM = {};
+export const LANZA = {}; // última habilidad de cada piloto: { desde, prep }, para su pose
 export let G = null,
   idx = -1,
   lastG = 0,

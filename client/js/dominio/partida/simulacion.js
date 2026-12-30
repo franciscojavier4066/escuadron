@@ -7,6 +7,7 @@ import { pasoEntrenamiento } from './entrenamiento.js';
 import { H } from './estado.js';
 import { pasoFrancotiradores } from './francotirador.js';
 import { pasoTerreno } from './terreno/terreno.js';
+import { pasoZonas } from './habilidades/zonas.js';
 import { hordeTick, wakePacks } from './grupos.js';
 import { pasoHordas } from './hordas.js';
 import { pasoJugador, pasoRevivir } from './jugadores.js';
@@ -77,6 +78,7 @@ export function hostTick(dt) {
   pasoPlantas(h, live, dt);
   pasoAlimento(h, live);
   svWorld(h, dt);
+  pasoZonas(h, dt);
   pasoQuemaduras(h, dt);
   pasoMonstruos(h, live, dt);
   pasoProyectiles(h, live, dt);

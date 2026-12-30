@@ -1,7 +1,7 @@
 import { me, myPeer, push } from '../../datos/sala.js';
 import { ENER } from '../../dominio/heroes/energia.js';
 import { RKI, rkCap, rkPts } from '../../dominio/heroes/habilidades.js';
-import { ROLES } from '../../dominio/heroes/heroes.js';
+import { KITS, TECLAS } from '../../dominio/heroes/kits/index.js';
 import { CURM } from '../../dominio/mundos/mapa.js';
 import { POT } from '../../dominio/objetos/pociones.js';
 import { $ } from '../comun/dom.js';
@@ -9,23 +9,19 @@ import { mode } from '../comun/modo.js';
 import { conTecla } from '../comun/tactil.js';
 import { toast } from '../comun/toast.js';
 import { spawnFx } from '../efectos/crear.js';
+import { lanzar } from '../efectos/habilidades/index.js';
 import { cdLocal } from './actualizar.js';
+import { mouseWorld, puntoDe } from './apuntar.js';
 import { autoActivo } from './automatico.js';
 import { sinCursor, kbPt } from './controles.js';
-import { G, L, TXT, camX, camY, enPausa, idx, introLock, mouse, seenAct } from './estado.js';
+import { G, L, TXT, enPausa, idx, introLock, seenAct } from './estado.js';
+import { programarSalto } from './salto-habilidad.js';
 import { sfx } from '../sonido/efectos.js';
 import { conPendientes } from './subidas.js';
 
-export function mouseWorld() {
-  return { x: mouse.x + camX, y: mouse.y + camY };
-}
-export function limPt(x, y, tx, ty, r) {
-  const d = Math.hypot(tx - x, ty - y);
-  return d > r ? { x: x + ((tx - x) / d) * r, y: y + ((ty - y) / d) * r } : { x: tx, y: ty };
-}
 const rangosAhora = () => conPendientes(G.pl[idx][24] || [0, 0, 0, 0], L?.subidas || {}, performance.now());
 function noEnergy(k, need, have) {
-  toast(`Energía insuficiente para ${ROLES[me.rl].ab[k][0]}: necesitas ${need} y tienes ${have}`, 1.8);
+  toast(`Energía insuficiente para ${KITS[me.rl][k].n}: necesitas ${need} y tienes ${have}`, 1.8);
   const el = $('ab_' + k);
   if (el) {
     el.classList.remove('nef');
@@ -118,44 +114,21 @@ export function drinkPot(i) {
   sfx('pick');
 }
 export function sendAct(k, blanco) {
-  const w = blanco || (sinCursor() ? kbPt() : mouseWorld());
+  const basico = k === 'b',
+    w = blanco || (basico ? (sinCursor() ? kbPt() : mouseWorld()) : puntoDe(me.rl, k));
   if (blanco || sinCursor()) me.a = Math.atan2(w.y - L.y, w.x - L.x);
-  if (k !== 'b') L.cds[k] = cdLocal(k);
-  if (me.rl === 'tempo' && k !== 'b') for (const o of ['q', 'w', 'e', 'r']) if (o !== k && L.cds[o] > 0) L.cds[o] -= 1;
-  if (me.rl === 'gorrak' && k === 'r') {
-    const p = limPt(L.x, L.y, w.x, w.y, 600),
-      d = Math.hypot(p.x - L.x, p.y - L.y) || 1;
-    L.jt = d / 1500;
-    L.jvx = ((p.x - L.x) / d) * 1500;
-    L.jvy = ((p.y - L.y) / d) * 1500;
-    L.mv = false;
-    L.wu = 0;
-    L.bs = 0;
-  }
-  if (me.rl === 'voltra' && k === 'e') {
-    const p = limPt(L.x, L.y, w.x, w.y, 380),
-      d = Math.hypot(p.x - L.x, p.y - L.y) || 1;
-    L.jt = d / 1900;
-    L.jvx = ((p.x - L.x) / d) * 1900;
-    L.jvy = ((p.y - L.y) / d) * 1900;
-    L.mv = false;
-    L.wu = 0;
-    L.bs = 0;
-  }
-  if (me.rl === 'sable' && k === 'w') {
-    const d = Math.hypot(w.x - L.x, w.y - L.y) || 1;
-    L.jt = 0.2;
-    L.jvx = (-(w.x - L.x) / d) * 1500;
-    L.jvy = (-(w.y - L.y) / d) * 1500;
-    L.mv = false;
-    L.wu = 0;
-    L.bs = 0;
+  if (!basico) {
+    L.cds[k] = cdLocal(k);
+    if (me.rl === 'tempo') for (const o of TECLAS) if (o !== k && L.cds[o] > 0) L.cds[o] -= 1;
+    programarSalto(me.rl, k, w);
   }
   L.seq++;
   me.act.push([L.seq, k, Math.round(w.x), Math.round(w.y), ...(blanco?.id != null ? [blanco.id] : [])]);
   if (me.act.length > 8) me.act.shift();
   seenAct[myPeer] = L.seq;
-  spawnFx(idx, me.rl, k, L.x, L.y, w.x, w.y, me.au);
+  // La propia se ve al pulsarla, sin esperar al anfitrión.
+  if (basico) spawnFx(idx, me.rl, L.x, L.y, w.x, w.y, me.au);
+  else lanzar(idx, k, { x: L.x, y: L.y, tx: w.x, ty: w.y });
   sfx(k === 'b' ? 'shot' : 'ab');
   push(true);
 }

@@ -114,43 +114,56 @@ body.tactil #atacar:active {
 body.tactil .ab {
   width: 58px;
   height: 58px;
-  min-height: 0;
-  padding: 7px 4px 0;
+  padding: 0;
   border-radius: 50%;
   border-width: 2px;
 }
-body.tactil .ab kbd {
-  font-size: 19px;
-  line-height: 1.1;
+body.tactil .ab:not(.mini) {
+  border-color: var(--marco);
 }
-body.tactil .ab small {
-  font-size: 9px;
+body.tactil .ab .arte {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
 }
+body.tactil .ab .arte svg {
+  transform: scale(1.12); /* las esquinas del icono quedan fuera del círculo */
+}
+body.tactil .ab:not(.mini) kbd {
+  top: -5px;
+  left: -5px;
+  min-width: 19px;
+  padding: 0 3px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+body.tactil .ab .nom,
 body.tactil .ab :is(.ec, .dm) {
   display: none;
 }
 body.tactil .ab .rk {
+  position: absolute;
+  inset: auto 0 -3px;
   gap: 1px;
-  margin-top: 1px;
+  margin: 0;
 }
 body.tactil .ab .rk i {
-  width: 5px;
+  width: 6px;
+  outline: 1px solid #0d1330;
 }
-body.tactil .ab .cd {
-  border-radius: 0;
-}
-body.tactil .ab .t:not(:empty) {
-  border-radius: 50%;
-  background: #060918b0; /* que el número no se mezcle con la letra */
-}
-body.tactil .ab:not(.can) {
-  overflow: hidden; /* la recarga sube dentro del círculo */
-}
+/* En el círculo no cabe la palabra: la flecha va en la esquina de afuera, sin tapar el dibujo. */
 body.tactil .ab .up {
-  inset: auto -4px -7px;
-  height: 18px;
-  font-size: 10px;
+  inset: -7px -7px auto auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
   pointer-events: none; /* se toca la habilidad entera */
+}
+body.tactil .ab .up span {
+  display: none;
 }
 body.tactil #ab_q {
   right: 92px;
@@ -175,7 +188,8 @@ body.tactil #abil .spl {
 body.tactil .ab.mini {
   width: 50px;
   height: 50px;
-  padding-top: 7px;
+  padding-top: 9px;
+  overflow: hidden;
 }
 body.tactil .ab.mini kbd {
   font-size: 16px;
@@ -193,13 +207,11 @@ body.tactil .sin-ataque #ab_q {
   right: 0;
   width: 80px;
   height: 80px;
-  padding-top: 12px;
 }
 body.tactil .sin-ataque #ab_q kbd {
-  font-size: 27px;
-}
-body.tactil .sin-ataque #ab_q small {
-  font-size: 10.5px;
+  top: 0;
+  left: 0;
+  font-size: 14px;
 }
 body.tactil .sin-ataque #ab_w {
   right: 99px;

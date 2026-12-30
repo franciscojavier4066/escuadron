@@ -1,4 +1,5 @@
 import { rnd } from '../../dominio/comun/util.js';
+import { FIGURAS } from './figuras/index.js';
 import { palOf } from './paletas.js';
 import { IIMG } from '../graficos/objetos-iconos.js';
 import { shade } from '../graficos/pixel.js';
@@ -51,10 +52,29 @@ function pxRing(q, x, y, r, pal, al, fill) {
   q.arc(x, y, Math.max(1, r - 2), 0, 7);
   q.stroke();
 }
+// Dónde está ahora: con su piloto (`pi`), con su enemigo (`sigue`) o fijo.
+const lugar = (f) => (f.pi != null && G?.ps[f.pi] ? posOf(f.pi) : f.sigue || f);
+function dibujarFigura(q, f, t) {
+  const al = Math.max(0, Math.min(1, f.t / (f.m || 1))),
+    { x, y } = lugar(f);
+  q.save();
+  q.lineCap = 'butt';
+  q.lineJoin = 'miter';
+  FIGURAS[f.k](q, f, { al, u: 1 - al, P: palOf(f), t, x, y });
+  q.restore();
+}
+// Lo que está en el suelo va debajo de monstruos y héroes.
+export function dibujarSueloHabilidades(q, t) {
+  for (const f of FX) if (f.suelo && FIGURAS[f.k]) dibujarFigura(q, f, t);
+}
 export function drawFXpx(q, t, dt) {
   q.lineCap = 'butt';
   q.lineJoin = 'miter';
   for (const f of FX) {
+    if (FIGURAS[f.k]) {
+      if (!f.suelo) dibujarFigura(q, f, t);
+      continue;
+    }
     const al = Math.max(0, f.t / (f.m || 1)),
       P = palOf(f),
       u = 1 - al;

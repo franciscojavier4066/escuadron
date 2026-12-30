@@ -1,0 +1,56 @@
+// Lumen, soporte de luz: cura en línea, une a dos pilotos y levanta a los caídos.
+export default {
+  q: {
+    n: 'Lanza solar',
+    cd: 7,
+    en: 70,
+    prep: 0.2,
+    largo: 620,
+    ancho: 60,
+    cura: [60, 18],
+    propia: 0.5,
+    dmg: [1, 40, 10],
+    d: 'Un rayo de luz en línea recta: cura a cada aliado que atraviesa y daña a cada enemigo. Tú recibes la mitad de la curación.',
+  },
+  w: {
+    n: 'Vínculo vital',
+    cd: 11,
+    en: 65,
+    prep: 0.15,
+    alcance: 600,
+    dura: 6,
+    parte: 0.5,
+    corta: 750,
+    cura: [40, 12],
+    apunta: 'aliado',
+    d: (a) =>
+      `Te unes ${a.dura} s al aliado más cercano al cursor y los dos se curan. Mientras dure, la mitad de lo que se cure uno también le llega al otro.`,
+  },
+  e: {
+    n: 'Rocío protector',
+    cd: 11,
+    en: 75,
+    prep: 0.2,
+    alcance: 560,
+    radio: 180,
+    redonda: 1,
+    dura: 3,
+    velocidad: 0.2,
+    apunta: 'aliado',
+    d: (a) =>
+      `Una lluvia de luz limpia veneno, quemadura y hielo de los aliados en el área. Por ${a.dura} s no se los vuelven a poner y corren ${a.velocidad * 100} % más.`,
+  },
+  r: {
+    n: 'Renacer estelar',
+    cd: 80,
+    en: 170,
+    prep: 0.35,
+    cura: 0.35,
+    revive: 0.5,
+    radio: 280,
+    aturde: 0.5,
+    dmg: [1, 70, 12],
+    d: (a) =>
+      `Revives a todos los caídos con ${a.revive * 100} % de vida y curas ${a.cura * 100} % al resto. Un pulso de luz sale de ti y de cada revivido: daña y aturde ${a.aturde} s.`,
+  },
+};

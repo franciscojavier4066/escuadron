@@ -36,6 +36,7 @@ import {
   setShake,
   setTXT,
 } from './estado.js';
+import { vaciarAgenda } from '../efectos/agenda.js';
 import { FOG, setFOG } from './niebla.js';
 import { sfx } from '../sonido/efectos.js';
 import { MUS } from '../sonido/musica.js';
@@ -61,6 +62,7 @@ export function clientCata(g) {
   L.jt = 0;
   setMV(new Map());
   setFX([]);
+  vaciarAgenda();
   setPART([]);
   me.act = [];
   toast('¡Entraron a la Catacumba del Dragón!', 3);
@@ -112,6 +114,7 @@ export function enterGame(g) {
   });
   if (CURM.arena || CURM.vigilia) FOG.fill(1); // se ven enteros: hay que saber de dónde viene cada enemigo
   setFX([]);
+  vaciarAgenda();
   setTXT([]);
   setPART([]);
   setMV(new Map());

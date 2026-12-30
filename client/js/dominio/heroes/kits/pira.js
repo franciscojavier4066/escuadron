@@ -1,0 +1,56 @@
+// Pira, maga de fuego: deja el suelo ardiendo por donde pasa.
+export default {
+  q: {
+    n: 'Cometa',
+    cd: 6,
+    en: 55,
+    prep: 0.3,
+    alcance: 620,
+    radio: 115,
+    redonda: 1,
+    dura: 3,
+    brasa: 0.12,
+    dmg: [1.3, 40, 9],
+    d: (a) => `Un cometa cae en el cursor y daña el área. Deja brasas ${a.dura} s que siguen quemando a quien las pise.`,
+  },
+  w: {
+    n: 'Muro de ceniza',
+    cd: 13,
+    en: 65,
+    prep: 0.25,
+    alcance: 320,
+    largo: 300,
+    ancho: 56,
+    dura: 4,
+    dmg: [0.6, 20, 5],
+    d: (a) =>
+      `Levantas ${a.dura} s una pared de ceniza de lado a lado: los enemigos no ven ni disparan a través de ella, y al cruzarla se queman y van lentos.`,
+  },
+  e: {
+    n: 'Impulso ígneo',
+    cd: 11,
+    en: 70,
+    prep: 0.15,
+    ancho: 60,
+    dura: 2.5,
+    salto: { hacia: 'cursor', alcance: 260, v: 1500 },
+    dmg: [0.6, 22, 5],
+    d: (a) =>
+      `Un destello corto hacia el cursor. El camino queda en llamas ${a.dura} s y daña cada medio segundo a quien lo pise.`,
+  },
+  r: {
+    n: 'Lluvia de meteoros',
+    cd: 60,
+    en: 155,
+    prep: 0.3,
+    alcance: 700,
+    redonda: 1,
+    anillos: [
+      { radio0: 0, radio: 130, t: 0.3 },
+      { radio0: 130, radio: 250, t: 0.65 },
+      { radio0: 250, radio: 370, t: 1 },
+    ],
+    dmg: [2.7, 165, 22],
+    d: 'Los meteoros caen en tres anillos, del centro hacia afuera. Cada anillo estalla después del anterior y cubre un área enorme.',
+  },
+};

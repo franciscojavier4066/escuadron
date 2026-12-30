@@ -11,7 +11,8 @@ import { gastar } from './desgaste.js';
 import { alGastarEnergia, parteDeCostoEnVida } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
-import { cast } from './habilidades.js';
+import { basico } from './habilidades/basico.js';
+import { preparar } from './habilidades/lanzar.js';
 import { elegir } from './eleccion.js';
 
 // Ritmo del básico. En línea los golpes llegan a saltos: uno que se adelanta un poco no se pierde,
@@ -89,8 +90,10 @@ export function hostActions(P, s) {
     P.cd[k] = H.t;
     gastar(P, k === 'b' ? 'basico' : 'habilidad');
     const m = k === 'b' && P.auto ? H.mons.find((q) => q.id === a[4] && q.hp > 0 && q.pv !== P) : null;
-    if (m) cast(P, k, m.x, m.y, m);
-    else cast(P, k, Number.isFinite(+a[2]) ? +a[2] : P.x, Number.isFinite(+a[3]) ? +a[3] : P.y);
+    const x = m?.x ?? (Number.isFinite(+a[2]) ? +a[2] : P.x),
+      y = m?.y ?? (Number.isFinite(+a[3]) ? +a[3] : P.y);
+    if (k === 'b') basico(P, x, y, m);
+    else preparar(P, k, x, y);
     if (P.rl === 'tempo' && k !== 'b') for (const o of ['q', 'w', 'e', 'r']) if (o !== k && P.cd[o] != null) P.cd[o] -= 1;
   }
 }

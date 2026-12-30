@@ -1,0 +1,51 @@
+// Sable, tirador furtivo: ráfagas, humo y un disparo que remata.
+export default {
+  q: {
+    n: 'Salva triple',
+    cd: 6,
+    en: 50,
+    prep: 0.15,
+    largo: 640,
+    ancho: 28,
+    balas: 3,
+    abre: 0.12,
+    dmg: [1, 30, 6, 3],
+    d: 'Tres balas en un abanico corto; cada una pega al primer enemigo que encuentra. De cerca, las tres le dan al mismo.',
+  },
+  w: {
+    n: 'Mina de humo',
+    cd: 13,
+    en: 55,
+    prep: 0.35,
+    alcance: 520,
+    radio: 140,
+    redonda: 1,
+    dura: 3,
+    ciega: 2.5,
+    empuja: 130,
+    dmg: [0.8, 35, 6],
+    d: (a) =>
+      `Estalla y empuja a los enemigos. El humo queda ${a.dura} s: los que toca fallan sus golpes y los proyectiles que entran se desvían.`,
+  },
+  e: {
+    n: 'Gancho de escape',
+    cd: 12,
+    en: 55,
+    prep: 0.15,
+    dura: 3,
+    radio: 420,
+    salto: { hacia: 'atras', alcance: 300, v: 1500 },
+    d: (a) =>
+      `Un gancho te jala hacia atrás y dejas un señuelo ${a.dura} s donde estabas. Los enemigos comunes cercanos atacan al señuelo.`,
+  },
+  r: {
+    n: 'Ejecución',
+    cd: 60,
+    en: 155,
+    prep: 0.35,
+    largo: 2600,
+    ancho: 44,
+    dmg: [4.2, 260, 38],
+    d: 'Un solo disparo que cruza el mapa y atraviesa a todos. Hace más daño a quien le quede menos vida, hasta el doble.',
+  },
+};

@@ -1,5 +1,5 @@
 import { CLS, ROLES } from '../../dominio/heroes/heroes.js';
-import { ANIM, L, idx } from '../partida/estado.js';
+import { ANIM, L, LANZA, idx } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
 
 export const SLOTC = ['#ff5a5f', '#4cc9f0', '#ffd166', '#7ae582', '#c77dff'];
@@ -147,6 +147,13 @@ export function poseOf(i, rl0, p, t) {
     w = L.wuM || 0.2;
     s = -L.wu;
   } else if (ANIM[i] != null) s = performance.now() / 1000 - ANIM[i];
+  // La habilidad manda sobre el básico: se prepara y, al soltarla, hace el gesto de ataque.
+  const h = LANZA[i],
+    hs = h ? performance.now() / 1000 - h.desde - h.prep : 1;
+  if (hs < 0.25) {
+    s = hs;
+    w = h.prep;
+  }
   if (s != null && s < 0.4) {
     if (s < 0) {
       o.wind = 1;
@@ -159,7 +166,7 @@ export function poseOf(i, rl0, p, t) {
       if (s < 0.25) o.atk = 1;
       const q = 1 - s / 0.4;
       if (rl === 'luchador') {
-        if (s < 0.32) o.hide = 1;
+        if (s < 0.32 && hs > 0.25) o.hide = 1; // el hacha solo vuela con el básico
       } else if (rl === 'tanque') o.wd = 14 * q;
       else if (rl === 'soporte' || rl === 'mago') o.wr = 0.3 * q;
       else o.wd = -6 * q;
