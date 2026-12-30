@@ -12,6 +12,7 @@ import { snap } from '../client/js/dominio/partida/resumen.js';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { crearEquipoVM } from '../client/js/presentacion/menu/equipo/viewmodel.js';
 import { crearHeroeVM } from '../client/js/presentacion/menu/heroe/viewmodel.js';
+import { crearNivelVM } from '../client/js/presentacion/menu/nivel/viewmodel.js';
 import { jugador, partida } from './ayudas.mjs';
 
 const casi = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} no es ${b}`);
@@ -77,4 +78,26 @@ test('se ve en la partida, en Equipo y en la ficha del héroe', () => {
   assert.match(crearHeroeVM(perfil).estado().basico, /240 energía, \+6 por segundo/);
   p.role = 'kael';
   assert.match(crearHeroeVM(perfil).estado().basico, /no usa energía/);
+});
+
+test('la sección del nivel explica cómo se recupera la energía, según el héroe', () => {
+  const p = normProf({ role: 'mago' }),
+    explica = () => {
+      const e = crearNivelVM({ leer: () => p, guardar() {} }).estado().energia;
+      return [e.intro, ...e.formas.map((f) => `${f.n}: ${f.d}`)].join('\n');
+    };
+  for (const parte of [
+    'Pira empieza la misión con 6 por segundo',
+    '0.1 %',
+    'dan 1 %',
+    'Hielo, 2 %',
+    '20 más',
+    '1.5 s',
+    '50 %',
+    '60 s',
+  ])
+    assert.ok(explica().includes(parte), parte);
+  p.role = 'kael';
+  assert.match(explica(), /Kael no usa energía/);
+  assert.match(explica(), /recupera 20 % de su vida/);
 });
