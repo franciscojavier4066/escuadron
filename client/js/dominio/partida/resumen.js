@@ -136,7 +136,7 @@ export function snap() {
           P.bf.sello > 0 && !P.dead ? Math.ceil(P.bf.sello) : 0,
         ],
         P.esc | 0,
-        P.gem || [0, 0, 0, 0],
+        P.gem || [],
         P.dset | 0,
         P.hset | 0,
         P.pie | 0,

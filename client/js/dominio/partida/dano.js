@@ -37,6 +37,7 @@ import { alMorirJefe } from './jefes-mundos.js';
 import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
 import { PROB_PASIVA, PROB_PASIVA_SUBJEFE } from './pasivas-catalogo.js';
+import { darPiedras } from './piedras.js';
 import { soltar } from './suelo.js';
 import { botinDeOleada } from './vigilia/premios.js';
 
@@ -282,12 +283,6 @@ export function killMon(m, P) {
       if (Q.left) return;
       Q.esc = (Q.esc || 0) + ne;
       ht(Q.x, Q.y - 60, ne, 32);
-      if (Math.random() < ([0, 0.35, 0.5, 0.75][H.df | 0] || 0.35)) {
-        const gi = Math.floor(Math.random() * 4);
-        Q.gem = Q.gem || [0, 0, 0, 0];
-        Q.gem[gi]++;
-        ht(Q.x, Q.y - 84, gi, 33);
-      }
       if (Math.random() < 0.1) {
         const id = DSET[Math.floor(Math.random() * DSET.length)];
         const a = qi * 1.3;
@@ -307,6 +302,7 @@ export function killMon(m, P) {
       }
     });
   }
+  darPiedras(H, m);
   if (m.fin) botinMapa(H);
   if (D.boss) {
     drop('g', Math.round((120 + H.w * 10) * DIF[H.df | 0].gold));

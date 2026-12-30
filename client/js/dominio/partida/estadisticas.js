@@ -4,6 +4,7 @@ import { porPuntos } from '../heroes/puntos.js';
 import { SELLO } from '../mundos/robo.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { MEJORA } from '../objetos/cofres.js';
+import { REGENERA_PIEDRA } from '../objetos/regeneracion.js';
 import { ataqueDeVoltaje, pasoDeCiclon } from './efectos-objetos.js';
 
 export function pstats(P) {
@@ -49,6 +50,6 @@ export function pstats(P) {
     ms: Math.min(0.5, sum('ms') + porPuntos(P, 'velocidad') + pasoDeCiclon(P)),
     as: sum('as') + ataqueDeVoltaje(P),
     ten: sum('ten'),
-    ren: sum('ren') + porPuntos(P, 'regeneracion'),
+    ren: sum('ren') + porPuntos(P, 'regeneracion') + REGENERA_PIEDRA * (P.gs?.en || 0),
   };
 }

@@ -14,6 +14,7 @@ import { TENACIDAD, TENACIDAD_SET } from '../../../dominio/objetos/tenacidad.js'
 import { COSTO_FORJA } from '../../../dominio/perfil/arsenal.js';
 import { gemSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
+import { SUERTE_PIEDRA, jefesConPiedra } from '../suerte-piedra.js';
 import { dorado as W } from './dorado.js';
 
 const mundoAbierto = (id) => WORLDS.some((w) => w.id === id && !w.soon);
@@ -66,7 +67,7 @@ export const calidades = () => {
 
 export const piedras = (s) => {
   return `<p class="in">Las piedras se ponen en el hueco de un objeto y lo mejoran. Solo funcionan cuando llegas a ${W('nivel ' + GEMLV)} en la misión.</p><div class="eg">${GK.map((k) => `<div class="ei" style="--ic:${GEMS[k].c}">${gemSvg(k, 34)}<div><b style="color:${GEMS[k].c}">${GEMS[k].n}</b> <small style="display:inline">· tienes ${s.piedras[k]}</small><small>${GEMS[k].d[0].toUpperCase() + GEMS[k].d.slice(1)}.</small></div></div>`).join('')}</div>
-<h4>Dónde se consiguen</h4><p>Las suelta el Dragón de la Catacumba: 35 % en Difícil, 50 % en Experto y 75 % en Diabólico, para cada jugador.</p><h4>Cómo se ponen</h4><ul class="steps"><li>En la sección Equipo, busca un objeto con "Hueco para piedra".</li><li>Haz clic en la piedra que quieres poner. Una piedra por objeto.</li><li>Con "Quitar" la sacas y vuelve a tus piedras guardadas.</li><li>Dos piedras iguales en objetos distintos se suman.</li></ul><h4>Objetos con hueco</h4><p>${Object.keys(
+<h4>Dónde se consiguen</h4><p>Las sueltan ${jefesConPiedra(W)}. Cada jugador puede recibir una al vencerlos: ${SUERTE_PIEDRA}. En Normal no salen.</p><h4>Cómo se ponen</h4><ul class="steps"><li>En la sección Equipo, busca un objeto con "Hueco para piedra".</li><li>Haz clic en la piedra que quieres poner. Una piedra por objeto.</li><li>Con "Quitar" la sacas y vuelve a tus piedras guardadas.</li><li>Dos piedras iguales en objetos distintos se suman.</li><li>La ${GEMS.en.n} no le sirve a Kael, porque no usa energía.</li></ul><h4>Objetos con hueco</h4><p>${Object.keys(
     SOCK,
   )
     .map((id) => ITEM[id].n + ' (' + SOCK[id] + ')')

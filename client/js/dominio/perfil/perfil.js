@@ -26,7 +26,7 @@ export const defProf = () => ({
   wp: {},
   items: {},
   lo: [],
-  gm: { rf: 0, ve: 0, fu: 0, vi: 0 },
+  gm: { rf: 0, ve: 0, fu: 0, vi: 0, en: 0 },
   sk: {},
   hist: [],
   tot: { m: 0, win: 0, k: 0, best: 0 },

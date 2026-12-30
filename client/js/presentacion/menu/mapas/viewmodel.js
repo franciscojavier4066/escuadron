@@ -10,7 +10,7 @@ const JEFES = {
   Y: {
     premio: 'hielo',
     texto:
-      'Ríos helados que quitan vida: el destello se recarga en 8 s. El Rey Troll de Escarcha suelta el set de Hielo desde Difícil.',
+      'Ríos helados que quitan vida: el destello se recarga en 8 s. El Rey Troll de Escarcha suelta el set de Hielo y piedras de dragón desde Difícil.',
   },
   PL: {
     premio: 'peste',
@@ -35,7 +35,7 @@ const JEFES = {
   A: {
     premio: 'herrero',
     texto:
-      'Siete pisos con retos distintos, con demonios menores y una lluvia de meteoritos que no paran. Al vencer al Señor del Abismo aparece el herrero: mejora tus objetos hasta +9 con oro y materiales. Lleva materiales en la mochila.',
+      'Siete pisos con retos distintos, con demonios menores y una lluvia de meteoritos que no paran. Al vencer al Señor del Abismo aparece el herrero: mejora tus objetos hasta +9 con oro y materiales. Lleva materiales en la mochila. Desde Difícil también suelta piedras de dragón.',
   },
   coloso: {
     premio: 'dragon',
