@@ -4,6 +4,7 @@ import { wpOf } from '../mundos/progreso.js';
 import { calidadDe, idec } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
 import { GK } from '../objetos/piedras.js';
+import { oroPorRepetido } from '../objetos/precios.js';
 import { desgasteDe } from '../partida/leer-resumen.js';
 import { reliquiaRecogida } from '../partida/reliquia.js';
 import { cobrarDesgaste, gastadasPuestas } from './efectividad.js';
@@ -12,7 +13,6 @@ import { ACH, BKK, achVal } from './logros.js';
 import { anotarReliquia } from './reliquias.js';
 
 const ORO_AL_PERDER = 0.7,
-  PAGO_REPETIDO = 0.3,
   MAX_HISTORIAL = 15;
 const entre = (n, max) => Math.max(0, Math.min(max, +n || 0));
 const lista = (v) => (Array.isArray(v) ? v : []);
@@ -28,7 +28,7 @@ function guardarObjeto(p, { it, q, sd }) {
     p.items[it.id] = q ? { q, sd } : 1;
     delete p.dur[it.id]; // la pieza nueva llega al 100 %
   }
-  if (!nuevo) p.gold += Math.floor(it.p * PAGO_REPETIDO);
+  if (!nuevo) p.gold += oroPorRepetido(it);
 }
 function guardarMateriales(p, st, gastados) {
   const materiales = lista(st[36]);

@@ -183,27 +183,27 @@ test('una pieza mejor que reemplaza a la tuya llega al 100 %; una repetida no la
 
 test('reparar: cobra según lo perdido y sin oro no cambia nada', () => {
   const p = normProf({ gold: 100, items: { filo: 1, corona: 1 }, dur: { filo: 50, corona: 0 } });
-  assert.deepEqual([costoReparar(p, 'filo'), costoReparar(p, 'corona')], [30, 360]);
-  assert.deepEqual(reparar(p, 'corona'), { ok: false, costo: 360, falta: 260 });
+  assert.deepEqual([costoReparar(p, 'filo'), costoReparar(p, 'corona')], [60, 780]);
+  assert.deepEqual(reparar(p, 'corona'), { ok: false, costo: 780, falta: 680 });
   assert.deepEqual([p.gold, p.dur.corona], [100, 0]);
   assert.equal(reparar(p, 'filo').ok, true);
-  assert.deepEqual([p.gold, p.dur], [70, { corona: 0 }]);
+  assert.deepEqual([p.gold, p.dur], [40, { corona: 0 }]);
   assert.equal(reparar(p, 'filo').ok, false); // ya está al 100 %
-  assert.equal(p.gold, 70);
+  assert.equal(p.gold, 40);
   assert.equal(reparar(p, 'daga').ok, false); // no la tiene
 });
 
 test('reparar todo: empieza por lo más gastado y dice cuánto oro falta', () => {
   const p = normProf({
-    gold: 40,
+    gold: 80,
     items: { filo: 1, coraza: 1, botas: 1 },
     lo: ['filo', 'coraza'],
     dur: { filo: 50, coraza: 90, botas: 0 },
   });
   assert.deepEqual(repararPuesto(p), { reparadas: 2, quedan: 0, falta: 0 });
-  assert.deepEqual([p.gold, p.dur], [2, { botas: 0 }]);
+  assert.deepEqual([p.gold, p.dur], [3, { botas: 0 }]);
   Object.assign(p, { gold: 10, dur: { filo: 0 } });
-  assert.deepEqual(repararPuesto(p), { reparadas: 0, quedan: 1, falta: 50 });
+  assert.deepEqual(repararPuesto(p), { reparadas: 0, quedan: 1, falta: 110 });
 });
 
 test('herrero: reparar en plena misión deja la pieza al 100 % para el anfitrión y al terminar', () => {
@@ -217,7 +217,7 @@ test('herrero: reparar en plena misión deja la pieza al 100 % para el anfitrió
     pieza = () => vm.estado().objetos[0];
   assert.deepEqual([pieza().efectividad, pieza().estado, pieza().reparar.falta], [20, 'baja', 0]);
   assert.equal(vm.reparar('filo'), true);
-  assert.deepEqual([p.gold, pieza().efectividad, pieza().reparar], [500 - 48, 100, null]);
+  assert.deepEqual([p.gold, pieza().efectividad, pieza().reparar], [500 - 96, 100, null]);
   assert.equal(vm.reparar('filo'), false);
   P.lq = [[0, 0, 0, p.dur.filo]]; // lo que manda la sala
   mkIt(P);
@@ -245,9 +245,9 @@ test('equipo: la silueta avisa, el total baja y el botón repara', () => {
 test('inventario: reparar una pieza dice cuánto costó o cuánto falta', () => {
   const p = normProf({ gold: 30, items: { filo: 1 }, dur: { filo: 0 } }),
     vm = crearInventarioVM(puerto(p));
-  assert.match(vm.reparar('filo'), /Te faltan 30 de oro/);
-  p.gold = 60;
-  assert.match(vm.reparar('filo'), /por 60 de oro/);
+  assert.match(vm.reparar('filo'), /Te faltan 90 de oro/);
+  p.gold = 120;
+  assert.match(vm.reparar('filo'), /por 120 de oro/);
   assert.equal(vm.estado().detalle.efectividad, 100);
 });
 
