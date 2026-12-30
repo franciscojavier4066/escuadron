@@ -1,8 +1,8 @@
-// Dónde se guardan las cosas de este aparato: en la app de Android, su base de datos; en la web, el navegador.
-// La app ofrece `EscuadronAndroid` con leer(clave) y guardar(clave, texto).
+// Dónde se guardan las cosas de este aparato: en las apps de Android y iPhone, su base de datos; en la web, el navegador.
+// Las dos apps ofrecen `EscuadronAndroid` con leer(clave) y guardar(clave, texto).
 const app = globalThis.EscuadronAndroid;
 
-export const LUGAR = app ? 'este teléfono' : 'este navegador';
+export const LUGAR = app ? 'este dispositivo' : 'este navegador';
 
 export function leer(clave) {
   try {

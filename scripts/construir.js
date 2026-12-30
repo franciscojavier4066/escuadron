@@ -1,6 +1,6 @@
 // Junta los módulos de client/ para publicar:
 //   dist/web/     index.html + juego.js + juego.css (GitHub Pages y servidor propio)
-//   dist/android/ lo mismo que web, con las letras incluidas, para la app (solo si hay E5_SERVIDOR)
+//   dist/android/ lo mismo que web, con las letras incluidas, para las apps de Android y iPhone (solo si hay E5_SERVIDOR)
 //   dist/claude/  un solo index.html con todo adentro (artefacto de Claude)
 const fs = require('fs');
 const path = require('path');
