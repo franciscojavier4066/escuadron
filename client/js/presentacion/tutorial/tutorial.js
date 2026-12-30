@@ -9,7 +9,7 @@ import { mode } from '../comun/modo.js';
 import { tactil } from '../comun/tactil.js';
 import { toast } from '../comun/toast.js';
 import { TITLE } from '../menu/titulo.js';
-import { autoActivo, habilidadesAuto } from '../partida/automatico.js';
+import { autoActivo } from '../partida/automatico.js';
 import { kbMode } from '../partida/controles.js';
 import { G, idx } from '../partida/estado.js';
 import { toMenu } from '../partida/terminar.js';
@@ -102,7 +102,6 @@ export function actualizarTutorial() {
     teclado: kbMode(),
     tactil: tactil(),
     auto: autoActivo(),
-    autoh: habilidadesAuto(),
     heroe: me.rl,
     pociones: (st[25] || [])[0] | 0,
     tiendaAbierta: $('gshop').style.display === 'block',

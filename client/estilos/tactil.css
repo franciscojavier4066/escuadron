@@ -197,6 +197,41 @@ body.tactil .ab.mini small {
   font-size: 8.5px;
 }
 
+/* Con el básico automático no está ⚔: las habilidades bajan a la esquina, más grandes y en dos filas. */
+body.tactil #abil.sin-ataque {
+  height: 142px;
+}
+body.tactil #abil.sin-ataque #atacar {
+  display: none;
+}
+body.tactil .sin-ataque :is(#ab_q, #ab_w, #ab_e, #ab_r) {
+  width: 64px;
+  height: 64px;
+  padding-top: 9px;
+}
+body.tactil .sin-ataque #ab_q {
+  right: 74px;
+  bottom: 0;
+}
+body.tactil .sin-ataque #ab_w {
+  right: 0;
+  bottom: 0;
+}
+body.tactil .sin-ataque #ab_e {
+  right: 74px;
+  bottom: 76px;
+}
+body.tactil .sin-ataque #ab_r {
+  right: 0;
+  bottom: 76px;
+}
+body.tactil #abil.sin-ataque .spl {
+  right: 148px;
+}
+body.tactil #abil.sin-ataque .pots {
+  right: 212px;
+}
+
 /* Pociones: abajo al centro, lejos de los pulgares */
 body.tactil #abil .pots {
   right: 224px;

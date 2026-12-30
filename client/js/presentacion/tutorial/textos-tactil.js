@@ -10,11 +10,9 @@ export const AYUDA_TACTIL = {
     texto: `Toca una habilidad que brilla en naranja: ${c.mejorables}. Ganas 1 punto por nivel.`,
   }),
   atacar: (c) => ({ titulo: 'Ataca', texto: ATACA(c) }),
-  usar: (c) => ({
+  usar: () => ({
     titulo: 'Usa tu habilidad',
-    texto: c.autoh
-      ? 'Acércate a los enemigos: tu héroe la lanza solo. También puedes tocarla tú.'
-      : 'Toca la habilidad que aprendiste. Gasta energía y luego se recarga.',
+    texto: 'Toca la habilidad que aprendiste. Gasta energía y luego se recarga.',
   }),
   avanzar: () => ({
     titulo: 'Avanza por el mapa',
@@ -23,9 +21,8 @@ export const AYUDA_TACTIL = {
 };
 export const CONTROLES_TACTIL = (c) => [
   'Moverte: arrastra el pulgar en la mitad izquierda',
-  c.auto ? 'Atacar: tu héroe ataca solo. Se apaga en [⚙]' : 'Atacar: mantén [⚔]',
+  c.auto ? 'Atacar: tu héroe ataca solo. Si lo apagas en [⚙], sale el botón [⚔]' : 'Atacar: mantén [⚔]',
   'Habilidades: toca [Q] [W] [E], y [R] desde el nivel 6. Si brillan en naranja, tócalas para subirlas',
-  c.autoh ? 'Tu héroe también lanza solo las habilidades. Se apaga en [⚙]' : '¿Que las habilidades salgan solas? Préndelo en [⚙]',
   'Esquivar: [D], hacia donde caminas',
   'Pociones: tócalas; se compran en [🛒]',
   'Inventario: [🎒] · combinaciones: [✦] · salir: [☰]',
@@ -36,9 +33,7 @@ export const TEXTOS_TACTIL = {
   aprender: () => ({ titulo: 'Aprende tu primera habilidad', texto: 'Toca [Q], [W] o [E], la que más te guste.' }),
   usar: (c) => ({
     titulo: 'Úsala',
-    texto: c.autoh
-      ? `Acércate: tu héroe lanza solo «${c.aprendida.nombre}». También puedes tocar [${c.aprendida.tecla}].`
-      : `Toca [${c.aprendida.tecla}] para lanzar «${c.aprendida.nombre}» al más cercano. Gasta energía y luego se recarga.`,
+    texto: `Toca [${c.aprendida.tecla}] para lanzar «${c.aprendida.nombre}» al más cercano. Gasta energía y luego se recarga.`,
   }),
   nivel: () => ({ titulo: 'Sube de nivel', texto: 'Derrota a 3 monstruos. Cada uno llena la barra morada.' }),
   mejorar: (c) => ({ titulo: 'Cada nivel te da 1 punto', texto: `Aprende otra habilidad: toca ${c.mejorables}.` }),

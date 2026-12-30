@@ -25,7 +25,6 @@ const TEMAS = [
   '<b>Entorno:</b> las rocas grandes son sólidas: nadie las atraviesa y frenan los disparos enemigos.',
   '<b>Kiteo:</b> el básico tiene una preparación corta en la que te detienes. Justo cuando sale el golpe o el proyectil, da clic derecho para moverte y cortar el final de la animación; el siguiente ataque llega igual de rápido. Si te mueves antes de que salga, cancelas el golpe. En modo Teclado, con flechas y Espacio presionados caminas solo entre golpes.',
   `<b>Ataque automático:</b> se prende en <b>⚙ Controles</b> o, en la partida, con <b>A</b> o el botón <b>Auto</b>. Tu héroe ataca solo al enemigo más cercano que alcance, primero hacia donde apuntas (el cursor si ataca a distancia; hacia donde caminas si es cuerpo a cuerpo o usas teclado), sin detenerse, pero su básico llega ${MENOS} % menos lejos.`,
-  '<b>Habilidades automáticas:</b> se prenden en <b>⚙ Controles</b>. Tu héroe lanza solo las que ya aprendiste: las de daño al enemigo más cercano, las de curar o proteger cuando alguien está herido y las definitivas cuando hay varios enemigos o un jefe. Destello de Voltra, Retirada de Sable y Avalancha de Gorrak te mueven de lugar: esas las lanzas tú.',
   '<b>Revivir:</b> si alguien cae, todos los vivos se paran en su círculo 5 s para revivirlo.',
 ];
 

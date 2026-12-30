@@ -1,7 +1,5 @@
 // Lo que dice cada paso. [Q] se muestra como tecla. `c` trae lo que cambia según el jugador:
-//   teclado, auto (básico automático), autoh (habilidades automáticas), aprendida { tecla, nombre }, mejorables, definitiva, pociones, tiendaAbierta
-const SOLAS =
-  'Acércate a los enemigos: tu héroe lanza solo las habilidades que aprendiste. También puedes pulsar su tecla cuando tú quieras.';
+//   teclado, auto (básico automático), aprendida { tecla, nombre }, mejorables, definitiva, pociones, tiendaAbierta
 export const AYUDA = {
   mover: (c) => ({
     titulo: 'Muévete',
@@ -23,9 +21,7 @@ export const AYUDA = {
   }),
   usar: (c) => ({
     titulo: 'Usa tu habilidad',
-    texto: c.autoh
-      ? SOLAS
-      : `Pulsa la tecla de la habilidad que aprendiste, o haz clic en ella${c.teclado ? '' : '. Con la tecla apuntas con el cursor'}. Gasta energía y luego se recarga.`,
+    texto: `Pulsa la tecla de la habilidad que aprendiste, o haz clic en ella${c.teclado ? '' : '. Con la tecla apuntas con el cursor'}. Gasta energía y luego se recarga.`,
   }),
   avanzar: () => ({
     titulo: 'Avanza por el mapa',
@@ -40,9 +36,6 @@ export const CONTROLES = (c) => [
     ? 'Ataque automático: prendido, pega solo pero llega menos lejos. Se apaga con [A]'
     : '¿Que ataque solo? Prende el ataque automático con [A]',
   'Subir una habilidad: si tiene el botón naranja encima, pulsa su tecla o haz clic en ella',
-  c.autoh
-    ? 'Habilidades automáticas: prendidas, tu héroe las lanza solo. Se apagan en [⚙]'
-    : '¿Que las habilidades salgan solas? Préndelo en [⚙]',
   'Usar una habilidad: [Q] [W] [E], y [R] desde el nivel 6. También con un clic en ella',
   `Destello para esquivar: [D]${c.teclado ? ', hacia donde caminas' : ', hacia el cursor'}`,
   'Pociones: [1] [2] [3] · se compran en la tienda [T]',
@@ -70,13 +63,12 @@ export const TEXTOS = {
   }),
   usar: (c) => ({
     titulo: 'Úsala',
-    texto: c.autoh
-      ? `Acércate: tu héroe lanza solo «${c.aprendida.nombre}». También puedes pulsar [${c.aprendida.tecla}] cuando tú quieras. Gasta energía y luego se recarga.`
-      : `Pulsa [${c.aprendida.tecla}] para lanzar «${c.aprendida.nombre}»` +
-        (c.teclado
-          ? ', o haz clic en ella. Apunta sola al enemigo más cercano.'
-          : ' hacia donde está el cursor, o haz clic en ella.') +
-        ' Gasta la barra de energía y luego tarda unos segundos en recargarse.',
+    texto:
+      `Pulsa [${c.aprendida.tecla}] para lanzar «${c.aprendida.nombre}»` +
+      (c.teclado
+        ? ', o haz clic en ella. Apunta sola al enemigo más cercano.'
+        : ' hacia donde está el cursor, o haz clic en ella.') +
+      ' Gasta la barra de energía y luego tarda unos segundos en recargarse.',
   }),
   nivel: () => ({
     titulo: 'Sube de nivel',

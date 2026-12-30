@@ -15,25 +15,15 @@ const MODOS = [
   },
 ];
 
-// Lo que el héroe hace solo. `id` es el nombre en el perfil; `dt`, su explicación para quien juega con el dedo.
-const AUTOMATICOS = [
-  {
-    id: 'auto',
-    n: 'Ataque básico automático',
-    d: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse ni dejar de caminar. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. En la partida se cambia con la tecla A o el botón Auto.`,
-    dt: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos.`,
-    si: 'Ataque básico automático prendido: acércate y tu héroe ataca solo',
-    no: 'Ataque básico automático apagado',
-  },
-  {
-    id: 'autoh',
-    n: 'Habilidades automáticas',
-    d: 'Tu héroe lanza solo las habilidades que ya aprendiste cuando hay a quién darle o a quién curar. Con Q W E R también las lanzas tú. Las que te mueven de lugar siempre las decides tú.',
-    dt: 'Tu héroe lanza solo las habilidades que ya aprendiste cuando hay a quién darle o a quién curar. También puedes tocarlas tú. Las que te mueven de lugar siempre las decides tú.',
-    si: 'Habilidades automáticas prendidas: tu héroe las lanza solo',
-    no: 'Habilidades automáticas apagadas: lánzalas tú',
-  },
-];
+// Lo único que el héroe hace solo: las habilidades siempre las lanza el jugador (pedido de Francisco).
+// `dt`: la explicación para quien juega con el dedo.
+const BASICO = {
+  n: 'Ataque básico automático',
+  d: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse ni dejar de caminar. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos. En la partida se cambia con la tecla A o el botón Auto.`,
+  dt: `Tu héroe ataca solo al enemigo más cercano que alcance, sin detenerse, y el botón ⚔ se quita para dejar más espacio. A cambio, su ataque básico llega ${Math.round((1 - AUTO_ALCANCE) * 100)} % menos lejos.`,
+  si: 'Ataque básico automático prendido: acércate y tu héroe ataca solo',
+  no: 'Ataque básico automático apagado',
+};
 
 // `tactil`: dice si se juega con el dedo; ahí no se elige entre ratón y teclado.
 export function crearControlesVM({ leer, guardar, tactil = () => false }) {
@@ -43,18 +33,17 @@ export function crearControlesVM({ leer, guardar, tactil = () => false }) {
       titulo: primeraVez ? '¿Cómo quieres jugar?' : 'Controles',
       primeraVez,
       tactil: tactil(),
-      automaticos: AUTOMATICOS.map(({ id, n, d, dt }) => ({ id, n, d: tactil() ? dt : d, prendido: !!leer()[id] })),
+      automatico: { n: BASICO.n, d: tactil() ? BASICO.dt : BASICO.d, prendido: !!leer().auto },
       modos: MODOS.map(({ id, n, d }) => ({ id, n, d, elegido: leer().ctl === id })),
     }),
     abrir: (primera) => (primeraVez = !!primera),
-    // `id`: 'auto' (básico) o 'autoh' (habilidades). Devuelve el aviso.
-    alternar(id) {
-      const p = leer(),
-        a = AUTOMATICOS.find((x) => x.id === id);
-      p[id] = p[id] ? 0 : 1;
-      if (tactil() && !p.ctl) p.ctl = MODOS[0].id; // quien no ha elegido controles empieza siempre en automático
+    // Prende o apaga el ataque básico automático. Devuelve el aviso.
+    alternarAuto() {
+      const p = leer();
+      p.auto = p.auto ? 0 : 1;
+      if (tactil() && !p.ctl) p.ctl = MODOS[0].id; // sin controles elegidos, el perfil vuelve a lo inicial al abrir el juego
       guardar();
-      return p[id] ? a.si : a.no;
+      return p.auto ? BASICO.si : BASICO.no;
     },
     // Guarda el modo y dice qué avisar y si era la primera vez.
     elegir(id) {

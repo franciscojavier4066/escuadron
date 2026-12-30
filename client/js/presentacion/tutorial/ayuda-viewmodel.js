@@ -34,7 +34,7 @@ function pendiente(sabe, { nivel, rangos, hayFlecha }) {
 }
 const base = { lista: [], progreso: null, contador: '', cumplido: false, fin: false, acciones: [] };
 
-export function vistaAyuda({ sabe, abierta, teclado, tactil = false, auto, autoh, nivel, rangos, segundos, hayFlecha }) {
+export function vistaAyuda({ sabe, abierta, teclado, tactil = false, auto, nivel, rangos, segundos, hayFlecha }) {
   if (segundos < ENTRADA) return null;
   const tecla = tactil ? '' : ' (H)';
   if (abierta)
@@ -44,7 +44,7 @@ export function vistaAyuda({ sabe, abierta, teclado, tactil = false, auto, autoh
       etiqueta: `Controles · modo ${tactil ? 'Táctil' : teclado ? 'Teclado' : 'Ratón'}`,
       titulo: 'Cómo jugar',
       texto: '',
-      lista: (tactil ? CONTROLES_TACTIL : CONTROLES)({ teclado, auto, autoh }),
+      lista: (tactil ? CONTROLES_TACTIL : CONTROLES)({ teclado, auto }),
       acciones: [{ id: 'ayuda', texto: 'Cerrar' + tecla }],
     };
   const id = pendiente(sabe, { nivel, rangos, hayFlecha }),
@@ -66,7 +66,6 @@ export function vistaAyuda({ sabe, abierta, teclado, tactil = false, auto, autoh
     ...(tactil ? AYUDA_TACTIL : AYUDA)[id]({
       teclado,
       auto,
-      autoh,
       puntos: rkPts(nivel, rangos),
       mejorables: listaTeclas(porSubir),
     }),

@@ -453,25 +453,22 @@ test('controles: solo la primera vez pide seguir con el tutorial', () => {
   assert.equal(p.ctl, 'raton');
 });
 
-test('controles: quien es nuevo empieza con todo en automático y quien ya eligió conserva lo suyo', () => {
-  const de = (p) => ((r) => [r.auto, r.autoh])(normProf(p));
-  assert.deepEqual(de({}), [1, 1]);
-  assert.deepEqual(de({ auto: 0 }), [1, 1]); // guardado antes de elegir controles
-  assert.deepEqual(de({ ctl: 'raton', auto: 0 }), [0, 0]);
-  assert.deepEqual(de({ ctl: 'raton', auto: 1 }), [1, 0]);
-  assert.deepEqual(de({ ctl: 'teclado', auto: 'x', autoh: 1 }), [1, 1]);
+test('controles: quien es nuevo empieza con el básico en automático y quien ya eligió conserva lo suyo', () => {
+  const de = (p) => normProf(p).auto;
+  assert.equal(de({}), 1);
+  assert.equal(de({ auto: 0 }), 1); // guardado antes de elegir controles
+  assert.equal(de({ ctl: 'raton', auto: 0 }), 0);
+  assert.equal(de({ ctl: 'teclado', auto: 'x' }), 1);
 });
 
-test('controles: cada automático se prende y se apaga sin cambiar lo demás', () => {
+test('controles: el básico automático se prende y se apaga sin cambiar lo demás', () => {
   const { p, puerto } = conPerfil({ ctl: 'teclado' }),
-    vm = crearControlesVM(puerto),
-    prendidos = () => vm.estado().automaticos.map((a) => a.prendido);
-  assert.deepEqual(prendidos(), [false, false]);
-  assert.match(vm.alternar('auto'), /básico.*prendido/);
-  assert.deepEqual([prendidos(), p.auto, p.ctl, puerto.guardados], [[true, false], 1, 'teclado', 1]);
-  assert.match(vm.alternar('autoh'), /Habilidades.*prendidas/);
-  assert.match(vm.alternar('auto'), /apagado/);
-  assert.deepEqual([prendidos(), p.auto, p.autoh], [[false, true], 0, 1]);
+    vm = crearControlesVM(puerto);
+  assert.equal(vm.estado().automatico.prendido, false);
+  assert.match(vm.alternarAuto(), /básico.*prendido/);
+  assert.deepEqual([vm.estado().automatico.prendido, p.auto, p.ctl, puerto.guardados], [true, 1, 'teclado', 1]);
+  assert.match(vm.alternarAuto(), /apagado/);
+  assert.equal(p.auto, 0);
 });
 
 test('enciclopedia: recuerda la última pestaña', () => {
