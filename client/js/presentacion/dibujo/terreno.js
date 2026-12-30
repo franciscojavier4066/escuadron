@@ -6,6 +6,7 @@ import { LOSA, esFragil, franjas, losaEn, lugarLosa } from '../../dominio/mundos
 import { FOGATA, enFogata, fogatas, vientoEn } from '../../dominio/mundos/terreno/viento.js';
 import { CURM, WH } from '../../dominio/mundos/mapa.js';
 import { fogataImg, lisaImg, losaImg } from '../graficos/terreno-suelo.js';
+import { fueraDelCirculo, tapaTodo } from './fuera-del-circulo.js';
 import { G, L, PART, camX, camY } from '../partida/estado.js';
 import { H2, W, cx } from '../partida/lienzo.js';
 
@@ -116,27 +117,36 @@ export function dibujarSueloTerreno(t) {
   charcos();
   cx.restore();
 }
+const TEMBLOR = 8; // lo que puede moverse la imagen al temblar la pantalla
+// La tormenta de afuera del círculo, solo donde se ve.
+function clima(c, r, t) {
+  const x0 = Math.max(0, camX - TEMBLOR),
+    y0 = Math.max(0, camY - TEMBLOR),
+    x1 = Math.min(WW, camX + W + TEMBLOR),
+    y1 = Math.min(WH, camY + H2 + TEMBLOR);
+  if (tapaTodo(c, r, x0, y0, x1 - x0, y1 - y0)) return;
+  const [fondo, soplo] = CLIMA[CURM.arena.clima];
+  cx.fillStyle = fondo;
+  cx.beginPath();
+  cx.rect(x0, y0, x1 - x0, y1 - y0);
+  cx.arc(c.x, c.y, r, 0, Math.PI * 2, true);
+  cx.fill('evenodd');
+  cx.fillStyle = soplo;
+  for (let k = 0; k < 130; k++) {
+    const x = (((k * 397 + t * 520) % WW) + WW) % WW,
+      y = (k * 211 + t * 160 + Math.sin(t + k) * 40) % WH,
+      largo = Math.min(14 + (k % 4) * 6, WW - x);
+    if (x > x1 || x + largo < x0 || y > y1 || y + 4 < y0) continue;
+    cx.globalAlpha = 0.35 + (k % 3) * 0.2;
+    for (const [desde, l] of fueraDelCirculo(x, largo, y + 2, c, r)) cx.fillRect(desde, y, l, 4);
+  }
+}
 // El círculo de una arena: afuera sopla la tormenta.
 export function dibujarTormenta(t) {
   if (!G?.cam) return;
   const c = centroArena(),
     r = G.cam[2];
-  cx.save();
-  cx.beginPath();
-  cx.rect(0, 0, WW, WH);
-  cx.arc(c.x, c.y, r, 0, Math.PI * 2, true);
-  const [fondo, soplo] = CLIMA[CURM.arena.clima];
-  cx.fillStyle = fondo;
-  cx.fill();
-  cx.clip();
-  cx.fillStyle = soplo;
-  for (let k = 0; k < 130; k++) {
-    const x = (((k * 397 + t * 520) % WW) + WW) % WW,
-      y = (k * 211 + t * 160 + Math.sin(t + k) * 40) % WH;
-    cx.globalAlpha = 0.35 + (k % 3) * 0.2;
-    cx.fillRect(x, y, 14 + (k % 4) * 6, 4);
-  }
-  cx.restore();
+  clima(c, r, t);
   cx.strokeStyle = ALERTA;
   cx.lineWidth = 6;
   cx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 5);
