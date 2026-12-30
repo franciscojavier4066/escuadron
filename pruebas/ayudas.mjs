@@ -16,10 +16,24 @@ export const siempre = (v) => {
 
 export const jugador = (rl, mas = {}) => ({ nm: rl, rl, lo: [], lq: [], lg: [], ru: null, df: 0, wm: [0, 0], act: [], ...mas });
 
+// El nombre de la misión lleva la hora y de él salen las rocas del mapa: con la hora de verdad, cada corrida probaba un
+// mapa distinto. Aquí cada partida del archivo tiene su propia hora, siempre la misma.
+let hora = Date.UTC(2026, 0, 1);
+function conHoraFija(fn) {
+  const ahora = Date.now;
+  hora += 1000;
+  Date.now = () => hora;
+  try {
+    return fn();
+  } finally {
+    Date.now = ahora;
+  }
+}
+
 // Crea una partida con esos jugadores. `presencia` es lo que cada uno "envía" por la red.
 export function partida(...jugadores) {
   const presencia = jugadores.map((s) => ({ ...s, x: 0, y: 0, j: 0 }));
-  const h = newHost(presencia.map((s, i) => ({ peer: 'p' + i, s })));
+  const h = conHoraFija(() => newHost(presencia.map((s, i) => ({ peer: 'p' + i, s }))));
   setH(h);
   presencia.forEach((s, i) => Object.assign(s, { mid: h.mid, x: h.pl[i].x, y: h.pl[i].y }));
   const publicados = [];
