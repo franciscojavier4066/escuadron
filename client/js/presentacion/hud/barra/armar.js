@@ -23,7 +23,7 @@ export function armarBarra({ heroe, musica, teclado, auto }) {
     '<div class="spl"><div class="ab mini" id="ab_j"><kbd>D</kbd><small>Destello</small><div class="cd"></div><div class="t"></div></div></div><button type="button" class="con-dedo" id="atacar" aria-label="Atacar">⚔</button>';
   quitarAtaque(auto);
 }
-// En el celular, si el héroe ataca solo sobra el botón ⚔: sus habilidades ocupan ese lugar (estilos/tactil.css).
+// En el celular, si el héroe ataca solo sobra el botón ⚔: la Q ocupa su lugar (estilos/tactil.css).
 const quitarAtaque = (auto) => $('abil').classList.toggle('sin-ataque', !!auto);
 export function pintarBotonAuto(prendido) {
   const b = $('autoBtn');

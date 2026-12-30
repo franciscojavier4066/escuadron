@@ -98,7 +98,7 @@ body.tactil #abil {
   right: var(--der);
   bottom: var(--aba);
   width: 212px;
-  height: 184px;
+  height: 212px;
   padding: 0;
 }
 body.tactil #abil > * {
@@ -175,11 +175,11 @@ body.tactil #ab_w {
 }
 body.tactil #ab_e {
   right: 22px;
-  bottom: 92px;
+  bottom: 88px;
 }
 body.tactil #ab_r {
-  right: 88px;
-  bottom: 132px;
+  right: 22px; /* arriba de la E (pedido de Francisco) */
+  bottom: 154px;
 }
 body.tactil #abil .spl {
   right: 158px;
@@ -197,39 +197,45 @@ body.tactil .ab.mini small {
   font-size: 8.5px;
 }
 
-/* Con el básico automático no está ⚔: las habilidades bajan a la esquina, más grandes y en dos filas. */
-body.tactil #abil.sin-ataque {
-  height: 142px;
-}
+/* Con el básico automático no está ⚔: la Q toma su lugar y su tamaño, y el destello, el de la Q. */
 body.tactil #abil.sin-ataque #atacar {
   display: none;
 }
-body.tactil .sin-ataque :is(#ab_q, #ab_w, #ab_e, #ab_r) {
-  width: 64px;
-  height: 64px;
-  padding-top: 9px;
-}
 body.tactil .sin-ataque #ab_q {
-  right: 74px;
-  bottom: 0;
-}
-body.tactil .sin-ataque #ab_w {
   right: 0;
-  bottom: 0;
+  width: 80px;
+  height: 80px;
+  padding-top: 12px;
 }
-body.tactil .sin-ataque #ab_e {
-  right: 74px;
-  bottom: 76px;
+body.tactil .sin-ataque #ab_q kbd {
+  font-size: 27px;
 }
-body.tactil .sin-ataque #ab_r {
-  right: 0;
-  bottom: 76px;
+body.tactil .sin-ataque #ab_q small {
+  font-size: 10.5px;
 }
 body.tactil #abil.sin-ataque .spl {
-  right: 148px;
+  right: 92px;
 }
 body.tactil #abil.sin-ataque .pots {
-  right: 212px;
+  right: 158px;
+}
+/* Pantalla muy baja (iPhone con la barra del navegador): más chicos, para que la R no tape el mapa. */
+@media (max-height: 360px) {
+  body.tactil :is(#atacar, .sin-ataque #ab_q) {
+    width: 72px;
+    height: 72px;
+  }
+  body.tactil :is(#ab_e, #ab_r) {
+    width: 52px;
+    height: 52px;
+    padding-top: 4px;
+  }
+  body.tactil #ab_e {
+    bottom: 79px;
+  }
+  body.tactil #ab_r {
+    bottom: 138px;
+  }
 }
 
 /* Pociones: abajo al centro, lejos de los pulgares */
