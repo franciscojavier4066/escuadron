@@ -315,6 +315,7 @@ export function clientTick(dt, now) {
       60: ['¡Llevas un sello! Corre al altar', '#f0abfc', 22],
       61: ['Sello en el altar: ' + Math.floor(v / 10) + '/' + (v % 10), '#4ade80', 24],
       62: ['¡Se cayó el sello!', '#ff3b5c', 22],
+      56: ['+' + v + ' gema de astucia', '#34d399', 20],
       19: ['-' + v, '#84cc16', 14],
     }[k];
     if (k === 9) {

@@ -3,6 +3,7 @@ import { MATERIALES } from '../mundos/materiales.js';
 import { CURM } from '../mundos/mapa.js';
 import { WORLDS } from '../mundos/mundos.js';
 import { ht } from './estado.js';
+import { botinDeMascotas } from './mascotas/botin.js';
 import { cofreFinal } from './terreno/arena.js';
 
 const DIFICIL = 1,
@@ -14,6 +15,7 @@ const entre = ([a, b]) => a + Math.floor(Math.random() * (b - a + 1));
 export function botinMapa(h) {
   const M = WORLDS[CURM.w].maps[CURM.m],
     df = h.df | 0;
+  botinDeMascotas(h);
   if (!M.oro || CURM.drag) return;
   for (const P of h.pl) {
     if (P.left) continue;

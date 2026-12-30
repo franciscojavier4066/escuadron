@@ -30,6 +30,7 @@ export function hostActions(P, s) {
     if (key !== P.lok) {
       P.lok = key;
       P.lo = lo;
+      P.masObjetos = Math.max(P.masObjetos | 0, lo.length); // quitárselos antes del jefe no da más suerte
       P.lq = Array.isArray(s.lq) ? s.lq : [];
       P.lg = Array.isArray(s.lg) ? s.lg : [];
       mkIt(P);

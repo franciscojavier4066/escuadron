@@ -50,6 +50,14 @@ export const MENU = [
       'Elige un rol y uno de sus héroes. El tanque aguanta, el soporte cura, y el luchador, el tirador y el mago hacen daño. Conviene no repetir rol: los monstruos se hacen más fuertes.',
   },
   {
+    id: 'mascotas',
+    pestana: 'heroe',
+    donde: ['#mascotas'],
+    titulo: 'Mascotas',
+    texto:
+      'Cada mundo tiene un animal que sale de un huevo de su jefe, desde Difícil. Lleva una: te da un bono y ataca sola. Aliméntala para que te acompañe y súbela de nivel con gemas de astucia y oro.',
+  },
+  {
     id: 'equipo',
     pestana: 'equipo',
     donde: ['#slots'],

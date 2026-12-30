@@ -8,7 +8,6 @@ import { DK, H, ht, setDK } from './estado.js';
 import { burnM, psnM } from './estados-alterados.js';
 import { soltar } from './suelo.js';
 import {
-  BASE_PASIVA,
   ESPACIOS_PASIVAS,
   FUERZA,
   FUERZA_COMBO,
@@ -18,6 +17,7 @@ import {
   RITMO,
   SVE,
   SVP,
+  danoBase,
   espaciosEnPartida,
 } from './pasivas-catalogo.js';
 import { SEGUNDOS_ELECCION, pasoEleccion } from './eleccion.js';
@@ -161,7 +161,7 @@ export function svTick(P, dt, h) {
   pasoEleccion(P, dt);
   if (P.dead || P.left || h.st !== 'play') return;
   const S = pstats(P),
-    B = BASE_PASIVA.fijo + BASE_PASIVA.porNivel * P.lvl + BASE_PASIVA.ataque * (S.atk + (S.ap || 0)),
+    B = danoBase(P.lvl, S),
     E = (e) => P.se.includes(e),
     ok = DK;
   setDK('sv');

@@ -12,6 +12,7 @@ import { armarBarra } from '../hud/barra/armar.js';
 import { cerrarPaneles } from '../hud/paneles.js';
 import { TITLE, setTITLE } from '../menu/titulo.js';
 import { olvidarAspectos } from './aspecto.js';
+import { olvidarMascotas } from './mascotas.js';
 import { kbMode } from './controles.js';
 import {
   G,
@@ -80,6 +81,7 @@ export function enterGame(g) {
   setG(g);
   setIdx(g.ps.indexOf(myPeer));
   olvidarAspectos();
+  olvidarMascotas();
   me.mid = g.mid;
   if (g.dup > 0)
     setTimeout(() => {

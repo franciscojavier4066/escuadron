@@ -46,6 +46,17 @@ const textoNivel = ({ subio, nivel, libres }) =>
   subio
     ? ` ⭐ ¡Subiste al nivel ${nivel} de jugador!${libres ? ` Tienes ${libres} ${libres === 1 ? 'punto' : 'puntos'} por repartir en el menú.` : ''}`
     : '';
+const paraMascotas = ({ huevo, repetido, gemas, alimento } = {}) => [
+  huevo && !repetido ? { texto: `🥚 Huevo de ${huevo.n}` } : null,
+  gemas ? { texto: `💚 ${gemas} ${gemas === 1 ? 'gema' : 'gemas'} de astucia` } : null,
+  alimento ? { texto: `🍖 ${alimento} de alimento` } : null,
+];
+const textoMascotas = ({ huevo, repetido, hambrienta }) =>
+  [
+    huevo && !repetido ? ` 🥚 ¡Te salió un huevo de ${huevo.n}! Ábrelo en Héroe.` : '',
+    repetido ? ` 🥚 Ya tenías el huevo de ${huevo.n}: se cambió por alimento.` : '',
+    hambrienta ? ` 🍖 Tu ${hambrienta.n} tiene hambre: aliméntala en Héroe o no irá a la próxima misión.` : '',
+  ].join('');
 function tarjetas(st, cobro) {
   const [fisico, magico, verdadero, recibido, curacion, escudos, caidas] = cuentas(st),
     perdioOro = cobro && cobro.oroGanado < cobro.oro;
@@ -89,7 +100,8 @@ export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas, enSala }) {
       (mapa ? mapa + ': ' : '') +
       (pvp || g.pvt > 0 ? textoEnfrentamiento(g, g.pl[yo], victoria) : textoMision(g, cobro, zonas)) +
       (cobro?.reliquia ? textoReliquia(cobro.reliquia) : '') +
-      (cobro ? textoNivel(cobro.jugador) : ''),
+      (cobro ? textoNivel(cobro.jugador) : '') +
+      (cobro?.mascotas ? textoMascotas(cobro.mascotas) : ''),
     tarjetas: tarjetas(st, cobro),
     objetos: botinDe(st).map(({ it, q }) => ({ it, calidad: q ? { n: QN[q], c: QC[q] } : null })),
     materiales: [
@@ -99,6 +111,7 @@ export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas, enSala }) {
         const n = +(st[39] || [])[i] || 0;
         return n ? { texto: `❄ ${n} ${n === 1 ? M.n : M.varios}` } : null;
       }),
+      ...paraMascotas(cobro?.mascotas),
       ...GK.map((k, i) => (+piedras[i] ? { piedra: k, texto: ` ${+piedras[i]} ${GEMS[k].n}` } : null)),
     ].filter(Boolean),
     equipo: equipo(g),

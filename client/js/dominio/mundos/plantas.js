@@ -38,7 +38,7 @@ const CUERPO = 30,
 
 const lejos = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // En una arena queda dentro del último círculo; en la Vigilia, cerca del campamento. En lo demás, una en cada zona.
-function sitio(R, z) {
+export function sitioEnZona(R, z) {
   const enCirculo = (c, r0, r1) => {
     const a = R() * 6.283,
       d = r0 + R() * (r1 - r0);
@@ -57,7 +57,7 @@ export function lugaresDePlantas(mid, tipo, ocupados = []) {
     L = [];
   for (let z = 0; z < cuantas(tipo); z++)
     for (let k = 0; k < INTENTOS; k++) {
-      const p = sitio(R, z),
+      const p = sitioEnZona(R, z),
         exige = k < INTENTOS * 0.75;
       if (!sueloLibre(p, CUERPO, mid) || (CURM.vigilia && estorbaDefensa({ ...p, r: CUERPO }))) continue;
       if (
