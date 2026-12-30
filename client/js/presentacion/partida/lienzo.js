@@ -9,16 +9,18 @@ const ALTO_VISIBLE = 500, // en un celular la cámara se aleja hasta ver esta al
 export let W = 800,
   H2 = 600,
   ZOOM = 1,
+  ESCALA = 1, // píxeles del lienzo por unidad del mapa
   ORILLA_DERECHA = 0; // lo que se come la cámara o la esquina redonda del celular, en unidades del mapa
 function resize() {
   const d = Math.min(2, devicePixelRatio || 1);
   ZOOM = tactil() ? Math.max(ACERCADO_MINIMO, Math.min(1, innerHeight / ALTO_VISIBLE)) : 1;
+  ESCALA = d * ZOOM;
   W = innerWidth / ZOOM;
   H2 = innerHeight / ZOOM;
   ORILLA_DERECHA = (innerWidth - $('orillas').getBoundingClientRect().right) / ZOOM;
   cv.width = innerWidth * d;
   cv.height = innerHeight * d;
-  cx.setTransform(d * ZOOM, 0, 0, d * ZOOM, 0, 0);
+  cx.setTransform(ESCALA, 0, 0, ESCALA, 0, 0);
 }
 // Dónde cae en el lienzo un elemento de la página.
 export function rectEnLienzo(el) {
