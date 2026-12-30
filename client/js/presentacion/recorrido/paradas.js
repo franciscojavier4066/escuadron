@@ -55,7 +55,7 @@ export const MENU = [
     donde: ['#mascotas'],
     titulo: 'Mascotas',
     texto:
-      'Cada mundo tiene un animal que sale de un huevo de su jefe, desde Difícil. Lleva una: te da un bono y ataca sola. Aliméntala para que te acompañe y súbela de nivel con gemas de astucia y oro.',
+      'Cada mundo tiene un animal que sale de un huevo de su jefe, desde Difícil. Lleva una: te da un bono y ataca sola. Aliméntala para que te acompañe y súbela de nivel con oro y gemas de astucia: con menos objetos puestos, más suerte de que salgan.',
   },
   {
     id: 'equipo',

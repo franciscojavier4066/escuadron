@@ -92,6 +92,15 @@ export const ASTUCIA = {
 };
 export const probAstucia = (df, objetos) =>
   ASTUCIA.prob[df] ? ASTUCIA.prob[df] + ASTUCIA.porObjetoMenos * Math.max(0, DIF[df].sl - objetos) : 0;
+// Para explicarla en los menús: por cada dificultad que las suelta, la suerte con todo puesto, con `objetos` y sin ninguno.
+export const tablaAstucia = (objetos = 0) =>
+  DIF.map((D, df) => ({
+    n: D.n,
+    maximo: D.sl,
+    llena: probAstucia(df, D.sl),
+    tuya: probAstucia(df, Math.min(objetos, D.sl)),
+    vacia: probAstucia(df, 0),
+  })).filter((f) => f.llena);
 
 export const lugarDeMascota = (mundo) => MASCOTAS.findIndex((M) => M.mundo === mundo);
 export const mascotaDe = (mundo) => MASCOTAS[lugarDeMascota(mundo)] || null;

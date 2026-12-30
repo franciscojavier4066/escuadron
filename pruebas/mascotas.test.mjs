@@ -11,9 +11,11 @@ import {
   mapaDelHuevo,
   mundoDe,
   probAstucia,
+  tablaAstucia,
 } from '../client/js/dominio/mascotas/catalogo.js';
 import { ALIMENTO } from '../client/js/dominio/mundos/alimento.js';
 import { sueloLibre } from '../client/js/dominio/mundos/escondites.js';
+import { DIF } from '../client/js/dominio/mundos/dificultad.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
@@ -246,4 +248,14 @@ test('menú: abrir, llevar, comprar, alimentar y subir de nivel', () => {
   assert.equal(p.masc.lleva, '');
   assert.equal(guardados, 7);
   assert.equal(costoDeNivel(NIVEL_MASCOTA), null);
+});
+
+test('la tabla de la suerte dice que con menos objetos salen más gemas, y solo desde Difícil', () => {
+  const filas = tablaAstucia(4);
+  assert.deepEqual(
+    filas.map((f) => f.n),
+    DIF.slice(1).map((D) => D.n),
+  );
+  assert.equal(filas[0].llena, 0.2);
+  for (const f of filas) assert.ok(f.vacia > f.tuya && f.tuya > f.llena, f.n);
 });

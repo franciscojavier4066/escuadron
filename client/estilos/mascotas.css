@@ -25,6 +25,54 @@
   padding: 8px 12px;
   font-size: 14.5px;
 }
+/* Suerte de las gemas de astucia; también sale en la Enciclopedia. */
+.mas {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 2px solid #34d399;
+  background: var(--deep);
+}
+.mas p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.mas p b {
+  color: #34d399;
+  font-size: 16px;
+}
+.mas img {
+  flex: none;
+  image-rendering: pixelated;
+}
+.mas table {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.mas th,
+.mas td {
+  padding: 4px 6px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.mas thead th {
+  border-top: 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+.mas th:first-child {
+  text-align: left;
+}
+.mas .tu {
+  color: #34d399;
+  font-weight: 700;
+}
 .mag {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));

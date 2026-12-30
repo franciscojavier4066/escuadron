@@ -5,14 +5,12 @@ import {
   costoDeNivel,
   lugarDelHuevo,
   mascotaDe,
-  probAstucia,
+  tablaAstucia,
   textoBonoMascota,
 } from '../../../dominio/mascotas/catalogo.js';
-import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { abrirHuevo, alimentar, alternarMascota, comprarAlimento, subirMascota } from '../../../dominio/perfil/mascotas.js';
 
 const gemas = (n) => `${n} ${n === 1 ? 'gema' : 'gemas'}`;
-const porciento = (v) => Math.round(v * 100) + ' %';
 
 // Las mascotas de la sección Héroe: abrir huevos, elegir cuál va, alimentarla y subirla de nivel.
 export function crearMascotasVM({ leer, guardar }) {
@@ -69,12 +67,8 @@ export function crearMascotasVM({ leer, guardar }) {
         gemas: p.masc.gemas,
         precio: HAMBRE.precio,
         puedeComprar: p.gold >= HAMBRE.precio,
-        suerte: `Una gema de astucia sale al vencer al jefe de un mapa. Con tus ${p.lo.length} objetos puestos: ${DIF.map(
-          (D, df) => [D.n, probAstucia(df, Math.min(p.lo.length, D.sl))],
-        )
-          .filter(([, v]) => v)
-          .map(([n, v]) => `${n} ${porciento(v)}`)
-          .join(', ')}. Con menos objetos, más suerte.`,
+        objetos: p.lo.length,
+        suerte: tablaAstucia(p.lo.length),
         fichas: MASCOTAS.map((M) => ficha(p, M)),
       };
     },
