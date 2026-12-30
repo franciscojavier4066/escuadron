@@ -8,6 +8,7 @@ import { pstats } from './estadisticas.js';
 import { DK, ht, pst } from './estado.js';
 import { addCold, addFire, addPoison, frenar } from './estados-alterados.js';
 import { spawnMon } from './grupos.js';
+import { HERIDA, ROTURA } from './habilidades/control.js';
 
 export const pvSpots = () => [
   [320, 320],
@@ -49,6 +50,20 @@ export function pvHit(m, amt, P, S) {
   if (m.slow > 0) {
     frenar(Q, Math.min(2, m.slow));
     m.slow = 0;
+  }
+  // La herida, la armadura rota y la ceguera se quedan en el héroe: su sombra es nueva en cada paso.
+  for (const [k, veces] of [
+    ['her', HERIDA],
+    ['rota', ROTURA],
+  ]) {
+    if (m[k] > 0) Q.bf[k] = Math.max(Q.bf[k] || 0, m[k]);
+    else if (Q.bf[k] > 0) amt *= veces;
+    m[k] = 0;
+  }
+  if (m.cg > 0) Q.bf.cg = Math.max(Q.bf.cg || 0, m.cg);
+  if (DK === 'b' && P.bf.cg > 0) {
+    ht(Q.x, Q.y - 30, 0, 15);
+    return;
   }
   const mg = CLS(P.rl) === 'soporte' || CLS(P.rl) === 'mago';
   if (S && Math.random() < S.crit) amt *= 1.75;

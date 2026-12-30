@@ -1,6 +1,6 @@
 import { PASOS } from '../../dominio/entrenamiento/pasos.js';
 import { RKI, rkCap, rkPts } from '../../dominio/heroes/habilidades.js';
-import { ROLES } from '../../dominio/heroes/heroes.js';
+import { KITS } from '../../dominio/heroes/kits/index.js';
 import { TEXTOS } from './textos.js';
 import { TEXTOS_TACTIL } from './textos-tactil.js';
 
@@ -19,7 +19,7 @@ export const listaTeclas = (ks) => ks.map((k) => `[${k.toUpperCase()}]`).join(' 
 export function vistaTutorial({ tu, teclado, tactil = false, auto, heroe, nivel, rangos, pociones, tiendaAbierta }) {
   const [i, avance, meta, , , cumplido] = tu,
     { id } = PASOS[i],
-    habilidades = ROLES[heroe].ab,
+    habilidades = KITS[heroe],
     k = TECLAS.find((t) => rangos[RKI[t]] > 0) || 'q',
     {
       titulo,
@@ -28,9 +28,9 @@ export function vistaTutorial({ tu, teclado, tactil = false, auto, heroe, nivel,
     } = (tactil ? TEXTOS_TACTIL : TEXTOS)[id]({
       teclado,
       auto,
-      aprendida: { tecla: k.toUpperCase(), nombre: habilidades[k][0] },
+      aprendida: { tecla: k.toUpperCase(), nombre: habilidades[k].n },
       mejorables: listaTeclas(mejorables(nivel, rangos)),
-      definitiva: habilidades.r[0],
+      definitiva: habilidades.r.n,
       pociones,
       tiendaAbierta,
     }),

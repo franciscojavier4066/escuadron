@@ -12,15 +12,18 @@ import { turnoPropio } from './glaciar/enemigos.js';
 import { llamarAyudantes, pasoAcechador, pasoColoso, pasoDragon, pasoSenorDelAbismo } from './jefes.js';
 import { ataquesJefe, esJefeDeMundo } from './jefes-mundos.js';
 import { ataquesGuardian } from './meteorito-guardianes.js';
+import { pasoControl, ritmoDe } from './habilidades/control.js';
+import { muroEntre } from './habilidades/zonas.js';
 import { objetivoDe } from './objetivo.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
 import { prisa } from './tiempo.js';
 import { asediar } from './vigilia/asediar.js';
 
-// Quemaduras y veneno sobre los monstruos.
+// Quemaduras, veneno y sangrado sobre los monstruos.
 export function pasoQuemaduras(h, dt) {
   for (const m of h.mons) {
     if (m.pv) continue;
+    pasoControl(m, dt);
     if (m.burn > 0 && m.hp > 0) {
       m.burn -= dt;
       m.hp -= m.bd * dt;
@@ -32,6 +35,12 @@ export function pasoQuemaduras(h, dt) {
       m.hp -= m.vd * dt;
       if (m.vp) pst(m.vp).t += m.vd * dt;
       if (m.hp <= 0) killMon(m, m.vp && !m.vp.left ? m.vp : null);
+    }
+    if (m.sg > 0 && m.hp > 0 && !(m.fly > 0) && !(m.sub > 0)) {
+      m.sg -= dt;
+      m.hp -= m.sgd * dt;
+      pst(m.sgp).t += m.sgd * dt;
+      if (m.hp <= 0) killMon(m, m.sgp.left ? null : m.sgp);
     }
   }
 }
@@ -83,8 +92,8 @@ function pasoMonstruo(h, m, live, dt) {
     dy = T.y - m.y,
     d = Math.hypot(dx, dy) || 1,
     sp = m.sp * (m.slow > 0 ? 0.5 : 1),
-    // Con una roca en medio su disparo no llega: se acerca hasta tener tiro limpio.
-    sinTiro = D.ranged && tapado(m.x, m.y, T.x, T.y, h.mid),
+    // Con una roca o un muro de ceniza en medio su disparo no llega: se acerca hasta tener tiro limpio.
+    sinTiro = D.ranged && (tapado(m.x, m.y, T.x, T.y, h.mid) || muroEntre(m.x, m.y, T.x, T.y)),
     want = sinTiro ? 0 : D.ranged || D.caster ? D.rng * 0.75 : m.r + 14;
   if (d > want) {
     avanzar(h, m, T.x, T.y, sp, dt);
@@ -115,7 +124,7 @@ function pasoMonstruo(h, m, live, dt) {
   if (m.t === 'J') pasoColoso(h, m, live, dt);
 }
 export function pasoMonstruos(h, live, dt) {
-  for (const m of h.mons) pasoMonstruo(h, m, live, dt * prisa(h, m));
+  for (const m of h.mons) pasoMonstruo(h, m, live, dt * prisa(h, m) * ritmoDe(m));
   separarMonstruos(h);
 }
 // Que no se encimen ni atraviesen rocas o portones. Los que vuelan o van saltando sí pasan sobre las rocas.

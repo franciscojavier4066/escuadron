@@ -2,6 +2,7 @@ import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
 import { heroImg } from '../../graficos/heroes-sprites.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
+import { fichaHtml } from './ficha.js';
 import { crearHeroeVM } from './viewmodel.js';
 
 const vm = crearHeroeVM(perfil);
@@ -23,11 +24,7 @@ export function pintarHeroe() {
     .join('');
   $('kit').innerHTML =
     `<div><kbd>P</kbd><span><b>Pasiva · ${s.pasiva[0]}</b>${s.pasiva[1]}</span></div><div><kbd>🖱</kbd><span><b>Ataque básico</b>${s.basico}</span></div>` +
-    s.habilidades
-      .map(
-        (a) => `<div class="${a.definitiva ? 'ult' : ''}"><kbd>${a.tecla}</kbd><span><b>${a.titulo}</b>${a.texto}</span></div>`,
-      )
-      .join('');
+    s.habilidades.map(fichaHtml).join('');
 }
 export const pintarNombre = () => ($('pname').value = vm.estado().nombre);
 

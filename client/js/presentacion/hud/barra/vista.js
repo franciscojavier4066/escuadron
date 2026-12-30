@@ -29,7 +29,7 @@ const objetoHtml = ({ it, activo, efectividad, estado }) =>
 const estadisticaHtml = (e) => `<b title="${e.n}: ${e.v}" style="--c:${e.c}">${STI[e.icono]}<span>${e.v}</span></b>`;
 
 function pintarRecarga(el, { recarga, texto }) {
-  el.querySelector('.cd').style.height = recarga + '%';
+  el.querySelector('.cd').style.setProperty('--falta', recarga);
   el.querySelector('.t').textContent = texto;
 }
 function pintarHabilidad(a) {
@@ -38,7 +38,7 @@ function pintarHabilidad(a) {
   el.classList.toggle('lock', a.bloqueada);
   el.classList.toggle('can', a.sePuedeSubir);
   el.classList.toggle('noen', a.sinEnergia);
-  el.querySelector('.up').textContent = a.botonSubir;
+  el.querySelector('.up').innerHTML = a.botonSubir.replace(/ (.+)/, ' <span>$1</span>');
   el.querySelector('.rk').innerHTML = Array.from(
     { length: a.rangoMax },
     (_, i) => `<i class="${i < a.rango ? 'on' : ''}"></i>`,

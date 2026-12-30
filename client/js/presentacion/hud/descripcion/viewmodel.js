@@ -1,4 +1,4 @@
-import { ROLES } from '../../../dominio/heroes/heroes.js';
+import { KITS } from '../../../dominio/heroes/kits/index.js';
 import { costTxt } from '../../textos.js';
 
 // Lo que dice el recuadro al pasar el mouse por una habilidad. `k` es q, w, e, r o j (destello).
@@ -10,11 +10,11 @@ export function descripcionHabilidad({ heroe, k, teclado, dano = '' }) {
       texto: `Te lanzas en línea recta ${teclado ? 'hacia donde caminas' : 'hacia el cursor'}. Mientras dura esquivas golpes y proyectiles.`,
       dano: '',
     };
-  const [titulo, recarga, texto] = ROLES[heroe].ab[k];
+  const { n, cd, d } = KITS[heroe][k];
   return {
-    titulo,
-    nota: `${k.toUpperCase()} · recarga ${recarga} s · ${costTxt(heroe, k)}${k === 'r' ? ' · desde nivel 6' : ''}`,
-    texto,
+    titulo: n,
+    nota: `${k.toUpperCase()} · recarga ${cd} s · ${costTxt(heroe, k)}${k === 'r' ? ' · desde nivel 6' : ''}`,
+    texto: d,
     dano,
   };
 }

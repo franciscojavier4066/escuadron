@@ -3,6 +3,7 @@ import { WW } from '../../dominio/comun/constantes.js';
 import { clamp } from '../../dominio/comun/util.js';
 import { RKI } from '../../dominio/heroes/habilidades.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
+import { KITS } from '../../dominio/heroes/kits/index.js';
 import { MATERIALES } from '../../dominio/mundos/materiales.js';
 import { CURM, WH, gateY, pushOut } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
@@ -17,11 +18,13 @@ import { $ } from '../comun/dom.js';
 import { tactil } from '../comun/tactil.js';
 import { setToastT, toast, toastT } from '../comun/toast.js';
 import { burst, spawnFx } from '../efectos/crear.js';
+import { pasoAgenda } from '../efectos/agenda.js';
 import { impactosDeLluvia } from '../efectos/lluvia-meteoritos.js';
 import { animarSalto } from '../efectos/salto-monstruos.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { svEvents } from '../hud/pasivas.js';
-import { basicoAutomatico, doAct, mouseWorld, sendAct } from './acciones.js';
+import { basicoAutomatico, doAct, sendAct } from './acciones.js';
+import { mouseWorld } from './apuntar.js';
 import { blancoAuto } from './automatico.js';
 import { achLive, itemLive } from './avisos.js';
 import { direccion, kbAim, kbPt, sinCursor } from './controles.js';
@@ -51,6 +54,7 @@ import {
   setShake,
   setTXT,
 } from './estado.js';
+import { pasoSaltoHabilidad } from './salto-habilidad.js';
 import { finish } from './terminar.js';
 import { arrastrar, caminar, irA, respetarJaula } from './terreno.js';
 import { sfx } from '../sonido/efectos.js';
@@ -70,7 +74,6 @@ export function cdLocal(k) {
       Math.min(
         1.9,
         (st[14] & 1 ? 1.3 : 1) *
-          (st[14] & 16 ? 1.6 : 1) *
           (1 + 0.15 * ((st[20] || [])[1] || 0) + RUL.as) *
           (st[14] & 64 ? 1.2 : 1) *
           (st[14] & 2048 ? 1.2 : 1) *
@@ -78,7 +81,7 @@ export function cdLocal(k) {
           (1 + ((st[34] || [])[1] || 0) / 100),
       )
     );
-  return (1 - 0.05 * Math.max(0, ((st[24] || [])[RKI[k]] || 1) - 1)) * R.ab[k][1] * (1 - st[12] / 100);
+  return (1 - 0.05 * Math.max(0, ((st[24] || [])[RKI[k]] || 1) - 1)) * KITS[me.rl][k].cd * (1 - st[12] / 100);
 }
 export function posOf(i) {
   const peer = G.ps[i];
@@ -138,6 +141,7 @@ export function clientTick(dt, now) {
         L.bs = Math.min(0.3, cdLocal('b') * 0.4);
       }
     } else if (L.bs > 0) L.bs -= dt;
+    pasoSaltoHabilidad(dt);
     if (L.jt > 0) {
       L.jt -= dt;
       L.x += L.jvx * dt;
@@ -149,7 +153,6 @@ export function clientTick(dt, now) {
         rapidez =
           R.sp *
           (1 + 0.12 * ((st[20] || [])[5] || 0) + RUL.ms + ((st[34] || [])[0] || 0) / 100) *
-          (st[14] & 128 ? 1.6 : 1) *
           (st[14] & 256 ? 0.7 : 1) *
           (st[14] & 512 ? 1.1 : 1);
       const antes = { x: L.x, y: L.y };
@@ -174,6 +177,7 @@ export function clientTick(dt, now) {
     }
   } else {
     L.mv = false;
+    L.salto = null;
     L.jt = 0;
     L.wu = 0;
     L.bs = 0;
@@ -184,6 +188,7 @@ export function clientTick(dt, now) {
   me.x = L.x;
   me.y = L.y;
   svEvents();
+  pasoAgenda(dt);
   // otros pilotos: interpolación y acciones
   G.ps.forEach((peer, i) => {
     if (peer === myPeer) return;
@@ -211,9 +216,8 @@ export function clientTick(dt, now) {
       return;
     }
     for (const a of acts) {
-      if (Array.isArray(a) && +a[0] > seenAct[peer]) {
-        spawnFx(i, G.rl[i], a[1], v.x, v.y, +a[2], +a[3], s.au);
-      }
+      // Sus habilidades llegan como evento del anfitrión; el básico, por su presencia.
+      if (Array.isArray(a) && +a[0] > seenAct[peer] && a[1] === 'b') spawnFx(i, G.rl[i], v.x, v.y, +a[2], +a[3], s.au);
     }
     seenAct[peer] = Math.max(seenAct[peer], top);
   });
@@ -306,6 +310,8 @@ export function clientTick(dt, now) {
       47: ['-' + v, '#7dd3fc', 14],
       48: ['¡Quemado!', '#fb923c', 17],
       49: ['¡Congelado!', '#bae6fd', 20],
+      57: ['¡Limpio!', '#4ade80', 17],
+      58: ['¡Bloqueado!', '#e7cfa3', 18],
       50: ['¡Helado!', '#7dd3fc', 16],
       51: [nombreMaterial(v), MATERIALES[Math.floor(v / 100)]?.c, 20],
       54: ['¡' + (Object.values(MON)[v]?.n || 'Subjefe') + '!', '#fb7185', 24],

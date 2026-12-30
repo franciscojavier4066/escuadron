@@ -1,0 +1,58 @@
+// Voltra, maga de rayo: la electricidad salta de un enemigo a otro.
+export default {
+  q: {
+    n: 'Descarga',
+    cd: 5,
+    en: 50,
+    prep: 0.15,
+    alcance: 640,
+    busca: 200,
+    saltos: 4,
+    salta: 260,
+    baja: 0.85,
+    dmg: [1.4, 40, 9],
+    d: (a) =>
+      `Un arco eléctrico pega al enemigo más cercano al cursor y salta hasta a ${a.saltos} más que estén cerca, cada vez con un poco menos de fuerza.`,
+  },
+  w: {
+    n: 'Jaula estática',
+    cd: 12,
+    en: 65,
+    prep: 0.2,
+    alcance: 560,
+    radio: 150,
+    redonda: 1,
+    dura: 4,
+    aturde: 0.9,
+    repite: 1.5,
+    dmg: [0.8, 30, 7],
+    d: (a) =>
+      `Un anillo eléctrico queda ${a.dura} s en el cursor. El enemigo que cruce el borde, para entrar o salir, recibe daño y queda aturdido.`,
+  },
+  e: {
+    n: 'Salto de chispa',
+    cd: 12,
+    en: 55,
+    prep: 0.15,
+    dura: 1.8,
+    radio: 135,
+    redonda: 1,
+    atrae: 420,
+    salto: { hacia: 'cursor', alcance: 380, v: 2400 },
+    dmg: [0.9, 32, 7],
+    d: 'Te teletransportas hacia el cursor y dejas un clon eléctrico. Los enemigos comunes atacan al clon, que al final estalla.',
+  },
+  r: {
+    n: 'Tormenta en cadena',
+    cd: 55,
+    en: 155,
+    prep: 0.35,
+    alcance: 760,
+    rebotes: 10,
+    salta: 420,
+    aturde: 0.5,
+    dmg: [1.7, 105, 16],
+    d: (a) =>
+      `Un rayo rebota hasta ${a.rebotes} veces y aturde. Busca primero a élites y jefes, y vuelve a ellos entre salto y salto con la mitad de fuerza.`,
+  },
+};

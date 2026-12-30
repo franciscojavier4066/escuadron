@@ -1,7 +1,10 @@
+import { ROLES, ROLE_IDS } from '../../../dominio/heroes/heroes.js';
 import { coleccionReliquias } from '../../../dominio/perfil/reliquias.js';
+import { fichasDeHabilidades } from '../heroe/viewmodel.js';
 
 const PESTANAS = [
   ['jug', 'Cómo se juega'],
+  ['hero', 'Héroes'],
   ['obj', 'Objetos'],
   ['mej', 'Cómo evolucionan'],
   ['drag', 'Set de Dragón'],
@@ -15,6 +18,9 @@ const PESTANAS = [
   ['otr', 'Pociones, cofres y runas'],
   ['sv', 'Pasivas ?'],
 ];
+
+// Los 10 héroes con su pasiva y sus habilidades.
+const heroes = () => ROLE_IDS.map((id) => ({ id, n: ROLES[id].hn, pasiva: ROLES[id].pas, habilidades: fichasDeHabilidades(id) }));
 
 // Qué pestaña está abierta y lo que el jugador ya tiene; los textos fijos están en cada sección.
 export function crearEnciclopediaVM({ leer, leerCombinaciones, leerEvoluciones = () => [] }) {
@@ -35,6 +41,7 @@ export function crearEnciclopediaVM({ leer, leerCombinaciones, leerEvoluciones =
         evoluciones: leerEvoluciones(),
         reliquias: coleccionReliquias(p),
         mascotas: p.masc,
+        heroes: heroes(),
       };
     },
   };

@@ -5,6 +5,7 @@ import { MON } from '../mundos/monstruos.js';
 import { hastaRoca, tapado } from '../mundos/obstaculos.js';
 import { buscarPuesto, puestoTras } from '../mundos/puestos-de-tiro.js';
 import { addCold, addFire, addPoison, descargar, romperEscudos } from './estados-alterados.js';
+import { muroEntre } from './habilidades/zonas.js';
 import { nivelDeZona, spawnMon } from './grupos.js';
 import { svEvt } from './pasivas.js';
 import { avanzar } from './saltos.js';
@@ -66,7 +67,7 @@ export function pasoFrancotiradores(h) {
 const alAlcance = (m, P) => !P.dead && !P.left && !P.bd && lejos(m, P) < FRANCO.alcance;
 // A quién le puede dar: al que persigue o, si no persigue a nadie, al más cercano. Provocar manda, como con los demás enemigos.
 function blanco(h, m, live) {
-  const ve = (P) => alAlcance(m, P) && !tapado(m.x, m.y, P.x, P.y, h.mid);
+  const ve = (P) => alAlcance(m, P) && !tapado(m.x, m.y, P.x, P.y, h.mid) && !muroEntre(m.x, m.y, P.x, P.y);
   if (m.taunt > 0 && m.tp && ve(m.tp)) return m.tp;
   if (m.caza) return ve(m.caza) ? m.caza : null;
   const P = live.filter(ve).reduce((a, Q) => (!a || lejos(m, Q) < lejos(m, a) ? Q : a), null);

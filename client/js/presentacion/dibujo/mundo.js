@@ -29,8 +29,9 @@ import { dibujarDisparosTorres, dibujarEstructuras, dibujarFlechasVigilia, dibuj
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
 import { drawMonster } from './monstruos.js';
 import { drawShipFx } from './nave.js';
+import { dibujarSombras } from './sombras.js';
 import { deadArrows, drawBoulder, drawChest, drawMeteor } from './objetos.js';
-import { PXC, PXQ, drawFXpx } from '../efectos/dibujar.js';
+import { PXC, PXQ, dibujarSueloHabilidades, drawFXpx } from '../efectos/dibujar.js';
 import { avisoDeSuelo } from '../graficos/ambientes.js';
 import { SLOTC, drawFig } from '../graficos/figuras.js';
 import { drawHeroSpr } from '../graficos/heroes-sprites.js';
@@ -297,6 +298,7 @@ export function drawWorld(t, dt) {
       }
       cx.restore();
     }
+    dibujarSueloHabilidades(cx, t);
     dibujarLaseres(t);
     for (const v of MV.values()) drawMonster(v, t);
     dibujarRifles();
@@ -324,6 +326,7 @@ export function drawWorld(t, dt) {
     }
     cx.shadowBlur = 0;
     dibujarMascotas(t, dt);
+    dibujarSombras(t);
     G.ps.forEach((_, i) => drawPlayer(i, posOf(i), t));
     dibujarSellosLlevados(t);
     for (const p of G.sp || []) {

@@ -4,6 +4,7 @@ import { abrirVentana, subirVentana } from '../../comun/ventana.js';
 import { combinaciones } from '../../hud/combinaciones/modelo.js';
 import { perfil } from '../perfil.js';
 import { comoSeJuega } from './como-se-juega.js';
+import { heroes } from './heroes.js';
 import { mapas, monstruos } from './mundo.js';
 import { mascotas } from './mascotas.js';
 import { calidades, objetos, piedras } from './objetos.js';
@@ -19,6 +20,7 @@ const vm = crearEnciclopediaVM({
 });
 const SECCIONES = {
   jug: comoSeJuega,
+  hero: heroes,
   obj: objetos,
   mej: calidades,
   drag: setDragon,

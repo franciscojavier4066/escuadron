@@ -1,0 +1,51 @@
+// Kael, luchador de sangre: paga con vida y gana más cuanto más herido está.
+export default {
+  q: {
+    n: 'Tajo carmesí',
+    cd: 6,
+    en: 0,
+    vida: 0.09,
+    prep: 0.15,
+    largo: 175,
+    apertura: 0.9,
+    herida: 4,
+    dmg: [1.5, 38, 8],
+    d: (a) =>
+      `Cortas hacia el frente con tu propia sangre. Abre una herida ${a.herida} s: el herido sangra y recibe 15 % más daño de todos.`,
+  },
+  w: {
+    n: 'Velo de sangre',
+    cd: 12,
+    en: 0,
+    vida: 0.05,
+    prep: 0.15,
+    dura: 4,
+    parte: 0.5,
+    escudo: 3,
+    d: (a) => `Durante ${a.dura} s, la mitad de la vida que te quiten los golpes vuelve como un escudo de ${a.escudo} s.`,
+  },
+  e: {
+    n: 'Salto degollador',
+    cd: 9,
+    en: 0,
+    vida: 0.07,
+    prep: 0.15,
+    salto: { hacia: 'espalda', alcance: 380, v: 1700 },
+    dmg: [1.6, 45, 8],
+    d: 'Apareces a la espalda del enemigo más cercano al cursor y le das un golpe que siempre es crítico.',
+  },
+  r: {
+    n: 'Pacto escarlata',
+    cd: 55,
+    en: 0,
+    vida: 0.12,
+    prep: 0.35,
+    radio: 260,
+    redonda: 1,
+    cura: 0.15,
+    tope: 0.35,
+    dmg: [2.2, 130, 20],
+    d: (a) =>
+      `Tu sangre estalla a tu alrededor. Hace más daño según la vida que te falte, hasta el doble, y te devuelve ${a.cura * 100} % de ese daño como vida.`,
+  },
+};

@@ -181,28 +181,51 @@
 }
 .ab.mini {
   width: 58px;
-  min-height: 0;
   height: 44px;
   padding: 3px 2px;
 }
 .ab.mini kbd {
-  font-size: 14px;
+  display: block;
+  font: 700 14px 'Chakra Petch';
 }
 .ab.mini small {
   font-size: 9.5px;
 }
+/* El icono manda: la tecla va en su esquina, y nombre, costo y daño debajo. */
 .ab {
+  --marco: #ff7a1a66;
   position: relative;
   background: #0d1330e6;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 6px 6px 5px;
+  padding: 4px 4px 5px;
   text-align: center;
-  min-height: 62px;
 }
-.ab kbd {
-  font: 700 18px 'Chakra Petch';
+.ab .arte {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 3px;
+  border: 2px solid var(--marco);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ab .arte svg {
   display: block;
+  width: 100%;
+  height: 100%;
+}
+.ab:not(.mini) kbd {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  min-width: 20px;
+  padding: 1px 4px;
+  border-radius: 9px 0 8px;
+  background: #0d1330;
+  border: 1px solid var(--line);
+  font: 700 14px/1.2 'Chakra Petch';
 }
 .ab small {
   display: block;
@@ -212,26 +235,45 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.ab .nom {
+  color: var(--ink);
+  /* Dos líneas siempre reservadas: un nombre largo no se corta ni desalinea las casillas. */
+  display: grid;
+  place-items: center;
+  min-height: 2.3em;
+  line-height: 1.15;
+  white-space: normal;
+}
+/* La recarga se abre como un reloj: --falta es lo que le queda, de 100 a 0. */
 .ab .cd {
+  --falta: 0;
   position: absolute;
-  inset: auto 0 0 0;
-  background: #000a;
-  border-radius: 9px;
-  height: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(#0000 calc(100% - var(--falta) * 1%), #060918c4 0);
 }
 .ab .t {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  font: 700 20px 'Chakra Petch';
+  font: 700 24px 'Chakra Petch';
   color: #fff;
+  text-shadow:
+    0 0 4px #000,
+    0 1px 3px #000;
+}
+.ab.mini .t {
+  font-size: 20px;
 }
 .ab.ult {
-  border-color: var(--acc);
+  --marco: #ffd166;
 }
-.ab.lock {
-  opacity: 0.45;
+.ab.lock .arte svg {
+  filter: grayscale(0.9) brightness(0.55);
+}
+.ab.lock small {
+  opacity: 0.6;
 }
 #potbar {
   right: 12px;
@@ -417,7 +459,7 @@
   display: flex;
   gap: 2px;
   justify-content: center;
-  margin-top: 3px;
+  margin-bottom: 2px;
 }
 .ab .rk i {
   width: 7px;
@@ -455,7 +497,6 @@
   padding-top: 34px;
 }
 .ab.can {
-  opacity: 1;
   border-color: #ffb066;
   box-shadow: 0 0 10px #ffb06655;
 }
@@ -467,8 +508,11 @@
   color: #60a5fa;
   font-size: 10.5px;
   line-height: 1.2;
+  font-size: 10.5px;
+  letter-spacing: -0.02em;
 }
 .ab.noen {
+  --marco: #60a5fa;
   border-color: #60a5fa88;
 }
 .ab.nef {

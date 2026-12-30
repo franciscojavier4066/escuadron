@@ -1,5 +1,6 @@
 import { me } from '../../../datos/sala.js';
 import { $ } from '../../comun/dom.js';
+import { iconoHabilidad } from '../../graficos/habilidades/index.js';
 import { kbMode } from '../../partida/controles.js';
 import { G } from '../../partida/estado.js';
 import { descripcionHabilidad } from './viewmodel.js';
@@ -29,7 +30,7 @@ function alMover(e) {
   const k = el.id.replace('ab_', ''),
     s = descripcionHabilidad({ heroe: me.rl, k, teclado: kbMode(), dano: $('dm_' + k)?.textContent }),
     tip = $('abTip');
-  tip.innerHTML = `<b>${s.titulo}</b><small>${s.nota}</small><p>${s.texto}</p>${s.dano ? `<small class="td">${s.dano}</small>` : ''}`;
+  tip.innerHTML = `${k === 'j' ? '' : `<i>${iconoHabilidad(me.rl, k)}</i>`}<b>${s.titulo}</b><small>${s.nota}</small><p>${s.texto}</p>${s.dano ? `<small class="td">${s.dano}</small>` : ''}`;
   tip.style.display = 'block';
   const r = el.getBoundingClientRect(),
     alto = el.querySelector('.up')?.offsetParent ? ALTO_SUBIR : 0, // no tapar el botón de subir

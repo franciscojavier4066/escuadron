@@ -12,12 +12,6 @@ export const ROLES = {
     acd: 0.7,
     crit: 0.05,
     melee: 1,
-    ab: {
-      q: ['Tajo giratorio', 6, 'Giras con tu hacha: solo dañas a los enemigos que toca la hoja al pasar, muy cerca de ti.'],
-      w: ['Grito de guerra', 12, 'Te curas 12 % y atacas 30 % más rápido 4 s.'],
-      e: ['Golpe aturdidor', 8, 'Cono frente a ti que aturde 1 s.'],
-      r: ['Furia del titán', 50, 'Onda enorme que aturde 1.5 s y hace mucho daño.'],
-    },
   },
   tanque: {
     n: 'Tanque',
@@ -32,16 +26,6 @@ export const ROLES = {
     acd: 0.9,
     crit: 0.03,
     melee: 1,
-    ab: {
-      q: ['Embate de escudo', 7, 'Embiste en línea recta y aturde 0.8 s.'],
-      w: ['Fortaleza', 14, 'Ganas un escudo del 25 % de tu vida máxima.'],
-      e: ['Provocar', 12, 'Los monstruos cercanos te atacan a ti 3 s; ganas +30 de defensa.'],
-      r: [
-        'Bastión',
-        60,
-        '6 s: giras con tu escudo y golpeas a los monstruos cercanos cada 0.5 s. Tus aliados cercanos reciben la mitad del daño.',
-      ],
-    },
   },
   soporte: {
     n: 'Soporte',
@@ -55,12 +39,6 @@ export const ROLES = {
     rng: 430,
     acd: 0.8,
     crit: 0.03,
-    ab: {
-      q: ['Orbe sanador', 7, 'Cura aliados y daña monstruos en un área.'],
-      w: ['Barrera', 10, 'Escudo al aliado más cercano al cursor.'],
-      e: ['Campo lento', 11, 'Frena 50 % a los monstruos del área 3 s.'],
-      r: ['Renacer estelar', 80, 'Cura 40 % a todo el equipo y revive a los caídos.'],
-    },
   },
   tirador: {
     n: 'Tirador',
@@ -74,12 +52,6 @@ export const ROLES = {
     rng: 540,
     acd: 0.55,
     crit: 0.12,
-    ab: {
-      q: ['Disparo perforante', 5, 'Atraviesa a todos en línea recta.'],
-      w: ['Ráfaga', 12, 'Atacas 60 % más rápido 4 s.'],
-      e: ['Lluvia de flechas', 9, 'Daño en el área donde apuntas.'],
-      r: ['Bombardeo orbital', 55, 'Tras 0.8 s, explosión gigante en el cursor.'],
-    },
   },
 };
 Object.assign(ROLES.luchador, {
@@ -118,12 +90,6 @@ Object.assign(ROLES, {
     acd: 0.8,
     crit: 0.04,
     pas: ['Combustión', 'Sus habilidades queman a los enemigos 3 s (daño verdadero).'],
-    ab: {
-      q: ['Bola de fuego', 6, 'Explota en el cursor y daña el área.'],
-      w: ['Ola de calor', 10, 'Cono de fuego frente a ti que daña y frena 2 s.'],
-      e: ['Pilar de llamas', 11, 'Tras 0.7 s, una columna de fuego en el cursor daña y aturde 1 s.'],
-      r: ['Lluvia de meteoros', 60, 'Caen 6 meteoros, cada uno sobre un enemigo distinto cerca del cursor.'],
-    },
   },
   voltra: {
     n: 'Mago',
@@ -140,12 +106,6 @@ Object.assign(ROLES, {
     acd: 0.72,
     crit: 0.06,
     pas: ['Sobrecarga', 'Cada tercer ataque básico salta a 2 enemigos cercanos (60 % del daño).'],
-    ab: {
-      q: ['Rayo', 5, 'Descarga en línea recta que atraviesa a todos.'],
-      w: ['Campo estático', 11, 'Daña y aturde 0.7 s en el área del cursor.'],
-      e: ['Destello', 12, 'Te teletransportas hacia el cursor y corres más rápido 1 s.'],
-      r: ['Tormenta en cadena', 55, 'Un rayo salta entre hasta 8 enemigos, los daña y los aturde 0.5 s.'],
-    },
   },
   kael: {
     n: 'Luchador',
@@ -166,12 +126,6 @@ Object.assign(ROLES, {
       'Sangre hirviente',
       'No usa energía: sus habilidades cuestan vida. Entre menos vida tiene, más daño (hasta +40 %) y robo de vida (hasta +15 %).',
     ],
-    ab: {
-      q: ['Tajo carmesí', 6, 'Golpea a todo lo que te rodea.'],
-      w: ['Frenesí rojo', 12, 'Atacas 30 % más rápido por 4 s.'],
-      e: ['Corte cruzado', 8, 'Cono frente a ti que daña y frena 2 s.'],
-      r: ['Pacto', 55, '5 s sin poder morir; al terminar te curas 30 % del daño que hiciste.'],
-    },
   },
   gorrak: {
     n: 'Tanque',
@@ -189,12 +143,6 @@ Object.assign(ROLES, {
     crit: 0.03,
     melee: 1,
     pas: ['Piel de piedra', 'Tiene un escudo extra de 12 % de su vida máxima que se recarga cuando no recibe daño.'],
-    ab: {
-      q: ['Puño sísmico', 7, 'Cono frente a ti que aturde 0.6 s.'],
-      w: ['Coraza', 13, 'Escudo de 20 % de tu vida por 5 s.'],
-      e: ['Temblor', 11, 'Frena 2.5 s a los monstruos alrededor.'],
-      r: ['Avalancha', 65, 'Corres imparable hasta el cursor y lanzas al aire 1.5 s a todos donde caes.'],
-    },
   },
   tempo: {
     n: 'Soporte',
@@ -211,12 +159,6 @@ Object.assign(ROLES, {
     acd: 0.8,
     crit: 0.03,
     pas: ['Engranaje', 'Cada habilidad reduce 1 s el enfriamiento de sus otras habilidades.'],
-    ab: {
-      q: ['Pulso temporal', 6, 'Daña y frena 1.5 s en el área del cursor.'],
-      w: ['Rebobinar', 12, 'Cura al aliado más cercano al cursor y lo protege 0.8 s.'],
-      e: ['Acelerar', 14, 'El equipo cercano va 60 % más rápido 2 s y luego 30 % más lento 2 s.'],
-      r: ['Detener el tiempo', 70, 'Daña y congela a los monstruos del área 2.5 s.'],
-    },
   },
   sable: {
     n: 'Tirador',
@@ -233,12 +175,6 @@ Object.assign(ROLES, {
     acd: 1.15,
     crit: 0.1,
     pas: ['Ojo de halcón', 'Hace más daño entre más lejos está el enemigo (hasta +50 %). Alcance muy largo y disparo lento.'],
-    ab: {
-      q: ['Disparo cargado', 6, 'Bala que atraviesa una línea muy larga.'],
-      w: ['Retirada', 14, 'Saltas hacia atrás y atacas 60 % más rápido 2.5 s.'],
-      e: ['Mina', 9, 'Explota tras 0.6 s en el cursor y aturde 0.5 s.'],
-      r: ['Tres balas', 60, 'Tres disparos que cruzan el mapa en la dirección del cursor.'],
-    },
   },
 });
 export const CLS = (rl) => ROLES[rl]?.c || rl,

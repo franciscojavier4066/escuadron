@@ -1,5 +1,6 @@
 import { clamp } from '../comun/util.js';
 import { ROLES } from '../heroes/heroes.js';
+import { KITS } from '../heroes/kits/index.js';
 import { porPuntos } from '../heroes/puntos.js';
 import { SELLO } from '../mundos/robo.js';
 import { ITEM } from '../objetos/catalogo.js';
@@ -7,6 +8,12 @@ import { MEJORA } from '../objetos/cofres.js';
 import { REGENERA_PIEDRA } from '../objetos/regeneracion.js';
 import { ataqueDeVoltaje, pasoDeCiclon } from './efectos-objetos.js';
 
+const TOPE_TENACIDAD = 0.8;
+// Lo que suma o quita el equipo al caminar. Con la Marcha férrea, el peso no cuenta.
+function paso(P, equipo) {
+  const { marcha, rocio } = P.bf;
+  return (marcha > 0 ? Math.max(0, equipo) + KITS.tanque.e.velocidad : equipo) + (rocio > 0 ? KITS.soporte.e.velocidad : 0);
+}
 export function pstats(P) {
   const R = ROLES[P.rl],
     l = P.lvl,
@@ -47,9 +54,9 @@ export function pstats(P) {
     ap: sum('ap') * (1 + sum('dmg')),
     mpen: sum('mpen'),
     apen: sum('apen'),
-    ms: Math.min(0.5, sum('ms') + porPuntos(P, 'velocidad') + pasoDeCiclon(P)),
+    ms: Math.min(0.5, paso(P, sum('ms')) + porPuntos(P, 'velocidad') + pasoDeCiclon(P)),
     as: sum('as') + ataqueDeVoltaje(P),
-    ten: sum('ten'),
+    ten: P.bf.est > 0 ? Math.min(TOPE_TENACIDAD, sum('ten') + KITS.luchador.w.tenacidad) : sum('ten'),
     ren: sum('ren') + porPuntos(P, 'regeneracion') + REGENERA_PIEDRA * (P.gs?.en || 0),
   };
 }
