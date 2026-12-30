@@ -1,6 +1,8 @@
 import { FCELL, FCOLS } from '../../dominio/mundos/mapa.js';
 import { alimentoDe } from '../../dominio/partida/mascotas/botin.js';
 import { VUELAN, alimentoImg, mascotaImg } from '../graficos/mascotas-sprites.js';
+import { conResplandor } from './resplandor.js';
+import { aLaVista } from './a-la-vista.js';
 import { posOf } from '../partida/actualizar.js';
 import { G, introAge } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
@@ -40,15 +42,16 @@ export function dibujarMascotas(t, dt) {
 }
 export function dibujarAlimento(t) {
   for (const l of alimentoDe(G)) {
-    if (!descubierto(l)) continue;
+    if (!descubierto(l) || !aLaVista(l, 90)) continue;
     cx.save();
     cx.translate(l.x, l.y);
     sombra(18, 16);
-    cx.shadowColor = COLOR;
-    cx.shadowBlur = 12 + 5 * Math.sin(t * 3);
-    cx.imageSmoothingEnabled = false;
-    cx.drawImage(alimentoImg(), -21, -24 + Math.sin(t * 2.5) * 3, 42, 42);
-    cx.shadowBlur = 0;
+    cx.save();
+    cx.translate(0, -3 + Math.sin(t * 2.5) * 3);
+    conResplandor('alimento', { medio: 21, brillo: 12 + 5 * Math.sin(t * 3), color: COLOR }, (q) =>
+      q.drawImage(alimentoImg(), -21, -21, 42, 42),
+    );
+    cx.restore();
     cx.font = '700 12px "Chakra Petch",sans-serif';
     cx.textAlign = 'center';
     cx.lineWidth = 3;

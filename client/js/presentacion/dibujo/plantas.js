@@ -3,6 +3,8 @@ import { PLANTAS, TOMAR_PLANTA } from '../../dominio/mundos/plantas.js';
 import { leerJugador } from '../../dominio/partida/leer-resumen.js';
 import { necesitaPlanta, plantasDe } from '../../dominio/partida/plantas.js';
 import { plantaImg } from '../graficos/plantas-sprites.js';
+import { conResplandor } from './resplandor.js';
+import { aLaVista } from './a-la-vista.js';
 import { G, L, idx } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
 import { FOG } from '../partida/niebla.js';
@@ -35,12 +37,14 @@ function planta(l, t, color) {
   cx.beginPath();
   cx.ellipse(0, 22, 24, 7, 0, 0, 7);
   cx.fill();
+  const figura = (q) => q.drawImage(plantaImg(l.tipo, l.lista ? 'lista' : 'brote'), -TAMANO / 2, -TAMANO / 2 - 4, TAMANO, TAMANO);
   if (l.lista) {
-    cx.shadowColor = color;
-    cx.shadowBlur = 14 + Math.sin(t * 3 + l.x) * 5;
-  } else cx.globalAlpha = 0.6;
+    conResplandor('planta' + l.tipo, { medio: TAMANO / 2 + 4, brillo: 14 + Math.sin(t * 3 + l.x) * 5, color }, figura);
+    return;
+  }
+  cx.globalAlpha = 0.6;
   cx.imageSmoothingEnabled = false;
-  cx.drawImage(plantaImg(l.tipo, l.lista ? 'lista' : 'brote'), -TAMANO / 2, -TAMANO / 2 - 4, TAMANO, TAMANO);
+  figura(cx);
 }
 function letrero(texto, color) {
   cx.font = '700 13px "Chakra Petch",sans-serif';
@@ -53,7 +57,7 @@ function letrero(texto, color) {
 }
 export function dibujarPlantas(t) {
   for (const l of plantasDe(G)) {
-    if (!descubierta(l)) continue;
+    if (!descubierta(l) || !aLaVista(l, 100)) continue;
     const junto = aSuLado(l),
       { n, col } = PLANTAS[l.tipo];
     cx.save();

@@ -1,5 +1,6 @@
 import { clamp, rnd } from '../../dominio/comun/util.js';
 import { CHT } from '../../dominio/objetos/cofres.js';
+import { conResplandor } from './resplandor.js';
 import { ENVC } from './escenario.js';
 import { enPantalla, puntoEnOrilla } from './orilla.js';
 import { SLOTC } from '../graficos/figuras.js';
@@ -255,11 +256,9 @@ export function drawChest(c, t) {
     cx.beginPath();
     cx.ellipse(0, 18, 24, 6, 0, 0, 7);
     cx.fill();
-    cx.shadowColor = col;
-    cx.shadowBlur = s === 3 ? 22 : 6 + Math.sin(t * 3 + x) * 3;
-    cx.imageSmoothingEnabled = false;
-    cx.drawImage(im, -27, -26, 54, 48);
-    cx.shadowBlur = 0;
+    conResplandor('cofre' + tr + (s === 3), { medio: 27, brillo: s === 3 ? 22 : 6 + Math.sin(t * 3 + x) * 3, color: col }, (q) =>
+      q.drawImage(im, -27, -26, 54, 48),
+    );
   }
   if (0) {
     cx.beginPath();

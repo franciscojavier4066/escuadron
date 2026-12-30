@@ -110,6 +110,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | El tutorial | pasos en `dominio/entrenamiento/pasos.js`, textos y panel en `presentacion/tutorial/` |
 | La guía «¿qué es cada cosa?» | paradas y textos en `presentacion/recorrido/paradas.js`; el recuadro en `presentacion/recorrido/vista.js` |
 | El suelo del mapa | sus colores en `presentacion/graficos/ambientes.js` y `dibujo/escenario.js`; cómo se pinta en `presentacion/dibujo/suelo.js`. En `dibujo/` no se usa `createPattern`: en algunos celulares deja la partida a 6 cuadros por segundo (lo exige `pruebas/suelo.test.mjs`) |
+| Algo que brilla en el lienzo | `conResplandor` de `presentacion/dibujo/resplandor.js` (figuras en `dibujo/brillos.js`): pinta el resplandor una vez y lo reutiliza. Un `shadowBlur` en cada cuadro traba los celulares |
 | Efectos y escenario | `presentacion/efectos/` y `presentacion/dibujo/` |
 
 ## Variables compartidas

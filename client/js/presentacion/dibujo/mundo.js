@@ -17,6 +17,8 @@ import { dibujarSueloTormenta } from './tormenta.js';
 import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
 import { dibujarEvoluciones } from './evoluciones.js';
+import { balaEnemiga, cajaPasiva, disparoRedondo, moneda, objetoSuelto } from './brillos.js';
+import { aLaVista } from './a-la-vista.js';
 import { drawPlayer } from './jugadores.js';
 import { dibujarVitales } from './vitales.js';
 import { dibujarPlantas, dibujarPlantasMinimapa } from './plantas.js';
@@ -197,6 +199,7 @@ export function drawWorld(t, dt) {
     for (const d of G.dr) {
       const [, ty, x, y, v, ow] = d,
         b = Math.sin(t * 4 + x) * 3;
+      if (!aLaVista({ x, y }, 60)) continue;
       if ((ty === 'i' || ty === '?') && ow >= 0 && G.nm[ow] != null) {
         const oc = SLOTC[ow],
           mine = ow === idx;
@@ -227,26 +230,13 @@ export function drawWorld(t, dt) {
       cx.save();
       cx.translate(x, y + b);
       if (ty === 'g') {
-        cx.fillStyle = '#ffd166';
-        cx.shadowColor = '#ffd166';
-        cx.shadowBlur = 10;
-        cx.beginPath();
-        cx.arc(0, 0, 7, 0, 7);
-        cx.fill();
-        cx.shadowBlur = 0;
+        moneda();
         cx.fillStyle = '#8a5a00';
         cx.font = '700 9px Inter';
         cx.textAlign = 'center';
         cx.fillText('$', 0, 3);
       } else if (ty === '?') {
-        const g = 0.5 + 0.5 * Math.sin(t * 5);
-        cx.shadowColor = '#facc15';
-        cx.shadowBlur = 12 + 8 * g;
-        cx.fillStyle = '#7c2d12';
-        cx.fillRect(-14, -14, 28, 28);
-        cx.fillStyle = '#f59e0b';
-        cx.fillRect(-12, -12, 24, 24);
-        cx.shadowBlur = 0;
+        cajaPasiva(0.5 + 0.5 * Math.sin(t * 5));
         cx.fillStyle = '#fde68a';
         cx.fillRect(-12, -12, 24, 4);
         cx.fillStyle = '#fff';
@@ -265,13 +255,8 @@ export function drawWorld(t, dt) {
           cx.stroke();
         }
         const im = IIMG[ITEMS[dq.i]?.id];
-        if (im && im.complete) {
-          cx.shadowColor = c;
-          cx.shadowBlur = 16;
-          cx.imageSmoothingEnabled = false;
-          cx.drawImage(im, -16, -16, 32, 32);
-          cx.shadowBlur = 0;
-        } else {
+        if (im && im.complete) objetoSuelto(dq.i, im, c);
+        else {
           cx.rotate(t * 2);
           cx.shadowColor = c;
           cx.shadowBlur = 18;
@@ -316,15 +301,11 @@ export function drawWorld(t, dt) {
         dibujarProyectilHelado(e);
         continue;
       }
-      const ec = e[2] ? '#bae6fd' : '#c77dff';
-      cx.fillStyle = ec;
-      cx.shadowColor = ec;
-      cx.shadowBlur = 10;
-      cx.beginPath();
-      cx.arc(e[0], e[1], 7, 0, 7);
-      cx.fill();
+      cx.save();
+      cx.translate(e[0], e[1]);
+      balaEnemiga(e[2] ? '#bae6fd' : '#c77dff');
+      cx.restore();
     }
-    cx.shadowBlur = 0;
     dibujarMascotas(t, dt);
     dibujarSombras(t);
     G.ps.forEach((_, i) => drawPlayer(i, posOf(i), t));
@@ -332,22 +313,20 @@ export function drawWorld(t, dt) {
     for (const p of G.sp || []) {
       const c = p[2] === 1 ? '#7dd3fc' : p[2] === 3 ? '#a3e635' : '#ff7a1a';
       cx.save();
-      cx.shadowColor = c;
-      cx.shadowBlur = 14;
-      cx.fillStyle = c;
+      cx.translate(p[0], p[1]);
       if (p[2] === 1) {
-        cx.translate(p[0], p[1]);
+        cx.shadowColor = c;
+        cx.shadowBlur = 14;
+        cx.fillStyle = c;
         cx.rotate(t * 8);
         cx.fillRect(-6, -6, 12, 12);
         cx.fillStyle = '#fff';
         cx.fillRect(-2, -2, 4, 4);
       } else {
-        cx.beginPath();
-        cx.arc(p[0], p[1], 8, 0, 7);
-        cx.fill();
+        disparoRedondo(c);
         cx.fillStyle = '#fde68a';
         cx.beginPath();
-        cx.arc(p[0], p[1], 4, 0, 7);
+        cx.arc(0, 0, 4, 0, 7);
         cx.fill();
       }
       cx.restore();
