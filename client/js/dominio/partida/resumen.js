@@ -5,7 +5,6 @@ import { xpNeed } from '../heroes/niveles.js';
 import { CURM, ZN, gateY } from '../mundos/mapa.js';
 import { MON } from '../mundos/monstruos.js';
 import { infoDesgaste } from './desgaste.js';
-import { efectosVisibles } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, bmask, pst } from './estado.js';
 import { infoEntrenamiento } from './entrenamiento.js';
@@ -27,6 +26,7 @@ import { RECETAS } from './evoluciones-catalogo.js';
 import { svEspacios, svOn } from './pasivas.js';
 import { enPausa, tiempoEleccion } from './eleccion.js';
 import { alturaSalto, enSalto } from './saltos.js';
+import { marcaVisible } from './refuerzos/visibles.js';
 import { infoPlantas } from './plantas.js';
 import { infoReliquia } from './reliquia.js';
 import { infoRumbo } from './rumbo.js';
@@ -179,7 +179,7 @@ export function snap() {
           ]
         : 0,
     ),
-    eo: h.pl.map(efectosVisibles),
+    eo: h.pl.map(marcaVisible),
     pz: (h.pz || []).slice(-30).map((p) => [Math.round(p.x), Math.round(p.y), p.r, p.k, Math.round(p.t * 10)]),
     sp: (h.svp || []).slice(0, 30).map((p) => [Math.round(p.x), Math.round(p.y), p.k]),
     sev: h.sev || [],

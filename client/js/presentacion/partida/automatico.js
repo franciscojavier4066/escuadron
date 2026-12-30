@@ -4,7 +4,7 @@ import { blancoAutomatico } from '../../dominio/heroes/basico.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
 import { CURM } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
-import { alcanceVisible } from '../../dominio/partida/efectos-objetos.js';
+import { alcanceTotal } from '../../dominio/partida/refuerzos/visibles.js';
 import { sinCursor } from './controles.js';
 import { G, L, MV, PV, camX, camY, idx, mouse } from './estado.js';
 import { H2, W } from './lienzo.js';
@@ -38,6 +38,6 @@ function rumbo() {
 // A quién le pega solo el héroe en este momento, o null.
 export function blancoAuto() {
   if (!autoActivo() || L.jt > 0) return null;
-  const mas = alcanceVisible((G.eo || [])[idx]);
+  const mas = alcanceTotal((G.eo || [])[idx]);
   return blancoAutomatico({ rl: me.rl, x: L.x, y: L.y, rumbo: rumbo(), aMano: L.atk, mas }, enemigos());
 }

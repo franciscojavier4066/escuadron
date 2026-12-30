@@ -17,6 +17,8 @@ import { pasoLances } from './habilidades/lanzar.js';
 import { pasoMascota } from './mascotas/ataque.js';
 import { svTick } from './pasivas.js';
 import { puertos } from './puertos.js';
+import { pulsoPara } from './refuerzos/apoyo.js';
+import { alUsarDestello } from './refuerzos/defensa.js';
 
 // Lo que le pasa a cada jugador en un paso: acciones, efectos, equipo, energía y vida.
 export function pasoJugador(h, P, dt) {
@@ -33,7 +35,10 @@ export function pasoJugador(h, P, dt) {
     }
     {
       const nj = s.j ? 1 : 0;
-      if (nj && !P.j && P.rs?.has('rafaga')) P.rafN = 2;
+      if (nj && !P.j) {
+        if (P.rs?.has('rafaga')) P.rafN = 2;
+        alUsarDestello(P);
+      }
       P.j = nj;
     }
     {
@@ -62,9 +67,13 @@ export function pasoJugador(h, P, dt) {
   P.dset = (P.it || []).filter((x) => x.set === 'dragon' && x.lv <= P.lvl).length;
   P.hset = (P.it || []).filter((x) => x.set === 'hielo' && x.lv <= P.lvl).length;
   {
-    const tv = P.tsh || 0;
-    if (tv > (P.ltsh || 0)) pst(P).sh += tv - (P.ltsh || 0);
-    P.ltsh = tv;
+    const gana = (P.tsh || 0) - (P.ltsh || 0);
+    if (gana > 0) {
+      const total = gana * pulsoPara(h, P);
+      P.tsh += total - gana;
+      pst(P).sh += total;
+    }
+    P.ltsh = P.tsh || 0;
   }
   if (P.hset >= 6) {
     P.ips.add('escarcha');

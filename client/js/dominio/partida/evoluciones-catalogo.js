@@ -4,9 +4,9 @@ import { SVE, SVP } from './pasivas-catalogo.js';
 // Cada combinación tiene la suya, y las pasivas sueltas evolucionan con otra de su misma familia. Son 3 familias y caben
 // 4 pasivas o más, así que siempre hay al menos dos de la misma: quien llega al máximo nunca se queda sin evolución.
 const FAMILIAS = {
-  elementos: ['bola', 'hielo', 'chispa', 'estrella'],
-  acero: ['rastro', 'cuchillas', 'espinas', 'onda'],
-  vida: ['iman', 'corazon', 'drenaje', 'luz'],
+  elementos: ['bola', 'hielo', 'chispa', 'estrella', 'rebote', 'aislante', 'mana', 'cazador'],
+  acero: ['rastro', 'cuchillas', 'espinas', 'onda', 'eco', 'filo', 'cadencia', 'piel', 'firme'],
+  vida: ['iman', 'corazon', 'drenaje', 'luz', 'reserva', 'brisa', 'pulso', 'pacto'],
 };
 // El orden viaja por la red y `id` se guarda en el perfil: las nuevas van al final.
 export const EVOLUCIONES = [
@@ -65,14 +65,17 @@ const parejas = (ids) => ids.flatMap((a, k) => ids.slice(k + 1).map((b) => [luga
 const esCombinacion = (a, b) => SVE.some((E) => (E.a === a && E.b === b) || (E.a === b && E.b === a));
 
 // Qué dos pasivas dan cada evolución: { u: evolución, a, b, e: combinación que ya formaban, o -1 }.
-// Las parejas que son combinación solo evolucionan por la suya.
+// Las parejas que son combinación solo evolucionan por la suya. El orden viaja por la red: las parejas de las 12 primeras
+// pasivas conservan su lugar y las que llevan una más nueva van después.
+const PRIMERAS = 12;
+const esNueva = (R) => (Math.max(R.a, R.b) >= PRIMERAS ? 1 : 0);
 export const RECETAS = EVOLUCIONES.flatMap((E, u) => {
   const e = SVE.findIndex((C) => C.id === E.de);
   if (e >= 0) return [{ u, a: SVE[e].a, b: SVE[e].b, e }];
   return parejas(FAMILIAS[E.familia])
     .filter(([a, b]) => !esCombinacion(a, b))
     .map(([a, b]) => ({ u, a, b, e: -1 }));
-});
+}).sort((x, y) => esNueva(x) - esNueva(y));
 // En una oferta, los números desde este son recetas y no pasivas.
 export const OFERTA_EVOLUCION = 100;
 export const recetaDeOferta = (i) => RECETAS[i - OFERTA_EVOLUCION] || null;

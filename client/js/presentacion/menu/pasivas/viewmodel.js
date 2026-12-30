@@ -1,4 +1,5 @@
 import { FUERZA, IMAN_ORO, NIVEL_MAXIMO, ROMANO, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { textoPacto } from '../../../dominio/partida/pacto.js';
 import {
   alternarPasiva,
   comprarEspacioPasiva,
@@ -7,15 +8,19 @@ import {
   mejorarPasiva,
 } from '../../../dominio/perfil/pasivas.js';
 
+const textoDelPacto = (nivel, maximo) =>
+  !nivel ? `${textoPacto(1)}, en nivel I` : maximo ? textoPacto(nivel) : `${textoPacto(nivel)} → ${textoPacto(nivel + 1)}`;
 // El Imán no pega: lo que crece es el oro.
 const poder = (id, nivel) =>
   id === 'iman' ? `Oro +${Math.round(IMAN_ORO * nivel * 100)} %` : `Fuerza ${Math.round(FUERZA[nivel] * 100)} %`;
 const textoPoder = (id, nivel, maximo) =>
-  !nivel
-    ? `${poder(id, 1)} en nivel I`
-    : maximo
-      ? poder(id, nivel)
-      : `${poder(id, nivel)} → ${poder(id, nivel + 1).replace(/^\D+/, '')}`;
+  id === 'pacto'
+    ? textoDelPacto(nivel, maximo)
+    : !nivel
+      ? `${poder(id, 1)} en nivel I`
+      : maximo
+        ? poder(id, nivel)
+        : `${poder(id, nivel)} → ${poder(id, nivel + 1).replace(/^\D+/, '')}`;
 
 // Comprar pasivas con oro, subirlas de nivel y elegir con cuáles se empieza la misión.
 export function crearPasivasVM({ leer, guardar }) {
@@ -30,6 +35,7 @@ export function crearPasivasVM({ leer, guardar }) {
       n: s.n,
       d: s.d,
       c: s.c,
+      riesgo: !!s.riesgo,
       nivel,
       romano: ROMANO[nivel],
       niveles: Array.from({ length: NIVEL_MAXIMO }, (_, k) => k < nivel),

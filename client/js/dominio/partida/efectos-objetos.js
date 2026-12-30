@@ -27,7 +27,7 @@ function darEscudo(P, S, parte, dura) {
   P.bf.tsh = Math.max(P.bf.tsh || 0, dura);
 }
 // Enemigos a los que puede pegarle un efecto (en Enfrentamiento también los otros héroes), del más cercano al más lejano.
-const cercanos = (P, x, y, radio, menos) =>
+export const cercanos = (P, x, y, radio, menos) =>
   H.mons
     .filter((m) => m.hp > 0 && !SOLO_A_MANO.includes(m.t) && !(m.fly > 0) && m !== menos && m.pv !== P)
     .map((m) => ({ m, d: Math.hypot(m.x - x, m.y - y) - m.r }))
@@ -35,7 +35,7 @@ const cercanos = (P, x, y, radio, menos) =>
     .sort((a, b) => a.d - b.d)
     .map(({ m }) => m);
 // El daño de un efecto no cuenta como básico ni como habilidad, ni hereda el crítico asegurado del golpe que lo provocó.
-function danar(P, S, blancos, dano) {
+export function danar(P, S, blancos, dano) {
   const antes = DK,
     critico = FC;
   setDK('sv');

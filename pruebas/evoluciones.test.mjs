@@ -39,6 +39,9 @@ test('cada evolución tiene id propio, icono, reglas y al menos una receta', () 
     assert.match(ICONOS_EVOLUCION[u], /M\d \d/);
   });
   for (const R of RECETAS) assert.ok(SVP[R.a] && SVP[R.b] && R.a !== R.b);
+  // Las recetas de siempre conservan su número: es lo que viaja por la red.
+  const primeras = RECETAS.filter((R) => R.a < 12 && R.b < 12);
+  assert.deepEqual(RECETAS.slice(0, primeras.length), primeras);
 });
 
 test('con cualquier grupo de 4 pasivas al máximo hay una evolución', () => {
@@ -168,6 +171,6 @@ test('el diccionario la oculta hasta conseguirla y la guarda en el perfil', () =
   assert.deepEqual(normProf({ comb }).comb, ['fenix']);
   const { filas, descubiertas } = vm.estado().evoluciones;
   assert.equal(descubiertas, 1);
-  assert.equal(filas.find((f) => f.descubierta).de.length, 4);
+  assert.equal(filas.find((f) => f.descubierta).de.length, 8);
   for (const x of [undefined, 0, 'x']) assert.deepEqual(vm.observarEvoluciones(x), []);
 });

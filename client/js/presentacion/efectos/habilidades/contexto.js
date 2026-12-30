@@ -1,7 +1,8 @@
 import { destinoDeSalto, puntoAlcanzable, segundosDeVuelo } from '../../../dominio/heroes/desplazamiento.js';
 import { KITS } from '../../../dominio/heroes/kits/index.js';
 import { MON } from '../../../dominio/mundos/monstruos.js';
-import { alcanceVisible, areaVisible } from '../../../dominio/partida/efectos-objetos.js';
+import { areaVisible } from '../../../dominio/partida/efectos-objetos.js';
+import { alcanceTotal } from '../../../dominio/partida/refuerzos/visibles.js';
 import { enCirculo, enCono, enLinea } from '../../../dominio/partida/habilidades/objetivos.js';
 import { posOf } from '../../partida/actualizar.js';
 import { FX, G, mvList } from '../../partida/estado.js';
@@ -36,7 +37,7 @@ export function contexto(i, k, { x, y, tx, ty }) {
       destino,
       vuelo: segundosDeVuelo(kit, { x, y }, destino),
       grande: kit.redonda ? areaVisible(marca) : 1,
-      lejos: alcanceVisible(marca),
+      lejos: alcanceTotal(marca),
       pal: paletaDe(rl, k),
       aqui: () => posOf(i),
       poner: (...lista) => poner(...lista.map((f) => ({ pal: c.pal, a, ...f }))),

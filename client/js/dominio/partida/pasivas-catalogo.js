@@ -46,6 +46,71 @@ export const SVP = [
   },
   { id: 'drenaje', n: 'Drenaje vital', c: '#ef4444', d: 'Absorbes vida de los 3 enemigos más cercanos: los dañas y te curas.' },
   { id: 'luz', n: 'Escudo de luz', c: '#60a5fa', d: 'Cada 9 segundos te cubre un escudo que absorbe daño.' },
+  // Desde aquí no atacan solas: sus números están en refuerzos/catalogo.js y pacto.js.
+  { id: 'eco', n: 'Eco de Impacto', c: '#fb7185', d: 'Cada 4.º ataque básico que acierta suelta una onda que golpea alrededor.' },
+  { id: 'filo', n: 'Filo Ejecutor', c: '#f87171', d: 'Haces más daño a los enemigos con menos de 35 % de vida.' },
+  { id: 'cadencia', n: 'Cadencia Ágil', c: '#fcd34d', d: 'Atacas más seguido y tus proyectiles básicos vuelan más rápido.' },
+  {
+    id: 'rebote',
+    n: 'Rebote Elemental',
+    c: '#a78bfa',
+    d: 'Tus básicos y habilidades que dan a un solo enemigo saltan a otro cercano con menos daño.',
+  },
+  {
+    id: 'piel',
+    n: 'Piel de Espinas',
+    c: '#4ade80',
+    d: 'Devuelves parte del daño que recibes y los enemigos te roban menos vida.',
+  },
+  {
+    id: 'aislante',
+    n: 'Sello Aislante',
+    c: '#2dd4bf',
+    d: 'El veneno, el fuego y los suelos dañinos te hieren menos, y la tormenta te quita menos energía.',
+  },
+  {
+    id: 'reserva',
+    n: 'Coraza de Reserva',
+    c: '#93c5fd',
+    d: 'Al bajar de 30 % de vida te cubre un escudo breve. Se recarga en 30 segundos.',
+  },
+  {
+    id: 'firme',
+    n: 'Paso Firme',
+    c: '#d6a36a',
+    d: 'La lentitud y el congelado te duran menos, y los empujones te mueven menos.',
+  },
+  {
+    id: 'brisa',
+    n: 'Brisa de Destello',
+    c: '#67e8f9',
+    d: 'El destello se recarga antes y corres más durante 2 segundos al usarlo.',
+  },
+  {
+    id: 'mana',
+    n: 'Maná Fluido',
+    c: '#818cf8',
+    d: 'Recuperas energía al eliminar enemigos y mucha más al romper meteoritos. Si pagas con vida, te curas.',
+  },
+  {
+    id: 'cazador',
+    n: 'Ojo de Cazador',
+    c: '#fbbf24',
+    d: 'Tus ataques a distancia llegan más lejos y ves dónde hay jefes y francotiradores fuera de la pantalla.',
+  },
+  {
+    id: 'pulso',
+    n: 'Pulso de Vigilia',
+    c: '#86efac',
+    d: 'Tú y tus aliados cercanos reciben más curación y escudo; solo, la mitad. En el Bastión reparas más rápido.',
+  },
+  {
+    id: 'pacto',
+    n: 'Pacto de Sangre',
+    c: '#ff3b5c',
+    d: 'Los enemigos pegan mucho más a todo el equipo. A cambio, todos ganan más oro y caen más objetos.',
+    riesgo: 1,
+  },
 ];
 export const SVE = [
   {

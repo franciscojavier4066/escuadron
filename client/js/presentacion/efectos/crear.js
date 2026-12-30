@@ -1,7 +1,7 @@
 import { rnd } from '../../dominio/comun/util.js';
 import { alcanceBasico } from '../../dominio/heroes/basico.js';
 import { CLS, ROLES } from '../../dominio/heroes/heroes.js';
-import { alcanceVisible } from '../../dominio/partida/efectos-objetos.js';
+import { alcanceTotal, rapidezDeBasico } from '../../dominio/partida/refuerzos/visibles.js';
 import { PAL } from './paletas.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { aspectoJugador } from '../partida/aspecto.js';
@@ -63,7 +63,9 @@ export function spawnFx(i, rl, x, y, tx, ty, auto) {
     a = Math.atan2(ty - y, tx - x),
     R = ROLES[rl];
   if (!R) return;
-  const lejos = alcanceVisible((G?.eo || [])[i]);
+  const marca = (G?.eo || [])[i],
+    lejos = alcanceTotal(marca),
+    rapidez = rapidezDeBasico(marca);
   ANIM[i] = performance.now() / 1000;
   const ca = Math.cos(a),
     sa = Math.sin(a),
@@ -80,10 +82,10 @@ export function spawnFx(i, rl, x, y, tx, ty, auto) {
       k: 'orb',
       x: x + ca * 22,
       y: y + sa * 22,
-      vx: ca * 950,
-      vy: sa * 950,
-      t: rng / 950,
-      m: rng / 950,
+      vx: ca * 950 * rapidez,
+      vy: sa * 950 * rapidez,
+      t: rng / (950 * rapidez),
+      m: rng / (950 * rapidez),
       c: '#ff7a1a',
     });
   else if (cl === 'soporte')
@@ -91,14 +93,22 @@ export function spawnFx(i, rl, x, y, tx, ty, auto) {
       k: 'orb',
       x: x + ca * 22,
       y: y + sa * 22,
-      vx: ca * 900,
-      vy: sa * 900,
-      t: rng / 900,
-      m: rng / 900,
+      vx: ca * 900 * rapidez,
+      vy: sa * 900 * rapidez,
+      t: rng / (900 * rapidez),
+      m: rng / (900 * rapidez),
       c: '#4ade80',
     });
   else {
-    FX.push({ k: 'shot', x: x + ca * 24, y: y + sa * 24, vx: ca * 1500, vy: sa * 1500, t: rng / 1500, c: col });
+    FX.push({
+      k: 'shot',
+      x: x + ca * 24,
+      y: y + sa * 24,
+      vx: ca * 1500 * rapidez,
+      vy: sa * 1500 * rapidez,
+      t: rng / (1500 * rapidez),
+      c: col,
+    });
     FX.push({ k: 'ring', x: x + ca * 24, y: y + sa * 24, r: 7, c: '#ffffff', fill: 1, t: 0.08, m: 0.08 });
   }
 }

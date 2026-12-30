@@ -4,6 +4,7 @@ import { CURM } from '../../mundos/mapa.js';
 import { MON } from '../../mundos/monstruos.js';
 import { killMon } from '../dano.js';
 import { svEvt } from '../pasivas.js';
+import { reparaConPulso } from '../refuerzos/apoyo.js';
 
 // El campamento y sus torres: vida, daño, reparación y disparo. `h.vg.E`, con el campamento siempre primero.
 export function crearEstructuras(h) {
@@ -32,8 +33,8 @@ export function repararTodas(h, parte) {
 // Los héroes que se quedan junto a una estructura la reparan mientras nadie la golpea; si cayó la torre, la levantan.
 function reparar(h, e, live, dt) {
   const R = ESTRUCTURA.reparar,
-    cerca = live.filter((P) => !P.dead && !P.bd && lejos(P, e) < R.cerca).length,
-    n = Math.min(R.heroes, cerca);
+    cerca = live.filter((P) => !P.dead && !P.bd && lejos(P, e) < R.cerca),
+    n = Math.min(R.heroes, cerca.length) * reparaConPulso(cerca);
   e.repara = 0;
   if (!n || h.t - e.golpe < R.calma) return;
   if (e.hp > 0) {

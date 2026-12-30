@@ -34,10 +34,17 @@ const pasar = ({ h, P }, seg) => {
   for (let t = 0; t < seg; t += 0.05) svTick(P, 0.05, h);
 };
 
-test('hay 12 pasivas, cada una con id propio e icono', () => {
-  assert.equal(SVP.length, 12);
-  assert.equal(new Set(SVP.map((s) => s.id)).size, 12);
-  assert.equal(SVI.length, 12);
+test('hay 25 pasivas, cada una con id propio e icono', () => {
+  assert.equal(SVP.length, 25);
+  assert.equal(new Set(SVP.map((s) => s.id)).size, 25);
+  assert.equal(SVI.length, 25);
+  assert.equal(new Set(SVI).size, 25);
+  for (const s of SVP) assert.ok(s.n && s.d.length > 20 && s.d.length <= 120 && /^#[0-9a-f]{6}$/.test(s.c), s.id);
+  // Lo guardado y lo que viaja por la red dependen de estos ids y de su orden.
+  assert.deepEqual(
+    SVP.slice(0, 12).map((s) => s.id),
+    'rastro bola hielo chispa cuchillas espinas iman corazon onda estrella drenaje luz'.split(' '),
+  );
 });
 
 test('cada nivel cuesta más oro que el anterior y el máximo es V', () => {
@@ -143,6 +150,12 @@ test('con más compradas siempre quedan 2 espacios para el «?»', () => {
 test('el perfil viejo sigue sirviendo y los datos raros se descartan', () => {
   const viejo = normProf({ gold: 10 });
   assert.deepEqual([viejo.pas, viejo.pasl], [{}, []]);
+  // Un perfil de antes de las 25 no cambia, y las nuevas se guardan igual.
+  const antes = { gold: 5, pas: { bola: 5, luz: 2 }, pasl: ['luz', 'bola'], pase: 3 },
+    p = normProf(JSON.parse(JSON.stringify(antes)));
+  assert.deepEqual({ gold: p.gold, pas: p.pas, pasl: p.pasl, pase: p.pase }, antes);
+  const nuevo = normProf(JSON.parse(JSON.stringify(normProf({ pas: { pacto: 9, eco: 1, bola: 3 }, pasl: ['pacto', 'eco'] }))));
+  assert.deepEqual([nuevo.pas, nuevo.pasl], [{ bola: 3, eco: 1, pacto: 5 }, ['pacto', 'eco']]);
   assert.deepEqual(normPas({ bola: 99, hielo: -1, nada: 3, luz: 'x', onda: 2.7 }), { bola: 5, onda: 2 });
   assert.deepEqual(normProf({ pas: { bola: 1 }, pasl: ['bola', 'bola', 'hielo', 7] }).pasl, ['bola']);
 });

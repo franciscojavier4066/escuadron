@@ -1,6 +1,7 @@
 import { MATS } from '../../dominio/objetos/mejora.js';
 import { GEMS } from '../../dominio/objetos/piedras.js';
 import { POT } from '../../dominio/objetos/pociones.js';
+import { ICONOS_REFUERZO } from './refuerzos-iconos.js';
 
 const GPAT = ['...11...', '..1221..', '.123221.', '12332221', '12322221', '.122221.', '..1221..', '...11...'];
 export function gemSvg(k, sz = 18) {
@@ -96,6 +97,7 @@ export const SVI = [
       'M3 2h2v1h1v1h-1v1h-2v-1h-1v-1h1z',
     ],
   ),
+  ...ICONOS_REFUERZO,
 ];
 export const SVEI = [
   svPx(

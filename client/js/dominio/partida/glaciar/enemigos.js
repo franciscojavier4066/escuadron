@@ -24,7 +24,7 @@ function cristalino(h, m, T, live, dt) {
   if (rapidez > 4) avanzar(h, m, m.x + (m.vx / rapidez) * 300, m.y + (m.vy / rapidez) * 300, rapidez, dt);
   if (m.cd <= 0 && !T.j && lejos(m, T) < m.r + 22) {
     m.cd = MON.Cr.cd;
-    dmgPlayer(T, m.dmg, 'f', 0);
+    dmgPlayer(T, m.dmg, 'f', 0, 0, 0, { por: m });
   }
   return true;
 }
@@ -131,7 +131,18 @@ function sierpe(h, m, T, live, dt) {
   if (m.na % 2 && lejos(m, T) < TIRON.largo) m.tel = 0.75;
   else {
     const v = 300;
-    h.ep.push({ x: m.x, y: m.y - 14, vx: Math.cos(m.ta) * v, vy: Math.sin(m.ta) * v, t: 1.8, dmg: m.dmg, el: 0, sl: 1, tipo: 2 });
+    h.ep.push({
+      x: m.x,
+      y: m.y - 14,
+      vx: Math.cos(m.ta) * v,
+      vy: Math.sin(m.ta) * v,
+      t: 1.8,
+      dmg: m.dmg,
+      el: 0,
+      sl: 1,
+      tipo: 2,
+      por: m,
+    });
   }
   return true;
 }
@@ -143,7 +154,7 @@ function tiron(h, m, live) {
       dy = P.y - m.y,
       largo = dx * c + dy * s;
     if (largo < 0 || largo > TIRON.largo || Math.abs(dy * c - dx * s) > TIRON.ancho || P.j) continue;
-    dmgPlayer(P, m.dmg * 0.6, 'm', 0);
+    dmgPlayer(P, m.dmg * 0.6, 'm', 0, 0, 0, { por: m });
     empujar(h, P, m.x, m.y, Math.max(TIRON.fuerza, -largo));
   }
 }
@@ -172,4 +183,5 @@ const PROPIO = { Cr: cristalino, Lc: lanzador, Go: golem, So: sombra, Cl: clon, 
 export const turnoPropio = (h, m, T, live, dt) => !!PROPIO[m.t]?.(h, m, T, live, dt);
 
 // Al romper el doble de la Sombra: pulso de frío avisado un momento.
-export const explotaClon = (h, m) => h.aw.push({ x: m.x, y: m.y, r: 125, t: 0.5, m: 0.5, dmg: m.dmg * 1.3, el: 0, sl: 1 });
+export const explotaClon = (h, m) =>
+  h.aw.push({ x: m.x, y: m.y, r: 125, t: 0.5, m: 0.5, dmg: m.dmg * 1.3, el: 0, sl: 1, por: m });

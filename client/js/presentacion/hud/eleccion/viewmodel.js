@@ -1,11 +1,19 @@
 import { EVOLUCIONES, recetaDeOferta } from '../../../dominio/partida/evoluciones-catalogo.js';
+import { primeraSinRiesgo } from '../../../dominio/partida/eleccion.js';
+import { textoPacto } from '../../../dominio/partida/pacto.js';
 import { SVP } from '../../../dominio/partida/pasivas-catalogo.js';
 
 // Una opción de la oferta: una pasiva o, si todas están al máximo, una evolución.
 function opcion(i, niveles) {
   const R = recetaDeOferta(i);
   if (R) return { i, evolucion: R.u, ...EVOLUCIONES[R.u], nota: `${SVP[R.a].n} + ${SVP[R.b].n}` };
-  return { i, ...SVP[i], nota: niveles[i] ? 'Nivel ' + (niveles[i] + 1) : 'Nueva' };
+  const nivel = (niveles[i] || 0) + 1;
+  return {
+    i,
+    ...SVP[i],
+    nota: nivel > 1 ? 'Nivel ' + nivel : 'Nueva',
+    riesgo: SVP[i].riesgo ? textoPacto(nivel) : '',
+  };
 }
 // Elegir 1 de 3 pasivas al recoger un «?». `enviar` le manda la elección al anfitrión.
 export function crearEleccionVM({ leer, enviar }) {
@@ -22,6 +30,7 @@ export function crearEleccionVM({ leer, enviar }) {
       return {
         segundos: Math.ceil(p.tiempo), // 0: sin límite, el juego está en pausa
         evolucion: !!recetaDeOferta(enPantalla.oferta[0]),
+        porTiempo: primeraSinRiesgo(enPantalla.oferta), // la que le toca si no contesta
         opciones: enPantalla.oferta.map((i) => opcion(i, niveles)),
       };
     },
