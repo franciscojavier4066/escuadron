@@ -15,6 +15,11 @@
   box-sizing: border-box;
   min-width: 0;
 }
+html {
+  /* El iPhone acostado agranda los textos por su cuenta y los paneles dejan de caber. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 html,
 body {
   height: 100%;

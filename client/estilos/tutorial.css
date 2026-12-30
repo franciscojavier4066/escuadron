@@ -86,7 +86,18 @@
   transform: translate(-50%, -50%);
   width: min(520px, calc(100% - 24px));
   z-index: 3;
+  max-height: calc(100% - 16px);
   padding: 20px 22px;
+  pointer-events: auto; /* sin esto no se puede deslizar */
+  overscroll-behavior: contain;
+}
+/* Los botones se quedan a la vista aunque el texto no quepa: son la única salida. */
+#tuto.fin .tub {
+  position: sticky;
+  bottom: -20px; /* lo mismo que el relleno del panel */
+  margin: 0 -22px -20px;
+  padding: 10px 22px 20px;
+  background: #0d1330;
 }
 /* Lo que hay que usar en cada paso */
 @keyframes tuto {
