@@ -1,6 +1,6 @@
 import { linea, pCanvas, pD, pOut, pP, pR, pxGrid } from './pixel.js';
 
-// La planta de energía: un bulbo azul con un rayo dentro, entre hojas puntiagudas. La curativa es verde con flor rosa.
+// La planta de energía es un bulbo azul con un rayo dentro, entre hojas puntiagudas. La de vida es verde con flor rosa.
 const HOJA = '#0e7490',
   HOJA_CLARA = '#22d3ee',
   TIERRA = '#3f2a14';
@@ -19,7 +19,16 @@ function hojas(g, largo) {
       }
   pR(g, 7, 21, 17, 21, TIERRA);
 }
-const DIBUJO = {
+function ramas(g, largo) {
+  for (let k = 0; k < 5; k++) {
+    const a = -Math.PI / 2 + (k - 2) * 0.5;
+    for (let d = 2; d < largo; d++)
+      pP(g, Math.round(12 + Math.cos(a) * d), Math.round(15 + Math.sin(a) * d), d > 5 ? '#22c55e' : '#15803d');
+  }
+  pR(g, 11, 15, 13, 21, '#166534');
+  pR(g, 7, 21, 17, 21, TIERRA);
+}
+const ENERGIA = {
   lista(g) {
     hojas(g, 9);
     pR(g, 11, 14, 13, 20, HOJA);
@@ -43,12 +52,25 @@ const DIBUJO = {
     pD(g, 12, 16, 1, '#0369a1');
   },
 };
-const hechos = {};
-export function plantaEnergiaImg(estado = 'lista') {
-  if (!hechos[estado]) {
+const VIDA = {
+  lista(g) {
+    ramas(g, 9);
+    pD(g, 12, 10, 3, '#f472b6', '#db2777');
+    pD(g, 12, 10, 1, '#fde68a');
+  },
+  brote(g) {
+    ramas(g, 5);
+    pD(g, 12, 13, 1, '#db2777');
+  },
+};
+const DIBUJO = { energia: ENERGIA, vida: VIDA },
+  hechos = {};
+export function plantaImg(tipo, estado = 'lista') {
+  const cual = tipo + estado;
+  if (!hechos[cual]) {
     const g = pxGrid(24);
-    DIBUJO[estado](g);
-    hechos[estado] = pCanvas(pOut(g));
+    DIBUJO[tipo][estado](g);
+    hechos[cual] = pCanvas(pOut(g));
   }
-  return hechos[estado];
+  return hechos[cual];
 }

@@ -185,7 +185,7 @@ export function atraer(P, x, y, r) {
   for (const m of H.mons) {
     const D = MON[m.t],
       d = Math.hypot(m.x - x, m.y - y);
-    if (m.hp <= 0 || m.pv || m.plant || m.fijo || m.gd > 0 || D.boss || D.stat || m.fly > 0 || d < 1 || d >= r + m.r) continue;
+    if (m.hp <= 0 || m.pv || m.fijo || m.gd > 0 || D.boss || D.stat || m.fly > 0 || d < 1 || d >= r + m.r) continue;
     const paso = Math.min(EFECTO.orbes.jala, d);
     m.x += ((x - m.x) / d) * paso;
     m.y += ((y - m.y) / d) * paso;

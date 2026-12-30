@@ -181,12 +181,6 @@ export function killMon(m, P) {
     alMorirJefe(H, m);
     return;
   }
-  if (D.plant) {
-    for (const Q of H.pl)
-      if (!Q.left && !Q.dead && (!CURM.pvp || Q === P)) heal(Q, pstats(Q).maxhp * (Q === P ? 0.45 : 0.25), true);
-    ht(m.x, m.y - 40, 0, 13);
-    return;
-  }
   for (const Q of H.pl) if (!Q.left && (!CURM.pvp || Q === P)) giveXp(Q, Q === P ? xp * 1.3 : xp);
   if (P) P.kills++;
   if (m.oleada && (D.boss || D.meteo)) {
@@ -224,7 +218,7 @@ export function killMon(m, P) {
     return;
   }
   const drop = (t, v) => dropAt(H, t, v, m.x, m.y, 34);
-  if (!D.plant && !m.pv && !m.quiet && Math.random() < (m.zb != null ? PROB_PASIVA_SUBJEFE : PROB_PASIVA)) svDrop(m);
+  if (!m.pv && !m.quiet && Math.random() < (m.zb != null ? PROB_PASIVA_SUBJEFE : PROB_PASIVA)) svDrop(m);
   if (m.t === 'Y') {
     const np = [1, 2, 3, 4][H.df | 0] || 1;
     H.pl.forEach((Q, qi) => {
@@ -387,7 +381,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     let bm = null,
       bd = 340;
     for (const m of H.mons)
-      if (m.hp > 0 && !m.plant) {
+      if (m.hp > 0) {
         const d = Math.hypot(m.x - Q.x, m.y - Q.y);
         if (d < bd) {
           bd = d;

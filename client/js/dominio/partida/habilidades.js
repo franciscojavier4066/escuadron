@@ -20,7 +20,7 @@ export function spinTick(P, dt) {
     ok = DK;
   setDK('q');
   for (const m of H.mons) {
-    if (m.hp <= 0 || m.plant || w.hit.has(m.id) || m.pv === P) continue;
+    if (m.hp <= 0 || w.hit.has(m.id) || m.pv === P) continue;
     const d = Math.hypot(m.x - P.x, m.y - P.y);
     if (d > 118 + m.r || d < 14) continue;
     const rel = (((Math.atan2(m.y - P.y, m.x - P.x) - w.a0) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI),

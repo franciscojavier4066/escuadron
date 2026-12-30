@@ -18,7 +18,7 @@ export function pasoBrotes(h, live, dt) {
     b.brota = BROTE.cada;
     let curo = 0;
     for (const m of h.mons) {
-      if (m === b || m.hp <= 0 || m.hp >= m.mh || m.plant || MON[m.t].stat) continue;
+      if (m === b || m.hp <= 0 || m.hp >= m.mh || MON[m.t].stat) continue;
       if (Math.hypot(m.x - b.x, m.y - b.y) > BROTE.radio) continue;
       m.hp = Math.min(m.mh, m.hp + m.mh * (MON[m.t].boss ? BROTE.curaJefe : BROTE.cura));
       curo++;

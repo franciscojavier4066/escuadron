@@ -91,7 +91,7 @@ function tejedor(h, m, T, live, dt) {
   m.te = (m.te ?? 1.5) - dt;
   if (m.te > 0) return false;
   const A = h.mons
-    .filter((q) => q.hp > 0 && !q.plant && !q.fijo && !['Te', 'Cl'].includes(q.t) && !(q.esc > 0) && lejos(q, m) < ESCUDO.alcance)
+    .filter((q) => q.hp > 0 && !q.fijo && !['Te', 'Cl'].includes(q.t) && !(q.esc > 0) && lejos(q, m) < ESCUDO.alcance)
     .sort((a, b) => b.hp - a.hp)[0];
   if (!A) return false;
   m.te = ESCUDO.cada;

@@ -34,7 +34,6 @@ function mundoAbierto() {
   semilla(21);
   const { h, P } = partida(jugador('tirador'));
   h.gz = 99;
-  h.prt = 1e9;
   return { h, P, roca: mapOf(h.mid).find((o) => libre(o, mapOf(h.mid))) };
 }
 
