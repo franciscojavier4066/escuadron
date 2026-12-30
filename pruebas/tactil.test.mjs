@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { juntoAlHerrero } from '../client/js/dominio/partida/torre.js';
 import { medidasMinimapa } from '../client/js/presentacion/dibujo/minimapa-medidas.js';
 import { crearControlesVM } from '../client/js/presentacion/menu/controles/viewmodel.js';
@@ -10,17 +11,14 @@ import { AYUDA_TACTIL, CONTROLES_TACTIL, TEXTOS_TACTIL } from '../client/js/pres
 import { AYUDA, TEXTOS } from '../client/js/presentacion/tutorial/textos.js';
 
 const SOLO_PC = /clic|cursor|ratón|Mayús|Espacio|Esc\b|flechas|pulsa|\[(T|I|C|H|A|1|2|3)\]/i;
-const casos = [true, false].flatMap((auto) =>
-  [true, false].map((autoh) => ({
-    auto,
-    autoh,
-    puntos: 2,
-    mejorables: '[Q]',
-    aprendida: { tecla: 'Q', nombre: 'Tajo' },
-    definitiva: 'Furia',
-    pociones: 0,
-  })),
-);
+const casos = [true, false].map((auto) => ({
+  auto,
+  puntos: 2,
+  mejorables: '[Q]',
+  aprendida: { tecla: 'Q', nombre: 'Tajo' },
+  definitiva: 'Furia',
+  pociones: 0,
+}));
 
 test('la palanca da la dirección, no pasa del borde e ignora el temblor del dedo', () => {
   assert.equal(leerPalanca(100, 100, 104, 103).rumbo, null);
@@ -51,11 +49,13 @@ test('la guía de la partida no explica lo que no se ve en el celular ni mencion
 });
 
 test('con el dedo, apagar el automático se recuerda aunque nunca haya elegido controles', () => {
-  const perfil = { auto: 1, autoh: 1 },
+  const perfil = normProf({}),
     vm = crearControlesVM({ leer: () => perfil, guardar() {}, tactil: () => true });
   assert.equal(vm.estado().tactil, true);
-  vm.alternar('auto');
-  assert.deepEqual(perfil, { auto: 0, autoh: 1, ctl: 'raton' });
+  assert.equal(vm.estado().automatico.prendido, true);
+  vm.alternarAuto();
+  assert.deepEqual([perfil.auto, perfil.ctl], [0, 'raton']);
+  assert.equal(normProf(perfil).auto, 0);
 });
 
 test('el minimapa del celular es más chico y sigue pegado a la derecha', () => {

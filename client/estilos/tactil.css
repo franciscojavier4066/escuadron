@@ -197,6 +197,39 @@ body.tactil .ab.mini small {
   font-size: 8.5px;
 }
 
+/* Con el básico automático no está ⚔: la Q toma su lugar y su tamaño, con W, E y R en arco a su alrededor
+   y el destello a un lado de la W (formación pedida por Francisco). */
+body.tactil #abil.sin-ataque #atacar {
+  display: none;
+}
+body.tactil .sin-ataque #ab_q {
+  right: 0;
+  width: 80px;
+  height: 80px;
+  padding-top: 12px;
+}
+body.tactil .sin-ataque #ab_q kbd {
+  font-size: 27px;
+}
+body.tactil .sin-ataque #ab_q small {
+  font-size: 10.5px;
+}
+body.tactil .sin-ataque #ab_w {
+  right: 99px;
+  bottom: 0;
+}
+body.tactil .sin-ataque #ab_e {
+  right: 73px;
+  bottom: 73px;
+}
+body.tactil .sin-ataque #ab_r {
+  right: 11px;
+  bottom: 99px;
+}
+body.tactil #abil.sin-ataque .spl {
+  right: 165px;
+}
+
 /* Pociones: abajo al centro, lejos de los pulgares */
 body.tactil #abil .pots {
   right: 224px;

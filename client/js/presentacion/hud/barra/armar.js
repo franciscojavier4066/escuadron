@@ -21,11 +21,15 @@ export function armarBarra({ heroe, musica, teclado, auto }) {
     `<div class="sts" id="stc"></div><div class="pots">${POT.map(pocion).join('')}</div>` +
     ['q', 'w', 'e', 'r'].map((k) => habilidad(heroe, k)).join('') +
     '<div class="spl"><div class="ab mini" id="ab_j"><kbd>D</kbd><small>Destello</small><div class="cd"></div><div class="t"></div></div></div><button type="button" class="con-dedo" id="atacar" aria-label="Atacar">⚔</button>';
+  quitarAtaque(auto);
 }
+// En el celular, si el héroe ataca solo sobra el botón ⚔: la Q ocupa su lugar (estilos/tactil.css).
+const quitarAtaque = (auto) => $('abil').classList.toggle('sin-ataque', !!auto);
 export function pintarBotonAuto(prendido) {
   const b = $('autoBtn');
   if (!b) return;
   b.classList.toggle('on', prendido);
   b.setAttribute('aria-pressed', prendido);
   b.querySelector('b').textContent = prendido ? 'Sí' : 'No';
+  quitarAtaque(prendido);
 }
