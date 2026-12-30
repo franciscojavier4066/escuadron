@@ -18,6 +18,7 @@ import { svWorld } from './pasivas.js';
 import { pasoPausa } from './eleccion.js';
 import { pasoAreas, pasoProyectiles } from './proyectiles.js';
 import { pasoBotin } from './recoger.js';
+import { pasoPlantasEnergia } from './planta-energia.js';
 import { pasoReliquia } from './reliquia.js';
 import { towerTick } from './torre.js';
 import { pasoVigilia } from './vigilia/vigilia.js';
@@ -72,6 +73,7 @@ export function hostTick(dt) {
   }
   pasoCofres(h, live, dt);
   pasoReliquia(h, live);
+  pasoPlantasEnergia(h, live, dt);
   svWorld(h, dt);
   pasoQuemaduras(h, dt);
   pasoMonstruos(h, live, dt);

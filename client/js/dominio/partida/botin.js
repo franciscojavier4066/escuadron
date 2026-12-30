@@ -56,6 +56,7 @@ export function spawnPlant(h) {
     k < 80 &&
     (ob.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 80) ||
       h.ch.some((c) => Math.hypot(c.x - x, c.y - y) < 260) ||
+      (h.plantas || []).some((l) => Math.hypot(l.x - x, l.y - y) < 260) ||
       h.mons.some((m) => m.plant && Math.hypot(m.x - x, m.y - y) < 700) ||
       Math.hypot(x - inicio.x, y - inicio.y) < 260)
   );

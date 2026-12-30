@@ -111,7 +111,7 @@ export const PARTIDA = [
     donde: 'minimapa',
     titulo: 'Mapa',
     texto:
-      'Avanzas de abajo hacia arriba. Los círculos de color son tu equipo, los puntos rojos son monstruos y los cuadros son cofres. Lo negro aún no lo exploran.',
+      'Avanzas de abajo hacia arriba. Los círculos de color son tu equipo, los puntos rojos son monstruos, los cuadros son cofres y los rombos azules, plantas de energía. Lo negro aún no lo exploran.',
   },
   {
     id: 'equipo',
