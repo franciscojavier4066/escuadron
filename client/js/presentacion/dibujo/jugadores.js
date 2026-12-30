@@ -4,6 +4,7 @@ import { aspectoJugador } from '../partida/aspecto.js';
 import { G, introAge } from '../partida/estado.js';
 import { dibujarMarca } from './carmesi.js';
 import { cx } from '../partida/lienzo.js';
+import { llevaVitales } from './vitales.js';
 
 export function drawPlayer(i, p, t) {
   const st = G.pl[i],
@@ -242,6 +243,7 @@ export function drawPlayer(i, p, t) {
   }
   cx.restore();
   cx.globalAlpha = 1;
+  if (llevaVitales(i)) return; // su nivel y sus barras van encima de todo: dibujarVitales
   cx.font = '600 12px Inter,sans-serif';
   cx.textAlign = 'center';
   cx.fillStyle = c;

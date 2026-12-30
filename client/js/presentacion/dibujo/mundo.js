@@ -17,6 +17,7 @@ import { dibujarProyectilVacio, dibujarSueloVacio } from './vacio.js';
 import { dibujarEclipse, dibujarSueloCarmesi } from './carmesi.js';
 import { dibujarEvoluciones } from './evoluciones.js';
 import { drawPlayer } from './jugadores.js';
+import { dibujarVitales } from './vitales.js';
 import { dibujarPlantas, dibujarPlantasMinimapa } from './plantas.js';
 import { dibujarPistaReliquia, dibujarReliquia, dibujarReliquiaMinimapa } from './reliquia.js';
 import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
@@ -534,6 +535,7 @@ export function drawWorld(t, dt) {
     cx.fillText(x.s, x.x, x.y);
   }
   cx.globalAlpha = 1;
+  dibujarVitales(); // sobre los números de daño, para que no tapen tu nivel
   cx.restore();
   for (const f of FX)
     if (f.k === 'flash') {
