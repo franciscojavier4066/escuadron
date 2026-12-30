@@ -10,7 +10,7 @@ import { conEfectividad } from '../../../dominio/objetos/efectividad.js';
 import { fichaObjeto } from '../inventario/ficha.js';
 
 const CASILLAS = ['casco', 'arma', 'guantes', 'cinturon', 'amuleto', 'mano', 'anillo', 'capa', 'armadura', 'botas'];
-// [nombre, es porcentaje]
+// [nombre, es porcentaje, decimales]
 const ESTADISTICAS = {
   hp: ['Vida'],
   atk: ['Ataque'],
@@ -28,6 +28,7 @@ const ESTADISTICAS = {
   ms: ['Vel. de movimiento', 1],
   as: ['Vel. de ataque', 1],
   ten: ['Tenacidad', 1],
+  ren: ['Energía por segundo', 1, 1],
 };
 
 // Las 10 casillas alrededor del héroe. En partida, `nivel` dice cuáles piezas ya están activas y `perdido` lo que se gastaron.
@@ -51,7 +52,7 @@ function totales(piezas) {
     for (const s of [f.it.s, Object.fromEntries(f.afijos)])
       for (const [k, v] of Object.entries(conEfectividad(s, f.efectividad))) T[k] = (T[k] || 0) + v;
   return Object.entries(ESTADISTICAS)
-    .map(([k, [n, pct]]) => ({ n, pct, v: Math.round((T[k] || 0) * (pct ? 100 : 1)) }))
+    .map(([k, [n, pct, decimales = 0]]) => ({ n, pct, v: +((T[k] || 0) * (pct ? 100 : 1)).toFixed(decimales) }))
     .filter((x) => x.v)
     .map(({ n, pct, v }) => ({ n, valor: `${v < 0 ? '−' : '+'}${Math.abs(v)}${pct ? ' %' : ''}` }));
 }

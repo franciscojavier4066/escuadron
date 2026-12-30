@@ -49,5 +49,6 @@ export function pstats(P) {
     ms: Math.min(0.5, sum('ms') + porPuntos(P, 'velocidad') + pasoDeCiclon(P)),
     as: sum('as') + ataqueDeVoltaje(P),
     ten: sum('ten'),
+    ren: sum('ren') + porPuntos(P, 'regeneracion'),
   };
 }

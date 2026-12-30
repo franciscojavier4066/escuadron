@@ -94,8 +94,12 @@ export function vistaBarra({ G, idx, heroe, yo, recarga, tactil = false }) {
       escudo: tope(pct(j.escudo, j.vidaMax)),
       texto: `${j.vida} / ${j.vidaMax}${j.escudo ? ' +' + j.escudo : ''}`,
     },
+    // En el celular la barra es angosta: ahí no cabe cuánta recupera por segundo.
     energia: j.energiaMax
-      ? { ancho: tope(pct(j.energia, j.energiaMax)), texto: `${j.energia} / ${j.energiaMax}` }
+      ? {
+          ancho: tope(pct(j.energia, j.energiaMax)),
+          texto: `${j.energia} / ${j.energiaMax}${tactil ? '' : ` · +${j.energiaPorSegundo}/s`}`,
+        }
       : { ancho: 0, texto: 'usa vida' },
     pociones: [fx.curacion / DURACION_VIDA, fx.energia ? 1 : 0, fx.furia / DURACION_FURIA].map((lleno, i) => ({
       cantidad: j.pociones[i],

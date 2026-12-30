@@ -51,10 +51,10 @@ export const UPC = [
   [0.2, 5000, [2, 3], 8],
 ];
 const UPM = (u) => 1 + 0.07 * Math.max(0, Math.min(9, u | 0));
-// Lo que un objeto resta (el peso) no crece al mejorarlo.
+// Al mejorar un objeto no crecen lo que resta (el peso) ni la energía por segundo: con todo al máximo sobraría siempre.
 export const upS = (s0, u) => {
   const o = {};
-  for (const k in s0) o[k] = s0[k] < 0 ? s0[k] : s0[k] * UPM(u);
+  for (const k in s0) o[k] = s0[k] < 0 || k === 'ren' ? s0[k] : s0[k] * UPM(u);
   return o;
 };
 export const BAGMAX = 6,

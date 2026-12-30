@@ -1,3 +1,5 @@
+import { REGENERA } from '../regeneracion.js';
+
 // Botas, guantes, cinturones, anillos y amuletos: [familia, nombre, nivel, estadísticas].
 // Los cinturones y anillos normales empiezan en nivel 12, como los que ya había (menos el Anillo de maná).
 // Cada bota da una velocidad de movimiento distinta (pedido de Francisco).
@@ -30,7 +32,7 @@ export const ANILLOS = [
   ['plasma', 'Anillo de plasma', 12, { atk: 12, as: 0.06 }],
   ['penumbra', 'Anillo de penumbra', 12, { apen: 10, ls: 0.04 }],
   ['asedio', 'Anillo de asedio', 13, { ar: 20, hp: 150 }],
-  ['archimago', 'Anillo del archimago', 15, { ap: 38, cdr: 0.05 }],
+  ['archimago', 'Anillo del archimago', 15, { ap: 38, cdr: 0.05, ren: REGENERA }],
   ['verdugo', 'Anillo del verdugo', 15, { atk: 20, ls: 0.03 }],
   ['eclipse', 'Anillo del eclipse', 18, { as: 0.1, crit: 0.08, dmg: 0.02 }],
 ];

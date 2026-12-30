@@ -2,6 +2,7 @@ import { CLS } from '../heroes/heroes.js';
 import { OBJETOS_DE_MUNDO } from './mundos-objetos.js';
 import { OBJETOS_DE_PAREJA } from './parejas/parejas.js';
 import { PESO, PESO_SET } from './peso.js';
+import { REGENERA, REGENERA_SET } from './regeneracion.js';
 import { TENACIDAD, TENACIDAD_SET } from './tenacidad.js';
 
 // Los cascos, armaduras y escudos pesan (peso.js); aquí llevan el peso de la calidad Normal o el de set.
@@ -53,8 +54,8 @@ export const ITEMS = [
     lv: 13,
     p: 900,
     col: '#ff4fd8',
-    s: { cdr: 0.2 },
-    d: '+20 % de velocidad de habilidades (Q W E R)',
+    s: { cdr: 0.2, ren: REGENERA },
+    d: '+20 % de velocidad de habilidades (Q W E R) y +1 % de energía por segundo',
   },
   { id: 'corazon', n: 'Corazón de coloso', lv: 15, p: 1200, col: '#ff9f43', s: { hp: 450 }, d: '+450 de vida máxima' },
   {
@@ -366,8 +367,8 @@ ITEMS.push(
     lv: 10,
     p: 650,
     col: '#60a5fa',
-    s: { cdr: 0.12, hp: 120 },
-    d: '+12 % de velocidad de habilidades y +120 de vida',
+    s: { cdr: 0.12, hp: 120, ren: REGENERA },
+    d: '+12 % de velocidad de habilidades, +120 de vida y +1 % de energía por segundo',
   },
   {
     id: 'punos',
@@ -475,8 +476,8 @@ ITEMS.push(
     lv: 18,
     p: 1800,
     col: '#38bdf8',
-    s: { cdr: 0.25, ap: 40, ms: 0.08 },
-    d: '+25 % de velocidad de habilidades, +40 de poder de habilidad y +8 % de velocidad de movimiento',
+    s: { cdr: 0.25, ap: 40, ms: 0.08, ren: REGENERA },
+    d: '+25 % de velocidad de habilidades, +40 de poder de habilidad, +8 % de velocidad de movimiento y +1 % de energía por segundo',
   },
 );
 ITEMS.push(
@@ -522,8 +523,8 @@ ITEMS.push(
     lv: 12,
     p: 800,
     col: '#c084fc',
-    s: { ap: 36, mpen: 8 },
-    d: '+36 de poder de habilidad y +8 de penetración mágica',
+    s: { ap: 36, mpen: 8, ren: REGENERA },
+    d: '+36 de poder de habilidad, +8 de penetración mágica y +1 % de energía por segundo',
   },
   {
     id: 'anillov',
@@ -564,8 +565,8 @@ ITEMS.push(
     col: '#ef4444',
     set: 'dragon',
     nobuy: 1,
-    s: { dmg: 0.08, hp: 160, ls: 0.03 },
-    d: '+8 % de daño, +160 de vida y +3 % de robo de vida',
+    s: { dmg: 0.08, hp: 160, ls: 0.03, ren: REGENERA_SET },
+    d: '+8 % de daño, +160 de vida, +3 % de robo de vida y +2 % de energía por segundo',
   },
   {
     id: 'hcapa',
@@ -608,8 +609,8 @@ ITEMS.push(
     col: '#ef4444',
     set: 'dragon',
     nobuy: 1,
-    s: { hp: 260, dmg: 0.06, ls: 0.03 },
-    d: '+260 de vida, +6 % de daño y +3 % de robo de vida',
+    s: { hp: 260, dmg: 0.06, ls: 0.03, ren: REGENERA_SET },
+    d: '+260 de vida, +6 % de daño, +3 % de robo de vida y +2 % de energía por segundo',
   },
   {
     id: 'dorbe',
@@ -653,8 +654,8 @@ ITEMS.push(
     col: '#7dd3fc',
     set: 'hielo',
     nobuy: 1,
-    s: { hp: 240, mr: 30, cdr: 0.05 },
-    d: '+240 de vida, +30 de res. mágica y +5 % de velocidad de habilidades',
+    s: { hp: 240, mr: 30, cdr: 0.05, ren: REGENERA_SET },
+    d: '+240 de vida, +30 de res. mágica, +5 % de velocidad de habilidades y +2 % de energía por segundo',
   },
   {
     id: 'horbe',
@@ -687,8 +688,8 @@ ITEMS.push(
     col: '#7dd3fc',
     set: 'hielo',
     nobuy: 1,
-    s: { cdr: 0.08, hp: 160, dmg: 0.03 },
-    d: '+8 % de velocidad de habilidades, +160 de vida y +3 % de daño',
+    s: { cdr: 0.08, hp: 160, dmg: 0.03, ren: REGENERA_SET },
+    d: '+8 % de velocidad de habilidades, +160 de vida, +3 % de daño y +2 % de energía por segundo',
   },
 );
 // Van al final y en este orden: el lugar en la lista es el que viaja por la red (icode en calidad.js).

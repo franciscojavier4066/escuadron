@@ -1,6 +1,6 @@
 import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
-import { ENER, energiaMaxima } from '../heroes/energia.js';
+import { energiaMaxima, regeneracionDeEnergia } from '../heroes/energia.js';
 import { CURM, WH } from '../mundos/mapa.js';
 import { FOGATA, enFogata } from '../mundos/terreno/viento.js';
 import { GEMLV } from '../objetos/piedras.js';
@@ -112,11 +112,8 @@ export function pasoJugador(h, P, dt) {
   if (!P.dead) {
     if (h.t - P.lastHit > 4) P.sh += Math.max(8, S.maxsh * 0.15) * dt;
     P.sh = Math.min(P.sh, S.maxsh);
-    {
-      const E = ENER[P.rl].e,
-        me2 = energiaMaxima(P);
-      P.en = Math.min(me2, (P.en || 0) + (E[2] + E[3] * (P.lvl - 1)) * (enFogata(h.mid, P.x, P.y) ? FOGATA.energia : 1) * dt);
-    }
+    const fogata = enFogata(h.mid, P.x, P.y) ? FOGATA.energia : 1;
+    P.en = Math.min(energiaMaxima(P), (P.en || 0) + regeneracionDeEnergia(P, S.ren) * fogata * dt);
     if (P.hot > 0) {
       P.hot -= dt;
       heal(P, P.hotv * dt);
