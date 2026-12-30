@@ -8,9 +8,9 @@ const MARGEN = 8;
 const ALTO_SUBIR = 38;
 let mostrada = '';
 
-function habilidadBajo({ clientX: x, clientY: y }) {
+function habilidadBajo({ clientX: x, clientY: y, target }) {
   const barra = $('abil');
-  if (!G || !barra.offsetParent) return null;
+  if (!G || !barra.offsetParent || target.closest?.('#enc')) return null; // con una ventana encima no se explica nada
   return [...barra.querySelectorAll('.ab')].find((el) => {
     const r = el.getBoundingClientRect();
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;

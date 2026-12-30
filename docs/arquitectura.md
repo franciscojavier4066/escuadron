@@ -92,7 +92,8 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | El diccionario de combinaciones | `presentacion/hud/combinaciones/` y `dominio/perfil/combinaciones.js` |
 | Comprar, equipar, forjar, piedras o mochila | `dominio/perfil/arsenal.js` |
 | La nave de salida: cuánto tarda, cuánto espera y quién confirma antes de subir | `dominio/partida/abordar.js` y `nave.js`; la pregunta «¿Ya te quieres ir?» (solo donde hay herrero) en `presentacion/hud/subir/` (MVVM) y su dibujo en `presentacion/dibujo/nave.js` |
-| El herrero | `dominio/perfil/herrero.js` y `presentacion/menu/herrero/` |
+| El herrero | reglas y cuánto sube cada estadística en `dominio/perfil/herrero.js`; casilla, panel y mensajes en `presentacion/menu/herrero/` (`escena.js`: el yunque, los 5 s de forja y el mensaje final; el resultado se decide y se guarda al empezar, no al terminar). Figuras en `presentacion/graficos/herrero-sprites.js`, sonidos en `presentacion/sonido/fragua.js`, estilos en `estilos/herrero.css` |
+| Arrastrar algo con el ratón o el dedo | `presentacion/comun/arrastrar.js` |
 | El nivel del jugador: experiencia, niveles y puntos | `dominio/perfil/nivel.js` (qué estadísticas suben y cuánto da cada punto: `dominio/heroes/puntos.js`; pantalla en `presentacion/menu/nivel/`) |
 | Lo que ganas al terminar una misión | `dominio/perfil/recompensas.js` (la pantalla final en `presentacion/resumen/`) |
 | Las secciones del menú (Jugar, Héroe, Equipo…) | `presentacion/menu/pestanas/`; cada sección es un `data-pestana` en `index.html`, y un botón con `data-ir="…"` lleva a ella |

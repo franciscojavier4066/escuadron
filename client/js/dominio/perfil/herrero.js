@@ -1,4 +1,7 @@
-import { smCost } from '../objetos/mejora.js';
+import { calidadDe, rollAff } from '../objetos/calidad.js';
+import { ITEM, ITEMS } from '../objetos/catalogo.js';
+import { smCost, upS } from '../objetos/mejora.js';
+import { segunCalidad } from '../objetos/segun-calidad.js';
 
 const TIPOS = [0, 1, 2, 3];
 const nivelDe = (p, id) => (p.up || {})[id] | 0;
@@ -33,6 +36,20 @@ export function materialQueFalta(p, bag) {
     .map((costo) => costo.m[0]);
   if (!pedidos.length || pedidos.some(([i, n]) => bag[i] >= n)) return null;
   return pedidos[0][0];
+}
+
+// Lo que da el objeto, al 100 % de efectividad, con dos niveles de mejora: [[estadística, con `de`, con `a`], …].
+// Los extras de la calidad se suman igual en los dos: el herrero no los mejora.
+export function compararNiveles(p, id, de, a) {
+  const it = ITEM[id],
+    { q, sd } = calidadDe(p, id),
+    base = segunCalidad(it, q).s,
+    [antes, despues] = [upS(base, de), upS(base, a)],
+    extras = Object.fromEntries(rollAff(ITEMS.indexOf(it), q, sd).x);
+  return Object.keys({ ...base, ...extras }).map((k) => {
+    const extra = extras[k] || 0;
+    return [k, (antes[k] || 0) + extra, (despues[k] || 0) + extra];
+  });
 }
 
 // Cobra y prueba suerte. Si falla, el objeto baja un nivel. Devuelve null si no se puede mejorar.

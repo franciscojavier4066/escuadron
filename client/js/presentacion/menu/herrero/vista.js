@@ -1,15 +1,21 @@
 import { prof, saveProf } from '../../../datos/perfil-repositorio.js';
 import { syncMe } from '../../../datos/sala.js';
 import { desgasteDe } from '../../../dominio/partida/leer-resumen.js';
+import { arrastrar } from '../../comun/arrastrar.js';
 import { alPulsar } from '../../comun/clics.js';
+import { $ } from '../../comun/dom.js';
+import { tactil } from '../../comun/tactil.js';
+import { toast } from '../../comun/toast.js';
 import { abrirVentana } from '../../comun/ventana.js';
 import { matSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { G, idx } from '../../partida/estado.js';
 import { sfx } from '../../sonido/efectos.js';
-import { textoEfectividad } from '../equipo/efectividad.js';
+import { barraEfectividad, claseEfectividad, textoEfectividad } from '../equipo/efectividad.js';
+import { escenaHtml, forjar, resultadoHtml, sonarResultado } from './escena.js';
 import { crearHerreroVM } from './viewmodel.js';
 
+const TITULO = 'Herrero';
 function leerMision() {
   if (!G) return null;
   const materiales = G.pl[idx]?.[36];
@@ -25,10 +31,12 @@ const vm = crearHerreroVM({
 });
 
 const pideHtml = (alcanza, html) => `<span class="${alcanza ? 'si' : 'no'}">${alcanza ? '✓' : '✗'} ${html}</span>`;
+const cambioHtml = (c, hayMejora) =>
+  `<tr class="${c.cambia ? 'sube' : ''}"><th>${c.n}</th><td>${c.antes}</td>${hayMejora ? (c.cambia ? `<td>→ <b>${c.despues}</b></td><td><em>${c.diferencia}</em></td>` : '<td colspan="2">no cambia</td>') : ''}</tr>`;
+const suerteHtml = (o) =>
+  `<p class="smsuerte"><b>${o.siguiente.exito} %</b> de éxito${o.siFalla == null ? '' : `<small>Si falla, baja a +${o.siFalla} y pierdes el oro y los materiales. El objeto no se pierde.</small>`}</p>`;
 const mejoraHtml = (id, s) =>
-  s
-    ? `<small>Mejora a +${s.nivel} · ${s.exito} % de éxito</small><div class="smpide">${pideHtml(s.oro.alcanza, s.oro.pide + ' de oro')}${s.materiales.map((m) => pideHtml(m.alcanza, `${matSvg(m.i, 14)} ${m.n} ${m.hay}/${m.pide}`)).join('')}</div>${s.sePuede ? `<button type="button" class="btn pri smbtn" data-smup="${id}">Mejorar a +${s.nivel}</button>` : `<p class="smfalta">${s.falta}</p>`}`
-    : '<small>Nivel máximo</small>';
+  `<div class="smpide">${pideHtml(s.oro.alcanza, s.oro.pide + ' de oro')}${s.materiales.map((m) => pideHtml(m.alcanza, `${matSvg(m.i, 14)} ${m.n} ${m.hay}/${m.pide}`)).join('')}</div>${s.sePuede ? `<button type="button" class="btn pri smgrande" data-smup="${id}">Mejorar a +${s.nivel} · ${s.exito} %</button>` : `<p class="smfalta">${s.falta}</p>`}`;
 const repararHtml = (o) =>
   o.reparar
     ? `<div class="smrep"><span class="eft ${o.estado}">${textoEfectividad(o)}</span>${o.reparar.falta ? `<p class="smfalta">Reparar cuesta ${o.reparar.costo}: te faltan ${o.reparar.falta} de oro</p>` : `<button type="button" class="btn smbtn" data-smrep="${o.it.id}">Reparar · ${o.reparar.costo} oro</button>`}</div>`
@@ -37,33 +45,75 @@ const conseguirHtml = (lista) =>
   lista.length
     ? `<div class="smdonde"><h4>Materiales que te faltan y dónde conseguirlos</h4>${lista.map((m) => `<div>${matSvg(m.i, 22)}<p><b>${m.n}</b>${m.donde}.${m.guardados ? `<em>Tienes ${m.guardados} en tu perfil, pero no en la mochila. Cárgalos en el menú antes de entrar a la torre.</em>` : ''}</p></div>`).join('')}</div>`
     : '';
-const objetoHtml = (o) =>
-  `<div class="ach ${o.nivel ? 'ok' : ''}"><div class="ai" style="filter:none;opacity:1">${itemSvg(o.it, 34)}</div><div style="flex:1;min-width:0"><b>${o.it.n}${o.nivel ? ' +' + o.nivel : ''}</b><small>Nv ${o.it.lv} · ${o.tipo}${o.equipado ? ' · equipado' : ''}</small>${repararHtml(o)}${mejoraHtml(o.it.id, o.siguiente)}</div></div>`;
+const panelHtml = (o) =>
+  o
+    ? `<h3>${o.it.n}${o.nivel ? ` <span>+${o.nivel}</span>` : ''}</h3><small>Nv ${o.it.lv} · ${o.tipo}${o.equipado ? ' · equipado' : ''}</small>${repararHtml(o)}<table class="smcambios">${o.cambios.map((c) => cambioHtml(c, !!o.siguiente)).join('')}</table>${o.siguiente ? suerteHtml(o) + mejoraHtml(o.it.id, o.siguiente) : '<p class="smfalta">Ya está en el nivel máximo.</p>'}`
+    : `<p class="in">Arrastra un objeto a la casilla del yunque, o ${tactil() ? 'tócalo' : 'haz clic en él'}, para ver cuánto sube.</p><p class="in">Cada nivel, hasta +9, le da +7 % a sus estadísticas. También puedes reparar aquí lo que se gastó.</p>`;
+
+const objetoHtml = ({ ficha: f, siguiente }, elegido) =>
+  `<button type="button" class="ig ${f.equipado ? 'eq' : ''} ${f.id === elegido ? 'sel' : ''} ${claseEfectividad(f.estado)} ${siguiente?.sePuede ? 'listo' : ''}" style="--ic:${f.calidad?.c ?? f.it.col}" data-smpon="${f.id}" data-arrastra="${f.id}" title="${f.it.n}${f.mejora ? ' +' + f.mejora : ''} · ${f.tipo} · Nivel ${f.it.lv}${f.equipado ? ' · equipado' : ''}${siguiente?.sePuede ? ' · se puede mejorar' : ''}">${itemSvg(f.it, 38)}<i>Nv ${f.it.lv}</i>${f.mejora ? `<em>+${f.mejora}</em>` : ''}${f.equipado ? '<b>✔</b>' : ''}${barraEfectividad(f)}</button>`;
 
 function pintar() {
-  const s = vm.estado();
+  const s = vm.estado(),
+    bajado = document.querySelector('.fr-objetos')?.scrollTop ?? 0;
   abrirVentana(
-    'Herrero',
-    `<p class="in">Mejora cualquier objeto hasta +9: cada nivel le da +7 % a todas sus estadísticas (la velocidad que quita no aumenta). Si falla, el objeto baja un nivel (nunca se rompe) y pierdes el oro y los materiales. También repara con oro lo que se gastó, siempre con éxito. Los cambios valen desde ya.</p><div class="smh"><span>Oro: <b>${s.oro}</b></span>${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje ? `<p class="smm">${s.mensaje}</p>` : ''}${conseguirHtml(s.porConseguir)}<div class="achg">${s.objetos.map(objetoHtml).join('')}</div>`,
+    TITULO,
+    `<div class="smh"><span>Oro: <b>${s.oro}</b></span>${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje && !s.resultado ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="fragua"><div class="fr-objetos"><h4>Tus objetos</h4>${s.objetos.length ? `<div class="igrid">${s.objetos.map((o) => objetoHtml(o, s.elegido?.it.id)).join('')}</div><small class="fr-nota">Punto verde: ya lo puedes mejorar.</small>` : '<p class="in">Aún no tienes objetos.</p>'}</div>${escenaHtml(s.elegido, s.resultado ? (s.resultado.exito ? 'alto' : 'triste') : 'quieto')}<div class="fr-panel">${panelHtml(s.elegido)}${conseguirHtml(s.porConseguir)}</div>${s.resultado ? resultadoHtml(s.resultado) : ''}</div>`,
   );
+  document.querySelector('.fr-objetos').scrollTop = bajado;
 }
+const abierta = () => $('enc').style.display !== 'none' && !!$('yunque');
 export function abrirHerrero() {
+  if (abierta()) return; // pulsar F otra vez no interrumpe la forja
   vm.abrir();
   pintar();
 }
+function mejorar(id) {
+  if (!vm.mejorar(id)) return;
+  document.querySelector('.fragua').classList.add('ocupada');
+  document.querySelectorAll('.fragua button').forEach((b) => (b.disabled = true));
+  $('yunque').scrollIntoView({ block: 'nearest' });
+  forjar($('yunque'), {
+    sigueAbierta: abierta,
+    alTerminar() {
+      vm.revelar();
+      pintar();
+      sonarResultado(vm.estado().resultado.exito);
+      document.querySelector('[data-smsigue]').focus({ preventScroll: true });
+    },
+    // Cerró la ventana antes de tiempo: ya se cobró, así que se le dice cómo quedó.
+    alCancelar() {
+      toast(vm.estado().mensaje);
+      vm.abrir();
+    },
+  });
+}
+function cambiar(hecho, sonido) {
+  if (!hecho) return;
+  if (sonido) sfx(sonido);
+  pintar();
+}
+const poner = (id) => cambiar(vm.poner(id), 'pick');
+const quitar = () => cambiar(vm.quitar());
 export const materialesGastados = vm.gastado;
 export function iniciarHerrero() {
   alPulsar('enc', {
-    smrep: (id) => {
-      if (!vm.reparar(id)) return;
-      sfx('lvl');
+    smrep: (id) => cambiar(vm.reparar(id), 'lvl'),
+    smup: mejorar,
+    smpon: poner,
+    smquita: quitar,
+    smsigue() {
+      vm.seguir();
       pintar();
     },
-    smup: (id) => {
-      const r = vm.mejorar(id);
-      if (!r) return;
-      sfx(r.exito ? 'lvl' : 'no');
-      pintar();
+  });
+  arrastrar($('enc'), {
+    origen: '[data-arrastra]:not(:disabled)',
+    destino: '#yunque',
+    alSoltar(id, dentro, { dataset }) {
+      if (dataset.de === 'casilla') {
+        if (!dentro) quitar();
+      } else if (dentro) poner(id);
     },
   });
 }
