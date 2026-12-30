@@ -1,10 +1,9 @@
 import { AMULETOS, ANILLOS, BOTAS, CINTURONES, GUANTES } from './accesorios.js';
+import { PRECIO } from '../precios.js';
 import { ARMADURAS, CAPAS, CASCOS, ESCUDOS } from './cuerpo.js';
 import { FAMILIAS } from './familias.js';
 import { describir } from './texto.js';
 
-// Lo que cuesta un objeto según su nivel, igual que los demás de la Tienda.
-const PRECIO = { 5: 300, 7: 400, 12: 800, 13: 900, 15: 1200, 18: 1800 };
 const LISTAS = [
   ['casco', CASCOS],
   ['armadura', ARMADURAS],

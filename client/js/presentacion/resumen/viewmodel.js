@@ -3,6 +3,7 @@ import { MATERIALES } from '../../dominio/mundos/materiales.js';
 import { QC, QN } from '../../dominio/objetos/calidad.js';
 import { ITEM } from '../../dominio/objetos/catalogo.js';
 import { GEMS, GK } from '../../dominio/objetos/piedras.js';
+import { PARTE_REPETIDO } from '../../dominio/objetos/precios.js';
 import { WORLDS } from '../../dominio/mundos/mundos.js';
 import { botinDe, nombreMapa } from '../../dominio/perfil/recompensas.js';
 
@@ -35,7 +36,7 @@ function textoMision(g, cobro, zonas) {
       ? ` Como no ganaron, te quedas con el 70 % del oro (${oroGanado} de ${oro}; ${oro - oroGanado} perdidos). Tus objetos, escamas, pieles y piedras se guardan completos.`
       : ' Te quedas con todo el oro y tus objetos ya están guardados.',
     gastadas?.length ? ` 🔧 Repara en Equipo: ${gastadas.map((x) => `${ITEM[x.id].n} (${x.efectividad} %)`).join(', ')}.` : '',
-    ' Los objetos repetidos se cambian por el 30 % de su precio en oro (si el nuevo es de mejor calidad, reemplaza al tuyo).',
+    ` Los objetos repetidos se cambian por el ${Math.round(PARTE_REPETIDO * 100)} % de su precio en oro (si el nuevo es de mejor calidad, reemplaza al tuyo).`,
   ].join('');
 }
 const textoReliquia = ({ reliquia, nueva, oro }) =>
