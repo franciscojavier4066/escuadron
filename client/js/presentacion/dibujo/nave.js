@@ -1,6 +1,7 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { ease, easeIn } from '../../dominio/comun/util.js';
 import { inicioDelMapa } from '../../dominio/mundos/mapa.js';
+import { ATERRIZA, limiteDeNave } from '../../dominio/partida/abordar.js';
 import { ENVC } from './escenario.js';
 import { drawSmith } from './objetos.js';
 import { SLOTC } from '../graficos/figuras.js';
@@ -71,6 +72,10 @@ function shipPose(a, LX, LY) {
   }
   return { y, ramp, thr };
 }
+function textoSubir(et) {
+  const limite = limiteDeNave({ herrero: G.sm, portal: G.pt, jugadores: G.pl.filter((st) => !st[15]).length });
+  return Number.isFinite(limite) ? `Suban a la nave · ${Math.max(0, Math.ceil(limite - et))} s` : 'Sube cuando quieras';
+}
 export function drawShipFx(t) {
   const a = introAge(),
     LX = WW / 2,
@@ -123,14 +128,15 @@ export function drawShipFx(t) {
     if (go >= 0) {
       y = ey - 1300 * easeIn(go / 1.8);
       thr = 1.4;
-    } else if (et < 2) {
-      y = ey - 1100 * (1 - ease(et / 2));
+    } else if (et < ATERRIZA) {
+      y = ey - 1100 * (1 - ease(Math.max(0, et) / ATERRIZA));
     } else {
       y = ey + Math.sin(et * 3) * 3;
-      ramp = Math.min(1, (et - 2) / 0.3);
+      ramp = Math.min(1, (et - ATERRIZA) / 0.3);
       thr = 0.5;
     }
-    if (et >= 2 && go < 0) {
+    const aterrizo = et >= ATERRIZA;
+    if (go < 0 && (aterrizo || G.sm)) {
       cx.strokeStyle = '#4ade80';
       cx.fillStyle = '#4ade8018';
       cx.lineWidth = 3;
@@ -143,9 +149,9 @@ export function drawShipFx(t) {
       cx.fillStyle = '#4ade80';
       cx.font = '700 18px "Chakra Petch",sans-serif';
       cx.textAlign = 'center';
-      cx.fillText('Suban a la nave · ' + Math.max(0, Math.ceil((G.sm ? 180 : 24) - et)) + ' s', ex, ey + 270);
+      cx.fillText(aterrizo ? textoSubir(et) : `La nave llega en ${Math.ceil(ATERRIZA - et)} s`, ex, ey + 270);
     }
-    drawShip(ex, y, 1.6, ramp, t, thr);
+    if (et >= 0 || go >= 0) drawShip(ex, y, 1.6, ramp, t, thr);
   }
 }
 const SHIPPT = [

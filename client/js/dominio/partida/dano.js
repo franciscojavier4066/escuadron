@@ -11,6 +11,7 @@ import { MON } from '../mundos/monstruos.js';
 import { icode } from '../objetos/calidad.js';
 import { DSET, HSET, ITEMS } from '../objetos/catalogo.js';
 import { UPK } from '../objetos/cofres.js';
+import { relojInicial } from './abordar.js';
 import { dropAt, itemCode, trimDr } from './botin.js';
 import { gastar } from './desgaste.js';
 import {
@@ -164,7 +165,7 @@ export function killMon(m, P) {
     ht(m.x, m.y - 80, 0, 23);
   }
   if (m.fin && !H.ex) {
-    H.ex = { x: WW / 2, y: clamp(m.y - 120, 250, WH - 500), t: 0, go: 0 };
+    H.ex = { x: WW / 2, y: clamp(m.y - 120, 250, WH - 500), t: relojInicial(CURM.tower), go: 0 };
     ht(m.x, m.y - 80, 0, 24);
     if (m.t === 'J' && (H.df | 0) >= 1 && !CURM.drag) {
       H.pt = { x: clamp(WW / 2 + 460, 200, WW - 200), y: H.ex.y + 160 };

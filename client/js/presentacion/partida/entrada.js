@@ -3,6 +3,7 @@ import { mode } from '../comun/modo.js';
 import { alternarCombinaciones } from '../hud/combinaciones/vista.js';
 import { elegirPasiva, eligiendoPasiva } from '../hud/eleccion/vista.js';
 import { alternarBolsa } from '../hud/inventario/vista.js';
+import { preguntandoSubir, subirALaNave } from '../hud/subir/vista.js';
 import { alternarTienda } from '../hud/tienda/vista.js';
 import { alternarAuto } from '../menu/controles/vista.js';
 import { doAct, drinkPot, jump, mouseWorld, pulsarHabilidad } from './acciones.js';
@@ -98,6 +99,10 @@ export function iniciarEntrada() {
       musToggle();
     }
     if (e.code === 'KeyF' && !e.repeat && hablarConHerrero()) e.preventDefault();
+    if (e.code === 'Enter' && !e.repeat && preguntandoSubir()) {
+      e.preventDefault();
+      subirALaNave();
+    }
     if (e.code === 'Escape') {
       e.preventDefault();
       alternarSalida();
