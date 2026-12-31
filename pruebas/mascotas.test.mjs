@@ -272,3 +272,10 @@ test('el registro guarda el aviso de cada huevo, el tuyo y el de los demás', ()
   assert.match(textos[0], /^¡Te salió un huevo de Zorro de Ceniza!/);
   assert.equal(textos[1], 'A Ana le salió un huevo de Zorro de Ceniza.');
 });
+test('el aviso grande del huevo cabe en un renglón del celular', () => {
+  for (const mascota of MASCOTAS)
+    for (const jugador of ['', 'W'.repeat(16)]) {
+      const { corto } = deHuevo({ mascota, jugador });
+      assert.ok(corto.length <= 32, corto);
+    }
+});

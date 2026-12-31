@@ -70,4 +70,6 @@ export const deHuevo = ({ mascota, jugador }) => ({
   texto: jugador
     ? `A ${jugador} le salió un huevo de ${mascota.n}.`
     : `¡Te salió un huevo de ${mascota.n}! Al terminar, ábrelo en Héroe.`,
+  // Para el aviso grande: en el celular solo cabe un renglón, el siguiente queda detrás del registro.
+  corto: jugador ? `Huevo para ${jugador}` : `¡Huevo de ${mascota.n}!`,
 });
