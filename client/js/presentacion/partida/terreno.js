@@ -5,6 +5,8 @@ import { AGARRE, enLiso, resbalar } from '../../dominio/mundos/terreno/lisas.js'
 import { enFogata, vientoEn } from '../../dominio/mundos/terreno/viento.js';
 import { CURM, WH, pushOut } from '../../dominio/mundos/mapa.js';
 import { rumboLibre } from '../../dominio/mundos/rodeo.js';
+import { nivelDePasiva } from '../../dominio/partida/leer-resumen.js';
+import { parteDeEmpuje } from '../../dominio/partida/refuerzos/defensa.js';
 import { G, L, idx } from './estado.js';
 
 // Cómo mueve el suelo a mi héroe: hielo liso, charcos, viento y empujones. Los demás jugadores ya llegan movidos.
@@ -74,8 +76,9 @@ export function arrastrar(dt) {
   }
   const V = !G.ex && vientoEn(G.mid, G.ht2);
   if (V?.activa && !enFogata(G.mid, L.x, L.y)) {
-    L.x += V.dx * CURM.viento.heroe * dt;
-    L.y += V.dy * CURM.viento.heroe * dt;
+    const fuerza = CURM.viento.heroe * parteDeEmpuje(nivelDePasiva(G.pl[idx], 'firme'));
+    L.x += V.dx * fuerza * dt;
+    L.y += V.dy * fuerza * dt;
   }
   L.x = clamp(L.x, 20, WW - 20);
   L.y = clamp(L.y, 20, WH - 20);

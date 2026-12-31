@@ -39,8 +39,12 @@ import { alCaerDeHorda } from './hordas.js';
 import { alMorirJefe } from './jefes-mundos.js';
 import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
+import { botinConPacto, danoConPacto } from './pacto.js';
 import { PROB_PASIVA, PROB_PASIVA_SUBJEFE } from './pasivas-catalogo.js';
 import { darPiedras } from './piedras.js';
+import { manaAlEliminar, pulsoPara } from './refuerzos/apoyo.js';
+import { corazaDeReserva, parteResidual } from './refuerzos/defensa.js';
+import { filoContra } from './refuerzos/golpes.js';
 import { soltar } from './suelo.js';
 import { botinDeOleada } from './vigilia/premios.js';
 
@@ -63,7 +67,7 @@ export function heal(Q, amt, show) {
   if (Q.dead || Q.left) return;
   if (CURM.pvp && PVC && Q !== PVC) return;
   const S = pstats(Q),
-    h = Math.min(amt, S.maxhp - Q.hp);
+    h = Math.min(amt * pulsoPara(H, Q), S.maxhp - Q.hp);
   if (h > 0) {
     Q.hp += h;
     pst(Q).hl += h;
@@ -108,7 +112,7 @@ export function dmgMon(m, amt, P, S) {
   if (P?.bf.est > 0) amt *= 1 + KITS.luchador.w.dano;
   if (m.her > 0) amt *= HERIDA;
   if (m.rota > 0 && P && !['soporte', 'mago'].includes(CLS(P.rl))) amt *= ROTURA;
-  if (P) amt *= extraEnCharco(P, m);
+  if (P) amt *= extraEnCharco(P, m) * filoContra(P, m);
   if (m.pv) {
     pvHit(m, amt, P, S);
     if (P && DK === 'b') alAcertarBasico(P, m, S);
@@ -190,6 +194,7 @@ export function killMon(m, P) {
   }
   for (const Q of H.pl) if (!Q.left && (!CURM.pvp || Q === P)) giveXp(Q, Q === P ? xp * 1.3 : xp);
   if (P) P.kills++;
+  manaAlEliminar(P, m);
   if (m.oleada && (D.boss || D.meteo)) {
     alMorirJefe(H, m);
     botinDeOleada(H, m);
@@ -273,7 +278,7 @@ export function killMon(m, P) {
       if (m.fin) gm(CURM.ice ? 1 : 0, 1);
       else if (Math.random() < (CURM.ice ? 0.3 : 0.5)) gm(CURM.ice ? 1 : 0, 1);
     }
-    if (m.t === 'm' && !m.quiet) H.aw.push({ x: m.x, y: m.y, r: 75, t: 0.45, m: 0.45, dmg: m.dmg * 1.6, el: 0 });
+    if (m.t === 'm' && !m.quiet) H.aw.push({ x: m.x, y: m.y, r: 75, t: 0.45, m: 0.45, dmg: m.dmg * 1.6, el: 0, por: m });
     if (m.key && H.tw && H.tw.z === m.tz) {
       H.tw.done = 1;
       ht(m.x, m.y - 60, 0, 38);
@@ -318,12 +323,12 @@ export function killMon(m, P) {
   } else {
     if (Math.random() < 0.55) drop('g', Math.round((rnd(3, 7) + H.w * 0.8) * DIF[H.df | 0].gold));
     if (Math.random() < 0.1) drop(UPK[Math.floor(Math.random() * 5)]);
-    if (Math.random() < (D.xp > 25 ? 0.025 : 0.012) * DIF[H.df | 0].drop) drop('i', itemCode(false));
+    if (Math.random() < (D.xp > 25 ? 0.025 : 0.012) * DIF[H.df | 0].drop * botinConPacto(H)) drop('i', itemCode(false));
   }
   trimDr();
 }
 // `golpe`: de qué monstruo viene ({ de, vamp, marca }), si viene de uno. `por`, en lugar de `de`, solo dice quién pega:
-// puede ser crítico, pero no roba vida ni recibe el reflejo.
+// puede ser crítico, pero no roba vida ni recibe el reflejo. Sin `golpe`, el daño es del terreno o de otro jugador.
 export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   if (Q.dead || Q.left || Q.bd || Q.bf.inv > 0) return;
   if (Q.j && !DOTF) {
@@ -334,6 +339,8 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     ht(Q.x, Q.y - 30, 0, 15);
     return;
   }
+  if (DOTF) amt *= parteResidual(Q);
+  else if (golpe?.de || golpe?.por) amt *= danoConPacto(H);
   const S = pstats(Q),
     def = type === 't' ? 0 : type === 'm' ? S.mr : S.ar;
   {
@@ -381,6 +388,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
   pst(Q).dt += amt;
   gastar(Q, 'golpe', amt / S.maxhp);
   alRecibirGolpe(Q, S, escudo, !DOTF);
+  corazaDeReserva(Q, S);
   if (golpe?.de) alGolpearHeroe(H, golpe, Q, S, { recibio: amt, perdio, fisico: type === 'f' });
   devolverConVelo(Q, perdio);
   if (!DOTF && Q.gs && Q.gs.rf && amt > 0) {

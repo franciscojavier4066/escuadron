@@ -16,5 +16,9 @@ export function eventoPasiva(k, x, y, a, b) {
   } else if (k === 'sd') {
     bolt(x, y, a, b - 10, '#ef4444', 0.3);
     pxb(a, b, PAL.blood, 5, 60, 0.5, { dr: 2, up: 30 });
-  } else if (k === 'sl') FX.push({ k: 'bubble', x, y, r: 36, t: 0.9, m: 0.9, pi: a, pal: PAL.ice });
+  } else if (k === 'si') {
+    FX.push({ k: 'ring', x, y, r: a, c: '#fb7185', fill: 1, t: 0.3, m: 0.3, pal: PAL.blood });
+    pxb(x, y, PAL.blood, 10, a * 2, 0.35, { dr: 3 });
+  } else if (k === 'sr') bolt(x, y - 8, a, b - 8, '#a78bfa', 0.2);
+  else if (k === 'sl') FX.push({ k: 'bubble', x, y, r: 36, t: 0.9, m: 0.9, pi: a, pal: PAL.ice });
 }

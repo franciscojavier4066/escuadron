@@ -3,6 +3,8 @@ import { dmgMon } from '../dano.js';
 import { masAlcance, tamanoDeArea } from '../efectos-objetos.js';
 import { pstats } from '../estadisticas.js';
 import { DK, FC, H, setDK, setFC } from '../estado.js';
+import { alcanceDeCazador } from '../refuerzos/apoyo.js';
+import { rebote } from '../refuerzos/golpes.js';
 import { enCirculo, enCono, enLinea } from './objetivos.js';
 
 // Una habilidad en el momento de su efecto: quién, hacia dónde (`a`, `x`, `y`) y lo que necesita para pegar.
@@ -23,7 +25,7 @@ export function crearLance({ P, k, a, x, y }) {
     kit,
     S,
     grande,
-    mas: masAlcance(P),
+    mas: masAlcance(P) * alcanceDeCazador(P),
     zona: null, // el último círculo que revisó, para el Orbe de Singularidad
     enemigos,
     enCirculo(cx, cy, r, r0 = 0) {
@@ -42,9 +44,11 @@ export function crearLance({ P, k, a, x, y }) {
       const antes = [DK, FC];
       setDK(k);
       setFC(critico);
-      for (const m of lista) dmgMon(m, typeof dano === 'function' ? dano(m) : dano, P, S);
+      let golpe = 0;
+      for (const m of lista) dmgMon(m, (golpe = typeof dano === 'function' ? dano(m) : dano), P, S);
       setDK(antes[0]);
       setFC(antes[1]);
+      if (lista.length === 1) rebote(P, lista[0], golpe, S);
     },
   };
   return c;

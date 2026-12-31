@@ -722,6 +722,7 @@
   cursor: pointer;
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 4px;
   text-align: center;
 }
@@ -744,6 +745,31 @@
 #svc .svk .svl {
   color: #facc15;
   font-weight: 700;
+}
+#svc .svk.peligro {
+  background: #2a0813;
+  box-shadow: 0 0 18px #ff3b5c88;
+}
+#svc .svk .svp {
+  color: #ffd5dc;
+  font-weight: 600;
+}
+.st .svs.peligro {
+  background: #4a0a18;
+  box-shadow: 0 0 10px #ff3b5c;
+}
+.riesgo {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 6px;
+  background: #b3122f;
+  color: #fff;
+  font: 700 12px/1.5 'Chakra Petch';
+  white-space: nowrap;
+}
+#svc .svk .riesgo {
+  margin: 0;
 }
 #svc .svk kbd {
   position: absolute;

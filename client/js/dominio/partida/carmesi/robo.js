@@ -5,6 +5,7 @@ import { eclipseEn } from '../../mundos/terreno/eclipse.js';
 import { frenoDeEquipo, reflejar } from '../efectos-objetos.js';
 import { esEnjambre } from '../enjambre.js';
 import { ht } from '../estado.js';
+import { frenoDePiel, reflejarConPiel } from '../refuerzos/defensa.js';
 import { anotarEspinas, anotarRobo } from './avisos.js';
 
 // Robo de vida de los enemigos. Corre en la PC del anfitrión cada vez que un monstruo le quita vida a un héroe.
@@ -21,7 +22,7 @@ export const sellar = (Q) => {
   if (!Q.dead && !Q.left) Q.bf.sello = SELLO.dura;
 };
 // Qué parte del robo de vida enemigo le quita este héroe, por su equipo y por el Sello de eclipse.
-export const frenoDeRobo = (Q) => Math.min(ROBO.tope, frenoDeEquipo(Q) + (Q.bf.sello > 0 ? SELLO.freno : 0));
+export const frenoDeRobo = (Q) => Math.min(ROBO.tope, frenoDeEquipo(Q) + frenoDePiel(Q) + (Q.bf.sello > 0 ? SELLO.freno : 0));
 
 // Qué parte de lo que le quite a Q se vuelve vida de `m`, antes de lo que la frene el héroe.
 export function parteRobada(h, m, Q) {
@@ -69,6 +70,6 @@ export function alGolpearHeroe(h, golpe, Q, S, { recibio, perdio, fisico }) {
     freno = parte ? frenoDeRobo(Q) : 0;
   if (parte) anotarRobo(h, m, Q, repartir(h, m, perdio * parte * (1 - freno)));
   if (marca) marcar(Q, marca);
-  const reflejo = fisico ? reflejar(Q, m, recibio, S) : 0;
+  const reflejo = (fisico ? reflejar(Q, m, recibio, S) : 0) + reflejarConPiel(Q, m, recibio, S);
   if (reflejo || freno) anotarEspinas(h, m, Q, reflejo, freno);
 }

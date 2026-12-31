@@ -14,13 +14,14 @@ const EFECTOS = {
   sello: 'color:#a7f3d0;border-color:#34d399',
   curacion: 'color:#4ade80;border-color:#4ade80',
   furia: 'color:#ff6b6b;border-color:#ff6b6b',
+  pacto: 'color:#fff;border-color:#ff3b5c;background:#7f1021',
 };
 const companeroHtml = (c, i) =>
   `<div class="tm ${c.caido ? 'dead' : ''}" style="--c:${SLOTC[i]}"><div class="n"><span>${esc(c.nombre)}</span><span>${c.nota}</span></div><div class="hpb"><i style="width:${c.vida}%"></i></div></div>`;
 const efectoHtml = (e) => `<span style="${EFECTOS[e.id]}">${e.texto}</span>`;
 const pasivasHtml = (p) =>
   p
-    ? `<span class="svg">${p.supremas.map((E) => `<b class="svs evo sup" style="--ic:${E.c}" title="★★ ${E.n}: ${E.d}">${ICONOS_EVOLUCION[E.u]}<i>★★</i></b>`).join('')}${p.evoluciones.map((E) => `<b class="svs evo" style="--ic:${E.c}" title="★ ${E.n}: ${E.d}">${SVEI[E.e]}<i>★</i></b>`).join('')}${p.sueltas.map((s) => `<b class="svs" style="--ic:${s.c}" title="${s.n} nivel ${s.nivel}: ${s.d}">${SVI[s.i]}<i>${ROMANO[s.nivel]}</i></b>`).join('')}${'<b class="svs emp" title="Espacio libre para una pasiva: recoge un ?">?</b>'.repeat(p.libres)}</span>`
+    ? `<span class="svg">${p.supremas.map((E) => `<b class="svs evo sup" style="--ic:${E.c}" title="★★ ${E.n}: ${E.d}">${ICONOS_EVOLUCION[E.u]}<i>★★</i></b>`).join('')}${p.evoluciones.map((E) => `<b class="svs evo" style="--ic:${E.c}" title="★ ${E.n}: ${E.d}">${SVEI[E.e]}<i>★</i></b>`).join('')}${p.sueltas.map((s) => `<b class="svs ${s.riesgo ? 'peligro' : ''}" style="--ic:${s.c}" title="${s.n} nivel ${s.nivel}: ${s.d}">${SVI[s.i]}<i>${ROMANO[s.nivel]}</i></b>`).join('')}${'<b class="svs emp" title="Espacio libre para una pasiva: recoge un ?">?</b>'.repeat(p.libres)}</span>`
     : '';
 const tesoroHtml = (t) =>
   `<b class="pai" style="--ic:${t.c}" title="${t.n}: ${t.d}${t.veces > 1 ? ' (×' + t.veces + ')' : ''} · bonificación de tesoro">${PASI[t.k]}${t.veces > 1 ? `<i>×${t.veces}</i>` : ''}</b>`;

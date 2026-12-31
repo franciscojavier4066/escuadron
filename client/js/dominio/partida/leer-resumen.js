@@ -1,4 +1,4 @@
-import { ESPACIOS_PASIVAS } from './pasivas-catalogo.js';
+import { ESPACIOS_PASIVAS, SVP } from './pasivas-catalogo.js';
 
 import { ITEMS } from '../objetos/catalogo.js';
 import { leerDesgaste } from '../objetos/desgaste.js';
@@ -24,6 +24,9 @@ export const desgasteDe = (st = []) =>
       .filter(({ i }) => ITEMS[i])
       .map(({ i, puntos }) => [ITEMS[i].id, puntos]),
   );
+
+// En qué nivel tiene esa pasiva; 0 si no la tiene.
+export const nivelDePasiva = (st, id) => lista(st?.[38]?.[0], []).find(([i]) => SVP[i]?.id === id)?.[1] || 0;
 
 export function leerJugador(st = []) {
   const [vida, vidaMax, nivel, xp, escudo] = st,

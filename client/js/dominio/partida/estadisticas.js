@@ -7,6 +7,8 @@ import { ITEM } from '../objetos/catalogo.js';
 import { MEJORA } from '../objetos/cofres.js';
 import { REGENERA_PIEDRA } from '../objetos/regeneracion.js';
 import { ataqueDeVoltaje, pasoDeCiclon } from './efectos-objetos.js';
+import { valorDe } from './refuerzos/catalogo.js';
+import { pasoDeBrisa, recargaDeBrisa, tenacidadFirme } from './refuerzos/defensa.js';
 
 const TOPE_TENACIDAD = 0.8;
 // Lo que suma o quita el equipo al caminar. Con la Marcha férrea, el peso no cuenta.
@@ -50,13 +52,13 @@ export function pstats(P) {
     maxsh: P.up.s * MEJORA.s + sum('sh') + 60 * h('coraza') + (P.rl === 'gorrak' ? Math.round(maxhp * 0.12) : 0),
     cdr: Math.min(0.9, sum('cdr') + (P.hset >= 3 ? 0.1 : 0) + 0.1 * pa[3] + 0.06 * h('fluido')),
     ls: sum('ls') + (P.dset >= 6 ? 0.08 : 0) + 0.08 * pa[2] + 0.05 * h('sed') + 0.1 * mf + (P.bf.sello > 0 ? SELLO.robo : 0),
-    jump: Math.min(0.6, sum('jump') + 0.25 * h('salto') + 0.1 * h('brisa')),
+    jump: Math.min(0.6, sum('jump') + 0.25 * h('salto') + 0.1 * h('brisa') + recargaDeBrisa(P)),
     ap: sum('ap') * (1 + sum('dmg')),
     mpen: sum('mpen'),
     apen: sum('apen'),
-    ms: Math.min(0.5, paso(P, sum('ms')) + porPuntos(P, 'velocidad') + pasoDeCiclon(P)),
-    as: sum('as') + ataqueDeVoltaje(P),
-    ten: P.bf.est > 0 ? Math.min(TOPE_TENACIDAD, sum('ten') + KITS.luchador.w.tenacidad) : sum('ten'),
+    ms: Math.min(0.5, paso(P, sum('ms')) + porPuntos(P, 'velocidad') + pasoDeCiclon(P) + pasoDeBrisa(P)),
+    as: sum('as') + ataqueDeVoltaje(P) + valorDe(P, 'cadencia', 'ataque'),
+    ten: Math.min(TOPE_TENACIDAD, sum('ten') + tenacidadFirme(P) + (P.bf.est > 0 ? KITS.luchador.w.tenacidad : 0)),
     ren: sum('ren') + porPuntos(P, 'regeneracion') + REGENERA_PIEDRA * (P.gs?.en || 0),
   };
 }

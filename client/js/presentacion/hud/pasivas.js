@@ -60,7 +60,10 @@ export function svEvents() {
       pxb(x, y, a === 1 ? PAL.ice : a === 3 ? PAL.nature : PAL.fire, 10, 150, 0.4, { dr: 2 });
     } else if (k === 'p') {
       const P0 = SVP[b];
-      if (a === idx && P0) {
+      if (P0?.riesgo) {
+        toast(`⚠ ${a === idx ? 'Firmaste' : `${G.nm[a]} firmó`} el ${P0.n}: los enemigos pegan más a todo el equipo`, 3.2);
+        sfx('hit');
+      } else if (a === idx && P0) {
         toast(`✦ ${P0.n}`, 1.4);
         sfx('pick');
       }

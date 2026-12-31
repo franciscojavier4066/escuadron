@@ -1,6 +1,7 @@
 import { EVOLUCIONES } from '../../dominio/partida/evoluciones-catalogo.js';
+import { iconoDeLetras } from './icono-letras.js';
 
-// Iconos de las evoluciones, de 8×8. Cada letra es un color de su lista (a, b, c…) y el punto, vacío.
+// Iconos de las evoluciones.
 const DIBUJOS = {
   plaga: [
     ['#365314', '#a3e635', '#fb923c', '#fef9c3'],
@@ -31,13 +32,5 @@ const DIBUJOS = {
     ['b..cc..b', 'bb.cc.bb', 'abbccbba', 'abbddbba', '.abddba.', '..abba..', '.a.bb.a.', 'a..aa..a'],
   ],
 };
-function svg([colores, filas]) {
-  const trazos = colores.map((color, k) => {
-    const letra = 'abcd'[k],
-      d = filas.flatMap((fila, y) => [...fila].map((x, i) => (x === letra ? `M${i} ${y}h1v1h-1z` : ''))).join('');
-    return `<path fill="${color}" d="${d}"/>`;
-  });
-  return `<svg viewBox="0 0 8 8" shape-rendering="crispEdges">${trazos.join('')}</svg>`;
-}
 // En el mismo orden que EVOLUCIONES.
-export const ICONOS_EVOLUCION = EVOLUCIONES.map((E) => svg(DIBUJOS[E.id]));
+export const ICONOS_EVOLUCION = EVOLUCIONES.map((E) => iconoDeLetras(DIBUJOS[E.id]));

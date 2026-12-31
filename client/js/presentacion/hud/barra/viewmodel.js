@@ -8,6 +8,7 @@ import { estadoDe, limitarEfectividad } from '../../../dominio/objetos/efectivid
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { EVOLUCIONES, RECETAS } from '../../../dominio/partida/evoluciones-catalogo.js';
+import { avisoPacto, leerPacto } from '../../../dominio/partida/pacto.js';
 import { SVE, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
 import { juntoAlHerrero } from '../../../dominio/partida/torre.js';
 import { textoObjetivo } from './objetivo.js';
@@ -45,7 +46,7 @@ function habilidad(k, j, rol, espera, recarga) {
     texto: !rango ? (k === 'r' && j.nivel < 6 ? 'Nv 6' : '') : espera > 0 ? Math.ceil(espera) : '',
   };
 }
-function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }) {
+function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }, pacto) {
   const s = Math.ceil;
   return [
     veneno.t > 0 && { id: 'veneno', texto: `☠ Veneno ×${veneno.cargas} −${veneno.dano} %/s · ${s(veneno.t)} s` },
@@ -58,6 +59,7 @@ function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }) {
     sello > 0 && { id: 'sello', texto: `Sello de eclipse ${sello} s` },
     curacion > 0 && { id: 'curacion', texto: `Poción de vida ${s(curacion)} s` },
     furia > 0 && { id: 'furia', texto: `Furia ${s(furia)} s` },
+    pacto > 0 && { id: 'pacto', texto: avisoPacto(pacto) }, // lo ven todos: el peligro es de toda la sala
   ].filter(Boolean);
 }
 // Una combinación o una evolución ocupa los dos espacios de las pasivas que la formaron.
@@ -114,7 +116,7 @@ export function vistaBarra({ G, idx, heroe, yo, recarga, oroGastado = 0, tactil 
       recarga: heroe.jcd > 0 ? pct(heroe.jcd, destello) : 0,
       texto: heroe.jcd > 0 ? Math.ceil(heroe.jcd) : '',
     },
-    efectos: efectos(fx),
+    efectos: efectos(fx, leerPacto(G.pl)),
     pasivas: pasivas(j.pasivas),
     tesoros: j.tesoros
       .map((n, k) => (n && PAS[k] ? { k, veces: n, n: PAS[k][0], d: PAS[k][1], c: PAS[k][2] } : null))
