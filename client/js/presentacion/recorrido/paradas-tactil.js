@@ -12,13 +12,13 @@ const TEXTO = {
   numeros: null,
   equipo: null,
   pasivas:
-    'Algunos monstruos sueltan un «?». Pasa sobre él y elige 1 de 3 poderes: solo, el juego se pausa; con amigos, no recibes daño mientras eliges. Ciertas parejas se combinan en uno más fuerte: míralas en ✦.',
+    'Algunos monstruos sueltan un «?». Pasa sobre él y elige 1 de 3 poderes: solo, el juego se pausa; con amigos, no recibes daño mientras eliges. Ciertas parejas se combinan en uno más fuerte: míralas en ☰.',
 };
 // Lo que en el celular está en otro lugar: { id: dónde }.
 const DONDE = { barras: 'heroe' };
 const TEXTO_PARTIDA = {
   botones:
-    'Inventario (🎒): tu equipo y lo que recogiste. Tienda (🛒): pociones y cambio de objetos. Combinaciones (✦), controles (⚙) y menú para salir o apagar la música (☰).',
+    'Inventario (🎒): tu equipo y lo que recogiste. Tienda (🛒): pociones y cambio de objetos. Menú (☰): combinaciones, controles, música y salir.',
 };
 export const paraDedo = (paradas) => {
   const enPartida = !paradas[0].pestana;

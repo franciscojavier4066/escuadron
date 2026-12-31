@@ -1,23 +1,10 @@
 import { $, esc, teclas } from '../comun/dom.js';
-import { tactil } from '../comun/tactil.js';
 import { abrirVentana, cerrarVentana } from '../comun/ventana.js';
 
 // Pinta el panel del tutorial y marca en la barra lo que hay que usar (body[data-tuto]).
 let pintado = '';
 
-// Debajo de la lista del equipo, que crece con cada compañero.
-function acomodar(el) {
-  if (tactil()) {
-    el.style.top = el.style.maxHeight = ''; // en un celular su lugar es fijo (estilos/tactil.css)
-    return;
-  }
-  const y = $('team').getBoundingClientRect().bottom;
-  const arriba = Math.max(64, Math.round(y) + 10);
-  el.style.top = el.classList.contains('fin') ? '' : `${arriba}px`;
-  el.style.maxHeight = el.classList.contains('fin') ? '' : `${innerHeight - arriba - 10}px`;
-}
 export function pintarPanel(v) {
-  if (v) acomodar($('tuto'));
   const clave = JSON.stringify(v);
   if (clave === pintado) return;
   pintado = clave;
@@ -44,7 +31,6 @@ export function pintarPanel(v) {
           .join('')}</div>`
       : '');
   el.style.display = 'block';
-  acomodar(el);
 }
 export function pintarOferta(yaJugo) {
   abrirVentana(

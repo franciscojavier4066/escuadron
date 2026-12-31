@@ -29,7 +29,7 @@ export function mostrarCombinaciones(st) {
   const p = leerJugador(st).pasivas,
     nuevas = combinaciones.observar(p?.evoluciones),
     supremas = combinaciones.observarEvoluciones(p?.supremas);
-  if (nuevas.length) toast(`★ ¡Combinación descubierta! ${nuevas.join(' y ')} · mírala ${tactil() ? 'en ✦' : 'con C'}`, 3.5);
+  if (nuevas.length) toast(`★ ¡Combinación descubierta! ${nuevas.join(' y ')} · mírala ${tactil() ? 'en ☰' : 'con C'}`, 3.5);
   if (supremas.length) toast(`★★ ¡Evolución descubierta! ${supremas.join(' y ')}`, 3.5);
   pintar();
 }

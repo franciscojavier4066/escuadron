@@ -15,6 +15,7 @@ import { pintarMenu } from '../menu/menu.js';
 import { vistaResumen } from '../resumen/viewmodel.js';
 import { mostrarResumen } from '../resumen/vista.js';
 import { pintarPanel } from '../tutorial/vista.js';
+import { usarBotonera } from './botones.js';
 import { G, done, setG, setL } from './estado.js';
 
 const ABANDONO = 'Abandonó la misión';
@@ -61,7 +62,7 @@ export function toMenu() {
     setH(null);
     setHostG(null);
   }
-  ['team', 'wave', 'defensa', 'bottom', 'toast', 'potbar', 'svc', 'registro', 'palanca', 'girar'].forEach(
+  ['team', 'wave', 'defensa', 'ficha', 'bottom', 'toast', 'potbar', 'svc', 'registro', 'palanca', 'girar'].forEach(
     (i) => ($(i).style.display = 'none'),
   );
   pintarPanel(null);
@@ -78,6 +79,10 @@ export function iniciarSalida() {
   $('back').onclick = toMenu;
   $('stay').onclick = () => {
     $('leave').style.display = 'none';
+  };
+  $('masOpciones').onclick = (e) => {
+    $('leave').style.display = 'none';
+    usarBotonera(e.target);
   };
   $('quit').onclick = () => {
     if (H && H.st === 'play') {

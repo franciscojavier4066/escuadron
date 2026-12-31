@@ -17,7 +17,7 @@ const EFECTOS = {
   pacto: 'color:#fff;border-color:#ff3b5c;background:#7f1021',
 };
 const companeroHtml = (c, i) =>
-  `<div class="tm ${c.caido ? 'dead' : ''}" style="--c:${SLOTC[i]}"><div class="n"><span>${esc(c.nombre)}</span><span>${c.nota}</span></div><div class="hpb"><i style="width:${c.vida}%"></i></div></div>`;
+  `<div class="tm ${c.caido ? 'dead' : ''} ${c.yo ? 'yo' : ''}" style="--c:${SLOTC[i]}"><div class="n"><span>${esc(c.nombre)}</span><span>${c.nota}</span></div><div class="hpb"><i style="width:${c.vida}%"></i></div></div>`;
 const efectoHtml = (e) => `<span style="${EFECTOS[e.id]}">${e.texto}</span>`;
 const pasivasHtml = (p) =>
   p
@@ -56,8 +56,7 @@ export function pintarBarra(v) {
   $('team').innerHTML = v.equipo.map(companeroHtml).join('');
   $('objetivo').textContent = v.objetivo;
   $('lvl').textContent = v.nivel;
-  $('xpb').style.width = v.xp.ancho + '%';
-  $('xpt').textContent = v.xp.texto;
+  $('xpb').style.width = v.xp + '%';
   $('hpb').style.width = v.vida.ancho + '%';
   $('shb').style.width = v.vida.escudo + '%';
   $('hpt').textContent = v.vida.texto;
@@ -67,9 +66,8 @@ export function pintarBarra(v) {
   v.habilidades.forEach(pintarHabilidad);
   pintarRecarga($('ab_j'), v.destello);
   $('herreroBtn').hidden = !v.herrero;
-  pintarSiCambia(
-    'stats',
-    `${v.efectos.map(efectoHtml).join('')}<div class="itr">${pasivasHtml(v.pasivas)}${v.tesoros.map(tesoroHtml).join('')}${v.objetos.map(objetoHtml).join('')}</div>`,
-  );
+  pintarSiCambia('efectos', v.efectos.map(efectoHtml).join(''));
+  pintarSiCambia('stats', `<div class="itr">${pasivasHtml(v.pasivas)}${v.tesoros.map(tesoroHtml).join('')}</div>`);
+  pintarSiCambia('objetos', v.objetos.map(objetoHtml).join(''));
   pintarSiCambia('stc', v.estadisticas.map(estadisticaHtml).join(''));
 }

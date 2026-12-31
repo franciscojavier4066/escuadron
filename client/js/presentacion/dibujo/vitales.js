@@ -1,4 +1,3 @@
-import { tactil } from '../comun/tactil.js';
 import { SLOTC } from '../graficos/figuras.js';
 import { aspectoJugador } from '../partida/aspecto.js';
 import { G, camX, camY, idx, introAge } from '../partida/estado.js';
@@ -6,7 +5,7 @@ import { ZOOM, cx } from '../partida/lienzo.js';
 import { posOf } from '../partida/actualizar.js';
 import { medidasVitales } from './vitales-medidas.js';
 
-// En un celular, el nivel, la vida y la energía van en tu héroe y no en un recuadro: así queda libre la pantalla.
+// El nivel, la vida y la energía van en tu héroe, para verlos sin quitar la vista de la pelea.
 const ANCHO = 56,
   VIDA = 7,
   ENERGIA = 5,
@@ -15,7 +14,7 @@ const ANCHO = 56,
 const alturaNivel = (i) => (aspectoJugador(i).casco ? 52 : 42); // el casco no tapa el nivel
 
 // ¿Los datos de este jugador se dibujan aquí? Los demás conservan su nombre y su barra de vida.
-export const llevaVitales = (i) => tactil() && i === idx;
+export const llevaVitales = (i) => i === idx;
 
 function barra(x, y, alto, lleno, color) {
   cx.fillStyle = '#060918';

@@ -1,6 +1,7 @@
 #tuto {
-  top: 96px;
+  top: 64px;
   left: 10px;
+  max-height: calc(100% - 214px); /* hasta la ficha y el equipo, abajo */
   width: 320px;
   background: #0d1330f2;
   border: 2px solid var(--acc);
@@ -118,7 +119,7 @@ body[data-tuto='pocion'] :is(#potbar [data-gs], #gshop [data-bp='0']:not(:disabl
   box-shadow: 0 0 0 2px var(--gold);
   animation: tuto 1s ease-in-out infinite;
 }
-body[data-tuto='nivel'] .bline:first-child .hpb {
+body[data-tuto='nivel'] #ficha :is(#lvl, .xp) {
   box-shadow: 0 0 0 2px var(--gold);
 }
 @media (max-width: 760px) {

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="estilos/inventario.css">
 <link rel="stylesheet" href="estilos/segmentos.css">
 <link rel="stylesheet" href="estilos/partida.css">
+<link rel="stylesheet" href="estilos/acomodo.css">
 <link rel="stylesheet" href="estilos/tutorial.css">
 <link rel="stylesheet" href="estilos/recorrido.css">
 <link rel="stylesheet" href="estilos/combinaciones.css">
@@ -163,19 +164,24 @@
 <div class="hud" id="subir" role="dialog" aria-label="Subir a la nave"></div>
 <div class="hud" id="gbag"></div>
 <div class="hud" id="gcomb"></div>
-<div class="hud" id="bottom">
- <div class="st" id="stats"></div>
+<div class="hud" id="ficha">
  <div class="bars" id="vitales">
-  <div class="bline"><span id="lvl">Nv 1</span><div class="hpb" style="--c:#7c5cff"><i id="xpb"></i></div><span id="xpt"></span></div>
-  <div class="bline"><span>Vida</span><div class="hpb" style="--c:#4ade80"><i id="hpb"></i><u id="shb"></u></div><span id="hpt"></span></div>
-  <div class="bline"><span>Energía</span><div class="hpb" style="--c:#60a5fa"><i id="enb"></i></div><span id="ent"></span></div>
+  <b id="lvl" title="Tu nivel">1</b>
+  <div class="hpb" style="--c:#4ade80"><i id="hpb"></i><u id="shb"></u><span id="hpt" title="Vida"></span></div>
+  <div class="hpb" style="--c:#60a5fa"><i id="enb"></i><span id="ent" title="Energía"></span></div>
+  <div class="hpb xp" style="--c:#7c5cff"><i id="xpb"></i></div>
  </div>
+ <div class="st" id="objetos"></div>
+</div>
+<div class="hud" id="bottom">
+ <div class="st" id="efectos"></div>
+ <div class="st" id="stats"></div>
  <div id="abil"></div>
 </div>
 <div id="orillas"></div>
 <div class="hud" id="palanca" aria-hidden="true"><i></i></div>
 <div class="hud" id="girar" role="status"><p><b>Gira tu celular</b>Escuadrón 5 se juega en horizontal.</p></div>
-<div class="ov" id="leave"><div class="box"><h2>Menú</h2><p class="sub" id="leaveTxt" style="margin:0"></p><div style="display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0 4px;font-size:14px"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="musChk"> Música (M)</label><label style="display:flex;gap:8px;align-items:center">Volumen <input type="range" id="musVol" min="0" max="100" step="5" style="width:150px"></label></div><div class="rowc"><button class="btn pri" id="stay">Seguir jugando</button><button class="btn" id="quit">Volver a la base</button></div></div></div>
+<div class="ov" id="leave"><div class="box"><h2>Menú</h2><p class="sub" id="leaveTxt" style="margin:0"></p><div style="display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0 4px;font-size:14px"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="musChk"> Música (M)</label><label style="display:flex;gap:8px;align-items:center">Volumen <input type="range" id="musVol" min="0" max="100" step="5" style="width:150px"></label></div><div class="rowc con-dedo" id="masOpciones"><button type="button" class="btn sec" data-gk="1">✦ Combinaciones</button><button type="button" class="btn sec" data-gc="1">⚙ Controles</button></div><div class="rowc"><button class="btn pri" id="stay">Seguir jugando</button><button class="btn" id="quit">Volver a la base</button></div></div></div>
 <div class="ov" id="over"><div class="box"><h2 id="overT"></h2><p class="sub" id="overS" style="margin:0"></p><div class="res" id="res"></div><div class="rowc"><button class="btn pri" id="back">Aceptar</button></div></div></div>
 
 <script type="module" src="js/principal.js"></script>

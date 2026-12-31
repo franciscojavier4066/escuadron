@@ -11,6 +11,7 @@ import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { leerVigilia } from '../../../dominio/partida/vigilia/leer.js';
 import { tareaVigilia } from '../vigilia/viewmodel.js';
 import { TWN } from '../../../dominio/partida/torre.js';
+import { tareaCorta } from './objetivo-corto.js';
 
 // Texto de arriba: qué tiene que hacer el equipo ahora. `G` es la partida, `y` la altura del héroe en el mapa.
 const SEGUNDOS_PRACTICA = 180;
@@ -43,10 +44,10 @@ function pisoTorre([piso, tipo, quedan], sellos = [], idx) {
 }
 const conJefe = (G) => WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss;
 const ultimoEnemigo = (G) => (G.cat ? 'el Dragón' : conJefe(G) ? 'el Jefe' : 'el jefe del mapa');
-function tarea(G, tactil) {
+function tarea(G) {
   const zona = G.gz || 0,
     faltaPaso = zona < ZN - 1;
-  if (G.wt && G.sm) return `¡Victoria! Habla con el herrero${tactil ? '' : ' (F)'} y luego suban a la nave`;
+  if (G.wt && G.sm) return '¡Victoria! Habla con el herrero (F) y luego suban a la nave';
   if (G.wt) return G.pt ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba' : '¡Victoria! Suban a la nave';
   if (G.sl && G.sl[2] < 100) return `Quédate en el círculo de la semilla hasta que florezca: ${G.sl[2]} %`;
   if (CURM.fisuras && G.zp && G.zp[0] < G.zp[1]) return `Rompe las fisuras: ${G.zp[0]}/${G.zp[1]}`;
@@ -91,11 +92,11 @@ function peligro(G) {
 }
 export function textoObjetivo(G, idx, y, tactil = false) {
   if (G.tu) return 'Tutorial';
-  const dificultad = G.df ? DIF[G.df].n + ' · ' : '';
+  const dificultad = G.df && !tactil ? DIF[G.df].n + ' · ' : ''; // en el celular no cabe, y se eligió antes de entrar
   if (CURM.pvp) return dificultad + enfrentamiento(G, idx);
   if (CURM.tower && G.tw && !G.wt) return dificultad + pisoTorre(G.tw, G.se?.[2], idx);
   if (G.vg) return dificultad + (G.wt ? '¡Bastión a salvo! Suban a la nave' : tareaVigilia(leerVigilia(G.vg)));
   if (G.cam && !G.wt) return dificultad + camara(G.cam);
   const zona = Math.min(ZN, Math.max(1, ZN - Math.floor(y / ZH)));
-  return dificultad + peligro(G) + (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) + tarea(G, tactil);
+  return dificultad + peligro(G) + (CURM.tower ? 'Piso 7/7 · ' : `Zona ${zona}/${ZN} · `) + (tactil ? tareaCorta(G) : tarea(G));
 }

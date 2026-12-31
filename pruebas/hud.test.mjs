@@ -33,7 +33,7 @@ const barra = (G, mas = {}) =>
 
 test('barra: al empezar solo se puede aprender una básica', () => {
   const v = barra(mision());
-  assert.equal(v.nivel, 'Nv 1');
+  assert.equal(v.nivel, 1);
   assert.deepEqual(
     v.habilidades.map((a) => a.sePuedeSubir),
     [true, true, true, false],
