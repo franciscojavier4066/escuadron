@@ -1,5 +1,7 @@
 import { MASCOTAS } from '../../dominio/mascotas/catalogo.js';
 import { toast } from '../comun/toast.js';
+import { deHuevo } from '../hud/registro/textos.js';
+import { anotar } from '../hud/registro/vista.js';
 import { FX, G, TXT, idx } from '../partida/estado.js';
 import { mascotaJugador, saltarSobre } from '../partida/mascotas.js';
 import { sfx } from '../sonido/efectos.js';
@@ -28,7 +30,10 @@ function ataque(x, y, quien) {
 function huevo(x, y, quien, cual) {
   const M = MASCOTAS[cual];
   if (!M) return;
-  toast(quien === idx ? `🥚 ¡Te salió un huevo de ${M.n}!` : `🥚 A ${nombre(quien)} le salió un huevo de ${M.n}`, 3.5);
+  // También va al registro: al caer el jefe suele salir un logro, que tapa el aviso de arriba.
+  const aviso = deHuevo({ mascota: M, jugador: quien === idx ? '' : nombre(quien) || 'un compañero' });
+  toast('🥚 ' + aviso.texto, 3.5);
+  anotar(aviso);
   if (quien === idx) sfx('lvl');
   TXT.push({ x, y: y - 60, s: 'Huevo de ' + M.n, c: M.col, z: 22, t: 1.8, m: 1.8 });
   FX.push({ k: 'wave', x, y, r: 180, t: 0.7, m: 0.7, pal: PALETA[M.mundo] });

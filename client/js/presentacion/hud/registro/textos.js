@@ -61,3 +61,13 @@ export const deReliquia = ({ reliquia, jugador }) => ({
   titulo: 'Reliquia',
   texto: `${jugador ? jugador + ' encontró' : 'Encontraste'} la reliquia ${reliquia.n}. Todo el equipo gana ${textoBono(reliquia)} en esta misión.`,
 });
+// `jugador`: a quién le salió; vacío si fue a ti. Cada quien tiene su línea, porque un jefe puede soltar varios.
+export const deHuevo = ({ mascota, jugador }) => ({
+  clase: 'reliquia',
+  clave: 'huevo' + jugador,
+  importante: true,
+  titulo: 'Huevo',
+  texto: jugador
+    ? `A ${jugador} le salió un huevo de ${mascota.n}.`
+    : `¡Te salió un huevo de ${mascota.n}! Al terminar, ábrelo en Héroe.`,
+});
