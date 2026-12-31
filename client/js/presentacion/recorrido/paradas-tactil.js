@@ -7,7 +7,7 @@ const TEXTO = {
   habilidades:
     'Toca una para lanzarla al enemigo más cercano. Si brilla en naranja tienes un punto: tócala para aprenderla o subirla. El número grande son los segundos que le faltan. Qué hace cada una se lee en Héroe, en el menú.',
   destello:
-    'El rayo es el Destello, un salto rápido hacia donde caminas para escapar o esquivar. Puedes llevar otro hechizo más, como curarte o un escudo: su espacio se compra en Héroe, antes de entrar.',
+    'El rayo es el Destello, un salto rápido hacia donde caminas para escapar o esquivar. Puedes llevar otro hechizo más, como curarte o un escudo: se abre con oro en Héroe, antes de entrar.',
   pociones:
     'Tócalas para beberlas. Se compran en la tienda (🛒). La de vida sirve desde el nivel 1; la de energía y la de furia, desde el 12.',
   numeros: null,
