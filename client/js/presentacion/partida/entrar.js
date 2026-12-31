@@ -38,6 +38,7 @@ import {
   setTXT,
 } from './estado.js';
 import { vaciarAgenda } from '../efectos/agenda.js';
+import { hechizosQueLleva } from './hechizos.js';
 import { FOG, setFOG } from './niebla.js';
 import { sfx } from '../sonido/efectos.js';
 import { MUS } from '../sonido/musica.js';
@@ -106,6 +107,9 @@ export function enterGame(g) {
     jvx: 0,
     jvy: 0,
     jcd: 0,
+    hech: hechizosQueLleva(g.tu), // los de D y F
+    hcd: {}, // lo que le falta a cada uno; el Destello usa jcd
+    fantasma: 0, // segundos que aún atraviesa las rocas
     cds: { b: 0, q: 0, w: 0, e: 0, r: 0 },
     seq: 0,
     atk: false,
@@ -141,7 +145,7 @@ export function enterGame(g) {
   );
   $('potbar').style.display = 'flex';
   $('ficha').style.setProperty('--c', SLOTC[idx]);
-  armarBarra({ heroe: me.rl, musica: MUS.on, teclado: kbMode(), auto: prof.auto });
+  armarBarra({ heroe: me.rl, hechizos: L.hech, musica: MUS.on, teclado: kbMode(), auto: prof.auto });
   cerrarPaneles();
   if (!g.tu) toast(g.ps.length > 1 ? `Misión con ${g.ps.length} pilotos` : 'Misión en solitario', 2.5);
   push(true);

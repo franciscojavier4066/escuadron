@@ -198,7 +198,7 @@ test('el selector, el HUD de todos y la Tienda de pasivas avisan del riesgo', ()
     vistaBarra({
       G: g,
       idx: 1,
-      heroe: { y: 6000, cds: { q: 0, w: 0, e: 0, r: 0 }, jcd: 0 },
+      heroe: { y: 6000, cds: { q: 0, w: 0, e: 0, r: 0 }, jcd: 0, hech: ['destello', ''], hcd: {} },
       yo: { rl: 'mago', lo: [] },
       recarga: () => 1,
     }).efectos.map((e) => e.texto);

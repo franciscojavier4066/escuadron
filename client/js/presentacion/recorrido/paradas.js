@@ -50,6 +50,14 @@ export const MENU = [
       'Elige un rol y uno de sus héroes. El tanque aguanta, el soporte cura, y el luchador, el tirador y el mago hacen daño. Conviene no repetir rol: los monstruos se hacen más fuertes.',
   },
   {
+    id: 'hechizos',
+    pestana: 'heroe',
+    donde: ['#hechizos'],
+    titulo: 'Hechizos',
+    texto:
+      'Son dos ayudas que llevas con cualquier héroe, en D y F. Destello viene gratis en D. Con oro abres los espacios: el primero cuesta 1500 y el otro 3000. Después eliges y cambias los hechizos gratis.',
+  },
+  {
     id: 'mascotas',
     pestana: 'heroe',
     donde: ['#mascotas'],
@@ -144,9 +152,10 @@ export const PARTIDA = [
   },
   {
     id: 'destello',
-    donde: ['#ab_j'],
-    titulo: 'Destello',
-    texto: 'Un salto rápido con [D] para escapar o esquivar. Tarda en recargarse.',
+    donde: ['#ab_d', '#ab_f'],
+    titulo: 'Hechizos D y F',
+    texto:
+      'En [D] llevas el Destello, un salto rápido para escapar o esquivar. En [F] cabe otro hechizo, como curarte o un escudo. Los espacios se compran y se cambian en Héroe, antes de entrar.',
   },
   {
     id: 'pociones',

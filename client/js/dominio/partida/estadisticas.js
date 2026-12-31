@@ -1,6 +1,7 @@
 import { clamp } from '../comun/util.js';
 import { ROLES } from '../heroes/heroes.js';
 import { KITS } from '../heroes/kits/index.js';
+import { HECHIZO } from '../hechizos/catalogo.js';
 import { porPuntos } from '../heroes/puntos.js';
 import { SELLO } from '../mundos/robo.js';
 import { ITEM } from '../objetos/catalogo.js';
@@ -16,6 +17,9 @@ function paso(P, equipo) {
   const { marcha, rocio } = P.bf;
   return (marcha > 0 ? Math.max(0, equipo) + KITS.tanque.e.velocidad : equipo) + (rocio > 0 ? KITS.soporte.e.velocidad : 0);
 }
+// Fantasmal y Curación aceleran por encima del tope del equipo.
+const pasoDeHechizo = ({ bf }) =>
+  (bf.fantasma > 0 ? HECHIZO.fantasmal.velocidad : 0) + (bf.animo > 0 ? HECHIZO.curacion.velocidad : 0);
 export function pstats(P) {
   const R = ROLES[P.rl],
     l = P.lvl,
@@ -56,9 +60,15 @@ export function pstats(P) {
     ap: sum('ap') * (1 + sum('dmg')),
     mpen: sum('mpen'),
     apen: sum('apen'),
-    ms: Math.min(0.5, paso(P, sum('ms')) + porPuntos(P, 'velocidad') + pasoDeCiclon(P) + pasoDeBrisa(P)),
+    ms: Math.min(0.5, paso(P, sum('ms')) + porPuntos(P, 'velocidad') + pasoDeCiclon(P) + pasoDeBrisa(P)) + pasoDeHechizo(P),
     as: sum('as') + ataqueDeVoltaje(P) + valorDe(P, 'cadencia', 'ataque'),
-    ten: Math.min(TOPE_TENACIDAD, sum('ten') + tenacidadFirme(P) + (P.bf.est > 0 ? KITS.luchador.w.tenacidad : 0)),
+    ten: Math.min(
+      TOPE_TENACIDAD,
+      sum('ten') +
+        tenacidadFirme(P) +
+        (P.bf.est > 0 ? KITS.luchador.w.tenacidad : 0) +
+        (P.bf.puro > 0 ? HECHIZO.purificacion.tenacidad : 0),
+    ),
     ren: sum('ren') + porPuntos(P, 'regeneracion') + REGENERA_PIEDRA * (P.gs?.en || 0),
   };
 }

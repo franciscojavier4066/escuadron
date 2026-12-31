@@ -1,7 +1,9 @@
+import { HECHIZO, LUGARES } from '../../../dominio/hechizos/catalogo.js';
 import { KITS, TECLAS } from '../../../dominio/heroes/kits/index.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import { $ } from '../../comun/dom.js';
 import { iconoHabilidad } from '../../graficos/habilidades/index.js';
+import { iconoHechizo } from '../../graficos/hechizos-iconos.js';
 import { potSvg } from '../../graficos/iconos.js';
 import { costTxt } from '../../textos.js';
 
@@ -17,12 +19,18 @@ const pocion = (p, i) =>
 const habilidad = (heroe, k) =>
   `<div class="ab ${k === 'r' ? 'ult' : ''}" id="ab_${k}"><div class="arte">${iconoHabilidad(heroe, k)}<div class="cd"></div><div class="t"></div></div><kbd>${k.toUpperCase()}</kbd><div class="rk"></div><small class="nom">${KITS[heroe][k].n}</small><small class="ec">${costTxt(heroe, k)}</small><small class="dm" id="dm_${k}"></small><button type="button" class="up" data-up="${k}" title="Subir (tecla ${k.toUpperCase()})"></button></div>`;
 
-export function armarBarra({ heroe, musica, teclado, auto }) {
+// Hechizos de D y F. Un espacio sin comprar se ve con candado; en el celular no sale.
+const hechizo = (id, i) => {
+  const k = LUGARES[i];
+  return `<div class="ab mini ${id || 'cerrado'}" id="ab_${k}" data-hechizo="${k}"><div class="arte">${id ? iconoHechizo(id) : '🔒'}<div class="cd"></div><div class="t"></div></div><kbd>${k.toUpperCase()}</kbd><small>${id ? HECHIZO[id].n : 'Cerrado'}</small></div>`;
+};
+
+export function armarBarra({ heroe, hechizos, musica, teclado, auto }) {
   $('potbar').innerHTML = botonera(musica, teclado, auto);
   $('abil').innerHTML =
     `<div class="sts" id="stc"></div><div class="pots">${POT.map(pocion).join('')}</div>` +
     TECLAS.map((k) => habilidad(heroe, k)).join('') +
-    '<div class="spl"><div class="ab mini" id="ab_j"><kbd>D</kbd><small>Destello</small><div class="cd"></div><div class="t"></div></div></div><button type="button" class="con-dedo" id="atacar" aria-label="Atacar">⚔</button>';
+    `<div class="spl">${hechizos.map(hechizo).join('')}</div><button type="button" class="con-dedo" id="atacar" aria-label="Atacar">⚔</button>`;
   quitarAtaque(auto);
 }
 // En el celular, si el héroe ataca solo sobra el botón ⚔: la Q ocupa su lugar (estilos/tactil.css).

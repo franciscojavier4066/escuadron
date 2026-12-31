@@ -132,7 +132,7 @@ body.tactil .ab {
   border-radius: 50%;
   border-width: 2px;
 }
-body.tactil .ab:not(.mini) {
+body.tactil .ab {
   border-color: var(--marco);
 }
 body.tactil .ab .arte {
@@ -145,7 +145,7 @@ body.tactil .ab .arte {
 body.tactil .ab .arte svg {
   transform: scale(1.12); /* las esquinas del icono quedan fuera del círculo */
 }
-body.tactil .ab:not(.mini) kbd {
+body.tactil .ab kbd {
   top: -5px;
   left: -5px;
   min-width: 19px;
@@ -199,17 +199,19 @@ body.tactil #abil .spl {
   right: 158px;
   bottom: 0;
 }
+body.tactil #abil .spl {
+  gap: 7px;
+}
 body.tactil .ab.mini {
-  width: 50px;
-  height: 50px;
-  padding-top: 9px;
-  overflow: hidden;
+  width: 48px;
+  height: 48px;
 }
-body.tactil .ab.mini kbd {
-  font-size: 16px;
+body.tactil .ab.mini small,
+body.tactil .ab.mini.cerrado {
+  display: none;
 }
-body.tactil .ab.mini small {
-  font-size: 8.5px;
+body.tactil #ab_f {
+  order: -1; /* encima de D, que queda más cerca del pulgar */
 }
 
 /* Con el básico automático no está ⚔: la Q toma su lugar y su tamaño, con W, E y R en arco a su alrededor
@@ -273,6 +275,9 @@ body.tactil #potbar .con-dedo[data-gp] {
 }
 body.tactil #potbar :is([data-gk], [data-gc]) {
   display: none; /* están dentro del menú ☰ */
+}
+body.tactil #masOpciones {
+  gap: 10px;
 }
 body.tactil .shopb kbd {
   display: none;
@@ -416,10 +421,10 @@ body.tactil #tuto .btn {
   padding: 2px 8px;
   font-size: 12px;
 }
+/* Bajo el equipo: abajo chocaría con las pasivas en los celulares angostos. */
 body.tactil #tuto.chico {
-  top: auto;
-  bottom: var(--aba);
-  left: calc(var(--izq) + 150px);
+  top: 88px;
+  left: var(--izq);
   width: auto;
 }
 body.tactil #tuto.fin {

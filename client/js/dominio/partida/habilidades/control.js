@@ -1,3 +1,4 @@
+import { HECHIZO } from '../../hechizos/catalogo.js';
 import { WW } from '../../comun/constantes.js';
 import { clamp } from '../../comun/util.js';
 import { WH } from '../../mundos/mapa.js';
@@ -14,6 +15,9 @@ export const hacerLento = (m, t) => (m.slow = Math.max(m.slow, t));
 export const cegar = (m, t) => (m.cg = Math.max(m.cg || 0, t));
 export const herir = (m, t) => (m.her = Math.max(m.her || 0, t));
 export const quebrar = (m, t) => (m.rota = Math.max(m.rota || 0, t));
+// Extenuación: pega menos.
+export const debilitar = (m, t) => (m.debil = Math.max(m.debil || 0, t));
+export const parteDebil = (debil) => (debil > 0 ? 1 - HECHIZO.extenuacion.debilita : 1);
 export function sangrar(m, P, t, porSegundo) {
   m.sgd = Math.max(m.sg > 0 && m.sgp === P ? m.sgd : 0, porSegundo);
   m.sg = t;
@@ -54,4 +58,5 @@ export function pasoControl(m, dt) {
   if (m.cg > 0) m.cg -= dt;
   if (m.her > 0) m.her -= dt;
   if (m.rota > 0) m.rota -= dt;
+  if (m.debil > 0) m.debil -= dt;
 }

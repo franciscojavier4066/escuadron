@@ -1,8 +1,10 @@
 import { me } from '../../../datos/sala.js';
 import { $ } from '../../comun/dom.js';
+import { LUGARES } from '../../../dominio/hechizos/catalogo.js';
 import { iconoHabilidad } from '../../graficos/habilidades/index.js';
+import { iconoHechizo } from '../../graficos/hechizos-iconos.js';
 import { kbMode } from '../../partida/controles.js';
-import { G } from '../../partida/estado.js';
+import { G, L } from '../../partida/estado.js';
 import { descripcionHabilidad } from './viewmodel.js';
 
 const MARGEN = 8;
@@ -28,9 +30,10 @@ function alMover(e) {
   if (clave === mostrada) return;
   mostrada = clave;
   const k = el.id.replace('ab_', ''),
-    s = descripcionHabilidad({ heroe: me.rl, k, teclado: kbMode(), dano: $('dm_' + k)?.textContent }),
+    hechizo = L.hech[LUGARES.indexOf(k)],
+    s = descripcionHabilidad({ heroe: me.rl, k, hechizo, teclado: kbMode(), dano: $('dm_' + k)?.textContent }),
     tip = $('abTip');
-  tip.innerHTML = `${k === 'j' ? '' : `<i>${iconoHabilidad(me.rl, k)}</i>`}<b>${s.titulo}</b><small>${s.nota}</small><p>${s.texto}</p>${s.dano ? `<small class="td">${s.dano}</small>` : ''}`;
+  tip.innerHTML = `${hechizo === '' ? '' : `<i>${hechizo ? iconoHechizo(hechizo) : iconoHabilidad(me.rl, k)}</i>`}<b>${s.titulo}</b><small>${s.nota}</small><p>${s.texto}</p>${s.dano ? `<small class="td">${s.dano}</small>` : ''}`;
   tip.style.display = 'block';
   const r = el.getBoundingClientRect(),
     alto = el.querySelector('.up')?.offsetParent ? ALTO_SUBIR : 0, // no tapar el botón de subir

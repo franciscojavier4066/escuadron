@@ -11,6 +11,7 @@ import { gastar } from './desgaste.js';
 import { alGastarEnergia, parteDeCostoEnVida } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
+import { usarHechizo } from './hechizos.js';
 import { basico } from './habilidades/basico.js';
 import { preparar } from './habilidades/lanzar.js';
 import { elegir } from './eleccion.js';
@@ -67,6 +68,10 @@ export function hostActions(P, s) {
     }
     if (typeof k === 'string' && k[0] === 'v' && k.length === 2) {
       elegir(P, seq, k);
+      continue;
+    }
+    if (k === 'hd' || k === 'hf') {
+      usarHechizo(P, k[1], Number.isFinite(+a[2]) ? +a[2] : P.x, Number.isFinite(+a[3]) ? +a[3] : P.y);
       continue;
     }
     if (k === 's') {

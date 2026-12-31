@@ -76,12 +76,9 @@
   color: #ff5a6e;
   border-color: #ff5a6e;
 }
-.ab.mini kbd {
-  display: block;
-  font: 700 14px 'Chakra Petch';
-}
 .ab.mini small {
-  font-size: 9.5px;
+  font-size: 9px;
+  letter-spacing: -0.2px;
 }
 /* El icono manda: la tecla va en su esquina, y nombre, costo y daño debajo. */
 .ab {
@@ -107,7 +104,7 @@
   width: 100%;
   height: 100%;
 }
-.ab:not(.mini) kbd {
+.ab kbd {
   position: absolute;
   top: 0;
   left: 0;

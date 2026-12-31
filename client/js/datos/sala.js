@@ -5,6 +5,7 @@ import { inst, prof } from './perfil-repositorio.js';
 import { defMap } from '../dominio/mundos/progreso.js';
 import { normRu } from '../dominio/objetos/runas.js';
 import { efectividadGuardada } from '../dominio/perfil/efectividad.js';
+import { hechizosDeMision } from '../dominio/perfil/hechizos.js';
 import { mascotaDeMision } from '../dominio/perfil/mascotas.js';
 import { puntosDeMision } from '../dominio/perfil/nivel.js';
 import { pasivasDeMision } from '../dominio/perfil/pasivas.js';
@@ -23,6 +24,7 @@ export const me = {
   ru: normRu(prof.ru),
   pas: pasivasDeMision(prof),
   msc: mascotaDeMision(prof),
+  hch: hechizosDeMision(prof),
   pts: puntosDeMision(prof),
   au: prof.auto,
   df: 0,
@@ -52,6 +54,7 @@ export function syncMe() {
   me.ru = normRu(prof.ru);
   me.pas = pasivasDeMision(prof);
   me.msc = mascotaDeMision(prof);
+  me.hch = hechizosDeMision(prof);
   me.pts = puntosDeMision(prof);
   me.au = prof.auto;
   push(true);
@@ -93,6 +96,7 @@ export function push(force) {
       ru: me.ru,
       pas: me.pas,
       msc: me.msc,
+      hch: me.hch,
       pts: me.pts,
       au: me.au,
       df: me.df | 0,

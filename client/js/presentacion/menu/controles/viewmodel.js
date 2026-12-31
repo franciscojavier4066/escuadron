@@ -4,14 +4,14 @@ const MODOS = [
   {
     id: 'raton',
     n: 'Ratón (estilo MOBA)',
-    d: 'Clic derecho: moverte · Clic izquierdo: ataque básico (kiteo: da clic derecho justo cuando sale el golpe para moverte sin esperar) · Q W E R: habilidades · D: destello hacia el cursor',
-    aviso: 'Controles: ratón. Clic derecho para moverte, clic izquierdo para atacar, D para el destello',
+    d: 'Clic derecho: moverte · Clic izquierdo: ataque básico (kiteo: da clic derecho justo cuando sale el golpe para moverte sin esperar) · Q W E R: habilidades · D y F: hechizos',
+    aviso: 'Controles: ratón. Clic derecho para moverte, clic izquierdo para atacar, D y F para los hechizos',
   },
   {
     id: 'teclado',
     n: 'Teclado (flechas)',
-    d: 'Flechas: moverte · Espacio: ataque básico (con flechas y Espacio presionados sigues caminando después de cada golpe) · Q W E R: habilidades · todo apunta solo al enemigo más cercano (sin usar el mouse) · D: destello hacia donde caminas',
-    aviso: 'Controles: teclado. Flechas para moverte, Espacio para atacar, D para el destello',
+    d: 'Flechas: moverte · Espacio: ataque básico (con flechas y Espacio presionados sigues caminando después de cada golpe) · Q W E R: habilidades · todo apunta solo al enemigo más cercano (sin usar el mouse) · D y F: hechizos',
+    aviso: 'Controles: teclado. Flechas para moverte, Espacio para atacar, D y F para los hechizos',
   },
 ];
 

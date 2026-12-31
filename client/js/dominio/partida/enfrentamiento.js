@@ -8,7 +8,7 @@ import { pstats } from './estadisticas.js';
 import { DK, ht, pst } from './estado.js';
 import { addCold, addFire, addPoison, frenar } from './estados-alterados.js';
 import { spawnMon } from './grupos.js';
-import { HERIDA, ROTURA } from './habilidades/control.js';
+import { HERIDA, ROTURA, parteDebil } from './habilidades/control.js';
 
 export const pvSpots = () => [
   [320, 320],
@@ -67,7 +67,7 @@ export function pvHit(m, amt, P, S) {
   }
   const mg = CLS(P.rl) === 'soporte' || CLS(P.rl) === 'mago';
   if (S && Math.random() < S.crit) amt *= 1.75;
-  amt *= PVM;
+  amt *= PVM * parteDebil(P.bf.debil);
   pst(P)[mg ? 'm' : 'f'] += amt;
   dmgPlayer(Q, amt, mg ? 'm' : 'f', 0);
   Q.lkb = P;

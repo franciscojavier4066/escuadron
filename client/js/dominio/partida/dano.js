@@ -26,7 +26,7 @@ import {
   poderDePocion,
 } from './efectos-objetos.js';
 import { pvHit } from './enfrentamiento.js';
-import { HERIDA, ROTURA, falla } from './habilidades/control.js';
+import { HERIDA, ROTURA, falla, parteDebil } from './habilidades/control.js';
 import { absorberEnDomo, bloquearConCorteza, devolverConVelo, repartirVinculo } from './habilidades/defensas.js';
 import { pstats } from './estadisticas.js';
 import { DK, DOTF, FC, H, PVC, ht, pst, setDK } from './estado.js';
@@ -340,7 +340,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     return;
   }
   if (DOTF) amt *= parteResidual(Q);
-  else if (golpe?.de || golpe?.por) amt *= danoConPacto(H);
+  else if (golpe?.de || golpe?.por) amt *= danoConPacto(H) * parteDebil((golpe.de || golpe.por).debil);
   const S = pstats(Q),
     def = type === 't' ? 0 : type === 'm' ? S.mr : S.ar;
   {

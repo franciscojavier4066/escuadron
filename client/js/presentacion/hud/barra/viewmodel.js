@@ -1,6 +1,7 @@
 import { MAXLV } from '../../../dominio/comun/constantes.js';
 import { ENER } from '../../../dominio/heroes/energia.js';
 import { RKI, RKMAX, abDmg, rkCap, rkPts } from '../../../dominio/heroes/habilidades.js';
+import { HECHIZO, LUGARES } from '../../../dominio/hechizos/catalogo.js';
 import { CURM } from '../../../dominio/mundos/mapa.js';
 import { ITEM } from '../../../dominio/objetos/catalogo.js';
 import { PAS } from '../../../dominio/objetos/cofres.js';
@@ -47,7 +48,7 @@ function habilidad(k, j, rol, espera, recarga) {
     texto: !rango ? (k === 'r' && j.nivel < 6 ? 'Nv 6' : '') : espera > 0 ? Math.ceil(espera) : '',
   };
 }
-function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }, pacto, corto) {
+function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello, fantasma, debil }, pacto, corto) {
   const s = Math.ceil;
   // En el celular solo cabe lo esencial: qué es y cuánto falta.
   if (corto)
@@ -57,6 +58,8 @@ function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }, pacto,
       hielo.t > 0 && { id: 'hielo', texto: `❄ ${hielo.congelado ? '¡Congelado! ' : ''}${s(hielo.t)} s` },
       marca > 0 && { id: 'marca', texto: `🩸 ${marca} s` },
       sello > 0 && { id: 'sello', texto: `Sello ${sello} s` },
+      fantasma > 0 && { id: 'fantasma', texto: `👻 ${fantasma} s` },
+      debil > 0 && { id: 'debil', texto: `Débil ${debil} s` },
       curacion > 0 && { id: 'curacion', texto: `✚ ${s(curacion)} s` },
       furia > 0 && { id: 'furia', texto: `Furia ${s(furia)} s` },
       pacto > 0 && { id: 'pacto', texto: avisoPacto(pacto) },
@@ -70,6 +73,8 @@ function efectos({ veneno, fuego, hielo, curacion, furia, marca, sello }, pacto,
     },
     marca > 0 && { id: 'marca', texto: `🩸 Marca sangrienta: te roban más vida · ${marca} s` },
     sello > 0 && { id: 'sello', texto: `Sello de eclipse ${sello} s` },
+    fantasma > 0 && { id: 'fantasma', texto: `👻 Fantasmal ${fantasma} s` },
+    debil > 0 && { id: 'debil', texto: `Debilitado: pegas menos · ${debil} s` },
     curacion > 0 && { id: 'curacion', texto: `Poción de vida ${s(curacion)} s` },
     furia > 0 && { id: 'furia', texto: `Furia ${s(furia)} s` },
     pacto > 0 && { id: 'pacto', texto: avisoPacto(pacto) }, // lo ven todos: el peligro es de toda la sala
@@ -97,7 +102,7 @@ const objetos = ({ lo, lq = [] }, j) =>
     .filter((o) => o.it)
     .map((o) => ({ ...o, activo: j.nivel >= o.it.lv, estado: estadoDe(o.efectividad) }));
 
-// yo: { rl, lo, lq }   heroe: { x, y, cds, jcd }   recarga(k): segundos que tarda esa habilidad   oroGastado: el de la misión que ya usó con el herrero
+// yo: { rl, lo, lq }   heroe: { x, y, cds, jcd, hech, hcd }   recarga(k): segundos que tarda esa habilidad   oroGastado: el de la misión que ya usó con el herrero
 export function vistaBarra({ G, idx, heroe, yo, recarga, oroGastado = 0, tactil = false }) {
   const j = leerJugador(G.pl[idx]),
     fx = j.efectos,
@@ -125,10 +130,14 @@ export function vistaBarra({ G, idx, heroe, yo, recarga, oroGastado = 0, tactil 
     })),
     habilidades: TECLAS.map((k) => habilidad(k, j, yo.rl, heroe.cds[k], recarga(k))),
     herrero: juntoAlHerrero(G.sm, heroe),
-    destello: {
-      recarga: heroe.jcd > 0 ? pct(heroe.jcd, destello) : 0,
-      texto: heroe.jcd > 0 ? Math.ceil(heroe.jcd) : '',
-    },
+    hechizos: heroe.hech.map((id, i) => {
+      const falta = id === 'destello' ? heroe.jcd : heroe.hcd[id] || 0;
+      return {
+        k: LUGARES[i],
+        recarga: falta > 0 ? tope(pct(falta, id === 'destello' ? destello : HECHIZO[id].cd)) : 0,
+        texto: falta > 0 ? Math.ceil(falta) : '',
+      };
+    }),
     efectos: efectos(fx, leerPacto(G.pl), tactil),
     pasivas: pasivas(j.pasivas),
     tesoros: j.tesoros

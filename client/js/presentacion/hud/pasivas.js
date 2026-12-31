@@ -16,6 +16,7 @@ import { eventoMeteorito } from '../efectos/meteorito.js';
 import { eventoObjeto } from '../efectos/objetos.js';
 import { eventoPasiva } from '../efectos/pasivas.js';
 import { celebrarEvolucion } from '../efectos/evoluciones.js';
+import { eventoHechizo } from '../efectos/hechizos.js';
 import { eventoMascota } from '../efectos/mascotas.js';
 import { eventoPlanta } from '../efectos/plantas.js';
 import { eventoReliquia } from '../efectos/reliquia.js';
@@ -48,6 +49,7 @@ export function svEvents() {
     else if (k[0] === 'o') eventoObjeto(k, x, y, a, b);
     else if (k[0] === 's') eventoPasiva(k, x, y, a, b);
     else if (k[0] === 'a') eventoMascota(k, x, y, a, b);
+    else if (k[0] === 'i') eventoHechizo(k, x, y, a);
     else if (k === 'lr') eventoReliquia(x, y, a);
     else if (k === 'ev') celebrarEvolucion(x, y, a, b);
     else if (k === 'le') eventoPlanta(x, y, a, b);

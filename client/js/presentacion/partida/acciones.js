@@ -80,9 +80,9 @@ export function basicoAutomatico(blanco) {
   L.mira = { ...blanco, t: 0.25 };
   sendAct('b', blanco);
 }
-export function pushAct(k) {
+export function pushAct(k, x = 0, y = 0) {
   L.seq++;
-  me.act.push([L.seq, k, 0, 0]);
+  me.act.push([L.seq, k, Math.round(x), Math.round(y)]);
   if (me.act.length > 8) me.act.shift();
   seenAct[myPeer] = L.seq;
   push(true);

@@ -26,7 +26,7 @@ const barra = (G, mas = {}) =>
   vistaBarra({
     G,
     idx: 0,
-    heroe: { y: 6000, cds: { q: 0, w: 0, e: 0, r: 0 }, jcd: 0, ...mas },
+    heroe: { y: 6000, cds: { q: 0, w: 0, e: 0, r: 0 }, jcd: 0, hech: ['destello', ''], hcd: {}, ...mas },
     yo: { rl: 'mago', lo: ['filo'] },
     recarga: () => 10,
   });
@@ -118,7 +118,10 @@ test('inventario de la partida: distingue nuevo, mejor y repetido', () => {
 });
 
 test('descripción: el destello cambia con el modo de control', () => {
-  assert.match(descripcionHabilidad({ heroe: 'mago', k: 'j', teclado: true }).texto, /hacia donde caminas\./);
+  assert.match(
+    descripcionHabilidad({ heroe: 'mago', k: 'd', hechizo: 'destello', teclado: true }).texto,
+    /hacia donde caminas\./,
+  );
   assert.match(descripcionHabilidad({ heroe: 'mago', k: 'r', teclado: true }).nota, /desde nivel 6$/);
 });
 

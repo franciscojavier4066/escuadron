@@ -22,7 +22,7 @@ function agarre() {
 // Manda a mi héroe a ese punto; si cae dentro de una roca, a su orilla.
 export function irA(p) {
   const q = { x: clamp(p.x, 20, WW - 20), y: clamp(p.y, 20, WH - 20) };
-  pushOut(q, 16, G.mid);
+  if (!(L.fantasma > 0)) pushOut(q, 16, G.mid);
   L.tx = clamp(q.x, 20, WW - 20);
   L.ty = clamp(q.y, 20, WH - 20);
   L.mv = true;
@@ -33,7 +33,7 @@ export function caminar(rapidez, dt) {
     dx = L.tx - L.x,
     dy = L.ty - L.y,
     d = Math.hypot(dx, dy) || 1e-6,
-    [ux, uy] = rapidez ? rumboLibre(L, L.tx, L.ty, G.mid) : [0, 0],
+    [ux, uy] = !rapidez ? [0, 0] : L.fantasma > 0 ? [dx / d, dy / d] : rumboLibre(L, L.tx, L.ty, G.mid),
     vx = ux * rapidez,
     vy = uy * rapidez;
   if (a === AGARRE.normal) {

@@ -12,6 +12,8 @@ const EFECTOS = {
   hielo: 'color:#bae6fd;border-color:#38bdf8',
   marca: 'color:#fecdd3;border-color:#e11d48',
   sello: 'color:#a7f3d0;border-color:#34d399',
+  fantasma: 'color:#bae6fd;border-color:#7dd3fc',
+  debil: 'color:#e9d5ff;border-color:#c084fc',
   curacion: 'color:#4ade80;border-color:#4ade80',
   furia: 'color:#ff6b6b;border-color:#ff6b6b',
   pacto: 'color:#fff;border-color:#ff3b5c;background:#7f1021',
@@ -64,7 +66,7 @@ export function pintarBarra(v) {
   $('ent').textContent = v.energia.texto;
   v.pociones.forEach(pintarPocion);
   v.habilidades.forEach(pintarHabilidad);
-  pintarRecarga($('ab_j'), v.destello);
+  v.hechizos.forEach((h) => pintarRecarga($('ab_' + h.k), h));
   $('herreroBtn').hidden = !v.herrero;
   pintarSiCambia('efectos', v.efectos.map(efectoHtml).join(''));
   pintarSiCambia('stats', `<div class="itr">${pasivasHtml(v.pasivas)}${v.tesoros.map(tesoroHtml).join('')}</div>`);

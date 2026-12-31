@@ -54,6 +54,7 @@ import {
   setShake,
   setTXT,
 } from './estado.js';
+import { pasoHechizos } from './hechizos.js';
 import { pasoSaltoHabilidad } from './salto-habilidad.js';
 import { finish } from './terminar.js';
 import { arrastrar, caminar, irA, respetarJaula } from './terreno.js';
@@ -160,7 +161,7 @@ export function clientTick(dt, now) {
       arrastrar(dt);
       respetarJaula(antes);
     }
-    pushOut(L, 16, G.mid);
+    if (!(L.fantasma > 0)) pushOut(L, 16, G.mid);
     L.x = clamp(L.x, 20, WW - 20);
     L.y = Math.max(L.y, gateY(G.gz || 0) + 16);
     L.y = clamp(L.y, 20, WH - 20);
@@ -184,6 +185,7 @@ export function clientTick(dt, now) {
   }
   me.j = L.jt > 0 ? 1 : 0;
   L.jcd -= dt;
+  pasoHechizos(dt);
   for (const k in L.cds) L.cds[k] -= dt;
   me.x = L.x;
   me.y = L.y;

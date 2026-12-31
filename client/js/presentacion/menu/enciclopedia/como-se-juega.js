@@ -1,3 +1,5 @@
+import { HECHIZOS } from '../../../dominio/hechizos/catalogo.js';
+import { COSTO_ESPACIO } from '../../../dominio/perfil/hechizos.js';
 import { PLANTA_ENERGIA, PLANTA_VIDA } from '../../../dominio/mundos/plantas.js';
 import { EFECTIVIDAD_BAJA } from '../../../dominio/objetos/efectividad.js';
 import { MAX_POR_ESTADISTICA } from '../../../dominio/heroes/puntos.js';
@@ -11,7 +13,8 @@ const MENOS = Math.round((1 - AUTO_ALCANCE) * 100);
 const TEMAS = [
   '<b>Moverte y atacar:</b> <b>clic derecho</b> moverte · <b>clic izquierdo</b> ataque básico (mantén para seguir atacando)',
   '<b>En el celular:</b> ponlo en horizontal. Apoya el pulgar en la mitad izquierda y arrástralo para caminar; a la derecha están el ataque (<b>⚔</b>), las habilidades y el destello, y apuntan solos al enemigo más cercano. Lo demás está en los botones de arriba.',
-  '<b>Habilidades:</b> <b>Q W E</b> habilidades · <b>R</b> definitiva · cada nivel da 1 punto para aprender o mejorar Q W E (hasta 5) y R (niveles 6, 11 y 16) cuando sale el <b>botón naranja</b> sobre una habilidad, pulsa su tecla o haz clic en ella para subirla; la siguiente vez ya la lanza · con clic va al enemigo más cercano · <b>D</b> destello en línea recta · <b>⚙ Controles</b> para jugar con las flechas',
+  '<b>Habilidades:</b> <b>Q W E</b> habilidades · <b>R</b> definitiva · cada nivel da 1 punto para aprender o mejorar Q W E (hasta 5) y R (niveles 6, 11 y 16) cuando sale el <b>botón naranja</b> sobre una habilidad, pulsa su tecla o haz clic en ella para subirla; la siguiente vez ya la lanza · con clic va al enemigo más cercano · <b>D</b> y <b>F</b> hechizos · <b>⚙ Controles</b> para jugar con las flechas',
+  `<b>Hechizos (D y F):</b> ${HECHIZOS.map((h) => h.n).join(', ')}. Destello viene gratis en D. En <b>Héroe</b> compras los espacios (${COSTO_ESPACIO} de oro el primero y ${COSTO_ESPACIO * 2} el otro) y eliges cuál va en cada tecla antes de entrar. Junto al herrero, F es para hablarle.`,
   `<b>Nivel de jugador:</b> es permanente y se ve arriba en el menú (el nivel 1 a 20 del héroe se reinicia en cada misión). Cada misión da experiencia según el nivel que alcanzó tu héroe, más si ganas y según la dificultad. Cada nivel, hasta el ${NIVEL_JUGADOR_MAXIMO}, da 1 punto para tus estadísticas base (hasta ${MAX_POR_ESTADISTICA} en cada una).`,
   '<b>Dificultad:</b> Normal, Difícil, Experto o Diabólico (la elige el anfitrión). Más difícil = más monstruos, más fuertes, más oro y objetos de mejor calidad: Mejorado (2 estadísticas extra), Épico (3–4) y Diabólico (4 + una pasiva de equipo).',
   `<b>Tiempo:</b> cada misión tiene un reloj, arriba junto al objetivo. Los mapas de 3 zonas dan ${minutos(3, 0)} min en Normal, ${minutos(3, 1)} en Difícil, ${minutos(3, 2)} en Experto y ${minutos(3, 3)} en Diabólico; los más largos, más. Avisa cuando faltan ${TIEMPO.aviso} s. Si se acaba no pierdes: empieza la <b>furia final</b>. Llegan subjefes sin parar (no dan nada), caen meteoritos cada vez más seguido y el jefe se vuelve más rápido y más fuerte, hasta que lo venzas. La Torre del Abismo y Enfrentamiento no tienen reloj, y en el Bastión de la Vigilia cada oleada lleva su propia cuenta.`,

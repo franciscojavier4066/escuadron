@@ -152,7 +152,7 @@ test('viaja por la red, ocupa dos espacios y la oferta dice de qué dos sale', (
   const b = vistaBarra({
     G: snap(),
     idx: 0,
-    heroe: { y: 6000, cds: { q: 0, w: 0, e: 0, r: 0 }, jcd: 0 },
+    heroe: { y: 6000, cds: { q: 0, w: 0, e: 0, r: 0 }, jcd: 0, hech: ['destello', ''], hcd: {} },
     yo: { rl: 'mago', lo: [] },
     recarga: () => 1,
   }).pasivas;

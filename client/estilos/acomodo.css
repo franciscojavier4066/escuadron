@@ -219,7 +219,9 @@ body:not(.tactil) #potbar {
   justify-content: flex-end;
   gap: 6px;
   width: 150px;
-  pointer-events: auto;
+}
+#potbar .pot {
+  pointer-events: auto; /* también en el celular */
 }
 body:not(.tactil) #potbar .pot {
   width: 46px;
@@ -230,6 +232,22 @@ body:not(.tactil) #potbar .pot {
   width: 58px;
   height: 52px;
   padding: 3px 2px;
+}
+.ab.mini .arte {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 1px;
+  border-width: 1px;
+  font-size: 18px;
+  line-height: 30px;
+}
+.ab.mini kbd {
+  min-width: 15px;
+  padding: 0 3px;
+  font-size: 12px;
+}
+.ab.mini.cerrado {
+  opacity: 0.55;
 }
 
 /* Ventana chica: a los lados de la barra no caben, así que el equipo va sobre la ficha y los botones suben. */
