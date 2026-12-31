@@ -6,6 +6,7 @@ import { MON } from '../mundos/monstruos.js';
 import { sinEnjambre } from './enjambre.js';
 import { ht } from './estado.js';
 import { spawnMon } from './grupos.js';
+import { enemigosConPacto } from './pacto.js';
 import { pasoSellos, ponerSellos, sellosPuestos } from './sellos.js';
 
 export function twSp(h, t, x, y, z, hm) {
@@ -43,7 +44,7 @@ function twStart(h, z) {
   const T = h.tw,
     n = h.pl.filter((P) => !P.left).length,
     y0 = WH - (z + 1) * ZH,
-    c = Math.round((4 + n * 1.2) * DIF[h.df | 0].cnt);
+    c = Math.round((4 + n * 1.2) * DIF[h.df | 0].cnt * enemigosConPacto(h));
   h.w = 3 + z * 2;
   T.z = z;
   T.done = 0;
@@ -101,7 +102,7 @@ export function towerTick(h, live, dt) {
       const n = h.pl.filter((P) => !P.left).length,
         P = live[Math.floor(Math.random() * live.length)];
       if (P)
-        for (let i = 0; i < 3 + n; i++) {
+        for (let i = 0; i < Math.round((3 + n) * enemigosConPacto(h)); i++) {
           const a = rnd(0, 6.3);
           twSp(
             h,

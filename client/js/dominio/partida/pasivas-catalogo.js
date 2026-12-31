@@ -108,7 +108,7 @@ export const SVP = [
     id: 'pacto',
     n: 'Pacto de Sangre',
     c: '#ff3b5c',
-    d: 'Los enemigos pegan mucho más a todo el equipo. A cambio, todos ganan más oro y caen más objetos.',
+    d: 'Salen más enemigos y pegan mucho más a todo el equipo. A cambio, todos ganan más oro y caen más objetos.',
     riesgo: 1,
   },
 ];

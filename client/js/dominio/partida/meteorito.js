@@ -16,6 +16,7 @@ import { anotarRobo } from './carmesi/avisos.js';
 import { curarMonstruo, frenoDeRobo, marcar, masHerido, sellar } from './carmesi/robo.js';
 import { sinEnjambre } from './enjambre.js';
 import { spawnMon } from './grupos.js';
+import { enemigosConPacto } from './pacto.js';
 import { svEvt } from './pasivas.js';
 
 // El meteorito de la misión. Fases: 'espera' → 'cae' → 'roca' → 'abre' → 'guardian' → 'fin'.
@@ -133,7 +134,7 @@ export function sueloArdiente(h, M, live, dt) {
 function oleada(h, M) {
   const { crias } = METEORITOS[M.tipo],
     n = h.pl.filter((P) => !P.left).length,
-    cnt = Math.round((2 + n) * DIF[h.df | 0].cnt);
+    cnt = Math.round((2 + n) * DIF[h.df | 0].cnt * enemigosConPacto(h));
   for (let i = 0; i < cnt && sinEnjambre(h).length < TOPE_MONSTRUOS; i++) {
     const a = (i / cnt) * 6.283 + rnd(-0.2, 0.2);
     poner(h, crias[(i + M.oleada) % crias.length], M.x + Math.cos(a) * 110, M.y + Math.sin(a) * 110);

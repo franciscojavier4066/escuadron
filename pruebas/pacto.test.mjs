@@ -3,12 +3,27 @@ import { test } from 'node:test';
 import { dmgPlayer } from '../client/js/dominio/partida/dano.js';
 import { pasoEleccion } from '../client/js/dominio/partida/eleccion.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
-import { PACTO, botinConPacto, danoConPacto, leerPacto, nivelDelPacto, oroConPacto } from '../client/js/dominio/partida/pacto.js';
+import {
+  PACTO,
+  botinConPacto,
+  enemigosConPacto,
+  danoConPacto,
+  leerPacto,
+  nivelDelPacto,
+  oroConPacto,
+} from '../client/js/dominio/partida/pacto.js';
 import { SVP } from '../client/js/dominio/partida/pasivas-catalogo.js';
 import { svI, svPick } from '../client/js/dominio/partida/pasivas.js';
 import { leerJugador } from '../client/js/dominio/partida/leer-resumen.js';
 import { pasoBotin } from '../client/js/dominio/partida/recoger.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
+import { HORDAS } from '../client/js/dominio/mundos/hordas.js';
+import { topeDemonios } from '../client/js/dominio/partida/asedio.js';
+import { esEnjambre } from '../client/js/dominio/partida/enjambre.js';
+import { hordeTick, wakePacks } from '../client/js/dominio/partida/grupos.js';
+import { pasoHordas, topeHorda } from '../client/js/dominio/partida/hordas.js';
+import { pasoArena } from '../client/js/dominio/partida/terreno/arena.js';
+import { pasoOleadas } from '../client/js/dominio/partida/vigilia/oleadas.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { vistaBarra } from '../client/js/presentacion/hud/barra/viewmodel.js';
 import { crearEleccionVM } from '../client/js/presentacion/hud/eleccion/viewmodel.js';
@@ -51,6 +66,80 @@ test('en una sala de 5 el peligro y la recompensa son de todos, y dos pactos no 
   pasoBotin(h, [h.pl[0]], 0.05);
   assert.equal(h.pl[0].gold - antes, 210);
   assert.equal(botinConPacto(h), 2);
+});
+
+// Cuántos salen en cada lugar donde aparecen enemigos.
+const MUNDO = (cumple) => {
+  const w = WORLDS.findIndex((W) => W.maps?.some(cumple));
+  return [w, WORLDS[w].maps.findIndex(cumple)];
+};
+const vivos = (h, cuales = () => true) => h.mons.filter((m) => m.hp > 0 && cuales(m)).length;
+const LUGARES = {
+  'grupo del mapa': [
+    [0, 0],
+    (h, P) => {
+      const p = h.pk.find((q) => !q.sub && !q.boss);
+      h.pk = [p];
+      h.t = 5;
+      Object.assign(P, { x: p.x, y: p.y });
+      wakePacks(h, h.pl);
+      return vivos(h);
+    },
+  ],
+  emboscada: [
+    [0, 0],
+    (h, P) => {
+      Object.assign(h, { hd: 1, hdt: 0, t: 20 });
+      hordeTick(h, [P], 0.05);
+      return vivos(h);
+    },
+  ],
+  horda: [
+    [0, 0],
+    (h) => {
+      h.t = HORDAS.inicio;
+      for (let k = 0; k < 20; k++) pasoHordas(h, h.pl, HORDAS.cada);
+      return vivos(h, esEnjambre);
+    },
+  ],
+  'oleada de una arena': [
+    MUNDO((m) => m.arena),
+    (h) => {
+      pasoArena(h, 6);
+      return h.cam.cola.length;
+    },
+  ],
+  'oleada del Bastión de la Vigilia': [
+    MUNDO((m) => m.vigilia),
+    (h) => {
+      h.vg.t = 0;
+      pasoOleadas(h, 0.05);
+      return h.vg.cola.length + h.vg.horda.length;
+    },
+  ],
+  'demonios de la Torre': [MUNDO((m) => m.tower), (h) => topeDemonios(h)],
+};
+for (const [nombre, [wm, contar]] of Object.entries(LUGARES))
+  test(`con el Pacto salen más enemigos: ${nombre}`, () => {
+    const cuenta = (nivel) => {
+      siempre(0.5);
+      const { h, P } = partida(conPacto(nivel, { wm }));
+      h.mons = [];
+      return contar(h, P);
+    };
+    const [sin, uno, dos, tres] = [0, 1, 2, 3].map(cuenta);
+    assert.ok(sin > 0 && uno >= sin && dos > sin && tres > dos, [sin, uno, dos, tres].join());
+    assert.ok(Math.abs(tres / sin - 1.5) < 0.2, `${sin} → ${tres}`);
+    assert.equal(cuenta(5), tres);
+  });
+
+test('la cantidad de enemigos vuelve a la normal al salir quien tiene el Pacto, y la horda respeta el límite de la red', () => {
+  const { h } = sala(3, 0, 0, 0, 0);
+  assert.equal(enemigosConPacto(h), 1.5);
+  h.hordas = { t: 600 };
+  assert.equal(topeHorda(h), HORDAS.limite);
+  h.pl[0].left = 1;
+  assert.equal(enemigosConPacto(h), 1);
 });
 
 test('el terreno, el veneno y otros jugadores no pegan más', () => {
@@ -103,7 +192,7 @@ test('el selector, el HUD de todos y la Tienda de pasivas avisan del riesgo', ()
   Object.assign(P, { so: [PACTO_I, 1], sot: 10, son: 1 });
   const G = JSON.parse(JSON.stringify(snap())),
     { opciones, porTiempo } = crearEleccionVM({ leer: () => leerJugador(G.pl[0]).pasivas, enviar() {} }).estado();
-  assert.match(opciones[0].riesgo, /\+60 % de daño · oro \+65 %/);
+  assert.match(opciones[0].riesgo, /\+30 % de enemigos y \+60 % de su daño · oro \+65 %/);
   assert.deepEqual([opciones[1].riesgo, porTiempo], ['', 1]);
   const efectos = (g) =>
     vistaBarra({
@@ -113,7 +202,7 @@ test('el selector, el HUD de todos y la Tienda de pasivas avisan del riesgo', ()
       yo: { rl: 'mago', lo: [] },
       recarga: () => 1,
     }).efectos.map((e) => e.texto);
-  assert.match(efectos(G).join(), /Riesgo alto: Pacto I, enemigos \+25 %/);
+  assert.match(efectos(G).join(), /Riesgo: Pacto I, \+15 % enemigos, \+25 % daño/);
   h.pl[0].left = 1;
   assert.deepEqual([leerPacto(snap().pl), efectos(snap())], [0, []]);
   const p = normProf({ pas: { pacto: 2 } }),

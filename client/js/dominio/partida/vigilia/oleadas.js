@@ -6,6 +6,7 @@ import { MON } from '../../mundos/monstruos.js';
 import { grupoDe } from '../../mundos/poblacion.js';
 import { FLANCOS, FRANCOS, HORDA_VIGILIA, centroVigilia } from '../../mundos/vigilia/defensa.js';
 import { spawnMon } from '../grupos.js';
+import { enemigosConPacto } from '../pacto.js';
 import { svEvt } from '../pasivas.js';
 import { apostar, cabeOtroFranco } from './francos.js';
 import { cabeOtroDeHorda, pasoApoyos, prepararRefuerzos } from './refuerzos.js';
@@ -32,7 +33,7 @@ function empezar(h) {
   V.ola++;
   const O = datos(V),
     [base, cada] = C.cuantos,
-    n = Math.round((base + cada * jugadores(h)) * DIF[h.df | 0].cnt * (1 + C.crece * (V.ola - 1)));
+    n = Math.round((base + cada * jugadores(h)) * DIF[h.df | 0].cnt * enemigosConPacto(h) * (1 + C.crece * (V.ola - 1)));
   h.w = O.nivel;
   V.fase = 'pelea';
   V.t = O.dura;
