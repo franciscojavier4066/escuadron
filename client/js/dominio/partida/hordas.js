@@ -3,11 +3,12 @@ import { HORDAS, tiposDeHorda } from '../mundos/hordas.js';
 import { CURM, ZN } from '../mundos/mapa.js';
 import { ENJAMBRE, MON } from '../mundos/monstruos.js';
 import { cuantosEnjambre, esEnjambre, ponerCerca, sinEnjambre, ubicar } from './enjambre.js';
+import { enemigosConPacto } from './pacto.js';
 import { svDrop, svEvt } from './pasivas.js';
 
 const jugadores = (h) => h.pl.filter((P) => !P.left).length;
 const alguno = (lista) => lista[Math.floor(Math.random() * lista.length)];
-const porJugador = ([base, cada], h) => base + cada * jugadores(h);
+const porJugador = ([base, cada], h) => (base + cada * jugadores(h)) * enemigosConPacto(h);
 const hayJefe = (h) => h.mons.some((m) => m.hp > 0 && MON[m.t].boss);
 
 export function topeHorda(h) {
@@ -21,14 +22,14 @@ const caben = (h, tipos) => tipos.filter((t) => !MON[t].tope || h.mons.filter((m
 function salen(h, live, tipos) {
   const P = alguno(live),
     a = rnd(0, 6.283),
-    n = Math.min(porJugador(HORDAS.grupo, h), topeHorda(h) - cuantosEnjambre(h));
+    n = Math.min(Math.round(porJugador(HORDAS.grupo, h)), topeHorda(h) - cuantosEnjambre(h));
   for (let i = 0; i < n; i++) ponerCerca(h, alguno(caben(h, tipos)), P, a + rnd(-0.6, 0.6), rnd(...HORDAS.lejos));
 }
 function hordaGrande(h, live, tipos) {
   const P = alguno(live),
     t = alguno(tipos.filter((k) => !MON[k].tope)),
     { cuantos, lejos } = HORDAS.grande,
-    n = Math.min(porJugador(cuantos, h), HORDAS.limite - cuantosEnjambre(h));
+    n = Math.min(Math.round(porJugador(cuantos, h)), HORDAS.limite - cuantosEnjambre(h));
   for (let i = 0; i < n; i++) ponerCerca(h, t, P, (i / n) * 6.283 + rnd(-0.15, 0.15), rnd(...lejos));
   svEvt('hg', P.x, P.y, ENJAMBRE.indexOf(t), n);
 }

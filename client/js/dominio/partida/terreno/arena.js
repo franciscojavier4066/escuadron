@@ -8,6 +8,7 @@ import { dmgPlayer } from '../dano.js';
 import { pstats } from '../estadisticas.js';
 import { setDOTF } from '../estado.js';
 import { spawnMon } from '../grupos.js';
+import { enemigosConPacto } from '../pacto.js';
 import { svEvt } from '../pasivas.js';
 
 // Arena por oleadas: descansa → pelea (tres veces) → jefe → fin.
@@ -35,7 +36,11 @@ function empezarOleada(h, C) {
     Object.assign(m, { x: c.x, y: c.y - 200, fin: 1 });
   } else {
     C.fase = 'pelea';
-    C.cola = grupoDe(CURM.mon, C.ola - 1, Math.round((11 + 5 * n) * DIF[h.df | 0].cnt * (0.85 + 0.15 * C.ola)));
+    C.cola = grupoDe(
+      CURM.mon,
+      C.ola - 1,
+      Math.round((11 + 5 * n) * DIF[h.df | 0].cnt * enemigosConPacto(h) * (0.85 + 0.15 * C.ola)),
+    );
   }
   svEvt('xo', centroArena().x, centroArena().y, C.ola, 0);
 }

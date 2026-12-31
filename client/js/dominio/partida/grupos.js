@@ -8,6 +8,7 @@ import { MON, ZTY } from '../mundos/monstruos.js';
 import { inRiver } from '../mundos/rios.js';
 import { H, ht } from './estado.js';
 import { meteoritoOcupado } from './meteorito.js';
+import { enemigosConPacto } from './pacto.js';
 import { svEvt } from './pasivas.js';
 import { brotar } from './peste/brotes.js';
 import { fisurasRotas } from './vacio/fisuras.js';
@@ -86,7 +87,7 @@ export function hordeTick(h, live, dt) {
     n = h.pl.filter((P) => !P.left).length,
     z = clamp(Math.floor((WH - cy0) / ZH), 0, ZN - 1);
   const ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : CURM.horda || ZTY[zi(z)],
-    cnt = Math.round((10 + 5 * n) * DIF[h.df | 0].cnt),
+    cnt = Math.round((10 + 5 * n) * DIF[h.df | 0].cnt * enemigosConPacto(h)),
     ow = h.w;
   h.w = Math.max(1, Math.round(1 + (12 * z) / Math.max(1, ZN - 1)));
   for (let i = 0; i < cnt; i++) {
@@ -139,7 +140,10 @@ export function wakePacks(h, live) {
       if (m.t !== 'S' && !fj && CURM.mon && !CURM.drag) ht(p.x, p.y - 90, Object.keys(MON).indexOf(m.t), 54);
       else ht(p.x, p.y - 90, p.boss ? (CURM.drag ? 3 : fj ? 1 : 2) : 0, 21);
     } else {
-      const cnt = Math.max(3, Math.round(rnd(4, 7) * (0.6 + 0.22 * n) * DIF[h.df | 0].cnt * (1 + 0.12 * p.z))),
+      const cnt = Math.max(
+          3,
+          Math.round(rnd(4, 7) * (0.6 + 0.22 * n) * DIF[h.df | 0].cnt * enemigosConPacto(h) * (1 + 0.12 * p.z)),
+        ),
         ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : ZTY[zi(p.z)],
         propios = CURM.mon ? grupoDe(CURM.mon, p.z, cnt) : null;
       for (let i = 0; i < cnt; i++) {

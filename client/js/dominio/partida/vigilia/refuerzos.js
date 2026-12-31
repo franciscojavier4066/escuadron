@@ -3,6 +3,7 @@ import { DIF } from '../../mundos/dificultad.js';
 import { CURM } from '../../mundos/mapa.js';
 import { APOYOS_ENEMIGOS, HORDA_VIGILIA, centroVigilia } from '../../mundos/vigilia/defensa.js';
 import { cuantosEnjambre } from '../enjambre.js';
+import { enemigosConPacto } from '../pacto.js';
 import { ponerFijo } from '../terreno/estructuras.js';
 
 // Lo que acompaña a cada oleada: la horda de enemigos pequeños y las construcciones que levantan en los flancos.
@@ -10,7 +11,7 @@ import { ponerFijo } from '../terreno/estructuras.js';
 export function prepararRefuerzos(h, heroes) {
   const V = h.vg,
     [base, cada] = HORDA_VIGILIA.cuantos,
-    n = Math.round((base + cada * heroes) * DIF[h.df | 0].cnt * (1 + HORDA_VIGILIA.crece * (V.ola - 1))),
+    n = Math.round((base + cada * heroes) * DIF[h.df | 0].cnt * enemigosConPacto(h) * (1 + HORDA_VIGILIA.crece * (V.ola - 1))),
     tipos = Array.from({ length: HORDA_VIGILIA.tipos }, V.bolsas.horda);
   // Por turnos, para que no falte ninguno de los tipos que tocan.
   V.horda.push(...Array.from({ length: n }, (_, i) => tipos[i % tipos.length]));
