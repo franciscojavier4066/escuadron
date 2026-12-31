@@ -5,13 +5,6 @@
   pointer-events: none;
   font-size: 13px;
 }
-#team {
-  top: 10px;
-  left: 10px;
-  display: grid;
-  gap: 6px;
-  width: 220px;
-}
 .tm {
   background: #0d1330d9;
   border: 1px solid var(--line);
@@ -83,113 +76,9 @@
   color: #ff5a6e;
   border-color: #ff5a6e;
 }
-#bottom {
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(700px, calc(100% - 24px));
-  gap: 6px;
-}
-.bars {
-  background: #0d1330e6;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 10px;
-  display: grid;
-  gap: 5px;
-}
-.bline {
-  display: grid;
-  grid-template-columns: 60px 1fr 140px;
-  gap: 8px;
-  align-items: center;
-  font-variant-numeric: tabular-nums;
-}
-.bline .hpb {
-  height: 10px;
-  margin: 0;
-}
-.bline span:last-child {
-  white-space: nowrap;
-  text-align: right;
-  color: var(--mute);
-}
-#abil {
-  display: grid;
-  grid-template-columns: auto auto repeat(4, minmax(0, 1fr)) auto;
-  gap: 6px;
-  align-items: stretch;
-}
-#abil .pots {
-  display: grid;
-  grid-template-columns: repeat(3, 40px);
-  gap: 4px;
-  pointer-events: auto;
-}
-#abil .pot {
-  width: 40px;
-  height: 100%;
-  min-height: 62px;
-  padding: 2px;
-}
-#abil .pot svg {
-  width: 22px;
-  height: 22px;
-}
-#abil .pot b {
-  font-size: 12px;
-  right: 4px;
-}
-#abil .pot kbd {
-  left: 4px;
-}
-#abil .sts {
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  gap: 2px;
-  pointer-events: auto;
-}
-#abil .sts b {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 58px;
-  background: #0d1330e6;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 0 5px;
-  font: 700 11.5px 'Chakra Petch';
-  color: var(--c);
-  font-variant-numeric: tabular-nums;
-}
-#abil .sts svg {
-  width: 13px;
-  height: 13px;
-  flex: none;
-}
-#abil .spl {
-  display: grid;
-  gap: 4px;
-  align-content: end;
-}
-@media (max-width: 1240px) {
-  #potbar {
-    flex-direction: column;
-    bottom: auto;
-    top: 210px;
-  }
-}
-.ab.mini {
-  width: 58px;
-  height: 44px;
-  padding: 3px 2px;
-}
-.ab.mini kbd {
-  display: block;
-  font: 700 14px 'Chakra Petch';
-}
 .ab.mini small {
-  font-size: 9.5px;
+  font-size: 9px;
+  letter-spacing: -0.2px;
 }
 /* El icono manda: la tecla va en su esquina, y nombre, costo y daño debajo. */
 .ab {
@@ -215,7 +104,7 @@
   width: 100%;
   height: 100%;
 }
-.ab:not(.mini) kbd {
+.ab kbd {
   position: absolute;
   top: 0;
   left: 0;
@@ -275,12 +164,6 @@
 .ab.lock small {
   opacity: 0.6;
 }
-#potbar {
-  right: 12px;
-  bottom: 12px;
-  gap: 6px;
-  pointer-events: auto;
-}
 .pot {
   position: relative;
   width: 56px;
@@ -328,8 +211,18 @@
   font-size: 10px;
   color: #ffb066;
 }
+.shopb::before {
+  content: attr(data-icono);
+  line-height: 1;
+}
+.shopb :is(span, #combn, #ctln, #musn, #auton) {
+  display: none; /* basta el icono: el nombre sale al pasar el cursor */
+}
+.shopb.apagada::before {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
 .shopb {
-  width: 64px;
   color: #ffd166;
   border-color: #ffd16677;
 }
@@ -562,33 +455,10 @@
   justify-content: center;
   flex-wrap: wrap;
 }
-.st .iti {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  background: #0d1330e6;
-  border: 2px solid var(--ic);
-  border-radius: 9px;
-  pointer-events: auto;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--ic) 45%, transparent);
-}
-.st .iti svg {
-  width: 30px;
-  height: 30px;
-}
 .st .iti.off {
   border-color: #3a4060;
   box-shadow: none;
   filter: grayscale(1) brightness(0.6);
-}
-.st .svg {
-  display: flex;
-  gap: 3px;
-  padding: 2px 6px 2px 2px;
-  margin-right: 4px;
-  border-right: 1px solid var(--line);
 }
 .st .svs {
   position: relative;
@@ -907,11 +777,6 @@
   text-align: center;
   text-shadow: 0 2px 8px #000;
 }
-#registro {
-  left: 10px;
-  bottom: 12px;
-  width: min(300px, calc(50vw - 370px));
-}
 #registro p {
   margin: 4px 0 0;
   padding: 5px 9px;
@@ -939,13 +804,6 @@
 }
 #registro .fin {
   opacity: 0;
-}
-/* Si no cabe junto a la barra de abajo, va encima de ella. */
-@media (max-width: 1240px) {
-  #registro {
-    width: 270px;
-    bottom: 250px;
-  }
 }
 .ov {
   position: fixed;

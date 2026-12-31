@@ -1,0 +1,287 @@
+/* Dónde va cada cosa en la partida con ratón o teclado. Las habilidades van al centro, con las estadísticas y las pociones
+   a su izquierda; pegada a ellas, la ficha del héroe, y luego el equipo. En el celular: tactil.css. */
+body:not(.tactil) {
+  --sep: 6px;
+  --izquierda: 150px; /* columna de estadísticas y pociones */
+  --casilla: 106px;
+  --derecha: 150px; /* columna de los hechizos */
+  --barra: calc(var(--izquierda) + 4 * var(--casilla) + var(--derecha) + 5 * var(--sep));
+  --alto: 108px;
+  --libre: calc(50vw - var(--barra) / 2 - 8px); /* lo que queda a la izquierda de la barra */
+  --ficha: clamp(178px, calc(var(--libre) * 0.55), 250px);
+  --piso: 130px; /* encima de la ficha y del equipo */
+}
+@media (max-width: 1370px) {
+  body:not(.tactil) {
+    --izquierda: 146px;
+    --casilla: 98px;
+    --derecha: 58px;
+  }
+}
+body:not(.tactil) #bottom {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--barra);
+  gap: var(--sep);
+}
+/* Efectos y pasivas, centrados sobre las habilidades. */
+body:not(.tactil) #bottom > .st {
+  margin: 0 calc(var(--derecha) + var(--sep)) 0 calc(var(--izquierda) + var(--sep));
+}
+body:not(.tactil) #bottom > .st:empty {
+  display: none;
+}
+#stats .svg {
+  display: contents;
+}
+body:not(.tactil) #efectos span {
+  font-weight: 600;
+}
+body:not(.tactil) #abil {
+  display: grid;
+  grid-template-columns: var(--izquierda) repeat(4, var(--casilla)) var(--derecha);
+  grid-template-rows: 1fr auto;
+  gap: var(--sep);
+}
+body:not(.tactil) #abil > .ab,
+body:not(.tactil) #abil .spl {
+  grid-row: 1 / 3;
+}
+body:not(.tactil) #abil .sts {
+  grid-area: 1 / 1;
+  align-self: end;
+  display: grid;
+  grid-template: 26px 26px / 1fr 1fr;
+  gap: 4px;
+  pointer-events: auto;
+}
+#abil .sts b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #0d1330e6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 700 12.5px 'Chakra Petch';
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+#abil .sts svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+#abil .pots {
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  pointer-events: auto;
+}
+#abil .pot {
+  width: auto;
+  height: 50px;
+  padding: 2px;
+}
+#abil .pot svg {
+  width: 22px;
+  height: 22px;
+}
+#abil .pot b {
+  font-size: 12px;
+  right: 4px;
+}
+#abil .spl {
+  display: grid;
+  gap: 4px;
+  align-content: end;
+}
+
+/* Ficha del héroe: nivel, vida, energía y objetos. */
+body:not(.tactil) #ficha {
+  right: calc(50% + var(--barra) / 2 + 8px);
+  bottom: 12px;
+  width: var(--ficha);
+  height: var(--alto);
+  padding: 9px 10px 8px;
+  background: #0d1330e6;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c, var(--line));
+  border-radius: 12px;
+}
+.bars {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 4px 10px;
+}
+#lvl {
+  grid-row: 1 / 4;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 3px solid #7c5cff;
+  border-radius: 50%;
+  background: #0d1330;
+  font: 700 17px Inter;
+}
+#ficha .hpb {
+  height: 17px;
+  margin: 0;
+  border-radius: 5px;
+}
+#ficha .hpb.xp {
+  height: 4px;
+}
+#ficha .hpb span {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font: 700 11px/17px Inter;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 3px #000;
+}
+@media (max-width: 1370px) {
+  #ficha .hpb span {
+    font-size: 10px;
+  }
+}
+#objetos {
+  --lado: 29px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  justify-content: flex-start;
+  margin-top: 9px;
+}
+/* Con muchos objetos se encogen para seguir en una fila. */
+#objetos:has(.iti:nth-child(6)) {
+  gap: 2px;
+}
+#objetos .iti {
+  position: relative;
+  flex: 0 1 var(--lado);
+  min-width: 0;
+  height: var(--lado);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ic);
+  border-radius: 7px;
+  background: #0d1330e6;
+  pointer-events: auto;
+}
+#objetos .iti svg {
+  width: min(100%, 20px);
+  height: auto;
+}
+
+/* Equipo: a la izquierda de la ficha, una columna que crece hacia arriba. */
+body:not(.tactil) #team {
+  right: calc(50% + var(--barra) / 2 + 16px + var(--ficha));
+  bottom: 12px;
+  width: min(150px, calc(var(--libre) - var(--ficha) - 20px));
+  height: var(--alto);
+  align-content: end;
+  grid-auto-rows: 24px;
+  gap: 4px;
+}
+.tm.yo {
+  display: none; /* tu vida ya está en la ficha y en tu héroe */
+}
+body:not(.tactil) .tm {
+  padding: 1px 7px;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+body:not(.tactil) .tm .n span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body:not(.tactil) .tm .hpb {
+  height: 4px;
+  margin-top: 1px;
+}
+
+body:not(.tactil) #registro {
+  left: 12px;
+  bottom: var(--piso);
+  width: 280px;
+}
+
+/* Botones */
+body:not(.tactil) #potbar {
+  right: 12px;
+  bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 150px;
+}
+#potbar .pot {
+  pointer-events: auto; /* también en el celular */
+}
+body:not(.tactil) #potbar .pot {
+  width: 46px;
+  height: 46px;
+  font-size: 19px;
+}
+.ab.mini {
+  width: 58px;
+  height: 52px;
+  padding: 3px 2px;
+}
+.ab.mini .arte {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 1px;
+  border-width: 1px;
+  font-size: 18px;
+  line-height: 30px;
+}
+.ab.mini kbd {
+  min-width: 15px;
+  padding: 0 3px;
+  font-size: 12px;
+}
+.ab.mini.cerrado {
+  opacity: 0.55;
+}
+
+/* Ventana chica: a los lados de la barra no caben, así que el equipo va sobre la ficha y los botones suben. */
+@media (max-width: 1190px) {
+  body:not(.tactil) {
+    --piso: 238px;
+    --ficha: 190px;
+  }
+  body:not(.tactil) #ficha {
+    right: auto;
+    left: 8px;
+  }
+  body:not(.tactil) #team {
+    right: auto;
+    left: 8px;
+    bottom: 126px;
+    width: var(--ficha);
+  }
+  body:not(.tactil) #registro {
+    left: 8px;
+  }
+}
+@media (max-width: 1040px) {
+  body:not(.tactil) {
+    --piso: 420px;
+  }
+  body:not(.tactil) #ficha {
+    bottom: 190px;
+  }
+  body:not(.tactil) #team {
+    bottom: 304px;
+  }
+  body:not(.tactil) #potbar {
+    bottom: 190px;
+    width: 98px;
+  }
+}

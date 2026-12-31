@@ -50,6 +50,14 @@ export const MENU = [
       'Elige un rol y uno de sus héroes. El tanque aguanta, el soporte cura, y el luchador, el tirador y el mago hacen daño. Conviene no repetir rol: los monstruos se hacen más fuertes.',
   },
   {
+    id: 'hechizos',
+    pestana: 'heroe',
+    donde: ['#hechizos'],
+    titulo: 'Hechizos',
+    texto:
+      'Son dos ayudas que llevas con cualquier héroe, en D y F. Destello viene gratis en D. Con oro abres los espacios: el primero cuesta 1500 y el otro 3000. Después eliges y cambias los hechizos gratis.',
+  },
+  {
     id: 'mascotas',
     pestana: 'heroe',
     donde: ['#mascotas'],
@@ -130,10 +138,10 @@ export const PARTIDA = [
   },
   {
     id: 'barras',
-    donde: ['#bottom .bars'],
+    donde: ['#vitales'],
     titulo: 'Nivel, vida y energía',
     texto:
-      'Morada: cuánto te falta para subir de nivel. Verde: tu vida. Azul: tu energía, que se gasta al usar habilidades y se recarga sola.',
+      'En el círculo, tu nivel; la línea morada se llena hasta que subes. Verde: tu vida. Azul: tu energía, que se gasta al usar habilidades y se recarga sola. También las llevas en tu héroe.',
   },
   {
     id: 'habilidades',
@@ -144,9 +152,10 @@ export const PARTIDA = [
   },
   {
     id: 'destello',
-    donde: ['#ab_j'],
-    titulo: 'Destello',
-    texto: 'Un salto rápido con [D] para escapar o esquivar. Tarda en recargarse.',
+    donde: ['#ab_d', '#ab_f'],
+    titulo: 'Hechizos D y F',
+    texto:
+      'En [D] llevas el Destello, un salto rápido para escapar o esquivar. En [F] cabe otro hechizo, como curarte o un escudo. Los espacios se compran y se cambian en Héroe, antes de entrar.',
   },
   {
     id: 'pociones',
@@ -160,20 +169,20 @@ export const PARTIDA = [
     donde: ['#stc'],
     titulo: 'Oro y defensas',
     texto:
-      'De arriba abajo: oro de esta misión, probabilidad de golpe crítico, armadura (contra daño físico) y resistencia mágica. Si pierden, te quedas con el 70 % del oro.',
+      'Oro de esta misión, probabilidad de golpe crítico, armadura (contra daño físico) y resistencia mágica. Si pierden, te quedas con el 70 % del oro.',
   },
   {
     id: 'pasivas',
     donde: ['#stats'],
-    titulo: 'Pasivas «?» y objetos',
+    titulo: 'Pasivas «?»',
     texto:
-      'Algunos monstruos sueltan un «?». Tócalo y elige 1 de 3 poderes con [1] [2] [3]: solo, el juego se pausa; con amigos, no recibes daño mientras eliges. Caben 4, o más si llevas más de 2 compradas, y ciertas parejas se combinan en uno más fuerte: míralas con [C]. Aquí también salen tus objetos equipados.',
+      'Algunos monstruos sueltan un «?». Tócalo y elige 1 de 3 poderes con [1] [2] [3]: solo, el juego se pausa; con amigos, no recibes daño mientras eliges. Caben 4, o más si llevas más de 2 compradas, y ciertas parejas se combinan en uno más fuerte: míralas con [C].',
   },
   {
     id: 'botones',
     donde: ['#potbar'],
     titulo: 'Inventario, tienda y más',
     texto:
-      'Inventario [I]: tu equipo y lo que recogiste. Tienda [T]: pociones y cambio de objetos. Combos [C], música [M] y [⚙] para cambiar los controles. Con Auto [A] tu héroe da el básico solo, pero llega menos lejos.',
+      'Inventario [I]: tu equipo y lo que recogiste. Tienda [T]: pociones y cambio de objetos. Combinaciones [C], música [M] y [⚙] para cambiar los controles. Con [A] tu héroe da el básico solo, pero llega menos lejos.',
   },
 ];

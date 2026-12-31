@@ -171,6 +171,7 @@ export function musUI() {
   const b = $('musBtn');
   if (b) b.textContent = MUS.on ? '🔊 Música' : '🔇 Música';
   const n = $('musn');
+  n?.parentNode.classList.toggle('apagada', !MUS.on);
   if (n) n.textContent = MUS.on ? 'Sí' : 'No';
   const v = $('musVol');
   if (v && +v.value !== Math.round(MUS.vol * 100)) v.value = Math.round(MUS.vol * 100);

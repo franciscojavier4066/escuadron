@@ -66,6 +66,8 @@ export function leerJugador(st = []) {
       hielo: { t: fx[6] || 0, congelado: !!fx[7], dano: fx[10] },
       marca: fx[11] || 0,
       sello: fx[12] || 0,
+      fantasma: fx[13] || 0,
+      debil: fx[14] || 0,
     },
     // niveles: [[pasiva, nivel]…], evoluciones: [combinación…], supremas: [receta de evolución…], oferta: [pasiva…] o null, tiempo para elegir (0: sin límite), turno: número de la oferta
     pasivas: pasivas

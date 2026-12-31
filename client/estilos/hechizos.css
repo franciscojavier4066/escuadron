@@ -1,0 +1,101 @@
+/* Hechizos de D y F, en la sección Héroe del menú. */
+.hel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.hes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  background: var(--deep);
+}
+.hes.on {
+  border: 2px solid var(--acc);
+}
+.hes kbd {
+  font: 700 26px 'Chakra Petch';
+  color: var(--gold);
+}
+.hes > span {
+  flex: 1 1 130px;
+}
+.hes b,
+.hec b {
+  display: block;
+  font: 700 17px/1.2 'Chakra Petch';
+}
+.hes small,
+.hef small {
+  color: var(--mute);
+  font-size: 13px;
+}
+.hes .btn {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.heq {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 2px solid var(--c, var(--line));
+  border-radius: 10px;
+  font-style: normal;
+  font-size: 22px;
+}
+.heq svg {
+  width: 100%;
+  height: 100%;
+}
+.heg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+}
+.hef {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--deep);
+}
+.hef.on {
+  border-color: var(--c);
+}
+.hec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hec b {
+  color: var(--c);
+}
+.hef p {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.heb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.heb .btn {
+  padding: 8px 6px;
+  font-size: 14px;
+}
+.heb [aria-pressed='true'] {
+  border-color: var(--c);
+  opacity: 1;
+}

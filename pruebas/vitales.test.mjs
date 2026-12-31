@@ -28,7 +28,7 @@ test('un héroe sin energía no lleva barra de energía', () => {
 
 test('en celular el recuadro de vida no se ve y la guía señala al héroe', () => {
   const css = readFileSync(new URL('../client/estilos/tactil.css', import.meta.url), 'utf8');
-  assert.match(css, /body\.tactil \.bars \{\s*display: none/);
+  assert.match(css, /body\.tactil #ficha \{\s*display: none/);
   assert.equal(paraDedo(PARTIDA).find((p) => p.id === 'barras').donde, 'heroe');
-  assert.deepEqual(PARTIDA.find((p) => p.id === 'barras').donde, ['#bottom .bars']);
+  assert.deepEqual(PARTIDA.find((p) => p.id === 'barras').donde, ['#vitales']);
 });

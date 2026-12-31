@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { juntoAlHerrero } from '../client/js/dominio/partida/torre.js';
@@ -69,4 +70,9 @@ test('el botón del herrero sale solo si ya llegó y estás cerca', () => {
   assert.equal(juntoAlHerrero(null, { x: 0, y: 0 }), false);
   assert.equal(juntoAlHerrero([100, 100], { x: 150, y: 100 }), true);
   assert.equal(juntoAlHerrero([100, 100], { x: 500, y: 100 }), false);
+});
+
+test('los botones de arriba reciben toques en el celular, no solo clics en la computadora', () => {
+  const css = readFileSync(new URL('../client/estilos/acomodo.css', import.meta.url), 'utf8');
+  assert.match(css, /(^|\n)#potbar \.pot \{\s*pointer-events: auto;/);
 });

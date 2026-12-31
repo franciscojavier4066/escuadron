@@ -21,11 +21,11 @@ export const AYUDA_TACTIL = {
 };
 export const CONTROLES_TACTIL = (c) => [
   'Moverte: arrastra el pulgar en la mitad izquierda',
-  c.auto ? 'Atacar: tu héroe ataca solo. Si lo apagas en [⚙], sale el botón [⚔]' : 'Atacar: mantén [⚔]',
+  c.auto ? 'Atacar: tu héroe ataca solo. Si lo apagas en [☰], sale el botón [⚔]' : 'Atacar: mantén [⚔]',
   'Habilidades: toca [Q] [W] [E], y [R] desde el nivel 6. Si brillan en naranja, tócalas para subirlas',
   'Esquivar: [D], hacia donde caminas',
   'Pociones: tócalas; se compran en [🛒]',
-  'Inventario: [🎒] · combinaciones: [✦] · salir: [☰]',
+  'Inventario: [🎒] · combinaciones, controles y salir: [☰]',
 ];
 export const TEXTOS_TACTIL = {
   mover: () => ({ titulo: 'Muévete', texto: `${PALANCA} Llega al círculo naranja.` }),

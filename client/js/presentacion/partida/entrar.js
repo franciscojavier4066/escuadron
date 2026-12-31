@@ -10,6 +10,7 @@ import { setMode } from '../comun/modo.js';
 import { toast } from '../comun/toast.js';
 import { armarBarra } from '../hud/barra/armar.js';
 import { cerrarPaneles } from '../hud/paneles.js';
+import { SLOTC } from '../graficos/figuras.js';
 import { TITLE, setTITLE } from '../menu/titulo.js';
 import { olvidarAspectos } from './aspecto.js';
 import { olvidarMascotas } from './mascotas.js';
@@ -37,6 +38,7 @@ import {
   setTXT,
 } from './estado.js';
 import { vaciarAgenda } from '../efectos/agenda.js';
+import { hechizosQueLleva } from './hechizos.js';
 import { FOG, setFOG } from './niebla.js';
 import { sfx } from '../sonido/efectos.js';
 import { MUS } from '../sonido/musica.js';
@@ -105,6 +107,9 @@ export function enterGame(g) {
     jvx: 0,
     jvy: 0,
     jcd: 0,
+    hech: hechizosQueLleva(g.tu), // los de D y F
+    hcd: {}, // lo que le falta a cada uno; el Destello usa jcd
+    fantasma: 0, // segundos que aún atraviesa las rocas
     cds: { b: 0, q: 0, w: 0, e: 0, r: 0 },
     seq: 0,
     atk: false,
@@ -135,11 +140,12 @@ export function enterGame(g) {
   me.y = L.y;
   setMode('game');
   $('menu').style.display = 'none';
-  ['team', 'wave', 'defensa', 'bottom', 'toast', 'registro', 'palanca', 'girar'].forEach(
-    (i) => ($(i).style.display = i === 'bottom' ? 'grid' : i === 'defensa' ? 'flex' : 'block'),
+  ['team', 'wave', 'defensa', 'ficha', 'bottom', 'toast', 'registro', 'palanca', 'girar'].forEach(
+    (i) => ($(i).style.display = i === 'bottom' || i === 'team' ? 'grid' : i === 'defensa' ? 'flex' : 'block'),
   );
   $('potbar').style.display = 'flex';
-  armarBarra({ heroe: me.rl, musica: MUS.on, teclado: kbMode(), auto: prof.auto });
+  $('ficha').style.setProperty('--c', SLOTC[idx]);
+  armarBarra({ heroe: me.rl, hechizos: L.hech, musica: MUS.on, teclado: kbMode(), auto: prof.auto });
   cerrarPaneles();
   if (!g.tu) toast(g.ps.length > 1 ? `Misión con ${g.ps.length} pilotos` : 'Misión en solitario', 2.5);
   push(true);

@@ -49,34 +49,48 @@ body.tactil #bottom {
 body.tactil #bottom > * {
   position: absolute;
 }
-body.tactil .bars {
-  display: none; /* el nivel, la vida y la energía van en el héroe: dibujo/vitales.js */
+body.tactil #ficha {
+  display: none !important; /* el nivel, la vida y la energía van en el héroe: dibujo/vitales.js */
 }
-body.tactil #stats {
-  bottom: calc(var(--aba) + 46px);
-  left: 0;
+/* Efectos: justo debajo del héroe. */
+body.tactil #efectos {
+  top: 66.5%;
   right: 0;
-  width: min(300px, 45vw);
-  margin: 0 auto;
-}
-body.tactil .st {
+  left: 0;
+  flex-wrap: nowrap;
   gap: 3px;
 }
-body.tactil .st span:not(.svg) {
+body.tactil #efectos span {
   padding: 1px 6px;
   font-size: 11px;
 }
-body.tactil .st :is(.iti, .svs.emp) {
-  display: none; /* el equipo se ve en el inventario */
+/* Pasivas: abajo, a la izquierda de las pociones; si no caben en una fila, sigue otra arriba. */
+body.tactil #stats {
+  right: calc(var(--der) + 366px);
+  bottom: calc(var(--aba) + 4px);
+  width: min(172px, calc(100vw - var(--der) - 366px - 150px));
 }
-body.tactil .st .svg {
-  margin: 0;
-  padding: 0;
-  border: 0;
+body.tactil #stats .itr {
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  gap: 3px;
+}
+body.tactil .st .svs.emp {
+  display: none;
 }
 body.tactil .st :is(.svs, .pai) {
   width: 22px;
   height: 22px;
+}
+body.tactil .st .svs.evo {
+  width: 32px;
+}
+body.tactil .st :is(.svs, .pai) svg {
+  width: 16px;
+  height: 16px;
+}
+body.tactil .st :is(.svs, .pai) i {
+  display: none; /* el nivel de cada una se lee en Combinaciones */
 }
 
 /* Habilidades en arco alrededor del ataque */
@@ -118,7 +132,7 @@ body.tactil .ab {
   border-radius: 50%;
   border-width: 2px;
 }
-body.tactil .ab:not(.mini) {
+body.tactil .ab {
   border-color: var(--marco);
 }
 body.tactil .ab .arte {
@@ -131,7 +145,7 @@ body.tactil .ab .arte {
 body.tactil .ab .arte svg {
   transform: scale(1.12); /* las esquinas del icono quedan fuera del círculo */
 }
-body.tactil .ab:not(.mini) kbd {
+body.tactil .ab kbd {
   top: -5px;
   left: -5px;
   min-width: 19px;
@@ -185,17 +199,19 @@ body.tactil #abil .spl {
   right: 158px;
   bottom: 0;
 }
+body.tactil #abil .spl {
+  gap: 7px;
+}
 body.tactil .ab.mini {
-  width: 50px;
-  height: 50px;
-  padding-top: 9px;
-  overflow: hidden;
+  width: 48px;
+  height: 48px;
 }
-body.tactil .ab.mini kbd {
-  font-size: 16px;
+body.tactil .ab.mini small,
+body.tactil .ab.mini.cerrado {
+  display: none;
 }
-body.tactil .ab.mini small {
-  font-size: 8.5px;
+body.tactil #ab_f {
+  order: -1; /* encima de D, que queda más cerca del pulgar */
 }
 
 /* Con el básico automático no está ⚔: la Q toma su lugar y su tamaño, con W, E y R en arco a su alrededor
@@ -254,19 +270,24 @@ body.tactil #potbar {
   gap: 4px;
   width: 200px;
 }
+body.tactil #potbar .con-dedo[data-gp] {
+  order: -1; /* el menú va primero */
+}
+body.tactil #potbar :is([data-gk], [data-gc]) {
+  display: none; /* están dentro del menú ☰ */
+}
+body.tactil #masOpciones {
+  gap: 10px;
+}
+body.tactil .shopb kbd {
+  display: none;
+}
 body.tactil .shopb {
+  font-size: 18px;
   width: 36px;
   height: 38px;
   padding: 0;
   touch-action: none;
-}
-body.tactil .shopb::before {
-  content: attr(data-icono);
-  font-size: 18px;
-  line-height: 1;
-}
-body.tactil .shopb :is(span, kbd, #combn, #ctln) {
-  display: none;
 }
 body.tactil .shopb b {
   right: 3px;
@@ -283,21 +304,26 @@ body.tactil #herreroBtn {
 
 /* Equipo, objetivo, avisos y ayuda */
 body.tactil #team {
-  top: 52px;
+  top: 51px;
   left: var(--izq);
-  width: 110px;
+  width: 200px;
+  grid-template-columns: repeat(4, 1fr);
   gap: 3px;
 }
 body.tactil .tm {
-  padding: 2px 6px;
-  font-size: 10.5px;
+  min-width: 0;
+  padding: 1px 4px 2px;
+  border: 0;
+  border-top: 3px solid var(--c);
+  background: #0d1330b0;
+  font-size: 9.5px;
+}
+body.tactil .tm .n span:last-child {
+  display: none;
 }
 body.tactil .tm .hpb {
   height: 4px;
   margin-top: 1px;
-}
-body.tactil .tm:only-child {
-  display: none; /* jugando solo repite tu propia vida */
 }
 body.tactil #wave {
   top: 8px;
@@ -341,30 +367,19 @@ body.tactil #defensa:not(:empty) + #toast {
 body.tactil[data-tuto]:not([data-tuto='']) #toast {
   top: 66%;
 }
-/* Sobre las pociones, tus pasivas y los efectos (veneno, fuego…), sin llegar a la vida del héroe: sube según lo que haya. */
+/* Sobre las pociones y las pasivas, sin llegar a los efectos ni a la vida del héroe. */
 body.tactil #registro {
-  --pasivas: 0px;
-  --efectos: 0px;
   right: 0;
   left: 0;
-  bottom: calc(var(--aba) + 50px + var(--pasivas) + var(--efectos));
+  bottom: calc(var(--aba) + 53px);
   width: min(300px, 45vw);
   margin: 0 auto;
-}
-body.tactil:has(#stats :is(.svs:not(.emp), .pai)) #registro {
-  --pasivas: 18px;
-}
-body.tactil:has(#stats > span) #registro {
-  --efectos: 23px;
-}
-body.tactil:has(#stats > span:nth-of-type(3)) #registro {
-  --efectos: 47px;
 }
 body.tactil #registro p {
   padding: 2px 7px;
   font-size: 10.5px;
 }
-body.tactil:has(#stats :is(.svs:not(.emp), .pai), #stats > span) #registro p:nth-last-child(n + 2),
+body.tactil:has(#efectos span) #registro p:nth-last-child(n + 2),
 body.tactil #registro p:nth-last-child(n + 3) {
   display: none;
 }
@@ -406,10 +421,10 @@ body.tactil #tuto .btn {
   padding: 2px 8px;
   font-size: 12px;
 }
+/* Bajo el equipo: abajo chocaría con las pasivas en los celulares angostos. */
 body.tactil #tuto.chico {
-  top: auto;
-  bottom: var(--aba);
-  left: calc(var(--izq) + 150px);
+  top: 88px;
+  left: var(--izq);
   width: auto;
 }
 body.tactil #tuto.fin {

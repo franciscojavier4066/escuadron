@@ -7,10 +7,12 @@ import { H2, W, rectEnLienzo } from '../partida/lienzo.js';
 import { librarPaneles, limiteAbajo } from './librar-paneles.js';
 
 // Paneles a los lados que taparían la flecha: la ayuda, las barras del bastión, el registro, los botones, la tienda y el inventario.
-const PANELES = ['tuto', 'defensa', 'registro', 'potbar', 'gshop', 'gbag'];
+const PANELES = ['tuto', 'defensa', 'registro', 'potbar', 'ficha', 'team', 'gshop', 'gbag'];
 // En un celular las habilidades van en la esquina: se esquivan como un panel más.
 const PANELES_TACTIL = [...PANELES, 'abil'];
 const ABAJO_TACTIL = 60;
+// Sobre las habilidades van las pasivas, cuando hay.
+const barraDeAbajo = () => $($('stats').offsetHeight ? 'stats' : 'abil');
 
 export const enPantalla = (wx, wy) => {
   const sx = wx - camX,
@@ -21,7 +23,7 @@ export const enPantalla = (wx, wy) => {
 // y sin que la tape un panel.
 export function puntoEnOrilla(wx, wy) {
   const top = 70,
-    bot = tactil() ? H2 - ABAJO_TACTIL : limiteAbajo(rectEnLienzo($('vitales')), H2, top),
+    bot = tactil() ? H2 - ABAJO_TACTIL : limiteAbajo(rectEnLienzo(barraDeAbajo()), H2, top),
     lf = 50,
     rt = W - 50,
     cxm = W / 2,
@@ -34,7 +36,7 @@ export function puntoEnOrilla(wx, wy) {
     tb = rectEnLienzo($('team')),
     mw = Math.min(200, W * 0.22);
   let y = cym + dy * k;
-  if (x < tb.right + 30 && y < tb.bottom + 30) y = tb.bottom + 40;
+  if (tactil() && x < tb.right + 30 && y < tb.bottom + 30) y = tb.bottom + 40;
   if (x > W - mw - 40 && y < (mw * WH) / WW + 50) y = (mw * WH) / WW + 60;
   const libre = librarPaneles(
     { x, y: Math.min(y, bot) },

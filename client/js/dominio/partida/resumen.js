@@ -136,6 +136,8 @@ export function snap() {
           +(0.8 * (P.cm || 1) * DOTM()).toFixed(1),
           P.bf.marca > 0 && !P.dead ? Math.ceil(P.bf.marca) : 0,
           P.bf.sello > 0 && !P.dead ? Math.ceil(P.bf.sello) : 0,
+          P.bf.fantasma > 0 && !P.dead ? Math.ceil(P.bf.fantasma) : 0,
+          P.bf.debil > 0 && !P.dead ? Math.ceil(P.bf.debil) : 0,
         ],
         P.esc | 0,
         P.gem || [],

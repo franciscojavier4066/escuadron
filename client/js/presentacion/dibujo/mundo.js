@@ -662,7 +662,7 @@ export function drawMenuBg(t) {
 export function iniciarMedidas() {
   setInterval(() => {
     if (tactil()) return; // ahí los paneles no van arriba y abajo sino en las esquinas
-    const b = $('bottom');
+    const b = $('abil'); // lo de encima (efectos y pasivas) cambia de alto: no mueve la cámara
     if (b && b.offsetHeight) MARGEN.b = b.offsetHeight + 24;
     const w = $('wave');
     if (w && w.offsetHeight) MARGEN.t = w.offsetTop + w.offsetHeight + 16;

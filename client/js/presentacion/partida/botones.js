@@ -7,9 +7,10 @@ import { alternarTienda } from '../hud/tienda/vista.js';
 import { abrirControles, alternarAuto } from '../menu/controles/vista.js';
 import { abrirHerrero } from '../menu/herrero/vista.js';
 import { musToggle } from '../sonido/musica.js';
-import { drinkPot, jump, pulsarHabilidad } from './acciones.js';
+import { drinkPot, pulsarHabilidad } from './acciones.js';
 import { kbPt } from './controles.js';
 import { G, L } from './estado.js';
+import { usarHechizo } from './hechizos.js';
 
 // Lo que hace cada botón de la partida, venga del ratón, del dedo o de su tecla.
 export function alternarSalida() {
@@ -42,11 +43,11 @@ export function usarBotonera(donde) {
   const b = donde.closest('button');
   for (const [dato, hacer] of Object.entries(BOTONERA)) if (b && dato in b.dataset) return hacer();
 }
-// La barra de abajo: pociones, destello y habilidades (toda la casilla sirve, no solo el botón de subir).
+// La barra de abajo: pociones, hechizos y habilidades (toda la casilla sirve, no solo el botón de subir).
 export function usarBarra(donde) {
   const pocion = donde.closest('[data-dp]'),
     casilla = donde.closest('.ab');
   if (pocion) drinkPot(+pocion.dataset.dp);
-  else if (casilla?.id === 'ab_j') jump();
+  else if (casilla?.dataset.hechizo) usarHechizo(casilla.dataset.hechizo, kbPt());
   else if (casilla && L) pulsarHabilidad(casilla.id.slice(3), kbPt());
 }

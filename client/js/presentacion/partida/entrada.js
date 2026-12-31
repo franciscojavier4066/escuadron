@@ -6,10 +6,11 @@ import { alternarBolsa } from '../hud/inventario/vista.js';
 import { preguntandoSubir, subirALaNave } from '../hud/subir/vista.js';
 import { alternarTienda } from '../hud/tienda/vista.js';
 import { alternarAuto } from '../menu/controles/vista.js';
-import { doAct, drinkPot, jump, pulsarHabilidad } from './acciones.js';
+import { doAct, drinkPot, pulsarHabilidad } from './acciones.js';
 import { mouseWorld } from './apuntar.js';
 import { alternarSalida, hablarConHerrero, usarBarra, usarBotonera } from './botones.js';
 import { KEYS, kbMode } from './controles.js';
+import { usarDestello, usarHechizo } from './hechizos.js';
 import { L, enPausa, introLock, mouse, setMarker } from './estado.js';
 import { cv } from './lienzo.js';
 import { irA } from './terreno.js';
@@ -58,7 +59,7 @@ export function iniciarEntrada() {
     }
     if (e.code === 'KeyD') {
       e.preventDefault();
-      if (!e.repeat) jump();
+      if (!e.repeat) usarHechizo('d');
     }
     if (e.code === 'Space') {
       e.preventDefault();
@@ -67,7 +68,7 @@ export function iniciarEntrada() {
           L.atk = true;
           doAct('b');
         }
-      } else jump();
+      } else usarDestello();
     }
     if (e.code.startsWith('Arrow')) {
       e.preventDefault();
@@ -99,7 +100,10 @@ export function iniciarEntrada() {
       e.preventDefault();
       musToggle();
     }
-    if (e.code === 'KeyF' && !e.repeat && hablarConHerrero()) e.preventDefault();
+    if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      if (!hablarConHerrero()) usarHechizo('f'); // junto al herrero, F es para hablarle
+    }
     if (e.code === 'Enter' && !e.repeat && preguntandoSubir()) {
       e.preventDefault();
       subirALaNave();
@@ -115,7 +119,8 @@ export function iniciarEntrada() {
   });
   $('abil').addEventListener('mousedown', (e) => {
     const pocion = e.target.closest('[data-dp]');
-    if (!pocion && !e.target.closest('.ab:not(.mini)')) return;
+    // El Destello va hacia el cursor: con un clic en su casilla saldría hacia la barra.
+    if (!pocion && !e.target.closest('.ab:not(.destello)')) return;
     e.preventDefault();
     e.stopPropagation();
     if (pocion || e.button === 0) usarBarra(e.target);

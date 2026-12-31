@@ -22,7 +22,7 @@ export function eventoObjeto(k, x, y, a, b) {
   } else if (k === 'os') pxb(x, y, PAL.arcane, 18, 40, 0.45, { r: a, dr: 1 });
   else if (k === 'oj') {
     FX.push({ k: 'wave', x, y, r: 70, t: 0.35, m: 0.35, pi: a, pal: PAL.arcane });
-    if (a === idx && L) {
+    if (a === idx && L?.hech.includes('destello')) {
       recargarDestello(EFECTO.mantoe.destello);
       letrero(x, y - 44, 'Destello −' + Math.round(EFECTO.mantoe.destello * 100) + ' %', '#d8b4fe');
       sfx('pick');

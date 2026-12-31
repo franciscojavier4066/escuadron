@@ -1,6 +1,7 @@
 #tuto {
-  top: 96px;
+  top: 64px;
   left: 10px;
+  max-height: calc(100% - 214px); /* hasta la ficha y el equipo, abajo */
   width: 320px;
   background: #0d1330f2;
   border: 2px solid var(--acc);
@@ -70,7 +71,7 @@
 #tuto.chico .tub {
   margin: 0;
 }
-#abil .ab:not(.mini) {
+#abil .ab:not(.destello, .cerrado) {
   pointer-events: auto;
   cursor: pointer;
 }
@@ -111,14 +112,14 @@ body:is([data-tuto='aprender'], [data-tuto='mejorar']) .ab.can,
 body[data-tuto='aprenderR'] #ab_r,
 body[data-tuto='usar'] .ab:not(.lock, .mini),
 body[data-tuto='definitiva'] #ab_r,
-body[data-tuto='destello'] #ab_j,
+body[data-tuto='destello'] #ab_d,
 body[data-tuto='pocion'] :is(#potbar [data-gs], #gshop [data-bp='0']:not(:disabled), #abil .pot[data-dp='0']:not(.zero)) {
   opacity: 1;
   border-color: var(--gold);
   box-shadow: 0 0 0 2px var(--gold);
   animation: tuto 1s ease-in-out infinite;
 }
-body[data-tuto='nivel'] .bline:first-child .hpb {
+body[data-tuto='nivel'] #ficha :is(#lvl, .xp) {
   box-shadow: 0 0 0 2px var(--gold);
 }
 @media (max-width: 760px) {

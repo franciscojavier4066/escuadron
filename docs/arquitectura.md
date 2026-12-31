@@ -46,6 +46,8 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 |---|---|
 | Los datos de un héroe | `dominio/heroes/heroes.js` (energía en `energia.js`) |
 | Una habilidad: nombre, texto, números, costo o recarga | su kit en `dominio/heroes/kits/`. Lo que hace: `dominio/partida/habilidades/heroes/`; su icono: `presentacion/graficos/habilidades/`; lo que se ve al lanzarla: `presentacion/efectos/habilidades/`. Guía completa en [habilidades.md](habilidades.md) |
+| Los hechizos de D y F: texto, números o uno nuevo | `dominio/hechizos/catalogo.js`; lo que hacen: `dominio/partida/hechizos.js`; precios y espacios: `dominio/perfil/hechizos.js`; icono: `presentacion/graficos/hechizos-iconos.js`; efecto: `presentacion/efectos/hechizos.js` |
+| Dónde va cada panel de la partida | con ratón, `client/estilos/acomodo.css`; en el celular, `client/estilos/tactil.css` |
 | El alcance del ataque básico y a quién pega el automático (cercanía, rumbo, invulnerables) | `dominio/heroes/basico.js` (cuándo pega solo: `presentacion/partida/automatico.js`) |
 | Cómo se ve en el héroe lo que lleva puesto (menú, partida y compañeros) | qué piezas se ven: `dominio/objetos/aspecto.js`; una pieza: su archivo en `presentacion/graficos/heroe/equipo/`; el orden de las capas y las poses: `presentacion/graficos/heroe/componer.js`. Un objeto nuevo de un tipo visible necesita su dibujo ahí (lo exige `pruebas/aspecto.test.mjs`). Sale del equipo que ya viaja en la sala (`lo` y `lq`): no se envía nada más |
 | Colores, cabeza y arma propia de un héroe | `presentacion/graficos/heroe/figuras.js` |

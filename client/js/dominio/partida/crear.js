@@ -12,6 +12,7 @@ import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { H } from './estado.js';
 import { makePacks } from './grupos.js';
+import { traerHechizos } from './hechizos.js';
 import { ponerAlimento } from './mascotas/botin.js';
 import { traerMascota } from './mascotas/traer.js';
 import { sortearMeteorito } from './meteorito.js';
@@ -73,6 +74,7 @@ export function newHost(R) {
     P.pts = leerPuntosDeMision(r.s.pts);
     empezarConPasivas(P, r.s.pas);
     traerMascota(P, r.s.msc);
+    traerHechizos(P, r.s.hch);
     P.hp = pstats(P).maxhp;
     P.en = energiaMaxima(P);
     return P;
