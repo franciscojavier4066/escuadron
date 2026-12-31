@@ -28,6 +28,8 @@ import { snap } from '../client/js/dominio/partida/resumen.js';
 import { mascotaDeMision, normMascotas } from '../client/js/dominio/perfil/mascotas.js';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { cobrarMision } from '../client/js/dominio/perfil/recompensas.js';
+import { deHuevo } from '../client/js/presentacion/hud/registro/textos.js';
+import { crearRegistroVM } from '../client/js/presentacion/hud/registro/viewmodel.js';
 import { crearMascotasVM } from '../client/js/presentacion/menu/mascotas/viewmodel.js';
 import { vistaResumen } from '../client/js/presentacion/resumen/viewmodel.js';
 import { jugador, partida, semilla, siempre } from './ayudas.mjs';
@@ -258,4 +260,15 @@ test('la tabla de la suerte dice que con menos objetos salen más gemas, y solo 
   );
   assert.equal(filas[0].llena, 0.2);
   for (const f of filas) assert.ok(f.vacia > f.tuya && f.tuya > f.llena, f.n);
+});
+
+test('el registro guarda el aviso de cada huevo, el tuyo y el de los demás', () => {
+  const vm = crearRegistroVM(),
+    [zorro] = MASCOTAS;
+  vm.agregar(deHuevo({ mascota: zorro, jugador: '' }), 0);
+  vm.agregar(deHuevo({ mascota: zorro, jugador: 'Ana' }), 0);
+  for (let k = 0; k < 6; k++) vm.agregar({ titulo: 'Robo', texto: String(k) }, 1);
+  const textos = vm.estado(2).map((a) => a.texto);
+  assert.match(textos[0], /^¡Te salió un huevo de Zorro de Ceniza!/);
+  assert.equal(textos[1], 'A Ana le salió un huevo de Zorro de Ceniza.');
 });
