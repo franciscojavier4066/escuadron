@@ -32,7 +32,7 @@ function huevo(x, y, quien, cual) {
   if (!M) return;
   // También va al registro: al caer el jefe suele salir un logro, que tapa el aviso de arriba.
   const aviso = deHuevo({ mascota: M, jugador: quien === idx ? '' : nombre(quien) || 'un compañero' });
-  toast('🥚 ' + aviso.texto, 3.5);
+  toast('🥚 ' + aviso.corto, 3.5);
   anotar(aviso);
   if (quien === idx) sfx('lvl');
   TXT.push({ x, y: y - 60, s: 'Huevo de ' + M.n, c: M.col, z: 22, t: 1.8, m: 1.8 });
