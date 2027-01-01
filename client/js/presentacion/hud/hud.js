@@ -13,6 +13,7 @@ import { avisarFrancotirador } from './francotirador/avisos.js';
 import { pintarBolsa } from './inventario/vista.js';
 import { pintarRegistro } from './registro/vista.js';
 import { pintarReloj } from './reloj/vista.js';
+import { pintarBajar } from './bajar/vista.js';
 import { pintarSubir } from './subir/vista.js';
 import { pintarTiendaPartida } from './tienda/vista.js';
 import { oroGastado } from '../menu/herrero/vista.js';
@@ -36,6 +37,7 @@ export function actualizarHud(dt) {
   pintarBolsa();
   pintarEleccion();
   pintarSubir();
+  pintarBajar();
   avisarFrancotirador();
   pintarRegistro();
   pintarEncargo();

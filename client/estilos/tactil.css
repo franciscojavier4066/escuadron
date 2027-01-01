@@ -485,7 +485,8 @@ body.tactil #svc .svk kbd {
 }
 
 /* Subir a la nave */
-body.tactil #subir {
+body.tactil #subir,
+body.tactil #bajar {
   top: 8px;
   padding: 10px;
   touch-action: none;

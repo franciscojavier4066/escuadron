@@ -3,6 +3,7 @@ import { mode } from '../comun/modo.js';
 import { alternarCombinaciones } from '../hud/combinaciones/vista.js';
 import { elegirPasiva, eligiendoPasiva } from '../hud/eleccion/vista.js';
 import { alternarBolsa } from '../hud/inventario/vista.js';
+import { bajarDeLaNave, puedeBajar } from '../hud/bajar/vista.js';
 import { preguntandoSubir, subirALaNave } from '../hud/subir/vista.js';
 import { alternarTienda } from '../hud/tienda/vista.js';
 import { alternarAuto } from '../menu/controles/vista.js';
@@ -107,9 +108,10 @@ export function iniciarEntrada() {
       e.preventDefault();
       if (!hablarConHerrero()) usarHechizo('f'); // junto al herrero, F es para hablarle
     }
-    if (e.code === 'Enter' && !e.repeat && preguntandoSubir()) {
+    if (e.code === 'Enter' && !e.repeat && (preguntandoSubir() || puedeBajar())) {
       e.preventDefault();
-      subirALaNave();
+      if (preguntandoSubir()) subirALaNave();
+      else bajarDeLaNave();
     }
     if (e.code === 'Escape') {
       e.preventDefault();

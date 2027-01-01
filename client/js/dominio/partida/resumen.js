@@ -1,3 +1,4 @@
+import { faltaParaDespegar } from './abordar.js';
 import { MAXLV } from '../comun/constantes.js';
 import { energiaMaxima, regeneracionDeEnergia } from '../heroes/energia.js';
 import { rkArr } from '../heroes/habilidades.js';
@@ -48,6 +49,19 @@ function losQueViajan(h) {
     cerca = new Map(L.length > VIAJAN ? L.map((m) => [m, Math.min(...vivos.map((P) => Math.hypot(P.x - m.x, P.y - m.y)))]) : []);
   return L.sort((a, b) => turno(a) - turno(b) || (cerca.get(a) ?? 0) - (cerca.get(b) ?? 0)).slice(0, VIAJAN);
 }
+// [x, y, reloj, segundos desde que despegó o -1, segundos para despegar o -1 si espera sin límite]
+function infoNave(h) {
+  const { ex } = h;
+  if (!ex) return null;
+  const falta = faltaParaDespegar(h);
+  return [
+    Math.round(ex.x),
+    Math.round(ex.y),
+    +ex.t.toFixed(2),
+    ex.go ? +(ex.t - ex.go).toFixed(2) : -1,
+    Number.isFinite(falta) ? +Math.max(0, falta).toFixed(1) : -1,
+  ];
+}
 export function snap() {
   const h = H,
     wm = h.mons.filter((m) => !m.gd).length;
@@ -87,7 +101,7 @@ export function snap() {
     mp: h.mp | 0,
     dup: h.dup | 0,
     ia: h.t < 6 ? +h.t.toFixed(2) : null,
-    ex: h.ex ? [Math.round(h.ex.x), Math.round(h.ex.y), +h.ex.t.toFixed(2), h.ex.go ? +(h.ex.t - h.ex.go).toFixed(2) : -1] : null,
+    ex: infoNave(h),
     zr: Math.min(ZN, h.gz + 1),
     nx: h.q.length || wm ? 0 : Math.ceil(h.nx),
     win: h.win,

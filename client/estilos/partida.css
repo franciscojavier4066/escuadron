@@ -541,7 +541,8 @@
     0 0 30px #facc1544,
     0 0 0 100vmax #06091899;
 }
-#subir {
+#subir,
+#bajar {
   display: none;
   top: 96px;
   left: 50%;
@@ -555,15 +556,18 @@
   pointer-events: auto;
   z-index: 7;
 }
-#subir b {
+#subir b,
+#bajar b {
   font: 700 18px 'Chakra Petch';
   color: #4ade80;
 }
-#subir p {
+#subir p,
+#bajar p {
   margin: 6px 0 10px;
   font-size: 14px;
 }
-#subir .rowc {
+#subir .rowc,
+#bajar .rowc {
   display: flex;
   justify-content: center;
   gap: 12px;

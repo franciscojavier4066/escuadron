@@ -32,7 +32,7 @@ import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito, meteorit
 import { dibujarDisparosTorres, dibujarEstructuras, dibujarFlechasVigilia, dibujarVigiliaMinimapa } from './vigilia.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
 import { drawMonster } from './monstruos.js';
-import { drawShipFx } from './nave.js';
+import { drawShipFx, textoPortal } from './nave.js';
 import { dibujarSombras } from './sombras.js';
 import { deadArrows, drawBoulder, drawChest, drawMeteor } from './objetos.js';
 import { PXC, PXQ, dibujarSueloHabilidades, drawFXpx } from '../efectos/dibujar.js';
@@ -529,7 +529,7 @@ export function drawWorld(t, dt) {
     cx.fillStyle = '#fdba74';
     cx.fillText('Catacumba del Dragón', 0, -140);
     cx.font = '600 12px Inter,sans-serif';
-    cx.fillText('Entren todos aquí', 0, 150);
+    cx.fillText(textoPortal(G), 0, 150);
     cx.restore();
   }
   dibujarRumbo(t);

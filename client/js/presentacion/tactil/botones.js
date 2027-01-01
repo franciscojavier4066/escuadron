@@ -1,6 +1,7 @@
 import { $ } from '../comun/dom.js';
 import { elegirPasiva } from '../hud/eleccion/vista.js';
 import { usarEspectador } from '../hud/espectador/vista.js';
+import { responderBajar } from '../hud/bajar/vista.js';
 import { responderSubir } from '../hud/subir/vista.js';
 import { doAct } from '../partida/acciones.js';
 import { usarBarra, usarBotonera } from '../partida/botones.js';
@@ -37,6 +38,7 @@ export function iniciarBotonesTactiles() {
     if (b) elegirPasiva(+b.dataset.sv);
   });
   alTocar('subir', responderSubir);
+  alTocar('bajar', responderBajar);
   alTocar('espectador', usarEspectador);
   alTocar('team', usarEspectador);
   for (const fin of ['touchend', 'touchcancel'])
