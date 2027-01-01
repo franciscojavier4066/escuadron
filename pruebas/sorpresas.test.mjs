@@ -98,19 +98,34 @@ test('derribada no explota, aturdida se detiene y sin alcanzar a nadie revienta 
   assert.equal(perdida(P), 0);
 });
 
-test('el gusano golpea al salir, muerde a quien se queda y deja en paz a quien se va', () => {
+test('el gusano golpea al salir, frena y quita vida sin parar a quien se queda, y deja en paz a quien se va', () => {
   for (const df of [1, 2, 3]) {
     const { h, P } = mision(df, ['tanque']);
     brotanGusanos(h, P, 1, 9, h.pl);
     casi(perdida(P), GUSANOS.golpe[df]);
-    correr(h, GUSANOS.muerde * 2 + 0.01);
-    casi(perdida(P), GUSANOS.golpe[df] + GUSANOS.mordida[df] * 2);
+    correr(h, 1.98);
+    casi(perdida(P), GUSANOS.golpe[df] + GUSANOS.porSegundo[df] * 2);
+    assert.ok(P.bf.lag > 0);
     const antes = P.hp;
     P.x += GUSANOS.radio + 5;
-    correr(h, GUSANOS.dura);
+    correr(h, GUSANOS.dura - 2.2);
     assert.equal(P.hp, antes);
+    assert.equal(h.mons.length, 1, 'sigue afuera');
+    correr(h, 0.3);
     assert.equal(h.mons.length, 0, 'se hunde');
   }
+});
+
+test('dos gusanos encimados no cobran doble, y aturdido no muerde', () => {
+  const { h, P } = mision(1);
+  brotanGusanos(h, P, 1, 9, []);
+  brotanGusanos(h, P, 1, 9, []);
+  correr(h, 0.98);
+  casi(perdida(P), GUSANOS.porSegundo[1]);
+  const antes = P.hp;
+  h.mons.forEach((m) => (m.stun = 9));
+  correr(h, 1);
+  assert.equal(P.hp, antes);
 });
 
 test('brotan varias veces seguidas bajo donde esté el héroe y luego descansan', () => {

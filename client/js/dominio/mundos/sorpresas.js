@@ -25,10 +25,11 @@ export const GUSANOS = {
   brotes: 3, // veces seguidas que salen en cada ataque
   entre: 1.9, // segundos entre un brote y el siguiente
   junto: [0, 1, 1, 2], // además del que sale bajo cada héroe, cuántos más a su lado (en la Vigilia, ninguno)
-  lejos: [110, 190], // a qué distancia salen esos
-  dura: 2.2, // segundos que se queda afuera
-  radio: 68,
+  lejos: [130, 210], // a qué distancia salen esos
+  dura: 5, // segundos que se queda afuera
+  radio: 85,
   golpe: [0, 0.07, 0.08, 0.1], // al salir
-  mordida: [0, 0.04, 0.045, 0.055], // cada `muerde` segundos a quien siga cerca
-  muerde: 0.5,
+  porSegundo: [0, 0.1, 0.1, 0.11], // a quien siga en su círculo, sin parar; con varios gusanos juntos no se suma
+  muerde: 0.5, // cada cuánto se cobra ese daño
+  frena: 0.8, // segundos que sigue lento al salir del círculo
 };
