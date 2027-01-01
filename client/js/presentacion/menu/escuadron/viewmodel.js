@@ -3,6 +3,7 @@ import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { WORLDS } from '../../../dominio/mundos/mundos.js';
 import { aspectoEquipo } from '../../../dominio/objetos/aspecto.js';
 import { QN } from '../../../dominio/objetos/calidad.js';
+import { rayosEquipo } from '../../../dominio/objetos/rayos.js';
 import { dupInfo } from '../../../dominio/partida/crear.js';
 import { paraJugar, viendoResumen } from '../../../dominio/sala/escuadron.js';
 import { dupMsg } from '../../textos.js';
@@ -91,6 +92,7 @@ export function crearEscuadronVM({ leer, cambiar, iniciarMision, ahora = Date.no
         resumen: {
           heroe: s.yo.rl,
           aspecto: aspectoEquipo(s.yo.lo, s.yo.lq),
+          rayos: rayosEquipo(s.yo.lo, s.yo.lq, s.yo.lg),
           nombre: heroe ? `${heroe.hn} · ${heroe.n}` : '',
           mision: `${WORLDS[e.mundo].maps?.[e.mapa]?.n ?? WORLDS[e.mundo].n} · ${DIF[e.dificultad].n}`,
         },

@@ -1,6 +1,7 @@
 import { SLOTC, drawFig, poseOf } from '../graficos/figuras.js';
 import { drawHeroSpr } from '../graficos/heroes-sprites.js';
-import { aspectoJugador } from '../partida/aspecto.js';
+import { dibujarRayos } from '../graficos/rayos/rayos.js';
+import { aspectoJugador, rayosJugador } from '../partida/aspecto.js';
 import { G, introAge } from '../partida/estado.js';
 import { dibujarMarca } from './carmesi.js';
 import { cx } from '../partida/lienzo.js';
@@ -209,6 +210,7 @@ export function drawPlayer(i, p, t) {
       cx.shadowBlur = 0;
     }
   }
+  dibujarRayos(rayosJugador(i), t + i * 0.37);
   cx.restore();
   cx.globalAlpha = 1;
   dibujarEstados(p, b, t);
