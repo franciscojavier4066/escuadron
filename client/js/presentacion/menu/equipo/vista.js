@@ -4,6 +4,7 @@ import { $ } from '../../comun/dom.js';
 import { gemSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { extrasHtml, verTipoEnInventario } from '../inventario/vista.js';
+import { verMascotas } from '../mascotas/vista.js';
 import { mostrarMensaje } from '../mensaje.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
 import { textoEfectividad } from './efectividad.js';
@@ -41,7 +42,7 @@ export function pintarEquipo() {
   $('slots').innerHTML =
     cabeceraHtml(s) +
     repararHtml(s.porReparar) +
-    siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }) +
+    siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto, mascota: s.mascota }) +
     estadisticasHtml(s);
 }
 export function iniciarEquipo() {
@@ -50,6 +51,7 @@ export function iniciarEquipo() {
     rp: () => mostrarMensaje(vm.repararPuesto()),
     un: (id) => vm.quitar(id),
     hueco: verTipoEnInventario,
+    mascota: verMascotas,
   });
   alCambiarPerfil(pintarEquipo);
 }

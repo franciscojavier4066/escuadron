@@ -9,6 +9,7 @@ import { porReparar, repararPuesto } from '../../../dominio/perfil/efectividad.j
 import { conEfectividad } from '../../../dominio/objetos/efectividad.js';
 import { fichaObjeto } from '../inventario/ficha.js';
 import { ESTADISTICAS } from './estadisticas.js';
+import { mascotaPerfil } from './mascota.js';
 
 const CASILLAS = ['casco', 'arma', 'guantes', 'cinturon', 'amuleto', 'mano', 'anillo', 'capa', 'armadura', 'botas'];
 
@@ -67,6 +68,7 @@ export function crearEquipoVM({ leer, guardar }) {
       return {
         heroe: p.role,
         aspecto: aspectoPerfil(p),
+        mascota: mascotaPerfil(p),
         casillas: casillasEquipo(p),
         usados: p.lo.length,
         espacios: p.slots,
