@@ -1,10 +1,10 @@
 import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
+import { mirarObjeto } from '../aviso-objeto/vista.js';
 import { SUERTE_PIEDRA } from '../suerte-piedra.js';
 import { mostrarMensaje } from '../mensaje.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
-import { iniciarAvisoForja, mirarPieza } from './aviso.js';
 import { crearForjaVM } from './viewmodel.js';
 
 const vm = crearForjaVM(perfil);
@@ -36,8 +36,7 @@ export function pintarForja() {
 export function iniciarForja() {
   alPulsar('forja', {
     fundir: (i) => mostrarMensaje(vm.fundir(+i)),
-    forja: mirarPieza,
+    forja: (id) => mirarObjeto(vm, id),
   });
-  iniciarAvisoForja(vm);
   alCambiarPerfil(pintarForja);
 }

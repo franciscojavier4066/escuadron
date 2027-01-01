@@ -2,7 +2,7 @@ import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { DSET, HSET, ITEM, ROLN } from '../../../dominio/objetos/catalogo.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { COSTO_FORJA, faltaParaForjar, forjarPieza, fundirEnPiel, oroForja } from '../../../dominio/perfil/arsenal.js';
-import { detallePieza } from './detalle.js';
+import { detalleObjeto, lineaCosto } from '../aviso-objeto/detalle.js';
 
 // «8 escamas y 300 de oro», o vacío si no falta nada.
 const textoFalta = ({ material, oro }, set) =>
@@ -43,8 +43,19 @@ export function crearForjaVM({ leer, guardar }) {
     soltar() {
       elegida = '';
     },
-    elegida: () => (elegida ? { ...pieza(leer(), elegida), ...detallePieza(leer(), elegida) } : null),
-    forjarElegida() {
+    elegido() {
+      if (!elegida) return null;
+      const p = leer(),
+        k = ITEM[elegida].set,
+        { material, oro } = costo(p, k);
+      return {
+        ...pieza(p, elegida),
+        ...detalleObjeto(p, elegida),
+        boton: 'Forjar',
+        costo: [lineaCosto(SETS[k].matn, material, p[SETS[k].mat] || 0), lineaCosto('de oro', oro, p.gold)],
+      };
+    },
+    aceptarElegido() {
       const id = elegida;
       elegida = '';
       return this.forjar(id);

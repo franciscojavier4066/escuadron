@@ -1,7 +1,7 @@
 import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
-import { mostrarMensaje } from '../mensaje.js';
+import { mirarObjeto } from '../aviso-objeto/vista.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
 import { segmentosHtml } from '../segmentos/html.js';
 import { crearTiendaVM } from './viewmodel.js';
@@ -23,6 +23,6 @@ export function verEnTienda(segmento) {
   pintarTienda();
 }
 export function iniciarTienda() {
-  alPulsar('shop', { seg: verEnTienda, buy: (id) => mostrarMensaje(vm.comprar(id)) });
+  alPulsar('shop', { seg: verEnTienda, buy: (id) => mirarObjeto(vm, id) });
   alCambiarPerfil(pintarTienda);
 }

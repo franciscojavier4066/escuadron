@@ -1,3 +1,4 @@
+import { iniciarAvisoObjeto } from './aviso-objeto/vista.js';
 import { iniciarAvisoPiedra } from './aviso-piedra/vista.js';
 import { iniciarControles } from './controles/vista.js';
 import { iniciarEnciclopedia } from './enciclopedia/vista.js';
@@ -52,6 +53,7 @@ export function iniciarMenu() {
   iniciarInventario();
   iniciarForja();
   iniciarPiedras();
+  iniciarAvisoObjeto();
   iniciarAvisoPiedra();
   iniciarTienda();
   iniciarRunas();
