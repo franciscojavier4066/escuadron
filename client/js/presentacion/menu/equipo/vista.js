@@ -36,12 +36,23 @@ const estadisticasHtml = ({ piezas, totales, sets }) =>
       `<div class="eqtot"><h4>Total del equipo</h4><div>${totales.map((t) => `<span><b>${t.valor}</b>${t.n}</span>`).join('')}</div><small>Cada objeto se activa al llegar a su nivel en la misión. En Normal y Difícil se usan hasta 8 piezas; en Experto y Diabólico, hasta 10.</small></div><div class="eqlist">${piezas.map(piezaHtml).join('')}</div>`
     : '<p class="slotinfo">Cada pieza va en su casilla. Toca un objeto de la lista «Tus objetos» para ponértelo.</p>';
 
+// Al ponerse una pieza que suelta rayos, o al llegar a +7 la que ya llevaba, el héroe da una descarga.
+const DESCARGA = 900; // lo que dura en estilos/rayos.css, en milisegundos
+let fuerzas = null,
+  hasta = 0;
+function recienCargado({ casillas }) {
+  const ahora = new Map(casillas.filter((c) => c.it).map((c) => [c.id, c.rayos]));
+  if (fuerzas && [...ahora].some(([id, f]) => f > (fuerzas.get(id) ?? 0))) hasta = performance.now() + DESCARGA;
+  fuerzas = ahora;
+  return performance.now() < hasta;
+}
+
 export function pintarEquipo() {
   const s = vm.estado();
   $('slots').innerHTML =
     cabeceraHtml(s) +
     repararHtml(s.porReparar) +
-    siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto }) +
+    siluetaHtml(s.casillas, { id: s.heroe, aspecto: s.aspecto, rayos: s.rayos, descarga: recienCargado(s) }) +
     estadisticasHtml(s);
 }
 export function iniciarEquipo() {

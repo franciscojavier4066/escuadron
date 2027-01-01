@@ -53,7 +53,7 @@ const conseguirHtml = (lista) =>
 const panelHtml = (o) =>
   o
     ? `<h3>${o.n}${o.nivel ? ` <span>+${o.nivel}</span>` : ''}</h3><small>${o.detalle}</small>${repararHtml(o)}<table class="smcambios">${o.cambios.map((c) => cambioHtml(c, !!o.siguiente)).join('')}</table>${o.siguiente ? suerteHtml(o) + mejoraHtml(o.ref, o.siguiente) : '<p class="smfalta">Ya está en el nivel máximo.</p>'}`
-    : `<p class="in">Arrastra un objeto a la casilla del yunque, o ${tactil() ? 'tócalo' : 'haz clic en él'}, para ver cuánto sube.</p><p class="in">Cada nivel, hasta +9, le da +7 % a sus estadísticas; a una piedra, +1 % a su efecto (+0.1 % a la de energía). También puedes reparar aquí lo que se gastó.</p>`;
+    : `<p class="in">Arrastra un objeto a la casilla del yunque, o ${tactil() ? 'tócalo' : 'haz clic en él'}, para ver cuánto sube.</p><p class="in">Cada nivel, hasta +9, le da +7 % a sus estadísticas; a una piedra, +1 % a su efecto (+0.1 % a la de energía). Lo que lleves puesto en +7 o más suelta rayos: pocos en +7 y muchos en +9. También puedes reparar aquí lo que se gastó.</p>`;
 
 const objetoHtml = ({ ficha: f, siguiente }, elegido) =>
   `<button type="button" class="ig ${f.equipado ? 'eq' : ''} ${f.id === elegido ? 'sel' : ''} ${claseEfectividad(f.estado)} ${siguiente?.sePuede ? 'listo' : ''}" style="--ic:${f.calidad?.c ?? f.it.col}" data-smpon="${f.id}" data-arrastra="${f.id}" title="${f.it.n}${f.mejora ? ' +' + f.mejora : ''} · ${f.tipo} · Nivel ${f.it.lv}${f.equipado ? ' · equipado' : ''}${siguiente?.sePuede ? ' · se puede mejorar' : ''}">${itemSvg(f.it, 38)}<i>Nv ${f.it.lv}</i>${f.mejora ? `<em>+${f.mejora}</em>` : ''}${f.equipado ? '<b>✔</b>' : ''}${barraEfectividad(f)}</button>`;

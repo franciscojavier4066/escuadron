@@ -3,6 +3,7 @@ import { calidadDe } from '../../../dominio/objetos/calidad.js';
 import { ITEM, rolOk } from '../../../dominio/objetos/catalogo.js';
 import { KIND, KINDN, SLOTMAX, slotPrice } from '../../../dominio/objetos/equipo.js';
 import { piedra } from '../../../dominio/objetos/piedras.js';
+import { fuerzaDePieza, rayosEquipo } from '../../../dominio/objetos/rayos.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { comprarEspacio, quitarPieza } from '../../../dominio/perfil/arsenal.js';
 import { porReparar, repararPuesto } from '../../../dominio/perfil/efectividad.js';
@@ -17,7 +18,9 @@ export function casillasEquipo(p, nivel, perdido) {
   return CASILLAS.map((k) => {
     const it = ITEM[p.lo.find((x) => KIND[x] === k)],
       tipo = KINDN[k];
-    return it ? { k, tipo, ...fichaObjeto(p, it, perdido), activa: nivel == null || nivel >= it.lv } : { k, tipo, it: null };
+    if (!it) return { k, tipo, it: null };
+    const ficha = fichaObjeto(p, it, perdido);
+    return { k, tipo, ...ficha, activa: nivel == null || nivel >= it.lv, rayos: fuerzaDePieza(ficha.mejora, p.sk[it.id]) };
   });
 }
 // Lo que se le ve puesto al héroe del perfil.
@@ -25,6 +28,14 @@ export const aspectoPerfil = (p, espacios) =>
   aspectoEquipo(
     p.lo,
     p.lo.map((id) => [calidadDe(p, id).q]),
+    espacios,
+  );
+// Los rayos que sueltan sus piezas y piedras desde +7.
+export const rayosPerfil = (p, espacios) =>
+  rayosEquipo(
+    p.lo,
+    p.lo.map((id) => [0, 0, p.up[id]]),
+    p.lo.map((id) => p.sk[id]),
     espacios,
   );
 function totales(piezas) {
@@ -67,6 +78,7 @@ export function crearEquipoVM({ leer, guardar }) {
       return {
         heroe: p.role,
         aspecto: aspectoPerfil(p),
+        rayos: rayosPerfil(p),
         casillas: casillasEquipo(p),
         usados: p.lo.length,
         espacios: p.slots,
