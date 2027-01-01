@@ -8,6 +8,7 @@ import { ITEMS } from '../objetos/catalogo.js';
 import { CHT, UPK } from '../objetos/cofres.js';
 import { WORLDS } from '../mundos/mundos.js';
 import { heal } from './dano.js';
+import { contarCofre } from './encargos.js';
 import { pvSpots } from './enfrentamiento.js';
 import { pstats } from './estadisticas.js';
 import { H, ht } from './estado.js';
@@ -97,6 +98,7 @@ export function openChest(c) {
     g = Math.round((T.gold + T.gw * h.w) * DIF[h.df | 0].gold);
   c.s = 3;
   c.life = 4;
+  contarCofre(h);
   for (const P of h.pl) {
     if (P.left) continue;
     P.gold += Math.round(g * (P.rs?.has('cofre') ? 1.2 : 1));

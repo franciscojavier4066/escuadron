@@ -1,5 +1,6 @@
 import { iniciarControles } from './controles/vista.js';
 import { iniciarEnciclopedia } from './enciclopedia/vista.js';
+import { iniciarEncargos } from './encargos/vista.js';
 import { iniciarEquipo, pintarEquipo } from './equipo/vista.js';
 import { iniciarEscuadron, pintarEscuadron } from './escuadron/vista.js';
 import { iniciarForja, pintarForja } from './forja/vista.js';
@@ -49,6 +50,7 @@ export function iniciarMenu() {
   iniciarRunas();
   iniciarPasivas();
   iniciarEscuadron();
+  iniciarEncargos();
   iniciarEnciclopedia();
   iniciarLogros();
   iniciarControles();

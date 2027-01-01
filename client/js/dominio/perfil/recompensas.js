@@ -1,14 +1,15 @@
 import { MATERIALES } from '../mundos/materiales.js';
 import { CATA, WORLDS } from '../mundos/mundos.js';
 import { wpOf } from '../mundos/progreso.js';
-import { calidadDe, idec } from '../objetos/calidad.js';
+import { idec } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
 import { GK } from '../objetos/piedras.js';
-import { oroPorRepetido } from '../objetos/precios.js';
 import { desgasteDe } from '../partida/leer-resumen.js';
 import { leerParaMascotas } from '../partida/mascotas/botin.js';
 import { reliquiaRecogida } from '../partida/reliquia.js';
 import { cobrarDesgaste, gastadasPuestas } from './efectividad.js';
+import { cobrarEncargo } from './encargos.js';
+import { guardarObjeto } from './guardar-objeto.js';
 import { cobrarMascotas } from './mascotas.js';
 import { expDeMision, sumarExp } from './nivel.js';
 import { ACH, BKK, achVal } from './logros.js';
@@ -24,14 +25,6 @@ export const botinDe = (st) =>
     .filter((d) => ITEMS[d.i])
     .map((d) => ({ it: ITEMS[d.i], q: d.q, sd: d.sd }));
 
-function guardarObjeto(p, { it, q, sd }) {
-  const nuevo = !p.items[it.id];
-  if (nuevo || q > calidadDe(p, it.id).q) {
-    p.items[it.id] = q ? { q, sd } : 1;
-    delete p.dur[it.id]; // la pieza nueva llega al 100 %
-  }
-  if (!nuevo) p.gold += oroPorRepetido(it);
-}
 function guardarMateriales(p, st, gastados) {
   const materiales = lista(st[36]);
   p.esc = (p.esc || 0) + Math.max(0, +st[28] || 0);
@@ -91,6 +84,7 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, oroGastado 
   cobrarDesgaste(p, desgasteDe(st));
   const mascotas = cobrarMascotas(p, leerParaMascotas(st), { fue: !WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.pvp });
   botin.forEach((o) => guardarObjeto(p, o));
+  const encargo = cobrarEncargo(p, { g, st, gano: victoria, heroe });
   const abierto = (victoria || g.cat) && WORLDS[g.wd | 0]?.maps ? avanzarMundo(p, g) : '';
   const jugador = sumarExp(p, expDeMision({ nivelHeroe: +st[2] || 1, victoria: completo, dificultad: g.df | 0 }));
   p.tot.m++;
@@ -122,6 +116,7 @@ export function cobrarMision(p, { g, st, resultado, heroe, gastados, oroGastado 
     jugador,
     reliquia,
     mascotas,
+    encargo,
     gastadas: gastadasPuestas(p),
   };
 }
