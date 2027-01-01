@@ -35,7 +35,7 @@ const JEFES = {
   A: {
     premio: 'herrero',
     texto:
-      'Siete pisos con retos distintos, con demonios menores y una lluvia de meteoritos que no paran. Al vencer al Señor del Abismo aparece el herrero: mejora tus objetos hasta +9 con oro y materiales. Lleva materiales en la mochila. Desde Difícil también suelta piedras de dragón.',
+      'Siete pisos con retos distintos, con demonios menores y una lluvia de meteoritos que no paran. Al vencer al Señor del Abismo aparece el herrero: mejora tus objetos y piedras hasta +9 con oro y materiales. Lleva materiales en la mochila. Desde Difícil también suelta piedras de dragón.',
   },
   coloso: {
     premio: 'dragon',

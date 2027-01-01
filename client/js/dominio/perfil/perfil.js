@@ -6,7 +6,6 @@ import { ganadosDe } from '../mundos/progreso.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { kindLo } from '../objetos/equipo.js';
 import { BAGMAX, BAGST } from '../objetos/mejora.js';
-import { GEMS, GK, SOCK } from '../objetos/piedras.js';
 import { normRu } from '../objetos/runas.js';
 import { normForjadas } from './arsenal.js';
 import { normComb } from './combinaciones.js';
@@ -18,6 +17,7 @@ import { normHechizos } from './hechizos.js';
 import { normMascotas } from './mascotas.js';
 import { normExp, normPts } from './nivel.js';
 import { normPas, normPase, normPasl } from './pasivas.js';
+import { normGuardadas, normPuestas, normSucios } from './piedras.js';
 import { normReli } from './reliquias.js';
 
 export const defProf = () => ({
@@ -29,8 +29,9 @@ export const defProf = () => ({
   wp: {},
   items: {},
   lo: [],
-  gm: { rf: 0, ve: 0, fu: 0, vi: 0, en: 0 },
+  gm: normGuardadas(),
   sk: {},
+  suc: {},
   hist: [],
   tot: { m: 0, win: 0, k: 0, best: 0 },
   exp: 0,
@@ -95,10 +96,9 @@ export function normProf(p) {
   r.fj = normForjadas(p.fj);
   r.dur = normDur(p.dur, r.items);
   r.bag = [0, 1, 2, 3].map((i) => Math.max(0, Math.min(BAGST * BAGMAX, Math.round(+(p.bag || [])[i] || 0))));
-  r.gm = Object.fromEntries(GK.map((k) => [k, Math.max(0, Math.round(+(p.gm || {})[k] || 0))]));
-  r.sk = Object.fromEntries(
-    Object.entries(p.sk && typeof p.sk === 'object' ? p.sk : {}).filter(([id, k]) => SOCK[id] && GEMS[k] && r.items[id]),
-  );
+  r.gm = normGuardadas(p.gm);
+  r.sk = normPuestas(p.sk, r.items);
+  r.suc = normSucios(p.suc, r.items, r.sk);
   r.comb = normComb(p.comb);
   r.reli = normReli(p.reli);
   r.masc = normMascotas(p.masc);

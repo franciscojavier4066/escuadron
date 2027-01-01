@@ -1,3 +1,4 @@
+import { iniciarAvisoPiedra } from './aviso-piedra/vista.js';
 import { iniciarControles } from './controles/vista.js';
 import { iniciarEnciclopedia } from './enciclopedia/vista.js';
 import { iniciarEncargos } from './encargos/vista.js';
@@ -14,6 +15,7 @@ import { iniciarMascotas, pintarMascotas } from './mascotas/vista.js';
 import { iniciarNivel, pintarNivel } from './nivel/vista.js';
 import { iniciarPasivas, pintarPasivas } from './pasivas/vista.js';
 import { iniciarPestanas } from './pestanas/vista.js';
+import { iniciarPiedras, pintarPiedras } from './piedras/vista.js';
 import { iniciarRunas, pintarRunas } from './runas/vista.js';
 import { iniciarSala } from './sala/vista.js';
 import { iniciarSubida } from './subida/vista.js';
@@ -32,6 +34,7 @@ export function pintarMenu() {
   pintarPasivas();
   pintarInventario();
   pintarForja();
+  pintarPiedras();
   pintarTienda();
   pintarHistorial();
   pintarEscuadron();
@@ -48,6 +51,8 @@ export function iniciarMenu() {
   iniciarEquipo();
   iniciarInventario();
   iniciarForja();
+  iniciarPiedras();
+  iniciarAvisoPiedra();
   iniciarTienda();
   iniciarRunas();
   iniciarPasivas();

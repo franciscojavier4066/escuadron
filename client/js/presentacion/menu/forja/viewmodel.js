@@ -1,6 +1,5 @@
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { DSET, HSET, ITEM, ROLN } from '../../../dominio/objetos/catalogo.js';
-import { GEMS, GK } from '../../../dominio/objetos/piedras.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { COSTO_FORJA, faltaParaForjar, forjarPieza, fundirEnPiel, oroForja } from '../../../dominio/perfil/arsenal.js';
 
@@ -21,15 +20,12 @@ export function crearForjaVM({ leer, guardar }) {
     estado() {
       const p = leer(),
         escamas = p.esc || 0,
-        pieles = p.pie || 0,
-        piedras = GK.map((k) => ({ k, ...GEMS[k], tengo: p.gm[k] || 0 }));
+        pieles = p.pie || 0;
       return {
         oro: p.gold,
         dragon: { tengo: escamas, costo: costo(p, 'dragon'), piezas: piezas(p, DSET) },
         hielo: { tengo: pieles, costo: costo(p, 'hielo'), piezas: piezas(p, HSET) },
         fundir: MATERIALES.map((M, i) => ({ i, n: M.varios, c: M.c, cuesta: M.cuesta, tengo: p[M.clave] || 0 })),
-        piedras,
-        totalPiedras: piedras.reduce((a, g) => a + g.tengo, 0),
       };
     },
     fundir(i) {

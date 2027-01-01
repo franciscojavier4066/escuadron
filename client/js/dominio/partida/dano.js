@@ -134,7 +134,7 @@ export function dmgMon(m, amt, P, S) {
   }
   if (P && DK === 'b' && P.gs && P.gs.ve) {
     m.vn = 4;
-    m.vd = S.atk * 0.12 * P.gs.ve;
+    m.vd = S.atk * P.gs.ve;
     m.vp = P;
   }
   if (P && DK === 'b') alAcertarBasico(P, m, S);
@@ -406,7 +406,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     if (bm) {
       const DK0 = DK;
       setDK('rf');
-      dmgMon(bm, amt * 0.15 * Q.gs.rf, Q, S);
+      dmgMon(bm, amt * Q.gs.rf, Q, S);
       setDK(DK0);
     }
   }

@@ -1,6 +1,6 @@
 import { POSES_HERRERO, herreroUrl, yunqueUrl } from '../../graficos/herrero-sprites.js';
-import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { sonarEspera, sonarMartillo, sonarMejora, sonarRotura } from '../../sonido/fragua.js';
+import { iconoDe } from './icono.js';
 
 // El herrero junto a su yunque, con la casilla del objeto encima, y los 5 segundos en que lo forja.
 export const DURA_FORJA = 5000;
@@ -11,7 +11,7 @@ const LEVANTA = 230; // cuánto antes de cada golpe sube el martillo
 
 const casillaHtml = (o) =>
   o
-    ? `<button type="button" class="yq-casilla llena" data-smquita="1" data-arrastra="${o.it.id}" data-de="casilla" style="--ic:${o.ficha.calidad?.c ?? o.it.col}" title="${o.it.n}: toca para sacarlo">${itemSvg(o.it, 56)}${o.nivel ? `<em>+${o.nivel}</em>` : ''}</button>`
+    ? `<button type="button" class="yq-casilla llena" data-smquita="1" data-arrastra="${o.ref}" data-de="casilla" style="--ic:${o.c}" title="${o.n}: toca para sacarlo">${iconoDe(o, 56)}${o.nivel ? `<em>+${o.nivel}</em>` : ''}</button>`
     : '<div class="yq-casilla"><span>Arrastra aquí tu objeto</span></div>';
 
 export const escenaHtml = (o, pose = 'quieto') =>
@@ -65,6 +65,6 @@ export function forjar(yq, { sigueAbierta, alTerminar, alCancelar }) {
 
 const cambioHtml = (c) => `<li><span>${c.n}</span>${c.antes} → <b>${c.despues}</b></li>`;
 // El mensaje grande del final.
-export const resultadoHtml = ({ exito, it, antes, nivel, cambios }) =>
-  `<div class="yq-final ${exito ? 'bien' : 'mal'}" role="alert"><div class="yq-pieza">${itemSvg(it, 72)}</div><strong>${exito ? '¡MEJORADO!' : '¡SE ROMPIÓ LA MEJORA!'}</strong><p>${it.n} ${exito ? 'sube' : 'baja'} de +${antes} a <b>+${nivel}</b>${exito ? '' : '. El objeto sigue siendo tuyo.'}</p><ul>${cambios.map(cambioHtml).join('')}</ul><button type="button" class="btn pri" data-smsigue="1">Continuar</button></div>`;
+export const resultadoHtml = ({ exito, antes, nivel, cambios, ...o }) =>
+  `<div class="yq-final ${exito ? 'bien' : 'mal'}" role="alert"><div class="yq-pieza">${iconoDe(o, 72)}</div><strong>${exito ? '¡MEJORADO!' : '¡SE ROMPIÓ LA MEJORA!'}</strong><p>${o.n} ${exito ? 'sube' : 'baja'} de +${antes} a <b>+${nivel}</b>${exito ? '' : `. ${o.gema ? 'La piedra' : 'El objeto'} sigue siendo ${o.gema ? 'tuya' : 'tuyo'}.`}</p><ul>${cambios.map(cambioHtml).join('')}</ul><button type="button" class="btn pri" data-smsigue="1">Continuar</button></div>`;
 export const sonarResultado = (exito) => (exito ? sonarMejora() : sonarRotura());

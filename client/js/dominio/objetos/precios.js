@@ -7,4 +7,7 @@ export const PRECIO_MUNDO = 2000;
 
 export const PARTE_AL_REPARAR = 0.3; // reparar de 0 a 100 % cuesta el 30 % del precio
 export const PARTE_REPETIDO = 0.22; // un objeto repetido se cambia por el 22 % del precio
+// Lo que cobran por las piedras de dragón: limpiar el hueco donde se rompió una y quitar una ya puesta.
+export const PRECIO_LIMPIAR = 800;
+export const PRECIO_QUITAR_PIEDRA = 400;
 export const oroPorRepetido = (it) => Math.floor(it.p * PARTE_REPETIDO);

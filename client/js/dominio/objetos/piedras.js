@@ -1,20 +1,53 @@
 import { OBJETOS_DE_PAREJA } from './parejas/parejas.js';
 import { REGENERA_PIEDRA } from './regeneracion.js';
 
+const pct = (v) => `${+(v * 100).toFixed(1)} %`;
+// `da`: lo que da la piedra recién conseguida (+0). `sube`: lo que suma cada nivel. `que`: cómo se llama eso en el herrero.
 export const GEMS = {
-    rf: { n: 'Piedra de reflejo', c: '#38bdf8', d: 'devuelve 15 % del daño que recibes al enemigo más cercano' },
-    ve: { n: 'Piedra de veneno', c: '#4ade80', d: 'tus ataques básicos envenenan (12 % de tu ataque por segundo durante 4 s)' },
-    fu: { n: 'Piedra de furia', c: '#f97316', d: '+8 % de daño' },
-    vi: { n: 'Piedra de vida', c: '#f43f5e', d: '+8 % de vida máxima' },
+    rf: {
+      n: 'Piedra de reflejo',
+      c: '#38bdf8',
+      da: 0.15,
+      sube: 0.01,
+      que: 'Daño devuelto',
+      d: (v) => `devuelve ${pct(v)} del daño que recibes al enemigo más cercano`,
+    },
+    ve: {
+      n: 'Piedra de veneno',
+      c: '#4ade80',
+      da: 0.12,
+      sube: 0.01,
+      que: 'Veneno por segundo',
+      d: (v) => `tus ataques básicos envenenan (${pct(v)} de tu ataque por segundo durante 4 s)`,
+    },
+    fu: { n: 'Piedra de furia', c: '#f97316', da: 0.08, sube: 0.01, que: 'Daño', d: (v) => `+${pct(v)} de daño` },
+    vi: { n: 'Piedra de vida', c: '#f43f5e', da: 0.08, sube: 0.01, que: 'Vida máxima', d: (v) => `+${pct(v)} de vida máxima` },
     en: {
       n: 'Piedra de energía',
       c: '#a78bfa',
-      d: `recuperas ${REGENERA_PIEDRA * 100} % de tu energía máxima cada segundo`,
+      da: REGENERA_PIEDRA,
+      sube: REGENERA_PIEDRA / 10, // es por segundo: un 1 % más en cada nivel daría energía sin fin
+      que: 'Energía por segundo',
+      d: (v) => `recuperas ${pct(v)} de tu energía máxima cada segundo`,
     },
   },
   // El orden viaja por la red: las nuevas van al final.
   GK = ['rf', 've', 'fu', 'vi', 'en'],
-  GEMLV = 20;
+  GEMLV = 20,
+  NIVEL_MAX_PIEDRA = 9,
+  EXITO_AL_COLOCAR = 0.8;
+
+// Una piedra se guarda y viaja como un código: 'fu' es la de furia sin mejorar y 'fu3', la de furia +3.
+export const codigoPiedra = (k, nivel) => k + (nivel || '');
+// Todo lo que se sabe de la piedra de ese código, o null si no existe.
+export function piedra(codigo) {
+  const [, k, nivel] = /^([a-z]{2})([1-9])?$/.exec(codigo) ?? [],
+    G = GEMS[k];
+  if (!G) return null;
+  const u = +(nivel ?? 0),
+    da = G.da + G.sube * u;
+  return { codigo, k, nivel: u, n: G.n + (u ? ` +${u}` : ''), c: G.c, que: G.que, da, valor: pct(da), d: G.d(da) };
+}
 // Los jefes que las sueltan (Dragón, Rey Troll y Señor del Abismo) y la suerte de cada jugador, por dificultad.
 export const JEFES_CON_PIEDRA = ['D', 'Y', 'A'],
   PROB_PIEDRA = [0, 0.35, 0.5, 0.75];

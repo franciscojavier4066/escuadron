@@ -1,4 +1,6 @@
+import { GK } from '../../../dominio/objetos/piedras.js';
 import { ROLES, ROLE_IDS } from '../../../dominio/heroes/heroes.js';
+import { guardadas } from '../../../dominio/perfil/piedras.js';
 import { coleccionReliquias } from '../../../dominio/perfil/reliquias.js';
 import { fichasDeHabilidades } from '../heroe/viewmodel.js';
 
@@ -34,7 +36,7 @@ export function crearEnciclopediaVM({ leer, leerCombinaciones, leerEvoluciones =
         pestanas: PESTANAS.map(([id, n]) => ({ id, n, abierta: id === abierta })),
         tiene: (id) => !!p.items[id],
         materiales: p.mat,
-        piedras: p.gm,
+        piedras: Object.fromEntries(GK.map((k) => [k, guardadas(p).reduce((a, g) => a + (g.k === k ? g.tengo : 0), 0)])),
         escamas: p.esc || 0,
         pieles: p.pie || 0,
         combinaciones: leerCombinaciones(),

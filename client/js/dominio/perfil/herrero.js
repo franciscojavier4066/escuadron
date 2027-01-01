@@ -1,8 +1,10 @@
 import { calidadDe, rollAff } from '../objetos/calidad.js';
 import { ITEM, ITEMS } from '../objetos/catalogo.js';
 import { smCost, upS } from '../objetos/mejora.js';
+import { codigoPiedra, piedra } from '../objetos/piedras.js';
 import { segunCalidad } from '../objetos/segun-calidad.js';
 import { costoReparar, reparar } from './efectividad.js';
+import { guardadas, guardarPiedra } from './piedras.js';
 
 const TIPOS = [0, 1, 2, 3];
 const nivelDe = (p, id) => (p.up || {})[id] | 0;
@@ -32,11 +34,12 @@ export function alcanza(costo, hay) {
   const falta = faltaParaMejorar(costo, hay);
   return !falta.oro && falta.materiales.every(([, n]) => !n);
 }
-// El material que le falta a una mochila `bag` con la que no se podría mejorar ningún objeto; null si sirve para alguno.
+// El material que le falta a una mochila `bag` con la que no se podría mejorar ningún objeto ni piedra; null si sirve para alguno.
 // No cuenta el oro ni los fragmentos del abismo: ambos se ganan dentro de la torre.
 export function materialQueFalta(p, bag) {
-  const pedidos = Object.keys(p.items)
-    .map((id) => smCost(nivelDe(p, id) + 1))
+  const niveles = [...Object.keys(p.items).map((id) => nivelDe(p, id)), ...piedrasPorMejorar(p).map((x) => x.piedra.nivel)];
+  const pedidos = niveles
+    .map((nivel) => smCost(nivel + 1))
     .filter(Boolean)
     .sort((a, b) => a.g - b.g)
     .map((costo) => costo.m[0]);
@@ -74,11 +77,8 @@ export function repararConHerrero(p, id, perdido, gasto, conseguido) {
   return reparar(p, id, perdido);
 }
 
-// Cobra y prueba suerte. Si falla, el objeto baja un nivel. Devuelve null si no se puede mejorar.
-export function mejorar(p, id, gasto, conseguido, azar = Math.random) {
-  const nivel = nivelDe(p, id),
-    costo = smCost(nivel + 1);
-  if (!costo || !p.items[id] || !alcanza(costo, disponibles(p, gasto, conseguido))) return null;
+// Cobra el oro y los materiales: primero los de la misión y luego los de la mochila.
+function cobrar(p, costo, gasto, conseguido) {
   adelantarOro(p, gasto, conseguido, costo.g);
   p.gold -= costo.g;
   for (const [i, n] of costo.m) {
@@ -88,10 +88,49 @@ export function mejorar(p, id, gasto, conseguido, azar = Math.random) {
     gasto.bu[i] += deLaMochila;
     p.mat[i] -= deLaMochila;
   }
-  const exito = azar() < costo.p,
-    nuevo = exito ? nivel + 1 : Math.max(0, nivel - 1);
+}
+// Cobra y prueba suerte para pasar de `nivel` al siguiente. Si falla, baja uno. Devuelve null si no se puede.
+function forjar(p, nivel, gasto, conseguido, azar) {
+  const costo = smCost(nivel + 1);
+  if (!costo || !alcanza(costo, disponibles(p, gasto, conseguido))) return null;
+  cobrar(p, costo, gasto, conseguido);
+  const exito = azar() < costo.p;
+  return { exito, nivel: exito ? nivel + 1 : Math.max(0, nivel - 1) };
+}
+export function mejorar(p, id, gasto, conseguido, azar = Math.random) {
+  const r = p.items[id] ? forjar(p, nivelDe(p, id), gasto, conseguido, azar) : null;
+  if (!r) return null;
   p.up = p.up || {};
-  if (nuevo) p.up[id] = nuevo;
+  if (r.nivel) p.up[id] = r.nivel;
   else delete p.up[id];
-  return { exito, nivel: nuevo };
+  return r;
+}
+
+// Las piedras de dragón se mejoran igual y cuestan lo mismo que los objetos. Cada una se nombra con una referencia,
+// porque puede estar guardada ('guardada:fu3') o puesta en un objeto ('puesta:filo').
+const refGuardada = (codigo) => 'guardada:' + codigo;
+export function piedraDeRef(p, ref) {
+  const [donde, x] = String(ref).split(':');
+  if (donde === 'puesta') return piedra(p.sk[x]);
+  return donde === 'guardada' && p.gm[x] > 0 ? piedra(x) : null;
+}
+// Todas las del jugador: [{ ref, piedra, en: id del objeto que la lleva o '', tengo }]. Primero las puestas.
+export const piedrasPorMejorar = (p) => [
+  ...Object.keys(p.sk).map((id) => ({ ref: 'puesta:' + id, piedra: piedra(p.sk[id]), en: id, tengo: 1 })),
+  ...guardadas(p).map((g) => ({ ref: refGuardada(g.codigo), piedra: piedra(g.codigo), en: '', tengo: g.tengo })),
+];
+// Como `mejorar`, para una sola piedra. `ref` es la nueva referencia: una guardada la cambia al cambiar de nivel.
+export function mejorarPiedra(p, ref, gasto, conseguido, azar = Math.random) {
+  const antes = piedraDeRef(p, ref),
+    r = antes && forjar(p, antes.nivel, gasto, conseguido, azar);
+  if (!r) return null;
+  const [donde, x] = ref.split(':'),
+    codigo = codigoPiedra(antes.k, r.nivel);
+  if (donde === 'puesta') {
+    p.sk[x] = codigo;
+    return { ...r, ref };
+  }
+  guardarPiedra(p, antes.codigo, -1);
+  guardarPiedra(p, codigo);
+  return { ...r, ref: refGuardada(codigo) };
 }

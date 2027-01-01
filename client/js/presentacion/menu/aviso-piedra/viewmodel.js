@@ -1,0 +1,106 @@
+import { ITEM } from '../../../dominio/objetos/catalogo.js';
+import { EXITO_AL_COLOCAR, GEMLV, piedra } from '../../../dominio/objetos/piedras.js';
+import { PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../../../dominio/objetos/precios.js';
+import { colocarPiedra, huecoDe, limpiarHueco, quitarPiedra } from '../../../dominio/perfil/piedras.js';
+
+const EXITO = Math.round(EXITO_AL_COLOCAR * 100);
+
+// Lo que se pregunta antes de hacer algo con una piedra. `estado` es cómo debe estar el hueco y `precio`, lo que cobra.
+const PREGUNTAS = {
+  colocar: {
+    estado: 'libre',
+    precio: 0,
+    titulo: '¿Colocar la piedra?',
+    texto: () => '',
+  },
+  quitar: {
+    estado: 'puesta',
+    precio: PRECIO_QUITAR_PIEDRA,
+    titulo: '¿Quitar la piedra?',
+    texto: (it, g) =>
+      `${g.n} sale entera de ${it.n} y vuelve a tus piedras guardadas. Para ponerla otra vez, en este objeto o en otro, tendrás que arriesgarte de nuevo.`,
+    hacer: quitarPiedra,
+    hecho: (it, g) => `Quitaste ${g.n} de ${it.n} por ${PRECIO_QUITAR_PIEDRA} de oro.`,
+  },
+  limpiar: {
+    estado: 'sucio',
+    precio: PRECIO_LIMPIAR,
+    titulo: '¿Limpiar el hueco?',
+    texto: (it) => `En ${it.n} se rompió una piedra. Limpio, podrá recibir otra.`,
+    hacer: limpiarHueco,
+    hecho: (it) => `Limpiaste ${it.n} por ${PRECIO_LIMPIAR} de oro: ya puede recibir otra piedra.`,
+  },
+};
+
+// El aviso de Aceptar o Cancelar. Nada cambia en el perfil hasta que se acepta.
+export function crearAvisoPiedraVM({ leer, guardar }) {
+  let abierto = null, // { tipo, id, codigo }
+    resultado = null;
+  const cerrar = () => (abierto = resultado = null);
+  function pregunta() {
+    const { tipo, id, codigo } = abierto,
+      Q = PREGUNTAS[tipo],
+      it = ITEM[id],
+      g = piedra(codigo),
+      falta = Math.max(0, Q.precio - leer().gold);
+    return {
+      fase: 'pregunta',
+      sale: tipo === 'quitar', // el dibujo muestra la piedra saliendo del objeto
+      titulo: Q.titulo,
+      it,
+      piedra: g,
+      texto: Q.texto(it, g),
+      riesgo:
+        tipo === 'colocar'
+          ? {
+              exito: EXITO,
+              falla: 100 - EXITO,
+              siSale: `${it.n} gana: ${g.d}, desde el nivel ${GEMLV} de la misión.`,
+              siFalla: `La piedra se rompe y la pierdes. ${it.n} sigue siendo tuyo y conserva sus estadísticas, pero no acepta otra piedra hasta que pagues ${PRECIO_LIMPIAR} de oro para limpiarlo.`,
+            }
+          : null,
+      precio: Q.precio,
+      falta,
+    };
+  }
+  return {
+    estado: () => (resultado ? { fase: 'resultado', ...resultado } : abierto ? pregunta() : null),
+    // Dice si hay algo que preguntar.
+    preguntar(tipo, id, codigo) {
+      const p = leer(),
+        hueco = huecoDe(p, id);
+      cerrar();
+      if (!p.items[id] || hueco?.estado !== PREGUNTAS[tipo]?.estado) return false;
+      if (tipo === 'colocar' && !(p.gm[codigo] > 0)) return false;
+      abierto = { tipo, id, codigo: tipo === 'colocar' ? codigo : hueco.piedra?.codigo };
+      return true;
+    },
+    cancelar: cerrar,
+    // Devuelve { exito } al colocar (el resultado queda a la vista) o { mensaje } en lo demás; null si no se pudo.
+    aceptar() {
+      if (!abierto || resultado) return null;
+      const { tipo, id, codigo } = abierto,
+        Q = PREGUNTAS[tipo],
+        it = ITEM[id],
+        g = piedra(codigo);
+      if (tipo !== 'colocar') {
+        if (!Q.hacer(leer(), id).ok) return null;
+        cerrar();
+        guardar();
+        return { mensaje: Q.hecho(it, g) };
+      }
+      const r = colocarPiedra(leer(), id, codigo);
+      if (!r) return null;
+      resultado = {
+        exito: r.exito,
+        it,
+        piedra: g,
+        texto: r.exito
+          ? `${g.n} ya está en ${it.n}: ${g.d}, desde el nivel ${GEMLV}.`
+          : `Perdiste ${g.n}. ${it.n} sigue dando sus estadísticas, pero hay que limpiarlo por ${PRECIO_LIMPIAR} de oro para ponerle otra.`,
+      };
+      guardar();
+      return { exito: r.exito };
+    },
+  };
+}

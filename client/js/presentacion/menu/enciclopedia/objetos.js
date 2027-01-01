@@ -6,8 +6,8 @@ import { SLOTMAX, SLOTP0, kindTxt } from '../../../dominio/objetos/equipo.js';
 import { dondeCae } from '../../../dominio/objetos/mundos-objetos.js';
 import { armaDePareja } from '../../../dominio/objetos/parejas/parejas.js';
 import { PESO, PESO_SET } from '../../../dominio/objetos/peso.js';
-import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
-import { PARTE_REPETIDO } from '../../../dominio/objetos/precios.js';
+import { EXITO_AL_COLOCAR, GEMLV, GEMS, GK, NIVEL_MAX_PIEDRA, SOCK, piedra } from '../../../dominio/objetos/piedras.js';
+import { PARTE_REPETIDO, PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../../../dominio/objetos/precios.js';
 import { porSegmento } from '../../../dominio/objetos/segmentos.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { REGENERA, REGENERA_SET } from '../../../dominio/objetos/regeneracion.js';
@@ -67,8 +67,8 @@ export const calidades = () => {
 };
 
 export const piedras = (s) => {
-  return `<p class="in">Las piedras se ponen en el hueco de un objeto y lo mejoran. Solo funcionan cuando llegas a ${W('nivel ' + GEMLV)} en la misión.</p><div class="eg">${GK.map((k) => `<div class="ei" style="--ic:${GEMS[k].c}">${gemSvg(k, 34)}<div><b style="color:${GEMS[k].c}">${GEMS[k].n}</b> <small style="display:inline">· tienes ${s.piedras[k]}</small><small>${GEMS[k].d[0].toUpperCase() + GEMS[k].d.slice(1)}.</small></div></div>`).join('')}</div>
-<h4>Dónde se consiguen</h4><p>Las sueltan ${jefesConPiedra(W)}. Cada jugador puede recibir una al vencerlos: ${SUERTE_PIEDRA}. En Normal no salen.</p><h4>Cómo se ponen</h4><ul class="steps"><li>En la sección Equipo, busca un objeto con "Hueco para piedra".</li><li>Haz clic en la piedra que quieres poner. Una piedra por objeto.</li><li>Con "Quitar" la sacas y vuelve a tus piedras guardadas.</li><li>Dos piedras iguales en objetos distintos se suman.</li><li>La ${GEMS.en.n} no le sirve a Kael, porque no usa energía.</li></ul><h4>Objetos con hueco</h4><p>${Object.keys(
+  return `<p class="in">Las piedras se ponen en el hueco de un objeto y lo mejoran. Solo funcionan cuando llegas a ${W('nivel ' + GEMLV)} en la misión.</p><div class="eg">${GK.map((k) => `<div class="ei" style="--ic:${GEMS[k].c}">${gemSvg(k, 34)}<div><b style="color:${GEMS[k].c}">${GEMS[k].n}</b> <small style="display:inline">· tienes ${s.piedras[k]}</small><small>${piedra(k).d[0].toUpperCase() + piedra(k).d.slice(1)}.</small></div></div>`).join('')}</div>
+<h4>Dónde se consiguen</h4><p>Las sueltan ${jefesConPiedra(W)}. Cada jugador puede recibir una al vencerlos: ${SUERTE_PIEDRA}. En Normal no salen.</p><h4>Cómo se ponen</h4><ul class="steps"><li>En la ${W('Forja')}, toca la piedra y luego el objeto. También puedes hacerlo en Equipo, en «Hueco para piedra». Una piedra por objeto.</li><li>Sale bien el ${Math.round(EXITO_AL_COLOCAR * 100)} % de las veces. Si falla, la piedra se pierde y el hueco queda sucio: el objeto conserva sus estadísticas, pero no acepta otra piedra hasta que lo limpies por ${PRECIO_LIMPIAR} de oro.</li><li>Quitar una piedra cuesta ${PRECIO_QUITAR_PIEDRA} de oro. Vuelve entera a tus piedras guardadas.</li><li>El herrero de la Torre del Abismo las sube hasta +${NIVEL_MAX_PIEDRA}, con el mismo oro, materiales y suerte que los objetos. Cada nivel suma 1 % a su efecto (0.1 % la de energía); si falla, baja uno.</li><li>Dos piedras iguales en objetos distintos se suman.</li><li>La ${GEMS.en.n} no le sirve a Kael, porque no usa energía.</li></ul><h4>Objetos con hueco</h4><p>${Object.keys(
     SOCK,
   )
     .map((id) => ITEM[id].n + ' (' + SOCK[id] + ')')

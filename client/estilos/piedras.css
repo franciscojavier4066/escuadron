@@ -1,0 +1,192 @@
+/* Piedras de dragón en la Forja, y el aviso antes de colocar, quitar o limpiar. */
+#piedras {
+  margin-top: 14px;
+}
+.pd h4 {
+  margin: 12px 0 8px;
+}
+.pd-piedras,
+.pd-objetos {
+  display: grid;
+  gap: 8px;
+}
+.pd-piedras {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.pd-objetos {
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+}
+.pd-piedra,
+.pd-objeto {
+  border: 1px solid #7f1d1d;
+  border-radius: 10px;
+  background: #1a0a0c;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+}
+.pd-piedra {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 10px;
+  text-align: left;
+}
+.pd-piedra span {
+  color: var(--mute);
+}
+.pd-piedra b {
+  display: block;
+  color: var(--c);
+  font-size: 14px;
+}
+.pd-piedra.no {
+  opacity: 0.55;
+}
+.pd-piedra[aria-pressed='true'] {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 20%, #1a0a0c);
+  box-shadow: 0 0 0 1px var(--c);
+}
+.pd-objeto {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  align-content: start;
+  padding: 10px 6px;
+  text-align: center;
+}
+.pd-objeto small {
+  margin: 0;
+}
+.pd-objeto em {
+  color: #fdba74;
+  font-style: normal;
+  font-weight: 700;
+}
+.pd-objeto.sucio {
+  border-style: dashed;
+  border-color: #ef4444;
+}
+.con-piedra .pd-objeto.libre {
+  border-color: #4ade80;
+}
+.con-piedra .pd-objeto:not(.libre) {
+  opacity: 0.6;
+}
+:is(button.pd-piedra, .pd-objeto):hover {
+  filter: brightness(1.25);
+}
+
+#avisoPiedra {
+  position: fixed;
+  inset: 0;
+  z-index: 62;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 12px;
+  background: #02040ad9;
+}
+#avisoPiedra[hidden] {
+  display: none;
+}
+.ap-caja {
+  width: min(540px, 100%);
+  padding: 18px;
+  border: 1px solid #ef4444aa;
+  border-radius: 16px;
+  background: linear-gradient(#2a0e0e, #0b1020 45%);
+  text-align: center;
+}
+.ap-caja h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.ap-caja p {
+  margin: 8px 0;
+}
+.ap-dibujo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+}
+.ap-dibujo.sale {
+  flex-direction: row-reverse;
+}
+.ap-dibujo i {
+  color: var(--mute);
+  font-size: 22px;
+  font-style: normal;
+}
+.ap-barra {
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #dc2626;
+}
+.ap-barra i {
+  display: block;
+  height: 100%;
+  background: #22c55e;
+}
+.ap-riesgo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  color: var(--mute);
+  font-size: 13.5px;
+  text-align: left;
+}
+.ap-riesgo b {
+  display: block;
+  color: #86efac;
+  font-size: 17px;
+}
+.ap-riesgo .mal b,
+.ap-precio span {
+  color: #fca5a5;
+}
+.ap-caja .rowc {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.ap-caja .btn {
+  min-width: 130px;
+  min-height: 46px;
+}
+.ap-final.bien h2 {
+  color: #fde047;
+}
+.ap-final.mal h2 {
+  color: #f87171;
+}
+.ap-final.mal .ap-dibujo svg:first-child {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+/* Celular acostado: que los botones queden a la vista. */
+@media (max-height: 500px) {
+  .ap-caja {
+    width: min(660px, 100%);
+    padding: 10px 14px;
+  }
+  .ap-caja h2 {
+    font-size: 22px;
+  }
+  .ap-dibujo {
+    margin: 4px 0;
+  }
+  .ap-dibujo svg {
+    width: 36px;
+    height: 36px;
+  }
+  .ap-caja .rowc {
+    margin-top: 8px;
+  }
+}
