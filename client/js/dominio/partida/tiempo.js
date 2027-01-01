@@ -2,6 +2,7 @@ import { rnd } from '../comun/util.js';
 import { CURM, ZN } from '../mundos/mapa.js';
 import { subjefeDe } from '../mundos/poblacion.js';
 import { FURIA, TIEMPO, segundosDeMision } from '../mundos/tiempo.js';
+import { anotarFuria } from './encargos.js';
 import { ponerCerca } from './enjambre.js';
 import { lanzarMeteoritos } from './lluvia.js';
 import { svEvt } from './pasivas.js';
@@ -69,6 +70,7 @@ export function pasoTiempo(h, live, dt) {
   if (queda > 0) return;
   if (!h.furia) {
     h.furia = { t: 0, subjefes: FURIA.subjefes.primero, meteorito: 1 };
+    anotarFuria(h);
     svEvt('ff', live[0].x, live[0].y);
   }
   const F = h.furia;

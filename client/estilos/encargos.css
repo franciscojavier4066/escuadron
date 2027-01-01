@@ -1,0 +1,120 @@
+/* Encargos: las tarjetas de la sección Jugar y su renglón en la partida, bajo el objetivo. */
+.columna {
+  display: grid;
+  gap: 16px;
+}
+.encs {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.enca {
+  --c: #4ade80;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: 12px;
+  background: var(--deep);
+}
+.enca.n2 {
+  --c: #60a5fa;
+}
+.enca.n3 {
+  --c: #c084fc;
+}
+.enca.n4 {
+  --c: #ffd166;
+}
+.enca.on {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, var(--deep));
+}
+.enca > div {
+  flex: 1;
+}
+.enca b {
+  font: 700 17px/1.2 'Chakra Petch';
+}
+.ees {
+  color: var(--c);
+  font-size: 14px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.ees u {
+  color: #ffffff2e;
+  text-decoration: none;
+}
+.enca p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.enca .epr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--gold);
+}
+.enca small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.enca small.ojo {
+  color: #fde68a;
+}
+.enca .btn {
+  flex: none;
+  min-width: 104px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+.enca .btn[aria-pressed='true'] {
+  border-color: var(--c);
+  color: var(--c);
+}
+.epie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--mute);
+}
+.epie .btn {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+#encargo {
+  display: block;
+  color: #c7d2fe;
+  font-size: 0.78em;
+  text-align: center;
+}
+#encargo:empty {
+  display: none;
+}
+#encargo.listo {
+  color: #4ade80;
+}
+#encargo.fallo {
+  color: #fca5a5;
+}
+/* Con el renglón, el objetivo es más alto: las barras del Bastión bajan para no quedar debajo. */
+#wave:has(#encargo:not(:empty)) + #defensa {
+  top: 68px;
+}
+body.tactil #wave:has(#encargo:not(:empty)) + #defensa {
+  top: 50px;
+}

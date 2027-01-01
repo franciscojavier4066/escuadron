@@ -7,6 +7,7 @@ import { MON } from '../mundos/monstruos.js';
 import { infoDesgaste } from './desgaste.js';
 import { pstats } from './estadisticas.js';
 import { H, bmask, pst } from './estado.js';
+import { infoEncargos } from './encargos.js';
 import { infoEntrenamiento } from './entrenamiento.js';
 import { DOTM } from './estados-alterados.js';
 import { infoEnjambre, sinEnjambre } from './enjambre.js';
@@ -64,6 +65,7 @@ export function snap() {
     se: infoSellos(h),
     me: infoMeteorito(h),
     tl: infoTiempo(h),
+    ec: infoEncargos(h),
     ls: infoLosas(h),
     hz: infoCharcos(h),
     cam: infoArena(h),

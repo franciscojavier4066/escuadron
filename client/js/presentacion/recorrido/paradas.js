@@ -10,6 +10,14 @@ export const MENU = [
       'Si juegas solo, no hagas nada aquí. Para jugar con amigos, uno pulsa «Crear sala» y comparte el código; los demás lo escriben y pulsan «Unirse».',
   },
   {
+    id: 'encargos',
+    pestana: 'jugar',
+    donde: ['#encargos'],
+    titulo: 'Encargos',
+    texto:
+      'Son misiones extra y opcionales. Acepta una antes de empezar y cúmplela en una sola partida: su avance sale arriba, bajo el objetivo. Si no la logras no pierdes nada y sigue aceptada. Con más estrellas dan más: oro, materiales, piedras, objetos o un huevo de mascota.',
+  },
+  {
     id: 'mapas',
     pestana: 'jugar',
     donde: ['#worldSel'],

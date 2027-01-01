@@ -4,6 +4,7 @@ import { mode } from '../../comun/modo.js';
 import { SLOTC } from '../../graficos/figuras.js';
 import { heroImg } from '../../graficos/heroes-sprites.js';
 import { despertarAudio } from '../../sonido/efectos.js';
+import { pintarEncargos } from '../encargos/vista.js';
 import { iniciarMapas, pintarMapas } from '../mapas/vista.js';
 import { avisoMochila, iniciarMochila, pintarMochila } from '../mochila/vista.js';
 import { sala } from './estado-sala.js';
@@ -42,6 +43,7 @@ export function pintarEscuadron() {
   );
   $('diffTxt').textContent = s.textoDificultad;
   pintarMapas();
+  pintarEncargos();
   pintarMochila();
   pintarSiCambia('resumenMision', resumenHtml(s.resumen));
   pintarBoton('readyBtn', s.botones.listo);

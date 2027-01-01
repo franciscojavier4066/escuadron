@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="estilos/menu.css">
 <link rel="stylesheet" href="estilos/pestanas.css">
 <link rel="stylesheet" href="estilos/sala.css">
+<link rel="stylesheet" href="estilos/encargos.css">
 <link rel="stylesheet" href="estilos/runas.css">
 <link rel="stylesheet" href="estilos/pasivas.css">
 <link rel="stylesheet" href="estilos/mascotas.css">
@@ -44,11 +45,18 @@
 
  <section class="wrap" data-pestana="jugar">
   <div class="dos">
+   <div class="columna">
    <div class="box">
     <h3><i class="paso">1</i>¿Con quién juegas? <button type="button" class="que" data-que="sala" aria-label="¿Para qué sirve la sala?">?</button></h3>
     <div id="roomBox"></div>
     <div id="squad"></div>
     <p class="red" id="netPill">Conectando a la sala…</p>
+   </div>
+   <div class="box">
+    <h3>Encargos <span class="tag">Opcional</span> <button type="button" class="que" data-que="encargos" aria-label="¿Para qué sirven los encargos?">?</button></h3>
+    <p class="sub">Acepta una misión extra y cúmplela en una partida. Más estrellas: más difícil y mejor recompensa.</p>
+    <div id="encargos"></div>
+   </div>
    </div>
    <div class="box">
     <h3><i class="paso">2</i>¿Dónde? <button type="button" class="que" data-que="mapas" aria-label="¿Para qué sirve el mapa?">?</button></h3>
@@ -159,7 +167,7 @@
 
 <div id="rec" role="dialog" aria-label="Guía"><div id="recHueco"></div><div id="recTarjeta"></div></div>
 <div class="hud" id="team"></div>
-<div class="hud" id="wave"><span id="objetivo"></span><b id="reloj" role="timer" aria-label="Tiempo de la misión"></b></div>
+<div class="hud" id="wave"><span id="objetivo"></span><span id="encargo"></span><b id="reloj" role="timer" aria-label="Tiempo de la misión"></b></div>
 <div class="hud" id="defensa" aria-label="Campamento y torres"></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="registro" role="log" aria-label="Registro de la partida"></div>

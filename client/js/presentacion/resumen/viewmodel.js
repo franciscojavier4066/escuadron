@@ -1,3 +1,4 @@
+import { textosPremio } from '../../dominio/encargos/catalogo.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
 import { MATERIALES } from '../../dominio/mundos/materiales.js';
 import { QC, QN } from '../../dominio/objetos/calidad.js';
@@ -57,6 +58,26 @@ const textoMascotas = ({ huevo, repetido, hambrienta }) =>
     repetido ? ` 🥚 Ya tenías el huevo de ${huevo.n}: se cambió por alimento.` : '',
     hambrienta ? ` 🍖 Tu ${hambrienta.n} tiene hambre: aliméntala en Héroe o no irá a la próxima misión.` : '',
   ].join('');
+// El encargo va en su propia sección: qué se ganó y, de lo que sale al azar, qué tocó.
+function vistaEncargo({ E, cumplido, fallo, suerte: { piedras = [], huevo, objeto, gemas } }) {
+  if (!cumplido)
+    return {
+      cumplido,
+      texto: `«${E.n}» quedó sin cumplir${fallo ? `: ${fallo}` : ''}. Sigue aceptado para la próxima.`,
+      premios: [],
+    };
+  const toco = [
+    ...piedras.map((k) => GEMS[k].n),
+    huevo && `Huevo de ${huevo.n}: ábrelo en Héroe`,
+    objeto && `${objeto.it.n} · ${QN[objeto.q]}`,
+    gemas && `${gemas} gemas de astucia en vez del huevo`,
+  ].filter(Boolean);
+  return {
+    cumplido,
+    texto: `¡Cumpliste «${E.n}»!${toco.length ? ` Te tocó: ${toco.join(', ')}.` : ''}`,
+    premios: textosPremio(E.premio),
+  };
+}
 function tarjetas(st, cobro) {
   const [fisico, magico, verdadero, recibido, curacion, escudos, caidas] = cuentas(st),
     perdioOro = cobro && cobro.oroGanado < cobro.oro;
@@ -102,6 +123,7 @@ export function vistaResumen({ g, yo, resultado, cobro, pvp, zonas, enSala }) {
       (cobro?.reliquia ? textoReliquia(cobro.reliquia) : '') +
       (cobro ? textoNivel(cobro.jugador) : '') +
       (cobro?.mascotas ? textoMascotas(cobro.mascotas) : ''),
+    encargo: cobro?.encargo ? vistaEncargo(cobro.encargo) : null,
     tarjetas: tarjetas(st, cobro),
     objetos: botinDe(st).map(({ it, q }) => ({ it, calidad: q ? { n: QN[q], c: QC[q] } : null })),
     materiales: [

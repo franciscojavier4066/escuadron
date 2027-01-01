@@ -13,6 +13,7 @@ import { normComb } from './combinaciones.js';
 import { normDur } from './efectividad.js';
 import { ACHI, BKK } from './logros.js';
 import { LLEVAR_GRATIS } from '../partida/pasivas-catalogo.js';
+import { normEncargos } from './encargos.js';
 import { normHechizos } from './hechizos.js';
 import { normMascotas } from './mascotas.js';
 import { normExp, normPts } from './nivel.js';
@@ -38,6 +39,7 @@ export const defProf = () => ({
   reli: {},
   masc: normMascotas(),
   hech: normHechizos(),
+  encg: normEncargos(),
   pas: {},
   pase: LLEVAR_GRATIS,
   pasl: [],
@@ -101,6 +103,7 @@ export function normProf(p) {
   r.reli = normReli(p.reli);
   r.masc = normMascotas(p.masc);
   r.hech = normHechizos(p.hech);
+  r.encg = normEncargos(p.encg);
   r.pas = normPas(p.pas);
   r.pase = normPase(p.pase);
   r.pasl = normPasl(p.pasl, r.pas, r.pase);

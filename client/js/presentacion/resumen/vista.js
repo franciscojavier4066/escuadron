@@ -10,6 +10,8 @@ const objetoHtml = ({ it, calidad }) =>
 const materialHtml = (m) => `<span class="rmat">${m.piedra ? gemSvg(m.piedra, 16) : ''}${m.texto}</span>`;
 const companeroHtml = (c, i) =>
   `<div style="--c:${SLOTC[i]}"><b>${esc(c.nombre)}</b><span>${esc(c.nota)}</span><i style="width:${c.ancho}%"></i></div>`;
+const encargoHtml = (e) =>
+  `<span class="rmat" style="color:${e.cumplido ? '#4ade80' : '#fca5a5'}">${esc(e.texto)}</span>${e.premios.map((t) => `<span class="rmat">${t}</span>`).join('')}`;
 const seccion = (titulo, clase, html) => `<h4 class="rh">${titulo}</h4><div class="${clase}">${html}</div>`;
 
 export function mostrarResumen(s) {
@@ -18,6 +20,7 @@ export function mostrarResumen(s) {
   $('overS').textContent = s.texto;
   $('back').textContent = s.salir;
   $('res').innerHTML = [
+    s.encargo ? seccion('📋 Encargo', 'ritems', encargoHtml(s.encargo)) : '',
     seccion('Tu resumen', 'rsg', s.tarjetas.map(tarjetaHtml).join('')),
     seccion(
       'Objetos obtenidos',
