@@ -1,3 +1,4 @@
+import { guaridaDe } from '../../../dominio/mundos/guaridas.js';
 import { puntoDeBajada } from '../../../dominio/partida/abordar.js';
 import { me } from '../../../datos/sala.js';
 import { $, pintarSiCambia } from '../../comun/dom.js';
@@ -11,7 +12,9 @@ const A_BORDO = 4096;
 const vm = crearBajarVM({
   leer() {
     const st = G?.pl[idx];
-    return st && L ? { nave: G.ex, portal: G.pt, aBordo: st[14] & A_BORDO, jugando: G.st === 'play' } : null;
+    return st && L
+      ? { nave: G.ex, portal: G.pt && guaridaDe(G.wd)?.la, aBordo: st[14] & A_BORDO, jugando: G.st === 'play' }
+      : null;
   },
   // Su posición la manda cada jugador: sale del círculo antes de avisar, para no volver a subir sin querer.
   enviar() {

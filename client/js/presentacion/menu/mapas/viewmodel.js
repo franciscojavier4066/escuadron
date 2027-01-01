@@ -1,5 +1,8 @@
+import { conA } from '../../../dominio/comun/frases.js';
 import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { guaridaTras } from '../../../dominio/mundos/guaridas.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
+import { MON } from '../../../dominio/mundos/monstruos.js';
 import { LAYN, LENN, WORLDS } from '../../../dominio/mundos/mundos.js';
 import { segundosDeMision } from '../../../dominio/mundos/tiempo.js';
 import { mapOpen, worldOpen, wpOf } from '../../../dominio/mundos/progreso.js';
@@ -39,7 +42,7 @@ const JEFES = {
   },
   coloso: {
     premio: 'dragon',
-    texto: 'Desde Difícil, al vencer al Coloso se abre el portal a la Catacumba del Dragón: ahí cae el set de Dragón.',
+    texto: 'En la Catacumba cae el set de Dragón.',
   },
 };
 const material = (m) => {
@@ -53,6 +56,7 @@ const tiempo = (m, dificultad) => {
   const min = String(segundosDeMision(m.z, dificultad) / 60).replace('.', ',');
   return `Tiempo en ${DIF[dificultad].n}: ${min} min; si se acaba, empieza la furia final`;
 };
+const portal = (A) => `Desde Difícil, al ganar se abre un portal ${conA(A.la)}, con un jefe mayor: ${MON[A.bt].n}`;
 const extension = (m) => (m.vigilia ? `${m.vigilia.oleadas.length} oleadas` : m.z === 1 ? '1 arena' : m.z + ' zonas');
 const PVP = 'Todos contra todos. El último héroe en pie gana. Si juegas solo es práctica: aguanta 3 minutos.';
 
@@ -76,7 +80,8 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
   function mapa(p, m, i, e) {
     const abierto = mapOpen(p, e.mundo, i),
       mejor = wpOf(p, e.mundo)[i],
-      jefe = m.boss ? JEFES[m.bt] || JEFES.coloso : null;
+      jefe = m.boss ? JEFES[m.bt] || JEFES.coloso : null,
+      guarida = guaridaTras(e.mundo, i);
     return {
       n: m.n,
       forma: m.lay,
@@ -86,7 +91,14 @@ export function crearMapasVM({ leer, leerSala, cambiar }) {
       sePuede: e.puedoElegir && abierto,
       abierto,
       nota: `${LENN[m.z]} · ${extension(m)} · ${LAYN[m.lay]}`,
-      detalles: [m.pvp && PVP, tiempo(m, e.dificultad), m.d, material(m), jefe?.texto].filter(Boolean),
+      portal: guarida?.n || '',
+      detalles: [
+        m.pvp && PVP,
+        tiempo(m, e.dificultad),
+        m.d,
+        material(m),
+        ...(m.bt ? [jefe?.texto, guarida && portal(guarida)] : [guarida && portal(guarida), jefe?.texto]),
+      ].filter(Boolean),
       ganado: DIF.map((d, k) => ({ n: d.n, c: mejor >= k ? d.col : '' })),
     };
   }

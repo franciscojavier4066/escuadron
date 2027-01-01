@@ -5,7 +5,7 @@ import { CURM, WH, ZH, mapOf } from '../client/js/dominio/mundos/mapa.js';
 import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { sirveDePuesto } from '../client/js/dominio/mundos/puestos-de-tiro.js';
-import { enterCata } from '../client/js/dominio/partida/crear.js';
+import { entrarGuarida } from '../client/js/dominio/partida/crear.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { ESTADO, esFranco, pasoFrancotiradores, turnoFranco } from '../client/js/dominio/partida/francotirador.js';
@@ -73,7 +73,7 @@ test('siguen siendo 6 al avanzar la partida, los que caen no vuelven y la Catacu
   killMon(francos(h)[0], P);
   for (let k = 0; k < 40; k++) hostTick(DT);
   assert.equal(francos(h).length, 5);
-  enterCata(h);
+  entrarGuarida(h);
   pasoFrancotiradores(h);
   assert.deepEqual(
     francos(h).map((m) => m.t),

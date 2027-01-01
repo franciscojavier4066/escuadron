@@ -3,6 +3,7 @@ import { clamp, rnd } from '../../dominio/comun/util.js';
 import { minimapaEnLienzo } from './minimapa-lugar.js';
 import { CURM, FCELL, FCOLS, FROWS, WH, ZN, gateY, mapOf } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
+import { WORLDS } from '../../dominio/mundos/mundos.js';
 import { RIVH, inRiver, rivY, rivers } from '../../dominio/mundos/rios.js';
 import { QC, idec } from '../../dominio/objetos/calidad.js';
 import { ITEMS } from '../../dominio/objetos/catalogo.js';
@@ -33,7 +34,8 @@ import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito, meteorit
 import { dibujarDisparosTorres, dibujarEstructuras, dibujarFlechasVigilia, dibujarVigiliaMinimapa } from './vigilia.js';
 import { dibujarProyectilHelado } from './monstruos-glaciar.js';
 import { drawMonster } from './monstruos.js';
-import { drawShipFx, textoPortal } from './nave.js';
+import { drawShipFx } from './nave.js';
+import { dibujarPortal } from './portal.js';
 import { dibujarSombras } from './sombras.js';
 import { deadArrows, drawBoulder, drawChest, drawMeteor } from './objetos.js';
 import { PXC, PXQ, dibujarSueloHabilidades, drawFXpx } from '../efectos/dibujar.js';
@@ -506,33 +508,7 @@ export function drawWorld(t, dt) {
     cx.globalAlpha = 1;
   }
   if (G) drawShipFx(t);
-  if (G && G.pt) {
-    const [px, py] = G.pt;
-    cx.save();
-    cx.translate(px, py);
-    for (let k = 0; k < 5; k++) {
-      cx.globalAlpha = 0.25 + k * 0.12;
-      cx.strokeStyle = ['#7c2d12', '#c2410c', '#f97316', '#fb923c', '#fde68a'][k];
-      cx.lineWidth = 8;
-      cx.beginPath();
-      cx.ellipse(0, 0, 95 - k * 16 + Math.sin(t * 4 + k) * 4, 120 - k * 20 + Math.cos(t * 3 + k) * 4, 0, 0, 7);
-      cx.stroke();
-    }
-    cx.globalAlpha = 1;
-    cx.fillStyle = '#1a0505cc';
-    cx.beginPath();
-    cx.ellipse(0, 0, 30, 45, 0, 0, 7);
-    cx.fill();
-    if (Math.random() < 0.6)
-      PART.push({ x: px + rnd(-80, 80), y: py + rnd(-100, 100), vx: 0, vy: -60, t: 0.8, m: 0.8, c: '#fb923c', s: 6 });
-    cx.font = '700 16px "Chakra Petch",sans-serif';
-    cx.textAlign = 'center';
-    cx.fillStyle = '#fdba74';
-    cx.fillText('Catacumba del Dragón', 0, -140);
-    cx.font = '600 12px Inter,sans-serif';
-    cx.fillText(textoPortal(G), 0, 150);
-    cx.restore();
-  }
+  if (G) dibujarPortal(G, WORLDS[G.wd | 0]?.id, t);
   dibujarRumbo(t);
   cx.textAlign = 'center';
   for (const x of TXT) {

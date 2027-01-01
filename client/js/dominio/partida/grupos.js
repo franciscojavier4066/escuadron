@@ -57,7 +57,7 @@ export function makePacks(h) {
 // Nivel de los monstruos de una zona. `mas`: cuánto más llevan los subjefes y el jefe.
 export function nivelDeZona(z, mas = 0) {
   const w = 1 + Math.round((12 * z) / Math.max(1, ZN - 1)) + mas;
-  if (CURM.drag) return Math.max(w, 11 + z * 2);
+  if (CURM.guarida) return Math.max(w, 11 + z * 2);
   return CURM.mon ? Math.max(w, 1 + z * 5) : w;
 }
 export function zoneInfo(h, z) {
@@ -86,7 +86,7 @@ export function hordeTick(h, live, dt) {
     cy0 = al.reduce((a, P) => a + P.y, 0) / al.length,
     n = h.pl.filter((P) => !P.left).length,
     z = clamp(Math.floor((WH - cy0) / ZH), 0, ZN - 1);
-  const ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : CURM.horda || ZTY[zi(z)],
+  const ty = CURM.horda || ZTY[zi(z)],
     cnt = Math.round((10 + 5 * n) * DIF[h.df | 0].cnt * enemigosConPacto(h)),
     ow = h.w;
   h.w = Math.max(1, Math.round(1 + (12 * z) / Math.max(1, ZN - 1)));
@@ -114,7 +114,8 @@ export function wakePacks(h, live) {
   for (const p of h.pk) {
     if (p.s || p.z > h.gz) continue;
     if ((p.sub || p.boss) && !zoneReady(h, p.z)) continue;
-    if (!live.some((P) => Math.hypot(P.x - p.x, P.y - p.y) < (p.boss || p.sub ? 560 : CURM.mon ? 470 : 680))) continue;
+    if (!live.some((P) => Math.hypot(P.x - p.x, P.y - p.y) < (p.boss || p.sub ? 560 : CURM.mon && !CURM.drag ? 470 : 680)))
+      continue;
     p.s = 1;
     if (h.t < 4.5) return;
     const ow = h.w;
@@ -123,11 +124,11 @@ export function wakePacks(h, live) {
     if (p.boss || p.sub) {
       const fj = p.boss && CURM.boss;
       spawnMon(
-        p.boss && CURM.drag ? 'D' : p.boss && fj ? CURM.bt || 'J' : subjefeDe(CURM, p.z),
+        fj ? CURM.bt || 'J' : subjefeDe(CURM, p.z),
         0,
         0,
         0,
-        p.boss && CURM.drag ? 1 : p.boss && !fj ? 1.7 : p.sub && p.z === 0 && !CURM.drag ? 0.75 : 1,
+        p.boss && !fj ? 1.7 : p.sub && p.z === 0 && !CURM.guarida ? 0.75 : 1,
       );
       const m = h.mons[h.mons.length - 1];
       m.x = p.x;
@@ -135,16 +136,16 @@ export function wakePacks(h, live) {
       if (p.sub) m.zb = p.z;
       if (p.boss) {
         m.fin = 1;
-        if (!fj) m.r = MON[m.t].r * 1.3;
+        if (!fj || CURM.drag) m.r = MON[m.t].r * 1.3;
       }
-      if (m.t !== 'S' && !fj && CURM.mon && !CURM.drag) ht(p.x, p.y - 90, Object.keys(MON).indexOf(m.t), 54);
+      if (m.t !== 'S' && (!fj || MON[m.t].mayor) && CURM.mon) ht(p.x, p.y - 90, Object.keys(MON).indexOf(m.t), 54);
       else ht(p.x, p.y - 90, p.boss ? (CURM.drag ? 3 : fj ? 1 : 2) : 0, 21);
     } else {
       const cnt = Math.max(
           3,
           Math.round(rnd(4, 7) * (0.6 + 0.22 * n) * DIF[h.df | 0].cnt * enemigosConPacto(h) * (1 + 0.12 * p.z)),
         ),
-        ty = CURM.drag ? ['w', 'b', 'h', 'w', 'e'] : ZTY[zi(p.z)],
+        ty = ZTY[zi(p.z)],
         propios = CURM.mon ? grupoDe(CURM.mon, p.z, cnt) : null;
       for (let i = 0; i < cnt; i++) {
         const tt = propios ? propios[i] : ty[Math.floor(Math.random() * ty.length)],

@@ -13,7 +13,7 @@ import { MASCOTAS } from '../client/js/dominio/mascotas/catalogo.js';
 import { CURM } from '../client/js/dominio/mundos/mapa.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { openChest } from '../client/js/dominio/partida/botin.js';
-import { endHost, enterCata } from '../client/js/dominio/partida/crear.js';
+import { endHost, entrarGuarida } from '../client/js/dominio/partida/crear.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
 import { pasoTiempo } from '../client/js/dominio/partida/tiempo.js';
@@ -158,7 +158,7 @@ test('los cofres que abre el equipo cuentan para todos', () => {
 test('entrar a la Catacumba conserva el avance y cuenta como partida ganada', () => {
   const { h } = mision(1, [0, 4]);
   openChest(h.ch[0]);
-  enterCata(h);
+  entrarGuarida(h);
   h.t = h.limite + 1;
   pasoTiempo(h, h.pl, 0.1);
   endHost(0);

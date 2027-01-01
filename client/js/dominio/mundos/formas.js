@@ -24,4 +24,10 @@ export const FORMAS = {
   perimetro: { sueltas: 6 },
   muralla: { sueltas: 7 },
   cataclismo: { sueltas: 7 },
+  // Guaridas
+  cienaga: { paredes: 1, sueltas: 5 },
+  fosa: { sueltas: 6 },
+  nidotrueno: { sueltas: 9 },
+  nada: { sueltas: 5 },
+  mausoleo: { paredes: 1, sueltas: 5 },
 };

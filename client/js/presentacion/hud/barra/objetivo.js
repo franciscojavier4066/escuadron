@@ -1,5 +1,6 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
 import { CURM, ZH, ZN } from '../../../dominio/mundos/mapa.js';
+import { guaridaDe } from '../../../dominio/mundos/guaridas.js';
 import { oleadasDe } from '../../../dominio/mundos/terreno/arena.js';
 import { eclipseEn } from '../../../dominio/mundos/terreno/eclipse.js';
 import { vientoEn } from '../../../dominio/mundos/terreno/viento.js';
@@ -11,6 +12,7 @@ import { leerJugador } from '../../../dominio/partida/leer-resumen.js';
 import { leerVigilia } from '../../../dominio/partida/vigilia/leer.js';
 import { tareaVigilia } from '../vigilia/viewmodel.js';
 import { TWN } from '../../../dominio/partida/torre.js';
+import { conA } from '../../../dominio/comun/frases.js';
 import { tareaCorta } from './objetivo-corto.js';
 
 // Texto de arriba: qué tiene que hacer el equipo ahora. `G` es la partida, `y` la altura del héroe en el mapa.
@@ -43,18 +45,21 @@ function pisoTorre([piso, tipo, quedan], sellos = [], idx) {
   return `${titulo}: ${retos[tipo]}`;
 }
 const conJefe = (G) => WORLDS[G.wd | 0]?.maps?.[G.mp | 0]?.boss;
-const ultimoEnemigo = (G) => (G.cat ? 'el Dragón' : conJefe(G) ? 'el Jefe' : 'el jefe del mapa');
+const ultimoEnemigo = (G) => (G.cat ? CURM.guarida.jefe : conJefe(G) ? 'el Jefe' : 'el jefe del mapa');
 function tarea(G) {
   const zona = G.gz || 0,
     faltaPaso = zona < ZN - 1;
   if (G.wt && G.sm) return '¡Victoria! Habla con el herrero (F) y luego suban a la nave';
-  if (G.wt) return G.pt ? '¡Victoria! Suban a la nave… o entren TODOS al portal de la Catacumba' : '¡Victoria! Suban a la nave';
+  if (G.wt)
+    return G.pt
+      ? '¡Victoria! Suban a la nave… o entren TODOS al portal, hacia ' + guaridaDe(G.wd)?.la
+      : '¡Victoria! Suban a la nave';
   if (G.sl && G.sl[2] < 100) return `Quédate en el círculo de la semilla hasta que florezca: ${G.sl[2]} %`;
   if (CURM.fisuras && G.zp && G.zp[0] < G.zp[1]) return `Rompe las fisuras: ${G.zp[0]}/${G.zp[1]}`;
   if (G.zp && G.zp[0] < G.zp[1])
     return `Explora la zona · ${G.zp[0]}/${G.zp[1]} grupos y sale ${faltaPaso ? 'el subjefe' : ultimoEnemigo(G)}`;
   if (faltaPaso) return `Busca y derrota al subjefe ${zona + 1} para abrir el paso`;
-  if (G.cat) return 'Busca y derrota al Dragón';
+  if (G.cat) return `Busca y derrota ${conA(CURM.guarida.jefe)}`;
   if (conJefe(G)) return 'Busca y derrota al Jefe';
   const ultimo = subjefeDe(CURM, ZN - 1);
   return `Busca y derrota al jefe del mapa: ${ultimo === 'S' ? 'Acechador' : MON[ultimo].n} alfa`;

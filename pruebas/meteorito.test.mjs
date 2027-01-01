@@ -5,7 +5,7 @@ import { METEO, METEORITOS } from '../client/js/dominio/mundos/meteoritos.js';
 import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { alcanzable, tocaRoca } from '../client/js/dominio/mundos/obstaculos.js';
-import { enterCata } from '../client/js/dominio/partida/crear.js';
+import { entrarGuarida } from '../client/js/dominio/partida/crear.js';
 import { dmgMon, killMon } from '../client/js/dominio/partida/dano.js';
 import { crearEntrenamiento } from '../client/js/dominio/partida/entrenamiento.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
@@ -56,7 +56,7 @@ test('no cae en el tutorial ni en la Catacumba', () => {
   assert.equal(crearEntrenamiento({ peer: 'p0', s: jugador('mago') }).meteo, null);
   semilla(4);
   const { h } = listo(0, jugador('mago'));
-  enterCata(h);
+  entrarGuarida(h);
   assert.equal(h.meteo, null);
 });
 

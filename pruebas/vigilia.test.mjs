@@ -6,7 +6,7 @@ import { CURM, WH, inicioDelMapa, mapOf } from '../client/js/dominio/mundos/mapa
 import { METEORITOS } from '../client/js/dominio/mundos/meteoritos.js';
 import { tapado } from '../client/js/dominio/mundos/obstaculos.js';
 import { MON } from '../client/js/dominio/mundos/monstruos.js';
-import { CATA, WORLDS } from '../client/js/dominio/mundos/mundos.js';
+import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { mapOpen, proximoMapa, worldOpen } from '../client/js/dominio/mundos/progreso.js';
 import { FLANCOS, PERSISTENTE, centroVigilia, flancoDe } from '../client/js/dominio/mundos/vigilia/defensa.js';
 import {
@@ -147,7 +147,6 @@ test('la reserva tiene a todos los jefes y subjefes de los mundos, sin olvidar n
       if (m.arena) subjefes.add(m.arena.jefe || 'S');
       for (const t of [m.sub || []].flat()) subjefes.add(t);
     }
-  assert.ok(CATA.n);
   assert.deepEqual([...JEFES].sort(), [...finales].sort());
   for (const t of subjefes) assert.ok(SUBJEFES.includes(t), t);
   assert.ok(SUBJEFES.every((t) => MON[t].boss && !MON[t].guardian && !JEFES.includes(t)));
@@ -353,7 +352,8 @@ test('los jefes de oleada no suman logros ni materiales de su jefe', () => {
 test('en el modo salen todos los enemigos del juego, menos los que son parte de otro mapa', () => {
   // El obelisco, la sierpe y la fisura son piezas de la Torre, los ríos y la Grieta.
   // El doble y el cáliz los llaman la Sombra y el Señor de la Sangre, que aquí sí salen.
-  const deOtroMapa = ['O', 'Si', 'Vg'],
+  // Los jefes mayores solo están tras los portales.
+  const deOtroMapa = ['O', 'Si', 'Vg', ...Object.keys(MON).filter((t) => MON[t].mayor)],
     losLlaman = { Cl: 'So', Xz: 'XS' },
     salen = new Set([...JEFES, ...SUBJEFES, ...HORDA, ...APOYOS, ...TIRADORES]);
   for (const t of MAPAS.flatMap((m) => m.mon.flat())) salen.add(t);
@@ -362,7 +362,7 @@ test('en el modo salen todos los enemigos del juego, menos los que son parte de 
   for (const [t, quien] of Object.entries(losLlaman)) if (salen.has(quien)) salen.add(t);
   assert.deepEqual(
     Object.keys(MON).filter((t) => !salen.has(t)),
-    deOtroMapa,
+    Object.keys(MON).filter((t) => deOtroMapa.includes(t)),
   );
 });
 

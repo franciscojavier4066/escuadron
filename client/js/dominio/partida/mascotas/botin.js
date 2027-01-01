@@ -9,10 +9,10 @@ import { svEvt } from '../pasivas.js';
 // `huevo` es su lugar en MASCOTAS más 1; 0 si no le salió.
 const loDe = (P) => (P.paraMascotas = P.paraMascotas || { huevo: 0, gemas: 0, alimento: 0 });
 
-// Al vencer al jefe final del mapa (y al Dragón). Cada jugador prueba suerte por su cuenta.
+// Al vencer al jefe final del mapa (y al jefe mayor de una guarida). Cada jugador prueba suerte por su cuenta.
 export function botinDeMascotas(h) {
   const { id, maps } = WORLDS[CURM.w],
-    delJefe = !CURM.drag && CURM.m === maps.length - 1,
+    delJefe = !CURM.guarida && CURM.m === maps.length - 1,
     i = lugarDeMascota(id),
     df = h.df | 0;
   for (const P of h.pl) {

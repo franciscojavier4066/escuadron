@@ -6,9 +6,10 @@ import { PESTE } from './peste/jefes.js';
 import { TORMENTA } from './tormenta/jefes.js';
 import { VACIO } from './vacio/jefes.js';
 import { CARMESI } from './carmesi/jefes.js';
+import { MAYORES } from './guaridas/jefes.js';
 
-// Subjefes y jefes finales de los mundos nuevos, por su clave en MON.
-const JEFES = { ...PESTE, ...TORMENTA, ...VACIO, ...CARMESI };
+// Subjefes y jefes finales de los mundos nuevos y jefes mayores de las guaridas, por su clave en MON.
+const JEFES = { ...PESTE, ...TORMENTA, ...VACIO, ...CARMESI, ...MAYORES };
 export const esJefeDeMundo = (m) => !!JEFES[m.t];
 
 export function ataquesJefe(h, m, T, live, dt) {

@@ -6,7 +6,7 @@ import { WH, ZH, ZN } from '../client/js/dominio/mundos/mapa.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { PLANTAS, PLANTA_ENERGIA, PLANTA_VIDA, TIPOS_DE_PLANTA, TOMAR_PLANTA } from '../client/js/dominio/mundos/plantas.js';
-import { enterCata } from '../client/js/dominio/partida/crear.js';
+import { entrarGuarida } from '../client/js/dominio/partida/crear.js';
 import { crearEntrenamiento } from '../client/js/dominio/partida/entrenamiento.js';
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { leerJugador } from '../client/js/dominio/partida/leer-resumen.js';
@@ -198,7 +198,7 @@ test('funciona en el paso de la partida y viaja con poco peso', () => {
 
 test('la Catacumba tiene las suyas y la práctica ninguna', () => {
   const { h } = mision(['mago']);
-  enterCata(h);
+  entrarGuarida(h);
   for (const tipo of TIPOS_DE_PLANTA) assert.equal(de(h, tipo).length, 2);
   for (const l of h.plantas) assert.ok(l.y < WH);
   assert.equal(crearEntrenamiento({ peer: 'p0', s: jugador('mago') }).plantas.length, 0);

@@ -5,7 +5,7 @@ import { HORDAS, tiposDeHorda } from '../client/js/dominio/mundos/hordas.js';
 import { CURM } from '../client/js/dominio/mundos/mapa.js';
 import { ENJAMBRE, MON } from '../client/js/dominio/mundos/monstruos.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
-import { enterCata } from '../client/js/dominio/partida/crear.js';
+import { entrarGuarida } from '../client/js/dominio/partida/crear.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
 import { cuantosEnjambre, esEnjambre } from '../client/js/dominio/partida/enjambre.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
@@ -49,7 +49,7 @@ test('hay hordas en todas las misiones y sus tipos existen; no en la Torre, en E
     }),
   );
   const { h } = mision([0, 4], 'mago');
-  enterCata(h);
+  entrarGuarida(h);
   pasar(h, 5);
   assert.ok(cuantosEnjambre(h) > 0);
   assert.ok(tiposDeHorda(CURM, 0, 2).includes('Dc'));

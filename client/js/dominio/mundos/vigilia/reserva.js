@@ -4,9 +4,10 @@ import { ENJAMBRE, MON } from '../monstruos.js';
 
 // La reserva del Bastión de la Vigilia: de aquí salen los subjefes, jefes y meteoritos de cada oleada.
 // Se arma con lo que ya existe en MON y METEORITOS: un jefe o un meteorito nuevo entra solo, sin tocar las oleadas.
+// Los jefes mayores (`mayor`) se quedan en su guarida.
 const FINALES_SIN_LOGRO = ['J', 'D', 'Y', 'A']; // los primeros cuatro mundos cuentan sus jefes con su propia clave
 const esFinal = (t) => FINALES_SIN_LOGRO.includes(t) || !!MON[t].logro;
-const jefes = Object.keys(MON).filter((t) => MON[t].boss && !MON[t].guardian);
+const jefes = Object.keys(MON).filter((t) => MON[t].boss && !MON[t].guardian && !MON[t].mayor);
 
 export const JEFES = jefes.filter(esFinal);
 export const SUBJEFES = jefes.filter((t) => !esFinal(t));

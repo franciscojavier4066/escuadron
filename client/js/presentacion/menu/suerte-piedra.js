@@ -7,6 +7,9 @@ export const SUERTE_PIEDRA = DIF.map(({ n }, df) => ({ n, p: PROB_PIEDRA[df] }))
   .filter(({ p }) => p)
   .map(({ n, p }) => `${Math.round(p * 100)} % en ${n}`)
   .join(', ');
-// «el Dragón de la Catacumba, el Rey Troll de Escarcha y el Señor del Abismo»
+// «el Dragón de la Catacumba, el Rey Troll de Escarcha, el Señor del Abismo y los jefes mayores…»
 export const jefesConPiedra = (resaltar = (n) => n) =>
-  new Intl.ListFormat('es').format(JEFES_CON_PIEDRA.map((t) => 'el ' + resaltar(MON[t].n)));
+  new Intl.ListFormat('es').format([
+    ...JEFES_CON_PIEDRA.filter((t) => !MON[t].mayor).map((t) => 'el ' + resaltar(MON[t].n)),
+    'los jefes mayores que esperan tras los portales',
+  ]);

@@ -1,5 +1,6 @@
 import { MATERIALES } from '../mundos/materiales.js';
-import { CATA, WORLDS } from '../mundos/mundos.js';
+import { guaridaDe } from '../mundos/guaridas.js';
+import { WORLDS } from '../mundos/mundos.js';
 import { wpOf } from '../mundos/progreso.js';
 import { idec } from '../objetos/calidad.js';
 import { ITEMS } from '../objetos/catalogo.js';
@@ -65,7 +66,7 @@ function sumarLogros(p, st, ahora) {
 }
 
 export function nombreMapa(g) {
-  return g.cat ? CATA.n : WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.n || '';
+  return g.cat ? guaridaDe(g.wd)?.n || '' : WORLDS[g.wd | 0]?.maps?.[g.mp | 0]?.n || '';
 }
 // Pasa al perfil `p` lo que el jugador ganó en la misión `g`. `st` son sus datos en el resumen de la partida.
 // `gastados` y `oroGastado` son los materiales y el oro de la misión que ya usó con el herrero: no se entregan otra vez.

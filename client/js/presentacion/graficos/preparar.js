@@ -6,6 +6,7 @@ import { buildHordaSprites } from './hordas-sprites.js';
 import { buildTormentaSprites } from './tormenta-sprites.js';
 import { buildVacioSprites } from './vacio-sprites.js';
 import { buildCarmesiSprites } from './carmesi-sprites.js';
+import { buildGuaridaSprites } from './guaridas-sprites.js';
 import { buildSorpresaSprites } from './sorpresas-sprites.js';
 import { buildFrancoSprites } from './francos-sprites.js';
 import { buildMonSprites } from './monstruos-sprites.js';
@@ -21,6 +22,7 @@ export function prepararSprites() {
     buildAsedioSprites();
     buildVacioSprites();
     buildCarmesiSprites();
+    buildGuaridaSprites();
     buildHordaSprites();
     buildSorpresaSprites();
     buildFrancoSprites();

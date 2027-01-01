@@ -1,4 +1,4 @@
-export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A', 'PL', 'TH', 'VD', 'XS'];
+export const BKK = ['s', 'J', 'D', 'Y', 'F', 'A', 'PL', 'TH', 'VD', 'XS', 'PH', 'GL', 'TA', 'VO', 'XP'];
 export const ACH = [
   { id: 'k100', c: 'k', n: 100, g: 150, t: 'Cazador novato', i: '⚔️' },
   { id: 'k500', c: 'k', n: 500, g: 300, t: 'Cazador', i: '⚔️' },
@@ -27,12 +27,23 @@ export const ACH = [
   { id: 'VD10', c: 'VD', n: 10, g: 1600, t: 'Vacío vencido', i: '🕳' },
   { id: 'XS1', c: 'XS', n: 1, g: 700, t: 'Sangre fría', i: '🩸' },
   { id: 'XS10', c: 'XS', n: 10, g: 1800, t: 'Fin del linaje', i: '🩸' },
+  { id: 'PH1', c: 'PH', n: 1, g: 600, t: 'Una cabeza menos', i: '🐍' },
+  { id: 'PH10', c: 'PH', n: 10, g: 1600, t: 'Cortacabezas', i: '🐍' },
+  { id: 'GL1', c: 'GL', n: 1, g: 600, t: 'Pesca mayor', i: '🌊' },
+  { id: 'GL10', c: 'GL', n: 10, g: 1600, t: 'Domador de mares', i: '🌊' },
+  { id: 'TA1', c: 'TA', n: 1, g: 700, t: 'Alas cortadas', i: '🦅' },
+  { id: 'TA10', c: 'TA', n: 10, g: 1800, t: 'Dueño del cielo', i: '🦅' },
+  { id: 'VO1', c: 'VO', n: 1, g: 800, t: 'Sin parpadear', i: '👁' },
+  { id: 'VO10', c: 'VO', n: 10, g: 2000, t: 'La Nada te teme', i: '👁' },
+  { id: 'XP1', c: 'XP', n: 1, g: 900, t: 'Estaca certera', i: '🦇' },
+  { id: 'XP10', c: 'XP', n: 10, g: 2200, t: 'Cazavampiros', i: '🦇' },
   { id: 'g25', c: 'g', n: 25, g: 2000, t: 'Cazagigantes', i: '👑' },
   { id: 'w1', c: 'w', n: 1, g: 100, t: 'Primera victoria', i: '🏆' },
   { id: 'w10', c: 'w', n: 10, g: 400, t: 'Escuadrón probado', i: '🏆' },
   { id: 'w50', c: 'w', n: 50, g: 1500, t: 'Veteranos de guerra', i: '🏆' },
 ];
 export const ACHI = Object.fromEntries(ACH.map((a) => [a.id, a]));
+const mayor = (n, a) => `Cruza el portal y derrota ${n > 1 ? `${n} veces ` : ''}${a}.`;
 export const ACHD = {
   k: (n) => `Derrota ${n.toLocaleString('es-MX')} enemigos en total.`,
   s: (n) => (n > 1 ? `Derrota ${n} subjefes.` : 'Derrota a tu primer subjefe.'),
@@ -56,6 +67,11 @@ export const ACHD = {
     n > 1
       ? `Derrota ${n} veces al Señor de la Sangre del Bastión Carmesí.`
       : 'Derrota al Señor de la Sangre del Bastión Carmesí.',
+  PH: (n) => mayor(n, 'a la Hidra de la Ciénaga'),
+  GL: (n) => mayor(n, 'al Leviatán de Escarcha'),
+  TA: (n) => mayor(n, 'al Ave del Trueno'),
+  VO: (n) => mayor(n, 'al Ojo de la Nada'),
+  XP: (n) => mayor(n, 'al Primer Vampiro'),
   g: (n) => `Derrota ${n} jefes gigantes (Acechador final o el jefe de un mundo).`,
   w: (n) => (n > 1 ? `Gana ${n} misiones.` : 'Gana tu primera misión.'),
 };

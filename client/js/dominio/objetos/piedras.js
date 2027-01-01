@@ -1,4 +1,5 @@
 import { OBJETOS_DE_PAREJA } from './parejas/parejas.js';
+import { MON } from '../mundos/monstruos.js';
 import { REGENERA_PIEDRA } from './regeneracion.js';
 
 const pct = (v) => `${+(v * 100).toFixed(1)} %`;
@@ -48,8 +49,8 @@ export function piedra(codigo) {
     da = G.da + G.sube * u;
   return { codigo, k, nivel: u, n: G.n + (u ? ` +${u}` : ''), c: G.c, que: G.que, da, valor: pct(da), d: G.d(da) };
 }
-// Los jefes que las sueltan (Dragón, Rey Troll y Señor del Abismo) y la suerte de cada jugador, por dificultad.
-export const JEFES_CON_PIEDRA = ['D', 'Y', 'A'],
+// Los jefes que las sueltan (Dragón, Rey Troll, Señor del Abismo y los jefes mayores de las guaridas) y la suerte de cada jugador, por dificultad.
+export const JEFES_CON_PIEDRA = ['D', 'Y', 'A', ...Object.keys(MON).filter((t) => MON[t].mayor)],
   PROB_PIEDRA = [0, 0.35, 0.5, 0.75];
 // Qué objetos tienen hueco.
 export const SOCK = {

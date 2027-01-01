@@ -2,7 +2,7 @@ import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
 import { energiaMaxima } from '../heroes/energia.js';
 import { CLS, ROLES } from '../heroes/heroes.js';
-import { CURM, WH, ZN, inicioDelMapa, setMap, setMapCata } from '../mundos/mapa.js';
+import { CURM, WH, ZN, inicioDelMapa, setMap, setMapGuarida } from '../mundos/mapa.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { mkIt } from '../objetos/equipo.js';
 import { normRu, runeSet } from '../objetos/runas.js';
@@ -151,15 +151,19 @@ export function dupInfo(rls) {
       .join(', '),
   };
 }
-export function enterCata(h) {
+// Lo que dejan los peligros y los jefes del mapa anterior.
+const DEL_MAPA = ['charcos', 'vacios', 'nidos', 'altares', 'ataudes', 'emboscadas', 'golems', 'fisuras', 'ls', 'jaula'];
+// Por el portal: otro mapa, misma partida.
+export function entrarGuarida(h) {
   for (const d of h.dr) if (d.t === 'i') bagGive(h, d);
   const pm = h.mid;
-  setMapCata();
+  setMapGuarida();
   h.mid = pm + 'c';
   h.pm = pm;
   h.cat = 1;
   h.meteo = null;
   h.semillas = null;
+  for (const k of DEL_MAPA) h[k] = null; // cada regla lo vuelve a crear si su mapa lo lleva
   h.gz = 0;
   h.ex = null;
   h.pt = null;

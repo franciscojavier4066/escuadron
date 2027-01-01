@@ -41,6 +41,8 @@ import { botinGuardian } from './meteorito-botin.js';
 import { svDrop } from './pasivas.js';
 import { botinConPacto, danoConPacto } from './pacto.js';
 import { PROB_PASIVA, PROB_PASIVA_SUBJEFE } from './pasivas-catalogo.js';
+import { darTesoro } from './guaridas/botin.js';
+import { abrirPortal } from './guaridas/portal.js';
 import { darPiedras } from './piedras.js';
 import { manaAlEliminar, pulsoPara } from './refuerzos/apoyo.js';
 import { corazaDeReserva, parteResidual } from './refuerzos/defensa.js';
@@ -179,11 +181,7 @@ export function killMon(m, P) {
   if (m.fin && !H.ex) {
     H.ex = { x: WW / 2, y: clamp(m.y - 120, 250, WH - 500), t: relojInicial(CURM.tower), go: 0 };
     ht(m.x, m.y - 80, 0, 24);
-    if (m.t === 'J' && (H.df | 0) >= 1 && !CURM.drag) {
-      H.pt = { x: clamp(WW / 2 + 460, 200, WW - 200), y: H.ex.y + 160 };
-      H.ex.pt = 1;
-      ht(H.pt.x, H.pt.y - 90, 0, 28);
-    }
+    abrirPortal(H);
   }
   const D = MON[m.t],
     xp = Math.round(D.xp * (1 + 0.08 * (H.w - 1)) * Math.max(1.5, 5 / ZN));
@@ -315,6 +313,7 @@ export function killMon(m, P) {
     });
   }
   darPiedras(H, m);
+  darTesoro(H, m);
   if (m.fin) botinMapa(H);
   if (D.boss) {
     drop('g', Math.round((120 + H.w * 10) * DIF[H.df | 0].gold));
