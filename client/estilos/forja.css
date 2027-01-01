@@ -1,0 +1,71 @@
+/* La ventana de la Forja: qué da la pieza y cuánto cuesta. El marco es el de .aviso-menu y .ap-caja (piedras.css). */
+.af-cabeza {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+}
+.af-cabeza svg {
+  flex: none;
+}
+.af-cabeza p {
+  margin: 3px 0 0;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+.af-cabeza .af-rol {
+  color: #86efac;
+}
+.af-cabeza .af-rol.no {
+  color: #fca5a5;
+  font-weight: 700;
+}
+.af-da {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.af-da span,
+.af-costo span {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #ffffff0d;
+  color: var(--mute);
+  font-size: 12.5px;
+}
+.af-da b,
+.af-costo b {
+  display: block;
+  color: #86efac;
+  font-size: 17px;
+}
+.af-da .baja b {
+  color: #fca5a5;
+}
+.af-costo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.af-costo b {
+  color: #fdba74;
+}
+.af-costo .falta {
+  color: #fca5a5;
+}
+@media (max-height: 500px) {
+  .af-da {
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 5px;
+    margin: 8px 0;
+  }
+  .af-da span,
+  .af-costo span {
+    padding: 3px 6px;
+  }
+  .af-da b,
+  .af-costo b {
+    font-size: 15px;
+  }
+}
