@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="estilos/base.css">
 <link rel="stylesheet" href="estilos/menu.css">
 <link rel="stylesheet" href="estilos/pestanas.css">
+<link rel="stylesheet" href="estilos/buscador.css">
 <link rel="stylesheet" href="estilos/sala.css">
 <link rel="stylesheet" href="estilos/encargos.css">
 <link rel="stylesheet" href="estilos/runas.css">
@@ -38,7 +39,7 @@
 
 <div id="title"><img id="titleImg" alt="Escuadrón 5"><p class="tsub">Cooperativo en línea · hasta 5 pilotos</p><button type="button" id="startGame">START</button><p class="thint con-raton">Pulsa Enter o haz clic</p><p class="thint con-dedo">Toca START</p></div>
 <div id="abTip" style="display:none"></div>
-<div id="enc" style="display:none"><div class="encb"><div class="ench"><b>Enciclopedia</b><button type="button" id="encX" aria-label="Cerrar">✕</button></div><div class="enct" id="encTabs"></div><div class="encc" id="encC"></div></div></div>
+<div id="enc" style="display:none"><div class="encb"><div class="ench"><b>Enciclopedia</b><form id="encBusca" role="search" hidden><input type="search" id="encQ" placeholder="Buscar objeto, monstruo, mapa…" aria-label="Buscar en la Enciclopedia" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="encBorrar" aria-label="Borrar la búsqueda" hidden>✕</button></form><button type="button" id="encX" aria-label="Cerrar">✕</button></div><div class="enct" id="encTabs"></div><div class="encc" id="encC"></div></div></div>
 <div id="menu" style="display:none">
  <header class="cab wrap">
   <h1>Escuadrón <span>5</span></h1>
