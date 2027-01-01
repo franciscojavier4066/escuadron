@@ -36,6 +36,13 @@ export function saveProf() {
   edited = true;
   guardar(PKEY, JSON.stringify(prof));
   if (db && uid && cloudOk) cloudSave();
+  avisar('perfilGuardado');
+}
+// Cambia todo el progreso por otro: el de la cuenta o la copia que se guardó de él.
+export function ponerPerfil(p) {
+  prof = normProf(p);
+  guardar(PKEY, JSON.stringify(prof));
+  avisar('perfil');
 }
 export async function connectDb() {
   try {
