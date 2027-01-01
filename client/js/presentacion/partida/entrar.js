@@ -1,11 +1,12 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { hostG, me, myPeer, peers, push } from '../../datos/sala.js';
 import { WW } from '../../dominio/comun/constantes.js';
-import { CURM, FCOLS, FROWS, WH, inicioDelMapa, setMap, setMapCata } from '../../dominio/mundos/mapa.js';
+import { CURM, FCOLS, FROWS, WH, inicioDelMapa, setMap, setMapGuarida } from '../../dominio/mundos/mapa.js';
 import { runeSet } from '../../dominio/objetos/runas.js';
 import { dupInfo } from '../../dominio/partida/crear.js';
 import { pvSpots } from '../../dominio/partida/enfrentamiento.js';
 import { $ } from '../comun/dom.js';
+import { conA } from '../../dominio/comun/frases.js';
 import { setMode } from '../comun/modo.js';
 import { toast } from '../comun/toast.js';
 import { armarBarra } from '../hud/barra/armar.js';
@@ -53,8 +54,8 @@ export function findGame() {
   }
   return null;
 }
-export function clientCata(g) {
-  setMapCata();
+export function clientGuarida(g) {
+  setMapGuarida();
   me.mid = g.mid;
   setG(g);
   setFOG(new Uint8Array(FCOLS * FROWS));
@@ -69,7 +70,7 @@ export function clientCata(g) {
   vaciarAgenda();
   setPART([]);
   me.act = [];
-  toast('¡Entraron a la Catacumba del Dragón!', 3);
+  toast(`¡Entraron ${conA(CURM.guarida.la)}!`, 3);
   setShake(0.6);
   sfx('lvl');
   push(true);
@@ -81,7 +82,7 @@ export function enterGame(g) {
     $('menu').style.display = '';
   }
   setMap(g.wd | 0, g.mp | 0);
-  if (g.cat) setMapCata();
+  if (g.cat) setMapGuarida();
   setINTRO_T0(g.ia != null ? performance.now() / 1000 - g.ia : -1e9);
   setINTRO_FX({});
   setG(g);

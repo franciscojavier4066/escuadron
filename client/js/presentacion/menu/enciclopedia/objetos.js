@@ -1,4 +1,5 @@
 import { DIF } from '../../../dominio/mundos/dificultad.js';
+import { GUARIDAS } from '../../../dominio/mundos/guaridas.js';
 import { WORLDS } from '../../../dominio/mundos/mundos.js';
 import { DAFF, QC, QN, affTxt, rollAff } from '../../../dominio/objetos/calidad.js';
 import { ITEM, ITEMS, ROLN } from '../../../dominio/objetos/catalogo.js';
@@ -22,7 +23,7 @@ const mundoAbierto = (id) => WORLDS.some((w) => w.id === id && !w.soon);
 
 const donde = (it) => {
   if (it.set === 'hielo')
-    return `Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil) o Forja de pieles (10 pieles y desde ${COSTO_FORJA.oro} oro)`;
+    return `Rey Troll de Escarcha en Glaciar Eco (10 % desde Difícil), Leviatán de Escarcha tras su portal (${Math.round(GUARIDAS.glaciar.tesoro.hielo * 100)} %) o Forja de pieles (10 pieles y desde ${COSTO_FORJA.oro} oro)`;
   if (it.set) return `Dragón de la Catacumba (10 %) o Forja de escamas (10 escamas y desde ${COSTO_FORJA.oro} oro)`;
   return it.mundo ? dondeCae(it, mundoAbierto(it.mundo)) : `Tienda (${it.p} oro) o lo sueltan monstruos y jefes`;
 };

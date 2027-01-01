@@ -94,11 +94,9 @@ export function llamarAyudantes(h, m, dt) {
                 ? ['Cr', 'Cr', 'Lc']
                 : m.t === 'A'
                   ? ['m', 'm', 'k']
-                  : CURM.drag
-                    ? ['w', 'b', 'h']
-                    : CURM.llama
-                      ? CURM.llama
-                      : ZTY[zi(z)].filter((x) => x !== 'z').concat(['z']),
+                  : CURM.llama
+                    ? CURM.llama
+                    : ZTY[zi(z)].filter((x) => x !== 'z').concat(['z']),
         cnt = (m.t === 'J' ? (m.ph2 ? 6 : 4) : fin ? 4 : 3) + (z >= 2 ? 1 : 0) + Math.floor((n - 1) / 2);
       m.wv = (m.wv || 0) + 1;
       for (let k = 0; k < cnt; k++) {

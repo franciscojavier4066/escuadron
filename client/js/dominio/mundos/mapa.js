@@ -1,6 +1,7 @@
 import { JCD, WW } from '../comun/constantes.js';
 import { clamp, srng } from '../comun/util.js';
-import { CATA, WORLDS } from './mundos.js';
+import { guaridaDe } from './guaridas.js';
+import { WORLDS } from './mundos.js';
 import { nearRiver } from './rios.js';
 import { ARENA, centroArena } from './terreno/arena.js';
 import { FORMAS } from './formas.js';
@@ -26,12 +27,11 @@ export const ZH = 1280,
   FCOLS = Math.ceil(WW / FCELL);
 export let FROWS = Math.ceil(WH / FCELL);
 export let CURM = { w: 0, m: 0, lay: 'valle', boss: 0, destello: JCD, fza: [1, 1] };
-export function setMapCata() {
-  ZN = 2;
-  WH = ZN * ZH;
-  FROWS = Math.ceil(WH / FCELL);
-  CURM = { w: CURM.w, m: CURM.m, lay: 'catacumba', boss: 0, drag: 1, destello: JCD, fza: CURM.fza, n: CATA.n };
-  MAPC = { mid: null, ob: [] };
+// La guarida del mundo que se está jugando (guaridas.js), con la fuerza del mapa de donde se viene.
+export function setMapGuarida() {
+  const D = guaridaDe(CURM.w);
+  cargar(CURM.w, CURM.m, { ...D, boss: 1, fza: CURM.fza });
+  Object.assign(CURM, { guarida: D, drag: D.drag ? 1 : 0 });
 }
 export function setMap(w, m) {
   let W0 = WORLDS[w | 0];
@@ -40,12 +40,15 @@ export function setMap(w, m) {
     m = 0;
   }
   const D = W0.maps[clamp(m | 0, 0, W0.maps.length - 1)];
+  cargar(WORLDS.indexOf(W0), W0.maps.indexOf(D), D);
+}
+function cargar(w, m, D) {
   ZN = D.z;
   WH = ZN * ZH;
   FROWS = Math.ceil(WH / FCELL);
   CURM = {
-    w: WORLDS.indexOf(W0),
-    m: W0.maps.indexOf(D),
+    w,
+    m,
     lay: D.lay,
     boss: D.boss ? 1 : 0,
     ice: D.ice ? 1 : 0, // mapa helado (cada peligro va aparte)
@@ -76,7 +79,7 @@ export function setMap(w, m) {
     sub: D.sub || 'S',
     tiros: D.tiros || 1,
     destello: D.destello || JCD,
-    fza: D.fza || [1 + 0.06 * W0.maps.indexOf(D), 1 + 0.03 * W0.maps.indexOf(D)],
+    fza: D.fza || [1 + 0.06 * m, 1 + 0.03 * m],
     tower: D.tower ? 1 : 0,
     pvp: D.pvp ? 1 : 0,
     bt: D.bt || 'J',
@@ -202,7 +205,7 @@ function makeMap(mid) {
         y = r(150, WH - 150);
       if (F.abierta && Math.hypot(x - c.x, y - c.y) <= 620) continue;
       const rr = r(42, 82);
-      if (!cercaDeFranja(y, rr + 50)) add(x, y, rr);
+      if (!cercaDeFranja(y, rr + 50) && !nearRiver(x, y, rr + 50)) add(x, y, rr);
     }
   } else if (lay === 'arena') {
     const sp = pvSpots();

@@ -4,7 +4,7 @@ import { ajustarEnvio } from '../client/js/datos/ajustar-envio.js';
 import { MON } from '../client/js/dominio/mundos/monstruos.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
 import { FURIA, TIEMPO, segundosDeMision } from '../client/js/dominio/mundos/tiempo.js';
-import { enterCata } from '../client/js/dominio/partida/crear.js';
+import { entrarGuarida } from '../client/js/dominio/partida/crear.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
@@ -118,7 +118,7 @@ test('al vencer al jefe todo se calma y se quita el reloj', () => {
   assert.ok(!h.mons.some((m) => m.furia) && !h.aw.some((a) => a.met));
   assert.equal(snap().tl, 0);
   // La Catacumba es otro mapa: empieza con su propio tiempo.
-  enterCata(h);
+  entrarGuarida(h);
   assert.equal(infoTiempo(h), Math.round(h.t + segundosDeMision(2, 1)));
 });
 

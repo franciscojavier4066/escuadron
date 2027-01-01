@@ -16,7 +16,7 @@ export function botinMapa(h) {
   const M = WORLDS[CURM.w].maps[CURM.m],
     df = h.df | 0;
   botinDeMascotas(h);
-  if (!M.oro || CURM.drag) return;
+  if (!M.oro || CURM.guarida) return;
   for (const P of h.pl) {
     if (P.left) continue;
     const oro = Math.round(entre(M.oro) * DIF[df].gold);

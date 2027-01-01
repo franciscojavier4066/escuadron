@@ -1,3 +1,4 @@
+import { conA } from '../../../dominio/comun/frases.js';
 import { PERSISTENTE } from '../../../dominio/mundos/vigilia/defensa.js';
 import { MON } from '../../../dominio/mundos/monstruos.js';
 import { HORDAS } from '../../../dominio/mundos/hordas.js';
@@ -7,7 +8,10 @@ import { FRANCO } from '../../../dominio/mundos/francotiradores.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { METEO, METEORITOS } from '../../../dominio/mundos/meteoritos.js';
 import { CRITICO } from '../../../dominio/mundos/criticos.js';
-import { CATA, LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
+import { guaridaDe, guaridaTras } from '../../../dominio/mundos/guaridas.js';
+import { PROB_TESORO } from '../../../dominio/objetos/tesoro.js';
+import { SUERTE_PIEDRA } from '../suerte-piedra.js';
+import { LAYN, WORLDS } from '../../../dominio/mundos/mundos.js';
 import { mapThumb } from '../../dibujo/escenario.js';
 import { subjefeDe } from '../../../dominio/mundos/poblacion.js';
 import { ROBO, SELLO } from '../../../dominio/mundos/robo.js';
@@ -85,6 +89,11 @@ const DONDE = {
   Xh: 'Subjefe del Foso de Azufre. Fuego en fila y un golpe a su alrededor que roba más vida.',
   Xi: 'Subjefe del Salón de las Cadenas. Lanza jaulas: sal antes de que se cierren o usa el destello.',
   XS: 'Jefe del Bastión Carmesí. Drena en grupo, sirve cálices que lo curan y muerde con el doble de robo de vida; bajo media vida ataca más seguido.',
+  PH: 'Jefe mayor de la Ciénaga Madre (Cuenca de Peste). A dos tercios y a un tercio de su vida le brotan más cabezas: escupe más abanicos de veneno a la vez.',
+  GL: 'Jefe mayor de la Fosa del Leviatán (Glaciar Eco). Lanza una ola de hielo con un hueco: métete en él. Estar cerca te frena.',
+  TA: 'Jefe mayor del Nido del Trueno (Cumbre de Tormenta). Se eleva, hace caer rayos y cae donde marca el suelo; bajo media vida sus rayos salen en cruz. Vuela.',
+  VO: 'Jefe mayor del Corazón de la Nada (Grieta del Vacío). Su mirada barre el suelo como la aguja de un reloj: corre hacia el lado contrario. También jala y deja zonas de vacío. Vuela.',
+  XP: 'Jefe mayor del Mausoleo del Primer Vampiro (Bastión Carmesí). Aparece en el círculo marcado, muerde y drena en grupo para curarse.',
   Fc: 'Valle Ceniza. Su bala te quema.',
   Fp: 'Cuenca de Peste. Su bala te envenena.',
   Fg: 'Glaciar Eco. Su bala te enfría y te hace más lento.',
@@ -113,7 +122,7 @@ const francotiradores = () =>
   `<h4>Francotiradores</h4><p class="in">En cada mapa hay ${FRANCO.porMapa}, repartidos por las zonas; los que derrotas no vuelven. El que ya te vio no te pierde: te sigue y te dispara hasta que uno de los dos caiga. Te apuntan de lejos con un láser rojo durante ${FRANCO.apunta.join(' / ')} segundos, según la dificultad. Cuando el láser se pone claro ya no te sigue: hazte a un lado, cúbrete tras una roca o usa el destello. Si no lo ves, la flecha roja del borde dice dónde está. Después de disparar tarda en recargar: es el momento de ir por él. Aturdirlo le corta el disparo. No hay en Enfrentamiento. En el Bastión de la Vigilia llegan con las oleadas, se quedan lejos de las torres y, si no ven a nadie, le disparan a la base.</p>`;
 const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>
-  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.sorpresa ? ' · Daño verdadero' : m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ` · ${pct(CRITICO.subjefe)} % crítico (${pct(CRITICO.jefe)} % como jefe final), parte de su daño es verdadero` : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
+  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mayor ? 'Jefe mayor' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.sorpresa ? ' · Daño verdadero' : m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ` · ${pct(CRITICO.subjefe)} % crítico (${pct(CRITICO.jefe)} % como jefe final), parte de su daño es verdadero` : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
 const robo = () =>
   `<h4>Robo de vida enemigo</h4><p class="in">Los enemigos del Bastión Carmesí se curan con parte de la vida que te quitan; el escudo no cuenta. Roban más cerca de un altar o de un gólem, durante un eclipse, si llevas la marca sangrienta y en dificultades altas. La Cota de Espinas Carmesí (${pct(EFECTO.cotaesp.freno)} %), el Yelmo del Penitente (${pct(EFECTO.yelmop.freno)} %), la Rodela de Obsidiana (${pct(EFECTO.rodelao.freno)} %) y el Sello de eclipse (${pct(SELLO.freno)} %) se suman para quitarles hasta ${pct(ROBO.tope)} % de ese robo.</p>`;
 const meteoritos = () =>
@@ -123,7 +132,7 @@ const meteoritos = () =>
     .replace(
       /, (\d+)$/,
       ' o $1',
-    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en las arenas de oleadas ni en la Catacumba del Dragón. En la Torre del Abismo son distintos: llueven meteoritos pequeños durante toda la subida, quitan ${ASEDIO.meteoritos.dano.map(pct).join(' / ')} % de tu vida según la dificultad, te dejan quemándote y no dan nada. En el Bastión de la Vigilia son persistentes: el enemigo especial sale al caer, y la roca sigue llamando enemigos cada ${PERSISTENTE.cada} segundos hasta que la rompes. Al romperla da una pasiva ? para cada quien, un objeto, o reparación y oro.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
+    )} % de tu vida, según la dificultad. Mientras la roca siga en pie, el suelo a su alrededor quita ${pct(METEO.quema)} % de vida por segundo (la mitad a los héroes cuerpo a cuerpo). Al pegarle salen monstruos y, cuando se rompe, un enemigo especial. No da oro: deja a cada jugador una pasiva ? o un objeto. No caen en Enfrentamiento, en las arenas de oleadas ni tras los portales. En la Torre del Abismo son distintos: llueven meteoritos pequeños durante toda la subida, quitan ${ASEDIO.meteoritos.dano.map(pct).join(' / ')} % de tu vida según la dificultad, te dejan quemándote y no dan nada. En el Bastión de la Vigilia son persistentes: el enemigo especial sale al caer, y la roca sigue llamando enemigos cada ${PERSISTENTE.cada} segundos hasta que la rompes. Al romperla da una pasiva ? para cada quien, un objeto, o reparación y oro.</p><div class="eg">${METEORITOS.map((T) => `<div class="ei" style="--ic:${T.col}"><img src="${monImg(T.roca)}" width="44" height="44" style="object-fit:contain"><div><b>${T.n}</b><small>${T.d}</small></div></div>${tarjeta([T.guardian, MON[T.guardian]])}`).join('')}</div>`;
 export const monstruos = () => {
   return `<p class="in">Todos los monstruos y dónde aparecen.</p><div class="eg">${Object.entries(MON)
     .filter(([, m]) => !m.meteo && !m.guardian)
@@ -155,19 +164,38 @@ const premioDe = (m) => {
       : ', pieles de hielo y, desde Difícil, piezas del set de Hielo';
   return `Al ganar: ${m.oro[0]} a ${m.oro[1]} de oro extra en Normal${material}.`;
 };
-const mapaHtml = (m, w) =>
+const mapaHtml = (m, w, portal) =>
   `<div class="ei" style="--ic:${w.col}"><img class="mth" src="${mapThumb(m.lay, m.boss ? 1 : 0)}" alt=""><div><b>${m.n}</b><small>${LAYN[m.lay] || m.lay} · ${m.vigilia ? m.vigilia.oleadas.length + ' oleadas' : m.z === 1 ? '1 arena' : m.z + ' zonas'} · ${jefeDe(m)}</small>${[
-    m.boss && !m.bt && 'Desde Difícil abre el portal a la Catacumba del Dragón.',
+    portal && `Desde Difícil, al ganar se abre el portal ${conA(portal.la)}.`,
     m.d && m.d + '.',
     premioDe(m),
   ]
     .filter(Boolean)
     .map((d) => `<small>${W(d)}</small>`)
     .join('')}</div></div>`;
-const catacumba = () =>
-  `<div class="ei" style="--ic:#ef4444"><img class="mth" src="${mapThumb('valle', 0, 1)}" alt=""><div><b>${CATA.n}</b><small>Mapa secreto · 2 zonas · Jefe: Dragón de la Catacumba</small><small>${W('Entrada: portal tras vencer al Coloso en Difícil o más.')}</small></div></div>`;
+const tesoroDe = (A) => {
+  const M = MON[A.bt],
+    mats = M.mat ? `${M.mat[1].slice(1).join(' / ')} de ${MATS[M.mat[0]].n} para el herrero` : '',
+    T = A.tesoro;
+  if (!T) return 'Escamas y piezas del set de Dragón.';
+  const propio = T.objeto
+    ? `un objeto propio de este mundo (${PROB_TESORO.slice(1).map(pct).join(' / ')} %)`
+    : `${T.pieles.slice(1).join(' / ')} pieles de hielo y, a veces, una pieza del set de Hielo (${pct(T.hielo)} %)`;
+  return `Para cada jugador, en Difícil, Experto y Diabólico: ${mats}, ${propio} y una piedra de dragón (${SUERTE_PIEDRA}).`;
+};
+const guaridaHtml = (A) =>
+  A
+    ? `<div class="ei" style="--ic:${A.col}"><img class="mth" src="${mapThumb(A.drag ? 'valle' : A.lay, 0, A.drag ? 1 : 0)}" alt=""><div><b>${A.n}</b><small>Mapa secreto · ${A.z} zonas · Jefe mayor: ${MON[A.bt].n}</small>${[
+        'Entrada: portal junto a la nave al ganar el mapa anterior en Difícil o más. Entran todos juntos. Si caen dentro, el mapa anterior ya cuenta como ganado, pero se quedan con el 70 % del oro.',
+        A.d && A.d + '.',
+        tesoroDe(A),
+      ]
+        .filter(Boolean)
+        .map((d) => `<small>${W(d)}</small>`)
+        .join('')}</div></div>`
+    : '';
 export const mapas = () =>
   `<p class="in">Mundos y mapas. Ganar un mapa abre el siguiente, salvo en Enfrentamiento y el Bastión de la Vigilia, que están abiertos desde el inicio.</p>${WORLDS.map(
     (w, i) =>
-      `<h4 style="color:${w.col}">${w.n}${w.soon ? ' · próximamente' : ''}</h4>${w.maps ? `<p class="in">${w.d}</p><div class="eg">${w.maps.map((m) => mapaHtml(m, w)).join('')}${i ? '' : catacumba()}</div>` : ''}`,
+      `<h4 style="color:${w.col}">${w.n}${w.soon ? ' · próximamente' : ''}</h4>${w.maps ? `<p class="in">${w.d}</p><div class="eg">${w.maps.map((m, k) => mapaHtml(m, w, guaridaTras(i, k))).join('')}${guaridaHtml(guaridaDe(i))}</div>` : ''}`,
   ).join('')}`;

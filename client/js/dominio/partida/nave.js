@@ -1,7 +1,8 @@
 import { ATERRIZA, abordar, faltaParaDespegar } from './abordar.js';
-import { endHost, enterCata } from './crear.js';
+import { PORTAL } from './guaridas/portal.js';
+import { endHost, entrarGuarida } from './crear.js';
 
-// Nave de extracción (y portal a la Catacumba) tras vencer al jefe final. Devuelve true si la misión cambió o terminó.
+// Nave de extracción (y portal a la guarida del mundo) tras vencer al jefe final. Devuelve true si la misión cambió o terminó.
 export function pasoNave(h, dt) {
   if (h.ex) {
     const e = h.ex;
@@ -10,9 +11,9 @@ export function pasoNave(h, dt) {
       if (!h.sm) for (const P of h.pl) abordar(h, P); // con herrero, cada quien lo confirma (acciones.js)
       const al = h.pl.filter((P) => !P.dead && !P.left);
       if (h.pt && !e.go) {
-        const pin = al.filter((P) => !P.bd && Math.hypot(P.x - h.pt.x, P.y - h.pt.y) < 110);
+        const pin = al.filter((P) => !P.bd && Math.hypot(P.x - h.pt.x, P.y - h.pt.y) < PORTAL.radio);
         if (al.length && pin.length === al.length) {
-          enterCata(h);
+          entrarGuarida(h);
           return true;
         }
       }

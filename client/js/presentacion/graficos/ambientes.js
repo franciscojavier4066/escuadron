@@ -87,6 +87,40 @@ Object.assign(AMBIENTES, {
   cataclismo: { suelo: { b: ['#211a24', '#271f2b', '#1c161f'], sp: ['#3a2d3f', '#4a3344'], dk: '#0f0b11', em: '#fb923c' } },
 });
 for (const k of ['perimetro', 'muralla', 'cataclismo']) Object.assign(AMBIENTES[k], { roca: MURALLA, deco: DECO_CAMPO });
+// Guaridas: la versión más oscura y honda de cada mundo.
+Object.assign(AMBIENTES, {
+  cienaga: {
+    suelo: { b: ['#12200f', '#152612', '#0f1b0d'], sp: ['#2a4520', '#35582a'], dk: '#080f06', em: '#bef264', pud: 1 },
+    roca: PANTANO,
+    deco: DECO_PANTANO,
+  },
+  fosa: {
+    suelo: { b: ['#0c1f38', '#0f2542', '#0a1a30'], sp: ['#1f4468', '#2b5a86'], dk: '#06101f', em: '#a5f3fc', frost: 1 },
+    roca: ['#06182b', '#245a86', '#3f83b5', '#7cc0e6', '#e6f4ff'],
+    deco: [
+      ['cry', 'cryi'],
+      ['peb', 'pebi'],
+      ['bone', 'bone'],
+      ['peb', 'pebi'],
+    ],
+  },
+  nidotrueno: {
+    suelo: { b: ['#191a33', '#1d1e3c', '#15162b'], sp: ['#30335f', '#3e4279'], dk: '#0b0c1b', em: '#fde047' },
+    roca: RISCO,
+    deco: DECO_RISCO,
+  },
+  nada: {
+    suelo: { b: ['#120a22', '#160d2a', '#0e081b'], sp: ['#2c1a4c', '#3a2363'], dk: '#06030d', em: '#f0abfc', slab: 1 },
+    roca: RESTO,
+    deco: DECO_RESTO,
+  },
+  mausoleo: {
+    suelo: { b: ['#1d0c14', '#230f19', '#180a11'], sp: ['#3a1625', '#4b1c2f'], dk: '#0c0408', em: '#fda4af', slab: 1 },
+    roca: GOTICO,
+    deco: DECO_GOTICO,
+    aviso: '#fde047',
+  },
+});
 // Con qué color se avisa el peligro en ese suelo, si no es el rojo de siempre.
 export const avisoDeSuelo = (lay) => AMBIENTES[lay]?.aviso;
 export const PALETAS_DECO = {

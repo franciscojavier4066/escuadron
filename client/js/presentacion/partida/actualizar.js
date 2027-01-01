@@ -1,3 +1,4 @@
+import { conA } from '../../dominio/comun/frases.js';
 import { me, myPeer, presOf, push } from '../../datos/sala.js';
 import { WW } from '../../dominio/comun/constantes.js';
 import { clamp } from '../../dominio/comun/util.js';
@@ -5,6 +6,7 @@ import { RKI } from '../../dominio/heroes/habilidades.js';
 import { ROLES } from '../../dominio/heroes/heroes.js';
 import { KITS } from '../../dominio/heroes/kits/index.js';
 import { MATERIALES } from '../../dominio/mundos/materiales.js';
+import { guaridaDe } from '../../dominio/mundos/guaridas.js';
 import { CURM, WH, gateY, pushOut } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { QC, QN, idec } from '../../dominio/objetos/calidad.js';
@@ -29,7 +31,7 @@ import { mouseWorld } from './apuntar.js';
 import { blancoAuto } from './automatico.js';
 import { achLive, itemLive } from './avisos.js';
 import { direccion, kbAim, kbPt, sinCursor } from './controles.js';
-import { clientCata, findGame } from './entrar.js';
+import { clientGuarida, findGame } from './entrar.js';
 import { esEspectador } from './espectador.js';
 import {
   FX,
@@ -95,7 +97,7 @@ export function posOf(i) {
 }
 export function clientTick(dt, now) {
   const g = findGame();
-  if (g && g.cat && g.pm && g.pm === me.mid) clientCata(g);
+  if (g && g.cat && g.pm && g.pm === me.mid) clientGuarida(g);
   if (g && g.mid === me.mid) {
     setG(g);
     setLastG(now);
@@ -287,7 +289,7 @@ export function clientTick(dt, now) {
       16: ['Escudo automático', '#38bdf8', 16],
       20: [POT[v]?.n || '', POT[v]?.col || '#fff', 17],
       21: [v === 3 ? '¡El Dragón despierta!' : v === 2 ? '¡Acechador alfa!' : v ? '¡El Jefe!' : '¡Subjefe!', '#fb7185', 24],
-      28: ['¡Se abrió un portal a la Catacumba del Dragón!', '#f97316', 22],
+      28: [`¡Se abrió un portal ${conA(guaridaDe(v)?.la)}!`, guaridaDe(v)?.col, 22],
       29: ['¡Todos al portal!', '#f97316', 18],
       30: ['¡El Dragón alza el vuelo!', '#ef4444', 24],
       34: ['¡Armadura de hielo!', '#7dd3fc', 22],
@@ -309,6 +311,7 @@ export function clientTick(dt, now) {
       42: ['Piso superado', '#4ade80', 22],
       36: ['¡Se enfurece! Embiste más seguido', '#ff1f3d', 22],
       23: ['¡Paso abierto!', '#4ade80', 24],
+      63: [`¡Le brotan ${v} cabezas!`, '#bef264', 24],
       24: ['¡Jefe derrotado! La nave viene por ustedes', '#ffd166', 24],
       17: ['-' + v + ' ¡crítico!', '#ff3b5c', 21],
       18: [v >= 3 ? '¡Veneno ×3!' : '¡Envenenado!', '#84cc16', 17],

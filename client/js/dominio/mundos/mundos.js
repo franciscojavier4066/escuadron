@@ -191,4 +191,3 @@ export const LAYN = {
     cataclismo: 'Gran defensa',
   },
   LENN = { 1: 'Oleadas', 3: 'Corto', 4: 'Medio', 5: 'Medio', 7: 'Largo' };
-export const CATA = { n: 'Catacumba del Dragón', z: 2, lay: 'catacumba' };
