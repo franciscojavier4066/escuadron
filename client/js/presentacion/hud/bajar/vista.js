@@ -15,7 +15,7 @@ const vm = crearBajarVM({
   },
   // Su posición la manda cada jugador: sale del círculo antes de avisar, para no volver a subir sin querer.
   enviar() {
-    const { x, y } = puntoDeBajada({ x: G.ex[0], y: G.ex[1] }, G.pt);
+    const { x, y } = puntoDeBajada({ x: G.ex[0], y: G.ex[1] }, G.pt, G.mid);
     Object.assign(L, { x, y, tx: x, ty: y, mv: false });
     Object.assign(me, { x, y });
     pushAct('n');
