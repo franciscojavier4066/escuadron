@@ -4,6 +4,7 @@ import { leerVigilia } from '../../dominio/partida/vigilia/leer.js';
 import { campamentoImg, ruinaImg, torreImg } from '../graficos/vigilia-sprites.js';
 import { G, L, MV, lejosDelOjo } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
+import { separar } from './flecha-orilla.js';
 import { enPantalla, puntoEnOrilla } from './orilla.js';
 
 // El campamento, las torres, sus disparos y las flechas del borde del Bastión de la Vigilia. Todo sale de `G.vg`.
@@ -134,14 +135,6 @@ function flecha({ x, y, a }, col, signo, texto, t) {
   cx.restore();
 }
 const metros = (p) => Math.round(lejosDelOjo(p.x, p.y) / 20) + ' m';
-const SEPARADAS = 58;
-// Las que quedarían encimadas se recorren hacia abajo.
-function separar(p, puestas) {
-  const q = { ...p };
-  while (puestas.some((o) => Math.hypot(o.x - q.x, o.y - q.y) < SEPARADAS) && q.y < p.y + SEPARADAS * 5) q.y += SEPARADAS;
-  puestas.push(q);
-  return q;
-}
 // En el borde de la pantalla: un meteorito por flecha, con el color de su tipo, y las estructuras bajo ataque que no se ven.
 export function dibujarFlechasVigilia(t) {
   const V = defensa();

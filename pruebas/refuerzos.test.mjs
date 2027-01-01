@@ -40,7 +40,7 @@ test('cada pasiva nueva tiene su icono, en el orden del catálogo', () => {
     ORDEN_REFUERZOS,
     SVP.slice(12).map((s) => s.id),
   );
-  assert.equal(new Set(ICONOS_REFUERZO).size, 14);
+  assert.equal(new Set(ICONOS_REFUERZO).size, 15);
   for (const icono of ICONOS_REFUERZO) assert.match(icono, /M\d \d/);
 });
 

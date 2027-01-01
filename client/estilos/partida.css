@@ -645,6 +645,12 @@
 #svc .svk .riesgo {
   margin: 0;
 }
+#svc .svk .combina {
+  color: #a3ff5c;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+}
 #svc .svk kbd {
   position: absolute;
   top: 4px;

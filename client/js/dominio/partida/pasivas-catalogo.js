@@ -118,6 +118,12 @@ export const SVP = [
     d: 'En equipo, tardas menos en volver cuando caes: si te reviven y también si vuelves solo.',
     equipo: 1, // solo sirve con compañeros: sin ellos el «?» no la ofrece
   },
+  {
+    id: 'rastreador',
+    n: 'Flecha Rastreadora',
+    c: '#a3ff5c',
+    d: 'Una flecha te lleva a los «?» y al botín que caen para ti. Al elegir, ves qué pasiva combina con las tuyas.',
+  },
 ];
 export const SVE = [
   {
