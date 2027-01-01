@@ -8,6 +8,7 @@ import { cobrarMision } from '../../dominio/perfil/recompensas.js';
 import { sigueEnEscuadron } from '../../dominio/sala/escuadron.js';
 import { $ } from '../comun/dom.js';
 import { setMode } from '../comun/modo.js';
+import { cerrarEspectador } from '../hud/espectador/vista.js';
 import { cerrarPaneles } from '../hud/paneles.js';
 import { materialesGastados, oroGastado } from '../menu/herrero/vista.js';
 import { irA } from '../menu/pestanas/vista.js';
@@ -67,6 +68,7 @@ export function toMenu() {
   );
   pintarPanel(null);
   cerrarPaneles();
+  cerrarEspectador();
   $('over').style.display = 'none';
   $('leave').style.display = 'none';
   $('menu').style.display = '';

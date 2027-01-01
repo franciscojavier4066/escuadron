@@ -8,6 +8,7 @@ import { mostrarCombinaciones } from './combinaciones/vista.js';
 import { avisarDesgaste } from './desgaste/avisos.js';
 import { pintarEleccion } from './eleccion/vista.js';
 import { pintarEncargo } from './encargo/vista.js';
+import { pintarEspectador } from './espectador/vista.js';
 import { avisarFrancotirador } from './francotirador/avisos.js';
 import { pintarBolsa } from './inventario/vista.js';
 import { pintarRegistro } from './registro/vista.js';
@@ -28,6 +29,7 @@ export function actualizarHud(dt) {
   if (!G || idx < 0) return true;
   const barra = vistaBarra({ G, idx, heroe: L, yo: me, recarga: cdLocal, oroGastado: oroGastado(G.mid), tactil: tactil() });
   pintarBarra(barra);
+  pintarEspectador(); // después de la barra: marca la tarjeta del que sigues
   pintarReloj(G);
   pintarDefensa(G);
   pintarTiendaPartida();

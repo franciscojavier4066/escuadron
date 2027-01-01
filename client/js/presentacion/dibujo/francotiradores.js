@@ -1,7 +1,7 @@
 import { FRANCO } from '../../dominio/mundos/francotiradores.js';
 import { hastaRoca } from '../../dominio/mundos/obstaculos.js';
 import { RIFLE } from '../graficos/francos-sprites.js';
-import { G, L, MV, idx } from '../partida/estado.js';
+import { G, L, MV, idx, lejosDelOjo } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
 import { enPantalla, puntoEnOrilla } from './orilla.js';
 
@@ -129,7 +129,7 @@ export function dibujarFlechasFranco(t) {
   for (const m of meApuntan()) {
     if (enPantalla(m.x, m.y)) continue; // ya se ve su láser y su aro de carga
     const p = puntoEnOrilla(m.x, m.y);
-    flecha(p.x, p.y, p.a, t, `Francotirador · ${Math.round(Math.hypot(m.x - L.x, m.y - L.y) / 20)} m`);
+    flecha(p.x, p.y, p.a, t, `Francotirador · ${Math.round(lejosDelOjo(m.x, m.y) / 20)} m`);
   }
 }
 export function dibujarFrancosMinimapa(mx, my, s, t) {

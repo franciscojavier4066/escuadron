@@ -2,7 +2,7 @@ import { METEORITOS } from '../../dominio/mundos/meteoritos.js';
 import { ESTRUCTURA } from '../../dominio/mundos/vigilia/defensa.js';
 import { leerVigilia } from '../../dominio/partida/vigilia/leer.js';
 import { campamentoImg, ruinaImg, torreImg } from '../graficos/vigilia-sprites.js';
-import { G, L, MV } from '../partida/estado.js';
+import { G, L, MV, lejosDelOjo } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
 import { enPantalla, puntoEnOrilla } from './orilla.js';
 
@@ -133,7 +133,7 @@ function flecha({ x, y, a }, col, signo, texto, t) {
   cx.fillText(texto, tx, ty);
   cx.restore();
 }
-const metros = (p) => Math.round(Math.hypot(p.x - L.x, p.y - L.y) / 20) + ' m';
+const metros = (p) => Math.round(lejosDelOjo(p.x, p.y) / 20) + ' m';
 const SEPARADAS = 58;
 // Las que quedarían encimadas se recorren hacia abajo.
 function separar(p, puestas) {

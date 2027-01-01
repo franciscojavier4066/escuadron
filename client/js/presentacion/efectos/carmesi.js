@@ -4,13 +4,13 @@ import { toast } from '../comun/toast.js';
 import { GOLEM, GOLEM_ROTO, deEspinas, deRobo } from '../hud/registro/textos.js';
 import { anotar } from '../hud/registro/vista.js';
 import { posOf } from '../partida/actualizar.js';
-import { FX, G, L, TXT, idx, setShake } from '../partida/estado.js';
+import { FX, G, TXT, idx, setShake, lejosDelOjo } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
 import { bolt, pxb } from './crear.js';
 import { PAL } from './paletas.js';
 
 // Lo que avisa el anfitrión en el Bastión Carmesí y con el robo de vida: efecto, texto flotante y registro.
-const cerca = (x, y, d = 1300) => !L || Math.hypot(L.x - x, L.y - y) < d;
+const cerca = (x, y, d = 1300) => lejosDelOjo(x, y) < d;
 const flotante = (x, y, s, c, z = 17) => TXT.push({ x, y, s, c, z, t: 1.3, m: 1.3 });
 const nombre = (i) => String(G.nm[i] ?? '').slice(0, 16);
 const onda = (x, y, r, pal, t = 0.5) => FX.push({ k: 'wave', x, y, r, t, m: t, pal });

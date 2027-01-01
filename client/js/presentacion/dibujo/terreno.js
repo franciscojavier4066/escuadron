@@ -7,7 +7,7 @@ import { FOGATA, enFogata, fogatas, vientoEn } from '../../dominio/mundos/terren
 import { CURM, WH } from '../../dominio/mundos/mapa.js';
 import { fogataImg, lisaImg, losaImg } from '../graficos/terreno-suelo.js';
 import { fueraDelCirculo, tapaTodo } from './fuera-del-circulo.js';
-import { G, L, PART, camX, camY } from '../partida/estado.js';
+import { G, L, PART, camX, camY, ojo } from '../partida/estado.js';
 import { H2, W, cx } from '../partida/lienzo.js';
 
 // Los peligros del suelo y del aire. Los avisos van en rojo o naranja para que resalten sobre el hielo.
@@ -199,12 +199,12 @@ function rafagaElectrica(V, t) {
 }
 export function dibujarViento(t, dt) {
   const V = G && L && !G.ex ? vientoEn(G.mid, G.ht2) : null,
-    abrigo = V && enFogata(G.mid, L.x, L.y);
+    abrigo = V && enFogata(G.mid, ojo.x, ojo.y);
   fuerza += ((V?.activa ? 1 : 0) - fuerza) * Math.min(1, dt * 3);
   if (!V || fuerza < 0.02 || !(CURM.viento.vista || CURM.viento.electrico)) return;
   if (CURM.viento.electrico) return rafagaElectrica(V, t);
-  const x = L.x - camX,
-    y = L.y - camY,
+  const x = ojo.x - camX,
+    y = ojo.y - camY,
     vista = CURM.viento.vista * (abrigo ? 1.35 : 1),
     g = cx.createRadialGradient(x, y, vista * 0.45, x, y, vista * 1.7);
   g.addColorStop(0, 'rgba(190,215,240,0)');

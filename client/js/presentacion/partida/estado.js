@@ -37,6 +37,10 @@ export let G = null,
   mouse = { x: 0, y: 0, t: -1e9 }, // t: cuándo se movió por última vez
   marker = null,
   shake = 0;
+// El punto del mapa que mira la cámara: tu héroe o, si caíste, el compañero al que sigues (lo mueve espectador.js).
+export const ojo = { x: 0, y: 0 };
+// A qué distancia de lo que se está viendo ocurre algo: decide si se oye y si tiembla la pantalla.
+export const lejosDelOjo = (x, y) => (L ? Math.hypot(ojo.x - x, ojo.y - y) : 0);
 // efectos visuales locales a partir de las acciones de cada piloto
 export const VC = {};
 export function mvList() {

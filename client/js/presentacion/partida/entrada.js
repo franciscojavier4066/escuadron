@@ -10,6 +10,7 @@ import { doAct, drinkPot, pulsarHabilidad } from './acciones.js';
 import { mouseWorld } from './apuntar.js';
 import { alternarSalida, hablarConHerrero, usarBarra, usarBotonera } from './botones.js';
 import { KEYS, kbMode } from './controles.js';
+import { esEspectador, seguirOtro } from './espectador.js';
 import { usarDestello, usarHechizo } from './hechizos.js';
 import { L, enPausa, introLock, mouse, setMarker } from './estado.js';
 import { cv } from './lienzo.js';
@@ -72,7 +73,9 @@ export function iniciarEntrada() {
     }
     if (e.code.startsWith('Arrow')) {
       e.preventDefault();
-      if (kbMode()) KEYS.add(e.code);
+      if (esEspectador()) {
+        if (!e.repeat && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) seguirOtro(e.code === 'ArrowLeft' ? -1 : 1);
+      } else if (kbMode()) KEYS.add(e.code);
     }
     const pk = { Digit1: 0, Digit2: 1, Digit3: 2 }[e.code];
     if (pk != null && !e.repeat) {

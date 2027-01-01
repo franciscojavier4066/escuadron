@@ -4,7 +4,7 @@ import { $ } from '../comun/dom.js';
 import { mode } from '../comun/modo.js';
 import { toast } from '../comun/toast.js';
 import { TITLE } from '../menu/titulo.js';
-import { G, L } from '../partida/estado.js';
+import { G, L, lejosDelOjo } from '../partida/estado.js';
 import { actx, despertarAudio } from './efectos.js';
 
 export const MUS = {
@@ -279,7 +279,7 @@ export function musPick() {
   if (L && Array.isArray(G.m))
     for (const m of G.m) {
       const D = MON[m[1]];
-      if (D && D.boss && Math.hypot(m[2] - L.x, m[3] - L.y) < 950) {
+      if (D && D.boss && lejosDelOjo(m[2], m[3]) < 950) {
         boss = true;
         break;
       }
