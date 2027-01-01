@@ -16,6 +16,7 @@ import { iniciarPasivas, pintarPasivas } from './pasivas/vista.js';
 import { iniciarPestanas } from './pestanas/vista.js';
 import { iniciarRunas, pintarRunas } from './runas/vista.js';
 import { iniciarSala } from './sala/vista.js';
+import { iniciarSubida } from './subida/vista.js';
 import { iniciarTienda, pintarTienda } from './tienda/vista.js';
 import { iniciarVentana } from '../comun/ventana.js';
 
@@ -43,6 +44,7 @@ export function iniciarMenu() {
   iniciarHechizos();
   iniciarMascotas();
   iniciarNivel();
+  iniciarSubida();
   iniciarEquipo();
   iniciarInventario();
   iniciarForja();

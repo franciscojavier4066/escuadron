@@ -1,19 +1,7 @@
 import { actx } from './efectos.js';
+import { conAudio, nota } from './notas.js';
 
 // Sonidos del herrero: el martillo, la espera, la mejora y la rotura.
-function nota(tipo, desde, hasta, cuando, dura, volumen) {
-  const o = actx.createOscillator(),
-    g = actx.createGain(),
-    t = actx.currentTime + cuando;
-  o.type = tipo;
-  o.frequency.setValueAtTime(desde, t);
-  o.frequency.exponentialRampToValueAtTime(hasta, t + dura);
-  g.gain.setValueAtTime(volumen, t);
-  g.gain.exponentialRampToValueAtTime(0.0008, t + dura);
-  o.connect(g).connect(actx.destination);
-  o.start(t);
-  o.stop(t + dura + 0.02);
-}
 function ruido(frecuencia, cuando, dura, volumen) {
   const n = Math.ceil(actx.sampleRate * dura),
     b = actx.createBuffer(1, n, actx.sampleRate),
@@ -29,16 +17,6 @@ function ruido(frecuencia, cuando, dura, volumen) {
   s.connect(f).connect(g).connect(actx.destination);
   s.start(actx.currentTime + cuando);
 }
-// Sin audio (aún sin tocar la pantalla, o navegador sin soporte) no suena, pero nada falla.
-const conAudio =
-  (sonar) =>
-  (...datos) => {
-    if (!actx) return;
-    try {
-      sonar(...datos);
-    } catch (e) {}
-  };
-
 // `fuerza`: 1 normal, más de 1 para el golpe final.
 export const sonarMartillo = conAudio((fuerza = 1) => {
   ruido(2600, 0, 0.07, 0.35 * fuerza);

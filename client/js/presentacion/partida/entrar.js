@@ -11,6 +11,7 @@ import { toast } from '../comun/toast.js';
 import { armarBarra } from '../hud/barra/armar.js';
 import { cerrarPaneles } from '../hud/paneles.js';
 import { SLOTC } from '../graficos/figuras.js';
+import { cerrarSubida } from '../menu/subida/vista.js';
 import { TITLE, setTITLE } from '../menu/titulo.js';
 import { olvidarAspectos } from './aspecto.js';
 import { olvidarMascotas } from './mascotas.js';
@@ -139,6 +140,7 @@ export function enterGame(g) {
   me.x = L.x;
   me.y = L.y;
   setMode('game');
+  cerrarSubida(); // la sala pudo arrancar mientras celebraba
   $('menu').style.display = 'none';
   ['team', 'wave', 'defensa', 'ficha', 'bottom', 'toast', 'registro', 'palanca', 'girar'].forEach(
     (i) => ($(i).style.display = i === 'bottom' || i === 'team' ? 'grid' : i === 'defensa' ? 'flex' : 'block'),
