@@ -1,10 +1,11 @@
 import { WW } from '../../dominio/comun/constantes.js';
 import { ease, easeIn } from '../../dominio/comun/util.js';
 import { inicioDelMapa } from '../../dominio/mundos/mapa.js';
-import { ATERRIZA, limiteDeNave } from '../../dominio/partida/abordar.js';
+import { ATERRIZA } from '../../dominio/partida/abordar.js';
 import { ENVC } from './escenario.js';
 import { drawSmith } from './objetos.js';
 import { SLOTC } from '../graficos/figuras.js';
+import { textoDelPortal } from '../hud/bajar/viewmodel.js';
 import { posOf } from '../partida/actualizar.js';
 import { G, INTRO_FX, PART, introAge, setShake } from '../partida/estado.js';
 import { cx } from '../partida/lienzo.js';
@@ -72,10 +73,10 @@ function shipPose(a, LX, LY) {
   }
   return { y, ramp, thr };
 }
-function textoSubir(et) {
-  const limite = limiteDeNave({ herrero: G.sm, portal: G.pt, jugadores: G.pl.filter((st) => !st[15]).length });
-  return Number.isFinite(limite) ? `Suban a la nave · ${Math.max(0, Math.ceil(limite - et))} s` : 'Sube cuando quieras';
-}
+const textoSubir = (falta) => (falta >= 0 ? `Suban a la nave · ${Math.ceil(falta)} s` : 'Sube cuando quieras');
+const A_BORDO = 4096;
+export const textoPortal = ({ pl, nm }) =>
+  textoDelPortal(pl.flatMap((st, i) => (st[14] & A_BORDO && !st[15] ? [String(nm[i]).slice(0, 16)] : [])));
 export function drawShipFx(t) {
   const a = introAge(),
     LX = WW / 2,
@@ -121,7 +122,7 @@ export function drawShipFx(t) {
   if (G.sm) drawSmith(G.sm[0], G.sm[1], t);
   const e = G.ex;
   if (e) {
-    const [ex, ey, et, go] = e;
+    const [ex, ey, et, go, falta] = e;
     let y,
       ramp = 0,
       thr = 1;
@@ -149,7 +150,7 @@ export function drawShipFx(t) {
       cx.fillStyle = '#4ade80';
       cx.font = '700 18px "Chakra Petch",sans-serif';
       cx.textAlign = 'center';
-      cx.fillText(aterrizo ? textoSubir(et) : `La nave llega en ${Math.ceil(ATERRIZA - et)} s`, ex, ey + 270);
+      cx.fillText(aterrizo ? textoSubir(falta) : `La nave llega en ${Math.ceil(ATERRIZA - et)} s`, ex, ey + 270);
     }
     if (et >= 0 || go >= 0) drawShip(ex, y, 1.6, ramp, t, thr);
   }

@@ -12,6 +12,7 @@ import { iniciarCombinaciones } from './presentacion/hud/combinaciones/vista.js'
 import { iniciarDescripcion } from './presentacion/hud/descripcion/vista.js';
 import { iniciarEleccion } from './presentacion/hud/eleccion/vista.js';
 import { iniciarEspectador } from './presentacion/hud/espectador/vista.js';
+import { iniciarBajar } from './presentacion/hud/bajar/vista.js';
 import { iniciarSubir } from './presentacion/hud/subir/vista.js';
 import { iniciarBolsa } from './presentacion/hud/inventario/vista.js';
 import { iniciarTiendaPartida } from './presentacion/hud/tienda/vista.js';
@@ -49,6 +50,7 @@ iniciarBolsa();
 iniciarTiendaPartida();
 iniciarEleccion();
 iniciarSubir();
+iniciarBajar();
 iniciarEspectador();
 iniciarCombinaciones();
 iniciarSalida();

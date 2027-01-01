@@ -179,6 +179,7 @@ export function enterCata(h) {
     P.x = WW / 2 + Math.cos(a) * 90;
     P.y = WH - 260 + Math.sin(a) * 90;
     P.bd = 0;
+    P.yaBajo = 0;
     if (P.dead) {
       P.dead = 0;
     }

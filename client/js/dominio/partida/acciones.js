@@ -5,7 +5,7 @@ import { DIF } from '../mundos/dificultad.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { kindLo, mkIt } from '../objetos/equipo.js';
 import { POT } from '../objetos/pociones.js';
-import { abordar } from './abordar.js';
+import { abordar, bajar } from './abordar.js';
 import { usePot } from './dano.js';
 import { gastar } from './desgaste.js';
 import { alGastarEnergia, parteDeCostoEnVida } from './efectos-objetos.js';
@@ -76,6 +76,10 @@ export function hostActions(P, s) {
     }
     if (k === 's') {
       abordar(H, P);
+      continue;
+    }
+    if (k === 'n') {
+      bajar(H, P);
       continue;
     }
     if (P.dead || P.left || !['b', 'q', 'w', 'e', 'r'].includes(k)) continue;

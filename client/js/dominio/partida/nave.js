@@ -1,4 +1,4 @@
-import { ATERRIZA, abordar, limiteDeNave } from './abordar.js';
+import { ATERRIZA, abordar, faltaParaDespegar } from './abordar.js';
 import { endHost, enterCata } from './crear.js';
 
 // Nave de extracción (y portal a la Catacumba) tras vencer al jefe final. Devuelve true si la misión cambió o terminó.
@@ -16,8 +16,8 @@ export function pasoNave(h, dt) {
           return true;
         }
       }
-      const limite = limiteDeNave({ herrero: h.sm, portal: h.pt, jugadores: h.pl.filter((P) => !P.left).length });
-      if (al.every((P) => P.bd) || e.t > limite) e.go = e.t;
+      e.listos = al.every((P) => P.bd) ? (e.listos || 0) + dt : 0;
+      if (faltaParaDespegar(h) <= 0) e.go = e.t;
     }
     if (e.go && e.t - e.go > 1.8) {
       endHost(1);
