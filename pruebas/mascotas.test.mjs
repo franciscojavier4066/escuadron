@@ -30,6 +30,9 @@ import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { cobrarMision } from '../client/js/dominio/perfil/recompensas.js';
 import { deHuevo } from '../client/js/presentacion/hud/registro/textos.js';
 import { crearRegistroVM } from '../client/js/presentacion/hud/registro/viewmodel.js';
+import { crearBolsaVM } from '../client/js/presentacion/hud/inventario/viewmodel.js';
+import { mascotaHtml } from '../client/js/presentacion/menu/equipo/mascota.js';
+import { crearEquipoVM } from '../client/js/presentacion/menu/equipo/viewmodel.js';
 import { crearMascotasVM } from '../client/js/presentacion/menu/mascotas/viewmodel.js';
 import { vistaResumen } from '../client/js/presentacion/resumen/viewmodel.js';
 import { jugador, partida, semilla, siempre } from './ayudas.mjs';
@@ -278,4 +281,18 @@ test('el aviso grande del huevo cabe en un renglón del celular', () => {
       const { corto } = deHuevo({ mascota, jugador });
       assert.ok(corto.length <= 32, corto);
     }
+});
+
+test('Equipo e inventario de la partida muestran la mascota que llevas', () => {
+  const equipo = (p) => crearEquipoVM({ leer: () => p, guardar() {} }).estado().mascota;
+  assert.equal(equipo(normProf({})), null);
+  assert.equal(equipo(con('ceniza', {}, { masc: { tiene: { ceniza: { nv: 2, com: 50 } }, lleva: '' } })), null);
+  const suya = equipo(con('peste', { nv: 3 }));
+  assert.deepEqual([suya.mundo, suya.nivel, suya.conHambre], ['peste', 3, false]);
+  assert.equal(equipo(con('peste', { com: 0 })).conHambre, true);
+  assert.match(mascotaHtml(null), /^$/);
+  const bolsa = (mascota) =>
+    crearBolsaVM({ leer: () => con('peste'), leerMision: () => ({ botin: [], heroe: 'mago', mascota }) }).estado().mascota;
+  assert.equal(bolsa(null), null); // en Enfrentamiento, o si se quedó en casa
+  assert.equal(bolsa({ M: MASCOTAS[lugar('glaciar')], nivel: 4 }).mundo, 'glaciar');
 });

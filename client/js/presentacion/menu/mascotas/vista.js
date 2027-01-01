@@ -3,6 +3,7 @@ import { $ } from '../../comun/dom.js';
 import { alimentoImg, gemaImg, huevoImg, mascotaImg } from '../../graficos/mascotas-sprites.js';
 import { mostrarMensaje } from '../mensaje.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
+import { irA } from '../pestanas/vista.js';
 import { suerteHtml } from './suerte.js';
 import { crearMascotasVM } from './viewmodel.js';
 
@@ -28,6 +29,11 @@ export function pintarMascotas() {
   const s = vm.estado();
   $('mascotas').innerHTML =
     `${despensaHtml(s)}${suerteHtml(s.suerte, s.objetos)}<div class="mag">${s.fichas.map((f) => HTML[f.estado](f)).join('')}</div>`;
+}
+// Abre la sección Héroe justo en las mascotas.
+export function verMascotas() {
+  irA('heroe');
+  $('mascotas').parentElement.scrollIntoView();
 }
 export function iniciarMascotas() {
   alPulsar('mascotas', {
