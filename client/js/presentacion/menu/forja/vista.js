@@ -4,6 +4,7 @@ import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { SUERTE_PIEDRA } from '../suerte-piedra.js';
 import { mostrarMensaje } from '../mensaje.js';
 import { alCambiarPerfil, perfil } from '../perfil.js';
+import { iniciarAvisoForja, mirarPieza } from './aviso.js';
 import { crearForjaVM } from './viewmodel.js';
 
 const vm = crearForjaVM(perfil);
@@ -12,7 +13,7 @@ const piezasHtml = (piezas, costo, material, estilo = '') =>
   `<div class="fl">${piezas
     .map(
       ({ it, rol, yaLaTiene, falta, sePuede }) =>
-        `<button type="button" data-forja="${it.id}" ${estilo}${sePuede ? '' : 'disabled'} title="${it.n} · ${it.d}${rol ? ' · solo ' + rol : ''}">${itemSvg(it, 34)}<span>${it.n}</span><i>${yaLaTiene ? '✓ Ya la tienes' : `${costo.material} ${material} + ${costo.oro} oro`}</i>${falta ? `<i class="falta">Te falta: ${falta}</i>` : ''}</button>`,
+        `<button type="button" data-forja="${it.id}" class="${sePuede ? '' : 'no'}" ${estilo}title="${it.n} · ${it.d}${rol ? ' · solo ' + rol : ''}">${itemSvg(it, 34)}<span>${it.n}</span><i>${yaLaTiene ? '✓ Ya la tienes' : `${costo.material} ${material} + ${costo.oro} oro`}</i>${falta ? `<i class="falta">Te falta: ${falta}</i>` : ''}</button>`,
     )
     .join('')}</div>`;
 const dragonHtml = ({ tengo, piezas, costo }, oro) =>
@@ -35,11 +36,8 @@ export function pintarForja() {
 export function iniciarForja() {
   alPulsar('forja', {
     fundir: (i) => mostrarMensaje(vm.fundir(+i)),
-    forja: (id) => {
-      const mensaje = vm.forjar(id);
-      if (!mensaje) return;
-      mostrarMensaje(mensaje);
-    },
+    forja: mirarPieza,
   });
+  iniciarAvisoForja(vm);
   alCambiarPerfil(pintarForja);
 }

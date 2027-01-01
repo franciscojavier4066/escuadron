@@ -159,6 +159,30 @@ test('forja: cada pieza forjada sube 30 % la siguiente de su set, no las del otr
   assert.deepEqual(normProf({ fj: { dragon: -3, otro: 9 } }).fj, { hielo: 0, dragon: 0 });
 });
 
+test('forja: mirar una pieza enseña lo que da y no gasta; solo «Forjar» cobra', () => {
+  const { p, puerto } = conPerfil({ esc: 10, gold: 1500, role: 'tanque' }),
+    vm = crearForjaVM(puerto);
+  vm.mirar('despada');
+  const s = vm.elegida();
+  assert.deepEqual([s.sePuede, s.sirve, s.rol, s.set.tengo], [true, false, 'Luchador', 0]);
+  assert.deepEqual(
+    s.costo.map((c) => [c.cuesta, c.tengo, c.alcanza]),
+    [
+      [10, 10, true],
+      [1500, 1500, true],
+    ],
+  );
+  // 80 de la espada y 21 del extra de su set.
+  assert.equal(s.estadisticas.find((e) => e.n === 'Ataque').valor, '+101');
+  vm.soltar();
+  assert.deepEqual([vm.elegida(), vm.forjarElegida(), p.esc, p.gold, p.items, puerto.guardados], [null, '', 10, 1500, {}, 0]);
+  vm.mirar('despada');
+  assert.match(vm.forjarElegida(), /^Forjaste Colmillo de dragón/);
+  assert.deepEqual([vm.elegida(), p.esc, p.gold, p.items.despada, puerto.guardados], [null, 0, 0, 1, 1]);
+  vm.mirar('dcasco');
+  assert.deepEqual([vm.elegida().sePuede, vm.elegida().set.tengo], [false, 1]);
+});
+
 test('forja: con los materiales pero sin oro no forja ni cobra', () => {
   const { p, puerto } = conPerfil({ pie: 10, gold: 1499 }),
     vm = crearForjaVM(puerto),

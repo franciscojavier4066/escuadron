@@ -1,4 +1,4 @@
-/* Piedras de dragón en la Forja, y el aviso antes de colocar, quitar o limpiar. */
+/* Piedras de dragón en la Forja, y los avisos del menú que preguntan antes de gastar (.aviso-menu). */
 #piedras {
   margin-top: 14px;
 }
@@ -79,7 +79,7 @@
   filter: brightness(1.25);
 }
 
-#avisoPiedra {
+.aviso-menu {
   position: fixed;
   inset: 0;
   z-index: 62;
@@ -89,7 +89,7 @@
   padding: 12px;
   background: #02040ad9;
 }
-#avisoPiedra[hidden] {
+.aviso-menu[hidden] {
   display: none;
 }
 .ap-caja {

@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="estilos/efectividad.css">
 <link rel="stylesheet" href="estilos/herrero.css">
 <link rel="stylesheet" href="estilos/piedras.css">
+<link rel="stylesheet" href="estilos/forja.css">
 <link rel="stylesheet" href="estilos/rayos.css">
 <link rel="stylesheet" href="estilos/tactil-menu.css">
 <link rel="stylesheet" href="estilos/tactil.css">
@@ -148,7 +149,7 @@
  <section class="wrap" data-pestana="forja" hidden>
   <div class="box">
    <h3>Forja <button type="button" class="que" data-que="forja" aria-label="¿Para qué sirve la Forja?">?</button></h3>
-   <p class="sub">Cada pieza cuesta oro y 10 materiales que sueltan los jefes. La primera de cada set pide 1500 de oro y cada una que forjas sube 30 % la siguiente. Toca la pieza que quieras.</p>
+   <p class="sub">Cada pieza cuesta oro y 10 materiales que sueltan los jefes. La primera de cada set pide 1500 de oro y cada una que forjas sube 30 % la siguiente. Toca una pieza para ver qué da; nada se gasta hasta que pulses «Forjar».</p>
    <div class="fgrid" id="forja"></div>
    <div id="piedras"></div>
   </div>
@@ -172,7 +173,8 @@
  </div>
 </div>
 
-<div id="avisoPiedra" role="dialog" aria-modal="true" aria-labelledby="avisoPiedraT" hidden></div>
+<div id="avisoForja" class="aviso-menu" role="dialog" aria-modal="true" aria-labelledby="avisoForjaT" hidden></div>
+<div id="avisoPiedra" class="aviso-menu" role="dialog" aria-modal="true" aria-labelledby="avisoPiedraT" hidden></div>
 <div id="subida" role="dialog" aria-modal="true" aria-labelledby="subidaT" tabindex="-1" hidden></div>
 <div id="rec" role="dialog" aria-label="Guía"><div id="recHueco"></div><div id="recTarjeta"></div></div>
 <div class="hud" id="team"></div>
