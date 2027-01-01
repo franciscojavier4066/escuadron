@@ -3,7 +3,7 @@ import { ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { oroPorRepetido } from '../../../dominio/objetos/precios.js';
 import { segunCalidad } from '../../../dominio/objetos/segun-calidad.js';
 import { mascotaPuesta } from '../../menu/equipo/mascota.js';
-import { aspectoPerfil, casillasEquipo } from '../../menu/equipo/viewmodel.js';
+import { aspectoPerfil, casillasEquipo, rayosPerfil } from '../../menu/equipo/viewmodel.js';
 
 const ESPACIOS = 16;
 
@@ -42,6 +42,7 @@ export function crearBolsaVM({ leer, leerMision }) {
         nivel: m.nivel || 1,
         heroe: m.heroe,
         aspecto: aspectoPerfil(p, m.piezas),
+        rayos: rayosPerfil(p, m.piezas),
         mascota: m.mascota ? mascotaPuesta(m.mascota.M, m.mascota.nivel) : null,
         casillas: casillasEquipo(p, m.nivel || 1, m.desgaste),
         botin,

@@ -3,6 +3,7 @@ import { cx } from '../partida/lienzo.js';
 import { componerHeroe } from './heroe/componer.js';
 import { FIGURA } from './heroe/figuras.js';
 import { pCanvas } from './pixel.js';
+import { rayosHtml } from './rayos/rayos.js';
 
 // El dibujo del héroe con lo que lleva puesto. Lo usan el menú, la partida y los compañeros de sala.
 const TOPE = 60; // equipos distintos que se guardan ya dibujados
@@ -28,6 +29,9 @@ export const heroImg = (id, s = 1.6, aspecto = SIN_EQUIPO) => {
   d.url ||= poseLista(d, 'quieto').toDataURL();
   return `<img src="${d.url}" width="${lado}" height="${lado}" alt="" style="image-rendering:pixelated;vertical-align:middle">`;
 };
+// El mismo dibujo con los rayos de sus piezas y piedras desde +7 (`rayos`: ver dominio/objetos/rayos.js).
+export const heroImgConRayos = (id, s, aspecto, rayos) =>
+  `<span class="con-rayos">${heroImg(id, s, aspecto)}${rayosHtml(rayos, s)}</span>`;
 function poseDe(o) {
   if (o.hide) return 'sinArma';
   if (o.atk) return 'ataque';
