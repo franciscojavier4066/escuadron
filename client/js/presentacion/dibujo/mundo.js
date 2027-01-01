@@ -28,6 +28,7 @@ import { dibujarPistaReliquia, dibujarReliquia, dibujarReliquiaMinimapa } from '
 import { dibujarRumbo, dibujarRumboMinimapa } from './rumbo.js';
 import { dibujarSellosLlevados, dibujarSellosMinimapa, dibujarSueloSellos } from './sellos.js';
 import { dibujarAmenazas } from './amenazas.js';
+import { dibujarRastreador } from './rastreador.js';
 import { dibujarFlechasFranco, dibujarFrancosMinimapa, dibujarLaseres, dibujarRifles } from './francotiradores.js';
 import { dibujarCaida, dibujarMeteoritoMinimapa, dibujarSueloMeteorito, meteoritosDe } from './meteorito.js';
 import { dibujarDisparosTorres, dibujarEstructuras, dibujarFlechasVigilia, dibujarVigiliaMinimapa } from './vigilia.js';
@@ -605,6 +606,7 @@ export function drawWorld(t, dt) {
     });
     deadArrows(pu);
     dibujarPistaReliquia(pu);
+    dibujarRastreador(pu);
     dibujarAmenazas(pu);
     dibujarFlechasFranco(pu);
     dibujarFlechasVigilia(pu);

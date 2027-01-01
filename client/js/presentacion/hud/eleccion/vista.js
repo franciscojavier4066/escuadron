@@ -16,7 +16,7 @@ const vm = crearEleccionVM({
 export const eligiendoPasiva = vm.hayOferta;
 
 const opcionHtml = (o, n) =>
-  `<button type="button" class="svk ${o.riesgo ? 'peligro' : ''}" data-sv="${n}" style="--c:${o.c}"><kbd>${n + 1}</kbd>${o.evolucion == null ? SVI[o.i] : ICONOS_EVOLUCION[o.evolucion]}<b>${o.n}</b><small class="svl">${o.nota}</small>${o.riesgo ? `<em class="riesgo">⚠ Riesgo alto</em><small class="svp">${o.riesgo}</small>` : ''}<small>${o.d}</small></button>`;
+  `<button type="button" class="svk ${o.riesgo ? 'peligro' : ''}" data-sv="${n}" style="--c:${o.c}"><kbd>${n + 1}</kbd>${o.evolucion == null ? SVI[o.i] : ICONOS_EVOLUCION[o.evolucion]}<b>${o.n}</b><small class="svl">${o.nota}</small>${o.combina ? `<em class="combina">➶ Combina con ${o.combina}</em>` : ''}${o.riesgo ? `<em class="riesgo">⚠ Riesgo alto</em><small class="svp">${o.riesgo}</small>` : ''}<small>${o.d}</small></button>`;
 
 const teclas = (n) => ['1', '1 2', '1 2 3'][n - 1];
 const ofertaHtml = ({ segundos, opciones, evolucion, porTiempo }) =>

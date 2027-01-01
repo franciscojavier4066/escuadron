@@ -2,20 +2,22 @@ import { MATERIALES } from '../../../dominio/mundos/materiales.js';
 import { DSET, HSET, ITEM, ROLN } from '../../../dominio/objetos/catalogo.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { COSTO_FORJA, faltaParaForjar, forjarPieza, fundirEnPiel, oroForja } from '../../../dominio/perfil/arsenal.js';
+import { detallePieza } from './detalle.js';
 
 // «8 escamas y 300 de oro», o vacío si no falta nada.
 const textoFalta = ({ material, oro }, set) =>
   [material && `${material} ${SETS[set].matn}`, oro && `${oro} de oro`].filter(Boolean).join(' y ');
 
 export function crearForjaVM({ leer, guardar }) {
+  let elegida = ''; // la pieza que se está mirando antes de decidir
   const costo = (p, set) => ({ material: COSTO_FORJA.material, oro: oroForja(p, set) });
-  const piezas = (p, ids) =>
-    ids.map((id) => {
-      const it = ITEM[id],
-        yaLaTiene = !!p.items[id],
-        falta = yaLaTiene ? '' : textoFalta(faltaParaForjar(p, it.set), it.set);
-      return { it, rol: it.rol ? ROLN[it.rol] : '', yaLaTiene, falta, sePuede: !yaLaTiene && !falta };
-    });
+  const pieza = (p, id) => {
+    const it = ITEM[id],
+      yaLaTiene = !!p.items[id],
+      falta = yaLaTiene ? '' : textoFalta(faltaParaForjar(p, it.set), it.set);
+    return { it, rol: it.rol ? ROLN[it.rol] : '', yaLaTiene, falta, sePuede: !yaLaTiene && !falta };
+  };
+  const piezas = (p, ids) => ids.map((id) => pieza(p, id));
   return {
     estado() {
       const p = leer(),
@@ -33,6 +35,19 @@ export function crearForjaVM({ leer, guardar }) {
       if (!fundirEnPiel(leer(), i)) return `Necesitas ${M.cuesta} ${M.varios} para hacer 1 piel de hielo.`;
       guardar();
       return `Fundiste ${M.cuesta} ${M.varios} en 1 piel de hielo. Ya tienes ${leer().pie}.`;
+    },
+    // Mirar una pieza enseña lo que da y lo que cuesta, sin gastar nada.
+    mirar(id) {
+      elegida = ITEM[id]?.set ? id : '';
+    },
+    soltar() {
+      elegida = '';
+    },
+    elegida: () => (elegida ? { ...pieza(leer(), elegida), ...detallePieza(leer(), elegida) } : null),
+    forjarElegida() {
+      const id = elegida;
+      elegida = '';
+      return this.forjar(id);
     },
     forjar(id) {
       const p = leer(),

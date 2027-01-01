@@ -2,16 +2,21 @@ import { EVOLUCIONES, recetaDeOferta } from '../../../dominio/partida/evolucione
 import { primeraSinRiesgo } from '../../../dominio/partida/eleccion.js';
 import { textoPacto } from '../../../dominio/partida/pacto.js';
 import { SVP } from '../../../dominio/partida/pasivas-catalogo.js';
+import { seCombinaCon } from '../../../dominio/partida/refuerzos/rastreador.js';
 
+const RASTREADORA = SVP.findIndex((s) => s.id === 'rastreador');
 // Una opción de la oferta: una pasiva o, si todas están al máximo, una evolución.
-function opcion(i, niveles) {
+function opcion(i, p, niveles) {
   const R = recetaDeOferta(i);
   if (R) return { i, evolucion: R.u, ...EVOLUCIONES[R.u], nota: `${SVP[R.a].n} + ${SVP[R.b].n}` };
-  const nivel = (niveles[i] || 0) + 1;
+  const nivel = (niveles[i] || 0) + 1,
+    // La Flecha Rastreadora dice con cuál de las tuyas se junta, pero no qué sale.
+    pareja = niveles[RASTREADORA] ? seCombinaCon(p, i) : null;
   return {
     i,
     ...SVP[i],
     nota: nivel > 1 ? 'Nivel ' + nivel : 'Nueva',
+    combina: pareja == null ? '' : SVP[pareja].n,
     riesgo: SVP[i].riesgo ? textoPacto(nivel) : '',
   };
 }
@@ -31,7 +36,7 @@ export function crearEleccionVM({ leer, enviar }) {
         segundos: Math.ceil(p.tiempo), // 0: sin límite, el juego está en pausa
         evolucion: !!recetaDeOferta(enPantalla.oferta[0]),
         porTiempo: primeraSinRiesgo(enPantalla.oferta), // la que le toca si no contesta
-        opciones: enPantalla.oferta.map((i) => opcion(i, niveles)),
+        opciones: enPantalla.oferta.map((i) => opcion(i, p, niveles)),
       };
     },
     elegir(n) {
