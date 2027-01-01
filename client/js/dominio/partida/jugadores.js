@@ -89,8 +89,8 @@ export function pasoJugador(h, P, dt) {
   if (P.hset >= 10 && P.bf.lag > 0) P.bf.lag = 0;
   pasoAgua(h, P, dt);
   if (P.dset >= 6) P.ips.add('quemar');
-  P.gs = {};
-  if (P.lvl >= GEMLV) for (const x of P.it || []) if (x.g && x.lv <= P.lvl) P.gs[x.g] = (P.gs[x.g] || 0) + 1;
+  P.gs = {}; // lo que suman sus piedras de cada tipo: { fu: 0.17 } es +17 % de daño
+  if (P.lvl >= GEMLV) for (const x of P.it || []) if (x.g && x.lv <= P.lvl) P.gs[x.g.k] = (P.gs[x.g.k] || 0) + x.g.da;
   if (P.ips.has('escudo') && !P.dead) {
     P.ast = (P.ast ?? 12) - dt;
     if (P.ast <= 0) {

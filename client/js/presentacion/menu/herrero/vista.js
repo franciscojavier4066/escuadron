@@ -7,7 +7,7 @@ import { $ } from '../../comun/dom.js';
 import { tactil } from '../../comun/tactil.js';
 import { toast } from '../../comun/toast.js';
 import { abrirVentana } from '../../comun/ventana.js';
-import { matSvg } from '../../graficos/iconos.js';
+import { gemSvg, matSvg } from '../../graficos/iconos.js';
 import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { G, done, idx } from '../../partida/estado.js';
 import { sfx } from '../../sonido/efectos.js';
@@ -39,7 +39,7 @@ const pideHtml = (alcanza, html) => `<span class="${alcanza ? 'si' : 'no'}">${al
 const cambioHtml = (c, hayMejora) =>
   `<tr class="${c.cambia ? 'sube' : ''}"><th>${c.n}</th><td>${c.antes}</td>${hayMejora ? (c.cambia ? `<td>→ <b>${c.despues}</b></td><td><em>${c.diferencia}</em></td>` : '<td colspan="2">no cambia</td>') : ''}</tr>`;
 const suerteHtml = (o) =>
-  `<p class="smsuerte"><b>${o.siguiente.exito} %</b> de éxito${o.siFalla == null ? '' : `<small>Si falla, baja a +${o.siFalla} y pierdes el oro y los materiales. El objeto no se pierde.</small>`}</p>`;
+  `<p class="smsuerte"><b>${o.siguiente.exito} %</b> de éxito${o.siFalla == null ? '' : `<small>Si falla, baja a +${o.siFalla} y pierdes el oro y los materiales. ${o.gema ? 'La piedra' : 'El objeto'} no se pierde.</small>`}</p>`;
 const mejoraHtml = (id, s) =>
   `<div class="smpide">${pideHtml(s.oro.alcanza, s.oro.pide + ' de oro')}${s.materiales.map((m) => pideHtml(m.alcanza, `${matSvg(m.i, 14)} ${m.n} ${m.hay}/${m.pide}`)).join('')}</div>${s.sePuede ? `<button type="button" class="btn pri smgrande" data-smup="${id}">Mejorar a +${s.nivel} · ${s.exito} %</button>` : `<p class="smfalta">${s.falta}</p>`}`;
 const repararHtml = (o) =>
@@ -52,11 +52,17 @@ const conseguirHtml = (lista) =>
     : '';
 const panelHtml = (o) =>
   o
-    ? `<h3>${o.it.n}${o.nivel ? ` <span>+${o.nivel}</span>` : ''}</h3><small>Nv ${o.it.lv} · ${o.tipo}${o.equipado ? ' · equipado' : ''}</small>${repararHtml(o)}<table class="smcambios">${o.cambios.map((c) => cambioHtml(c, !!o.siguiente)).join('')}</table>${o.siguiente ? suerteHtml(o) + mejoraHtml(o.it.id, o.siguiente) : '<p class="smfalta">Ya está en el nivel máximo.</p>'}`
-    : `<p class="in">Arrastra un objeto a la casilla del yunque, o ${tactil() ? 'tócalo' : 'haz clic en él'}, para ver cuánto sube.</p><p class="in">Cada nivel, hasta +9, le da +7 % a sus estadísticas. También puedes reparar aquí lo que se gastó.</p>`;
+    ? `<h3>${o.n}${o.nivel ? ` <span>+${o.nivel}</span>` : ''}</h3><small>${o.detalle}</small>${repararHtml(o)}<table class="smcambios">${o.cambios.map((c) => cambioHtml(c, !!o.siguiente)).join('')}</table>${o.siguiente ? suerteHtml(o) + mejoraHtml(o.ref, o.siguiente) : '<p class="smfalta">Ya está en el nivel máximo.</p>'}`
+    : `<p class="in">Arrastra un objeto a la casilla del yunque, o ${tactil() ? 'tócalo' : 'haz clic en él'}, para ver cuánto sube.</p><p class="in">Cada nivel, hasta +9, le da +7 % a sus estadísticas; a una piedra, +1 % a su efecto (+0.1 % a la de energía). También puedes reparar aquí lo que se gastó.</p>`;
 
 const objetoHtml = ({ ficha: f, siguiente }, elegido) =>
   `<button type="button" class="ig ${f.equipado ? 'eq' : ''} ${f.id === elegido ? 'sel' : ''} ${claseEfectividad(f.estado)} ${siguiente?.sePuede ? 'listo' : ''}" style="--ic:${f.calidad?.c ?? f.it.col}" data-smpon="${f.id}" data-arrastra="${f.id}" title="${f.it.n}${f.mejora ? ' +' + f.mejora : ''} · ${f.tipo} · Nivel ${f.it.lv}${f.equipado ? ' · equipado' : ''}${siguiente?.sePuede ? ' · se puede mejorar' : ''}">${itemSvg(f.it, 38)}<i>Nv ${f.it.lv}</i>${f.mejora ? `<em>+${f.mejora}</em>` : ''}${f.equipado ? '<b>✔</b>' : ''}${barraEfectividad(f)}</button>`;
+const piedraHtml = (o, elegido) =>
+  `<button type="button" class="ig ${o.ref === elegido ? 'sel' : ''} ${o.siguiente?.sePuede ? 'listo' : ''}" style="--ic:${o.c}" data-smpon="${o.ref}" data-arrastra="${o.ref}" title="${o.n}${o.nivel ? ' +' + o.nivel : ''} · ${o.detalle}${o.siguiente?.sePuede ? ' · se puede mejorar' : ''}">${gemSvg(o.gema, 34)}${o.nivel ? `<em>+${o.nivel}</em>` : ''}${o.en ? `<span class="fr-en">${itemSvg(o.en, 18)}</span>` : o.tengo > 1 ? `<i>×${o.tengo}</i>` : ''}</button>`;
+const piedrasHtml = (piedras, elegido) =>
+  piedras.length
+    ? `<h4 class="fr-sep">Tus piedras de dragón</h4><div class="igrid">${piedras.map((o) => piedraHtml(o, elegido)).join('')}</div>`
+    : '';
 const oroHtml = (o) =>
   `<span>Oro: <b>${o.total}</b>${o.deLaMision ? ` <small>(${o.guardado} guardado + ${o.deLaMision} de esta misión)</small>` : ''}</span>`;
 
@@ -65,7 +71,7 @@ function pintar() {
     bajado = document.querySelector('.fr-objetos')?.scrollTop ?? 0;
   abrirVentana(
     TITULO,
-    `<div class="smh">${oroHtml(s.oro)}${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje && !s.resultado ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="fragua"><div class="fr-objetos"><h4>Tus objetos</h4>${s.objetos.length ? `<div class="igrid">${s.objetos.map((o) => objetoHtml(o, s.elegido?.it.id)).join('')}</div><small class="fr-nota">Punto verde: ya lo puedes mejorar.</small>` : '<p class="in">Aún no tienes objetos.</p>'}</div>${escenaHtml(s.elegido, s.resultado ? (s.resultado.exito ? 'alto' : 'triste') : 'quieto')}<div class="fr-panel">${panelHtml(s.elegido)}${conseguirHtml(s.porConseguir)}</div>${s.resultado ? resultadoHtml(s.resultado) : ''}</div>`,
+    `<div class="smh">${oroHtml(s.oro)}${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje && !s.resultado ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="fragua"><div class="fr-objetos"><h4>Tus objetos</h4>${s.objetos.length ? `<div class="igrid">${s.objetos.map((o) => objetoHtml(o, s.elegido?.ref)).join('')}</div>` : '<p class="in">Aún no tienes objetos.</p>'}${piedrasHtml(s.piedras, s.elegido?.ref)}<small class="fr-nota">Punto verde: ya lo puedes mejorar.</small></div>${escenaHtml(s.elegido, s.resultado ? (s.resultado.exito ? 'alto' : 'triste') : 'quieto')}<div class="fr-panel">${panelHtml(s.elegido)}${conseguirHtml(s.porConseguir)}</div>${s.resultado ? resultadoHtml(s.resultado) : ''}</div>`,
   );
   document.querySelector('.fr-objetos').scrollTop = bajado;
 }

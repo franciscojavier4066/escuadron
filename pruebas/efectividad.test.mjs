@@ -77,7 +77,7 @@ test('efectividad: en 0 % tampoco cuentan la pasiva, el efecto, la piedra ni el 
     hostTick(0.05);
     return [P.dset, P.ef.size, P.gs.vi || 0, P.ips.size];
   };
-  assert.deepEqual(con(1), [2, 1, 1, 1]);
+  assert.deepEqual(con(1), [2, 1, 0.08, 1]);
   assert.deepEqual(con(0), [0, 0, 0, 0]);
 });
 

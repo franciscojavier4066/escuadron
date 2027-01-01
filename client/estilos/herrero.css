@@ -34,6 +34,15 @@
 .ig.listo:has(.efe)::after {
   bottom: 8px;
 }
+#enc .fr-objetos .fr-sep {
+  margin-top: 14px;
+}
+/* El objeto que lleva puesta esa piedra. */
+.fr-en {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+}
 .fr-nota {
   color: #94a3b8;
 }

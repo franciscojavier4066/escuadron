@@ -1,8 +1,8 @@
 import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { KIND, KINDN } from '../../../dominio/objetos/equipo.js';
-import { GEMLV, GEMS, GK, SOCK } from '../../../dominio/objetos/piedras.js';
-import { alternarPieza, colocarPiedra, sacarPiedra } from '../../../dominio/perfil/arsenal.js';
+import { alternarPieza } from '../../../dominio/perfil/arsenal.js';
 import { reparar } from '../../../dominio/perfil/efectividad.js';
+import { guardadas, huecoDe } from '../../../dominio/perfil/piedras.js';
 import { SEGMENTOS, segmentoDe } from '../../../dominio/objetos/segmentos.js';
 import { crearFiltro } from '../segmentos/filtro.js';
 import { fichaObjeto } from './ficha.js';
@@ -11,11 +11,6 @@ import { fichaObjeto } from './ficha.js';
 export function crearInventarioVM({ leer, guardar }) {
   let elegido;
   const filtro = crearFiltro((f) => f.id);
-  function hueco(p, id) {
-    if (!SOCK[id]) return null;
-    const k = p.sk[id];
-    return { puesta: k ? { k, ...GEMS[k] } : null, libres: GK.filter((g) => p.gm[g] > 0).map((g) => ({ k: g, ...GEMS[g] })) };
-  }
   function alternar(id) {
     const p = leer(),
       r = alternarPieza(p, id);
@@ -35,7 +30,13 @@ export function crearInventarioVM({ leer, guardar }) {
         objetos = lista.grupos.flatMap((g) => g.objetos);
       if (!objetos.some((f) => f.id === elegido)) elegido = objetos[0]?.id;
       const f = objetos.find((x) => x.id === elegido);
-      return { ...lista, vacio: !todos.length, objetos, elegido, detalle: f ? { ...f, hueco: hueco(p, f.id) } : null };
+      return {
+        ...lista,
+        vacio: !todos.length,
+        objetos,
+        elegido,
+        detalle: f ? { ...f, hueco: huecoDe(p, f.id), piedras: guardadas(p) } : null,
+      };
     },
     alternar,
     verSegmento: filtro.elegir,
@@ -52,20 +53,12 @@ export function crearInventarioVM({ leer, guardar }) {
       elegido = id;
       return '';
     },
-    colocarPiedra(id, k) {
-      if (!colocarPiedra(leer(), id, k)) return '';
-      guardar();
-      return `Colocaste ${GEMS[k].n}: funciona desde nivel ${GEMLV}.`;
-    },
     reparar(id) {
       const r = reparar(leer(), id);
       if (r.falta) return `Te faltan ${r.falta} de oro para reparar ${ITEM[id].n}.`;
       if (!r.ok) return '';
       guardar();
       return `Reparaste ${ITEM[id].n} por ${r.costo} de oro: vuelve al 100 %.`;
-    },
-    sacarPiedra(id) {
-      if (sacarPiedra(leer(), id)) guardar();
     },
   };
 }

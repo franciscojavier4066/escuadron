@@ -1,6 +1,7 @@
 import { ITEM, ITEMS } from '../../../dominio/objetos/catalogo.js';
 import { kindTxt } from '../../../dominio/objetos/equipo.js';
 import { MATS, smCost } from '../../../dominio/objetos/mejora.js';
+import { GEMS, codigoPiedra, piedra } from '../../../dominio/objetos/piedras.js';
 import { estadoDe } from '../../../dominio/objetos/efectividad.js';
 import { costoReparar, efectividadDe } from '../../../dominio/perfil/efectividad.js';
 import {
@@ -11,6 +12,9 @@ import {
   faltaParaMejorar,
   fueraDeLaMochila,
   mejorar,
+  mejorarPiedra,
+  piedraDeRef,
+  piedrasPorMejorar,
   quedaOroDeLaMision,
   repararConHerrero,
   sinGastar,
@@ -40,6 +44,22 @@ const cambios = (p, id, de, a) =>
     cambia: Math.abs(despues - antes) > 1e-9,
   }));
 
+// Lo mismo para una piedra, que solo da una cosa.
+function cambiosPiedra(k, de, a) {
+  const [antes, despues] = [de, a].map((nivel) => piedra(codigoPiedra(k, nivel))),
+    puntos = +((despues.da - antes.da) * 100).toFixed(1);
+  return [
+    {
+      n: antes.que,
+      antes: antes.valor,
+      despues: despues.valor,
+      diferencia: `${puntos > 0 ? '+' : ''}${puntos} %`,
+      cambia: !!puntos,
+    },
+  ];
+}
+const cambiosDe = (p, { gema, ref }, de, a) => (gema ? cambiosPiedra(gema, de, a) : cambios(p, ref, de, a));
+
 // La casilla del herrero pasa por tres fases: 'elegir', 'forjando' (ya se cobró y se sabe el resultado, pero no se dice)
 // y 'resultado'. Así, cerrar la ventana a media forja no cambia la suerte ni pierde nada.
 // `leerMision` da { mid, oro, materiales, desgaste } de la partida actual, o null fuera de ella
@@ -57,22 +77,11 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
     return { oro: m.oro, materiales: m.materiales };
   }
   const perdido = () => leerMision()?.desgaste ?? {};
-  function objeto(p, it, hay) {
-    const nivel = (p.up || {})[it.id] | 0,
-      costo = smCost(nivel + 1),
-      gastado = perdido(),
-      efectividad = efectividadDe(p, it.id, gastado),
-      precio = costoReparar(p, it.id, gastado);
-    return {
-      it,
-      ficha: fichaObjeto(p, it, gastado),
-      nivel,
-      tipo: kindTxt(it.id),
-      equipado: p.lo.includes(it.id),
-      efectividad,
-      estado: estadoDe(efectividad),
-      reparar: precio ? { costo: precio, falta: Math.max(0, precio - hay.oro) } : null,
-      siguiente: costo && {
+  // Lo que pide y la suerte de la próxima mejora; null si ya está al máximo. Es igual para objetos y piedras.
+  function siguienteDe(nivel, hay) {
+    const costo = smCost(nivel + 1);
+    return (
+      costo && {
         nivel: nivel + 1,
         exito: Math.round(costo.p * 100),
         oro: { pide: costo.g, alcanza: hay.oro >= costo.g },
@@ -85,9 +94,44 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
         })),
         falta: textoFalta(faltaParaMejorar(costo, hay)),
         sePuede: alcanza(costo, hay),
-      },
+      }
+    );
+  }
+  // `ref` nombra lo que se pone en la casilla: el id de un objeto o la referencia de una piedra.
+  function objeto(p, it, hay) {
+    const nivel = (p.up || {})[it.id] | 0,
+      gastado = perdido(),
+      efectividad = efectividadDe(p, it.id, gastado),
+      precio = costoReparar(p, it.id, gastado),
+      ficha = fichaObjeto(p, it, gastado),
+      equipado = p.lo.includes(it.id);
+    return {
+      ref: it.id,
+      it,
+      n: it.n,
+      c: ficha.calidad?.c ?? it.col,
+      detalle: `Nv ${it.lv} · ${kindTxt(it.id)}${equipado ? ' · equipado' : ''}`,
+      ficha,
+      nivel,
+      efectividad,
+      estado: estadoDe(efectividad),
+      reparar: precio ? { costo: precio, falta: Math.max(0, precio - hay.oro) } : null,
+      siguiente: siguienteDe(nivel, hay),
     };
   }
+  const piedraVista = ({ ref, piedra: g, en, tengo }, hay) => ({
+    ref,
+    gema: g.k,
+    n: GEMS[g.k].n,
+    c: g.c,
+    detalle: en ? `Puesta en ${ITEM[en].n}` : `Guardada${tengo > 1 ? ` · tienes ${tengo} iguales y mejoras una` : ''}`,
+    en: en ? ITEM[en] : null,
+    tengo,
+    nivel: g.nivel,
+    reparar: null,
+    siguiente: siguienteDe(g.nivel, hay),
+  });
+  const existe = (p, ref) => !!p.items[ref] || !!piedraDeRef(p, ref);
   return {
     estado() {
       const p = leer(),
@@ -96,20 +140,22 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
         objetos = ITEMS.filter((it) => p.items[it.id])
           .sort((a, b) => p.lo.includes(b.id) - p.lo.includes(a.id) || b.lv - a.lv)
           .map((it) => objeto(p, it, hay)),
-        puesto = objetos.find((o) => o.it.id === elegido) ?? null;
+        piedras = piedrasPorMejorar(p).map((x) => piedraVista(x, hay)),
+        puesto = [...objetos, ...piedras].find((o) => o.ref === elegido) ?? null;
       return {
         fase,
         mensaje,
         resultado: fase === 'resultado' ? resultado : null,
         elegido: puesto && {
           ...puesto,
-          cambios: cambios(p, elegido, puesto.nivel, puesto.siguiente?.nivel ?? puesto.nivel),
+          cambios: cambiosDe(p, puesto, puesto.nivel, puesto.siguiente?.nivel ?? puesto.nivel),
           siFalla: puesto.siguiente?.exito < 100 ? Math.max(0, puesto.nivel - 1) : null,
         },
         oro: { total: hay.oro, guardado: p.gold, deLaMision: quedaOroDeLaMision(gasto, tomado) },
         materiales: MATS.map((m, i) => ({ n: m.n, hay: hay.materiales[i] })),
-        porConseguir: porConseguir(puesto ? [puesto] : objetos, fueraDeLaMochila(p, gasto)),
+        porConseguir: porConseguir(puesto ? [puesto] : [...objetos, ...piedras], fueraDeLaMochila(p, gasto)),
         objetos,
+        piedras,
       };
     },
     // Vuelve a empezar con la casilla vacía. Si se cerró a media forja, dice cómo quedó.
@@ -119,7 +165,7 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       elegido = resultado = null;
     },
     poner(id) {
-      if (fase === 'forjando' || !leer().items[id]) return false;
+      if (fase === 'forjando' || !existe(leer(), id)) return false;
       elegido = id;
       fase = 'elegir';
       mensaje = '';
@@ -142,23 +188,26 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       return true;
     },
     // Cobra y decide en el momento; la vista llama a `revelar` cuando termina la animación.
-    mejorar(id) {
+    mejorar(ref) {
       if (fase === 'forjando') return null;
       const p = leer(),
-        antes = (p.up || {})[id] | 0,
+        g = piedraDeRef(p, ref),
+        antes = g ? g.nivel : (p.up || {})[ref] | 0,
         tomado = conseguido(),
-        r = mejorar(p, id, gasto, tomado);
+        r = g ? mejorarPiedra(p, ref, gasto, tomado) : mejorar(p, ref, gasto, tomado);
       if (!r) return null;
+      if (g) elegido = r.ref; // una piedra guardada cambia de referencia con su nivel
       guardar();
+      const cosa = g ? { gema: g.k, n: GEMS[g.k].n } : { it: ITEM[ref], n: ITEM[ref].n };
       fase = 'forjando';
       resultado = {
+        ...cosa,
         exito: r.exito,
-        it: ITEM[id],
         antes,
         nivel: r.nivel,
-        cambios: cambios(p, id, antes, r.nivel).filter((c) => c.cambia),
+        cambios: cambiosDe(p, { ...cosa, ref }, antes, r.nivel).filter((c) => c.cambia),
       };
-      mensaje = r.exito ? `✔ ¡Éxito! ${ITEM[id].n} ahora es +${r.nivel}.` : `✖ Falló. ${ITEM[id].n} bajó a +${r.nivel}.`;
+      mensaje = r.exito ? `✔ ¡Éxito! ${cosa.n} ahora es +${r.nivel}.` : `✖ Falló. ${cosa.n} bajó a +${r.nivel}.`;
       return r;
     },
     revelar() {

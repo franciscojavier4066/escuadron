@@ -119,20 +119,6 @@ test('tienda: el filtro muestra un solo tipo', () => {
   assert.ok(vm.estado().grupos.length > 5);
 });
 
-test('inventario: poner y sacar una piedra no la pierde', () => {
-  const { p, puerto } = conPerfil({ items: { filo: 1 }, gm: { fu: 1 } }),
-    vm = crearInventarioVM(puerto);
-  assert.deepEqual(
-    vm.estado().detalle.hueco.libres.map((g) => g.k),
-    ['fu'],
-  );
-  vm.colocarPiedra('filo', 'fu');
-  assert.deepEqual([p.gm.fu, vm.estado().detalle.hueco.puesta.k], [0, 'fu']);
-  assert.equal(vm.colocarPiedra('filo', 'fu'), '');
-  vm.sacarPiedra('filo');
-  assert.deepEqual([p.gm.fu, p.sk], [1, {}]);
-});
-
 test('equipo: suma solo las piezas que sirven a tu héroe y cobra los espacios', () => {
   const { p, puerto } = conPerfil({ role: 'mago', gold: 850, slots: 3, items: { filo: 1, despada: 1 }, lo: ['despada'] }),
     vm = crearEquipoVM(puerto),

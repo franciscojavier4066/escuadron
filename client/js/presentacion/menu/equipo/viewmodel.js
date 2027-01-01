@@ -2,7 +2,7 @@ import { aspectoEquipo } from '../../../dominio/objetos/aspecto.js';
 import { calidadDe } from '../../../dominio/objetos/calidad.js';
 import { ITEM, rolOk } from '../../../dominio/objetos/catalogo.js';
 import { KIND, KINDN, SLOTMAX, slotPrice } from '../../../dominio/objetos/equipo.js';
-import { GEMS } from '../../../dominio/objetos/piedras.js';
+import { piedra } from '../../../dominio/objetos/piedras.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
 import { comprarEspacio, quitarPieza } from '../../../dominio/perfil/arsenal.js';
 import { porReparar, repararPuesto } from '../../../dominio/perfil/efectividad.js';
@@ -63,7 +63,7 @@ export function crearEquipoVM({ leer, guardar }) {
         piezas = p.lo
           .map((id) => ITEM[id])
           .filter(Boolean)
-          .map((it) => ({ ...fichaObjeto(p, it), piedra: p.sk[it.id] ? { k: p.sk[it.id], ...GEMS[p.sk[it.id]] } : null }));
+          .map((it) => ({ ...fichaObjeto(p, it), piedra: piedra(p.sk[it.id]) }));
       return {
         heroe: p.role,
         aspecto: aspectoPerfil(p),

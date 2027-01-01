@@ -4,7 +4,7 @@ import { ITEM, ITEMS, rolOk } from './catalogo.js';
 import { conEfectividad, limitarEfectividad } from './efectividad.js';
 import { upS } from './mejora.js';
 import { segunCalidad } from './segun-calidad.js';
-import { GEMS } from './piedras.js';
+import { piedra } from './piedras.js';
 
 // solo un objeto de cada tipo equipado (pedido de Francisco): botas, casco, armadura y escudo
 export const KIND = {};
@@ -78,7 +78,7 @@ export function mkIt(P) {
         s: conEfectividad(s, ef),
         ps: A.ps,
         set: B.set,
-        g: GEMS[(P.lg || [])[k]] ? P.lg[k] : '',
+        g: piedra((P.lg || [])[k]),
         off: !ef || !rolOk(B.rol, P.rl),
       };
     })

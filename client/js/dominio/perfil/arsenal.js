@@ -2,7 +2,6 @@ import { MATERIALES } from '../mundos/materiales.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { SLOTMAX, equipLo, slotPrice } from '../objetos/equipo.js';
 import { BAGMAX, BAGST } from '../objetos/mejora.js';
-import { SOCK } from '../objetos/piedras.js';
 import { SETS } from '../objetos/sets.js';
 
 // Lo que el jugador puede hacer con sus objetos. Cada función cambia el perfil `p` solo si se puede
@@ -66,19 +65,6 @@ export function fundirEnPiel(p, i) {
   if (!M || !(p[M.clave] >= M.cuesta)) return false;
   p[M.clave] -= M.cuesta;
   p.pie = (p.pie || 0) + 1;
-  return true;
-}
-export function colocarPiedra(p, id, piedra) {
-  if (p.sk[id] || !(p.gm[piedra] > 0) || !SOCK[id]) return false;
-  p.gm[piedra]--;
-  p.sk[id] = piedra;
-  return true;
-}
-export function sacarPiedra(p, id) {
-  const k = p.sk[id];
-  if (!k) return false;
-  p.gm[k] = (p.gm[k] || 0) + 1;
-  delete p.sk[id];
   return true;
 }
 export const espaciosMochila = (bag) => bag.reduce((a, n) => a + Math.ceil(n / BAGST), 0);

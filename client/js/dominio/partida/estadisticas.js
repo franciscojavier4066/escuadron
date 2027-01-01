@@ -6,7 +6,6 @@ import { porPuntos } from '../heroes/puntos.js';
 import { SELLO } from '../mundos/robo.js';
 import { ITEM } from '../objetos/catalogo.js';
 import { MEJORA } from '../objetos/cofres.js';
-import { REGENERA_PIEDRA } from '../objetos/regeneracion.js';
 import { ataqueDeVoltaje, pasoDeCiclon } from './efectos-objetos.js';
 import { valorDe } from './refuerzos/catalogo.js';
 import { pasoDeBrisa, recargaDeBrisa, tenacidadFirme } from './refuerzos/defensa.js';
@@ -32,7 +31,7 @@ export function pstats(P) {
     h = (x) => (rs.has(x) ? 1 : 0);
   const maxhp = Math.round(
       (P.dset >= 3 ? 1.1 : 1) *
-        (1 + 0.08 * ((P.gs || {}).vi || 0)) *
+        (1 + (P.gs?.vi || 0)) *
         (R.hp + porPuntos(P, 'vida') + R.hpL * (l - 1) + P.up.h * MEJORA.h + sum('hp') + 40 * (fr.vida || 0)) *
         (1 + 0.06 * h('vital')),
     ),
@@ -44,7 +43,7 @@ export function pstats(P) {
       (R.atk + porPuntos(P, 'ataque') + R.atkL * (l - 1) + sum('atk')) *
       (1 + sum('dmg') + 0.15 * pa[0] + 0.06 * h('brutal') + 0.03 * (fr.fza || 0)) *
       (1 + 0.3 * mf) *
-      (1 + 0.08 * ((P.gs || {}).fu || 0)) *
+      (1 + (P.gs?.fu || 0)) *
       (P.dset >= 3 ? 1.1 : 1),
     ar:
       (R.ar + porPuntos(P, 'armadura') + 4 * (l - 1) + P.up.a * MEJORA.a + sum('ar') + tk + 15 * pa[4] + 8 * h('gruesa') + low) *
@@ -69,6 +68,6 @@ export function pstats(P) {
         (P.bf.est > 0 ? KITS.luchador.w.tenacidad : 0) +
         (P.bf.puro > 0 ? HECHIZO.purificacion.tenacidad : 0),
     ),
-    ren: sum('ren') + porPuntos(P, 'regeneracion') + REGENERA_PIEDRA * (P.gs?.en || 0),
+    ren: sum('ren') + porPuntos(P, 'regeneracion') + (P.gs?.en || 0),
   };
 }
