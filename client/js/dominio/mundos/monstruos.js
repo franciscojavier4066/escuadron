@@ -457,6 +457,9 @@ export const MON = {
     vuela: 1,
     roba: 1.5,
   },
+  // Enemigos sorpresa (sorpresas.js; cómo atacan: partida/sorpresas/). sorpresa: salen de golpe y su daño es verdadero.
+  Bo: { n: 'Bomba andante', varios: 'bombas andantes', ...HORDA, hp: 26, sp: 290, r: 13, dmg: 0, col: '#ff7a1a', sorpresa: 1 },
+  Gu: { n: 'Gusano del subsuelo', varios: 'gusanos', ...HORDA, hp: 90, sp: 0, r: 26, dmg: 0, col: '#c2577a', sorpresa: 1 },
   // Francotiradores: seis por mapa, uno distinto por mundo (francotiradores.js; cómo pelean: partida/francotirador.js).
   Fc: { n: 'Francotirador de Ceniza', ...FRANCOTIRADOR, col: '#fb923c' },
   Fp: { n: 'Francotirador de la Peste', ...FRANCOTIRADOR, col: '#a3e635' },
