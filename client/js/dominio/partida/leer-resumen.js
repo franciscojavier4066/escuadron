@@ -40,6 +40,7 @@ export function leerJugador(st = []) {
     escudo,
     caido: !!st[6],
     revivir: st[7],
+    vuelve: +st[42] || 0, // segundos que le faltan para volver solo
     oro: st[8],
     critico: st[9],
     armadura: st[10],

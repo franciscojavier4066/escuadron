@@ -107,7 +107,7 @@ export const TEXTOS = {
     lista: [
       'Cada vez que subas de nivel, gasta tu punto: pulsa la tecla de la habilidad que tenga el botón naranja encima, o haz clic en ella.',
       'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
-      'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
+      'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo; si no, vuelve solo a los 30, con poca vida.',
       'Toca los «?» que sueltan los monstruos para ganar una pasiva. Con [C] ves cuáles se combinan.',
       'Con [A] prendes o apagas el ataque básico automático: pega solo, pero llega menos lejos.',
       '[T] abre la tienda, [I] el inventario, [H] los controles y [Esc] el menú.',

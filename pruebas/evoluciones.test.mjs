@@ -171,6 +171,6 @@ test('el diccionario la oculta hasta conseguirla y la guarda en el perfil', () =
   assert.deepEqual(normProf({ comb }).comb, ['fenix']);
   const { filas, descubiertas } = vm.estado().evoluciones;
   assert.equal(descubiertas, 1);
-  assert.equal(filas.find((f) => f.descubierta).de.length, 8);
+  assert.equal(filas.find((f) => f.descubierta).de.length, 9);
   for (const x of [undefined, 0, 'x']) assert.deepEqual(vm.observarEvoluciones(x), []);
 });

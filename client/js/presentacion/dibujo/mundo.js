@@ -160,7 +160,8 @@ export function drawWorld(t, dt) {
       cx.font = '700 14px "Chakra Petch",sans-serif';
       cx.textAlign = 'center';
       cx.fillStyle = c;
-      cx.fillText('Revivir a ' + String(G.nm[i]).slice(0, 16), s[17], s[18] + 150);
+      const vuelve = s[42];
+      cx.fillText(`Revivir a ${String(G.nm[i]).slice(0, 16)}${vuelve ? ` · vuelve en ${vuelve} s` : ''}`, s[17], s[18] + 150);
     });
     dibujarSueloSellos(t);
     for (const me of meteoritosDe(G)) dibujarSueloMeteorito(me, t, dt);

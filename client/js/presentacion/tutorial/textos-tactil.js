@@ -60,7 +60,7 @@ export const TEXTOS_TACTIL = {
     lista: [
       'Al subir de nivel, toca la habilidad que brilla en naranja para gastar tu punto.',
       'Avanza hacia arriba: vence al subjefe de cada zona y al Jefe del final.',
-      'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo.',
+      'Si un compañero cae, párense todos en su círculo 5 segundos para revivirlo; si no, vuelve solo a los 30, con poca vida.',
       'Pasa sobre los «?» que sueltan los monstruos para ganar una pasiva.',
     ],
   }),

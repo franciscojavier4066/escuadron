@@ -15,6 +15,7 @@ export const REFUERZO = {
   mana: { comun: 0.02, enjambre: 0.004, roca: 0.15, vida: 0.3 }, // partes de la energía máxima; vida: lo que cura a quien no usa energía
   cazador: { alcance: 0.06, alerta: 1200 },
   pulso: { radio: 320, ayuda: 0.1, solo: 0.5, repara: 0.25 }, // solo: qué parte queda sin aliados cerca
+  retorno: { tiempo: 0.3 }, // cuánto menos tarda en volver de una caída
 };
 const LUGAR = Object.fromEntries(SVP.map((s, i) => [s.id, i]));
 

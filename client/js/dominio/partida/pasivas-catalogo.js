@@ -111,6 +111,13 @@ export const SVP = [
     d: 'Salen más enemigos y pegan mucho más a todo el equipo. A cambio, todos ganan más oro y caen más objetos.',
     riesgo: 1,
   },
+  {
+    id: 'retorno',
+    n: 'Retorno Veloz',
+    c: '#f0abfc',
+    d: 'En equipo, tardas menos en volver cuando caes: si te reviven y también si vuelves solo.',
+    equipo: 1, // solo sirve con compañeros: sin ellos el «?» no la ofrece
+  },
 ];
 export const SVE = [
   {

@@ -30,6 +30,7 @@ import { alturaSalto, enSalto } from './saltos.js';
 import { marcaVisible } from './refuerzos/visibles.js';
 import { infoPlantas } from './plantas.js';
 import { infoReliquia } from './reliquia.js';
+import { faltaParaVolver } from './revivir.js';
 import { infoRumbo } from './rumbo.js';
 import { infoSellos } from './sellos.js';
 import { infoTiempo } from './tiempo.js';
@@ -170,6 +171,7 @@ export function snap() {
         P.mtr || 0,
         infoDesgaste(P),
         infoParaMascotas(P),
+        faltaParaVolver(h, P),
       ];
     }),
     so: h.pl.map((P) =>

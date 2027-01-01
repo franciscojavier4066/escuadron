@@ -142,7 +142,7 @@ export const PARTIDA = [
     donde: ['#team'],
     titulo: 'Tu equipo',
     texto:
-      'La vida y el nivel de cada compañero. Si alguien cae, párense todos los vivos en su círculo 5 segundos para revivirlo.',
+      'La vida y el nivel de cada compañero. Si alguien cae, párense todos los vivos en su círculo 5 segundos para revivirlo; si no, vuelve solo a los 30, con poca vida.',
   },
   {
     id: 'barras',

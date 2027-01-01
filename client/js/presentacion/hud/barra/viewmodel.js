@@ -21,6 +21,8 @@ const DURACION_VIDA = 4, // segundos que dura cada poción, para llenar su botó
 const pct = (n, total) => (n / total) * 100;
 const tope = (n) => Math.min(100, n);
 
+// Si lo están reviviendo, cuánto llevan; si no, en cuánto vuelve solo.
+const caido = ({ revivir, vuelve }) => (vuelve && !revivir ? `Vuelve ${vuelve} s` : `Caído ${Math.min(100, revivir)}%`);
 const companero = (st, nombre, yo) => {
   const j = leerJugador(st);
   return {
@@ -28,7 +30,7 @@ const companero = (st, nombre, yo) => {
     yo,
     caido: j.caido,
     vida: pct(j.vida, j.vidaMax),
-    nota: j.salio ? 'Salió' : j.caido ? `Caído ${Math.min(100, j.revivir)}%` : 'Nv ' + j.nivel,
+    nota: j.salio ? 'Salió' : j.caido ? caido(j) : 'Nv ' + j.nivel,
   };
 };
 function habilidad(k, j, rol, espera, recarga) {
