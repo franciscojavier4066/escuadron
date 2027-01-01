@@ -3,7 +3,7 @@ import { oleadasDe } from '../../dominio/mundos/terreno/arena.js';
 import { CURM } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { toast } from '../comun/toast.js';
-import { FX, L, idx, setShake } from '../partida/estado.js';
+import { FX, L, idx, setShake, lejosDelOjo } from '../partida/estado.js';
 import { recibirEmpujon } from '../partida/terreno.js';
 import { sfx } from '../sonido/efectos.js';
 import { pxb } from './crear.js';
@@ -11,7 +11,7 @@ import { PAL } from './paletas.js';
 
 // Lo que pasa con el terreno del mapa. Todos los jugadores reciben los mismos avisos.
 export function eventoTerreno(k, x, y, a, b) {
-  const cerca = !L || Math.hypot(L.x - x, L.y - y) < 900;
+  const cerca = lejosDelOjo(x, y) < 900;
   if (k === 'xe') {
     if (a !== idx || !L) return;
     recibirEmpujon(x, y, b);

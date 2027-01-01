@@ -3,7 +3,7 @@ import { MON } from '../../dominio/mundos/monstruos.js';
 import { toast } from '../comun/toast.js';
 import { METEORITO, METEORITO_ROTO } from '../hud/registro/textos.js';
 import { anotar } from '../hud/registro/vista.js';
-import { FX, L, setShake } from '../partida/estado.js';
+import { FX, setShake, lejosDelOjo } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
 import { pxb } from './crear.js';
 import { PALM } from './paletas.js';
@@ -13,7 +13,7 @@ export function eventoMeteorito(k, x, y, tipo) {
   const T = METEORITOS[tipo];
   if (!T) return;
   const pal = PALM[T.id],
-    cerca = !L || Math.hypot(L.x - x, L.y - y) < 1400,
+    cerca = lejosDelOjo(x, y) < 1400,
     temblar = (s) => cerca && setShake(s);
   if (k === 'mc') {
     toast(`☄ ¡Cae un meteorito ${T.art}! Sal del círculo`, METEO.aviso);

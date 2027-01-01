@@ -9,6 +9,7 @@ import { sigueEnEscuadron } from '../../dominio/sala/escuadron.js';
 import { $ } from '../comun/dom.js';
 import { setMode } from '../comun/modo.js';
 import { ocultarDescripcion } from '../hud/descripcion/vista.js';
+import { cerrarEspectador } from '../hud/espectador/vista.js';
 import { cerrarPaneles } from '../hud/paneles.js';
 import { materialesGastados, oroGastado } from '../menu/herrero/vista.js';
 import { celebrarSubida } from '../menu/subida/vista.js';
@@ -72,6 +73,7 @@ export function toMenu() {
   pintarPanel(null);
   cerrarPaneles();
   ocultarDescripcion(); // si el ratón quedó sobre una habilidad, su texto taparía el menú
+  cerrarEspectador();
   $('over').style.display = 'none';
   $('leave').style.display = 'none';
   $('menu').style.display = '';

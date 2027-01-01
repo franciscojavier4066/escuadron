@@ -42,7 +42,25 @@ import { drawHeroSpr } from '../graficos/heroes-sprites.js';
 import { IIMG } from '../graficos/objetos-iconos.js';
 import { TITLE, drawTitleBg } from '../menu/titulo.js';
 import { posOf } from '../partida/actualizar.js';
-import { FX, G, L, MV, PART, TXT, camX, camY, idx, marker, setCamX, setCamY, setShake, shake, stars } from '../partida/estado.js';
+import {
+  FX,
+  G,
+  L,
+  MV,
+  PART,
+  TXT,
+  camX,
+  camY,
+  idx,
+  marker,
+  ojo,
+  setCamX,
+  setCamY,
+  setShake,
+  shake,
+  stars,
+} from '../partida/estado.js';
+import { pasoCamara } from '../partida/espectador.js';
 import { H2, W, cx } from '../partida/lienzo.js';
 import { FOG, reveal } from '../partida/niebla.js';
 
@@ -52,7 +70,8 @@ const MARGEN = { t: 90, b: 220 }, // lo que se ve más allá del mapa, para que 
   MARGEN_TACTIL = { t: 150, b: 90 };
 export function drawWorld(t, dt) {
   const CPAD = tactil() ? MARGEN_TACTIL : MARGEN;
-  const p = L ? { x: L.x, y: L.y } : { x: WW / 2, y: WH / 2 };
+  pasoCamara(dt);
+  const p = L ? ojo : { x: WW / 2, y: WH / 2 };
   setCamX(WW > W ? clamp(p.x - W / 2, 0, WW - W) : (WW - W) / 2);
   setCamY(WH + CPAD.t + CPAD.b > H2 ? clamp(p.y - (H2 - CPAD.b + CPAD.t) / 2, -CPAD.t, WH - H2 + CPAD.b) : (WH - H2) / 2);
   let sx = 0,

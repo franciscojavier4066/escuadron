@@ -1,7 +1,7 @@
 import { FRANCO, varianteDe } from '../../dominio/mundos/francotiradores.js';
 import { CURM } from '../../dominio/mundos/mapa.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
-import { FX, L, MV, setShake } from '../partida/estado.js';
+import { FX, MV, setShake, lejosDelOjo } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
 import { pxb } from './crear.js';
 import { PAL } from './paletas.js';
@@ -25,7 +25,7 @@ export function eventoFranco(k, x, y, a, largo) {
   FX.push({ k: 'shot', x: bx, y: by, vx: c * FRANCO.bala, vy: s * FRANCO.bala, t, m: t, c: MON[quien(x, y)].col });
   FX.push({ k: 'ring', x: bx, y: by, r: 16, c: '#ffffff', fill: 1, t: 0.1, m: 0.1 });
   pxb(bx, by, PAL.gold, 10, 220, 0.25, { dr: 3 });
-  if (L && Math.hypot(L.x - x, L.y - y) > 1300) return;
+  if (lejosDelOjo(x, y) > 1300) return;
   sfx('rifle');
   setShake(0.15);
 }

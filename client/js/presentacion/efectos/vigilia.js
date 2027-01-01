@@ -3,14 +3,14 @@ import { leerVigilia } from '../../dominio/partida/vigilia/leer.js';
 import { toast } from '../comun/toast.js';
 import { avisoVigilia } from '../hud/vigilia/viewmodel.js';
 import { anotar } from '../hud/registro/vista.js';
-import { FX, G, L, setShake } from '../partida/estado.js';
+import { FX, G, setShake, lejosDelOjo } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
 import { pxb } from './crear.js';
 import { eventoMeteorito } from './meteorito.js';
 import { PAL, PALM } from './paletas.js';
 
 const onda = (x, y, r, pal) => FX.push({ k: 'wave', x, y, r, t: 0.6, m: 0.6, pal });
-const cerca = (x, y) => !L || Math.hypot(L.x - x, L.y - y) < 1400;
+const cerca = (x, y) => lejosDelOjo(x, y) < 1400;
 // Lo que se ve en el lugar. La caída y el golpe se ven igual que los del meteorito de las misiones.
 const VISUAL = {
   kc: (x, y, tipo) => eventoMeteorito('mc', x, y, tipo),

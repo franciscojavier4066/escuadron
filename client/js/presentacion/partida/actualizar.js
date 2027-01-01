@@ -29,6 +29,7 @@ import { blancoAuto } from './automatico.js';
 import { achLive, itemLive } from './avisos.js';
 import { direccion, kbAim, kbPt, sinCursor } from './controles.js';
 import { clientCata, findGame } from './entrar.js';
+import { esEspectador } from './espectador.js';
 import {
   FX,
   G,
@@ -364,13 +365,9 @@ export function clientTick(dt, now) {
   setToastT(toastT - dt);
   if (toastT <= 0)
     $('toast').textContent =
-      dead && CURM.pvp
+      dead && CURM.pvp && !esEspectador() // con alguien a quien ver, lo dice su panel
         ? 'Te eliminaron. Espera a que termine el enfrentamiento.'
-        : dead
-          ? G.ps.filter((_, i) => !G.pl[i][6] && !G.pl[i][15]).length
-            ? `Caíste. Tu equipo debe pararse en tu círculo: ${Math.min(100, st[7] * 4)} %`
-            : ''
-          : '';
+        : '';
   achLive(st);
   itemLive(st);
   if (G.st === 'over') finish(G, (G.pw != null ? G.pw === myPeer : G.win) ? 'Victoria' : 'Derrota');
