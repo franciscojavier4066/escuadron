@@ -115,6 +115,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | Arrastrar algo con el ratón o el dedo | `presentacion/comun/arrastrar.js` |
 | El nivel del jugador: experiencia, niveles y puntos | `dominio/perfil/nivel.js` (qué estadísticas suben y cuánto da cada punto: `dominio/heroes/puntos.js`; pantalla en `presentacion/menu/nivel/`) |
 | La celebración al volver al menú con un nivel de jugador nuevo | `presentacion/menu/subida/` (MVVM; ahí mismo se ponen los puntos, con las fichas del ViewModel del nivel). Estilos en `estilos/subida.css`, sonido en `presentacion/sonido/subida.js`; quién la abre: `presentacion/partida/terminar.js` |
+| «Mi cuenta» y el progreso en la nube | qué hacer cuando dos aparatos no coinciden en `dominio/perfil/sincronia.js`; sesión y guardado en `datos/nube/` (`cuenta.js`: cuándo sube y baja; `firebase.js`: lo único que conoce Firebase; `configuracion.js`: el proyecto). Ventana en `presentacion/menu/cuenta/` (MVVM), reglas de la base en `firebase/firestore.rules`. Ver [firebase.md](firebase.md) |
 | Lo que ganas al terminar una misión | `dominio/perfil/recompensas.js` (la pantalla final en `presentacion/resumen/`) |
 | Las secciones del menú (Jugar, Héroe, Equipo…) | `presentacion/menu/pestanas/`; cada sección es un `data-pestana` en `index.html`, y un botón con `data-ir="…"` lleva a ella |
 | La barra de abajo y sus botones según la situación | `presentacion/menu/escuadron/` |

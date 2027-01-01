@@ -1,0 +1,86 @@
+/* «Mi cuenta»: entrar con Google y elegir entre dos progresos. El marco es el de .aviso-menu y .ap-caja (piedras.css). */
+.ct-caja {
+  border-color: #38bdf8aa;
+  background: linear-gradient(#0c2338, #0b1020 45%);
+}
+.ct-nota {
+  color: var(--mute);
+  font-size: 13.5px;
+}
+.ct-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.ct-progreso {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff0d;
+}
+.ct-progreso h3,
+.ct-progreso p {
+  margin: 0;
+}
+.ct-progreso > b {
+  overflow-wrap: anywhere;
+}
+.ct-progreso dl {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.ct-progreso dl div {
+  display: flex;
+  justify-content: space-between;
+}
+.ct-progreso dt {
+  color: var(--mute);
+}
+.ct-progreso dd {
+  margin: 0;
+  font-weight: 700;
+}
+.ct-progreso .btn {
+  margin-top: auto;
+}
+.ct-caja .rowc {
+  justify-content: center;
+}
+.ct-caja .ct-mal {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+.ct-caja .ct-falla {
+  color: #fca5a5;
+}
+.ct-borrar {
+  margin-top: 14px;
+  font-size: 13px;
+}
+@media (max-height: 500px) {
+  .ct-caja {
+    padding: 8px 14px;
+  }
+  .ct-caja h2 {
+    font-size: 20px;
+  }
+  .ct-caja p {
+    margin: 3px 0;
+    font-size: 13px;
+  }
+  .ct-dos {
+    margin: 6px 0;
+  }
+  .ct-progreso {
+    gap: 2px;
+    padding: 6px 12px;
+  }
+  .ct-progreso dl {
+    gap: 0;
+    font-size: 13px;
+  }
+}
