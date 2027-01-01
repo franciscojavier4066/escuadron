@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { WW } from '../client/js/dominio/comun/constantes.js';
+import { WH } from '../client/js/dominio/mundos/mapa.js';
 import { WORLDS } from '../client/js/dominio/mundos/mundos.js';
-import { puntoDeBajada } from '../client/js/dominio/partida/abordar.js';
+import { enLaPuerta, puntoDeBajada } from '../client/js/dominio/partida/abordar.js';
 import { killMon } from '../client/js/dominio/partida/dano.js';
 import { spawnMon } from '../client/js/dominio/partida/grupos.js';
 import { snap } from '../client/js/dominio/partida/resumen.js';
@@ -32,7 +34,7 @@ const pasar = (h, seg) => {
 };
 // Como lo hace la pantalla: se pone fuera del círculo y avisa.
 const sale = (h, s, seq) => {
-  Object.assign(s, puntoDeBajada(h.ex, h.pt), { act: [[seq, 'n', 0, 0]] });
+  Object.assign(s, puntoDeBajada(h.ex, h.pt, h.mid), { act: [[seq, 'n', 0, 0]] });
   pasar(h, 0.1);
 };
 const coloso = [WORLDS.findIndex((w) => w.maps?.some((m) => m.boss)), 0];
@@ -186,4 +188,18 @@ test('el aviso de la nave: cuenta, portal y un solo envío', () => {
   assert.equal(vm.estado(), null, 'anfitrión de una versión anterior');
   assert.equal(textoDelPortal([]), 'Entren todos aquí');
   assert.match(textoDelPortal(['Ana']), /^Ana debe salir/);
+});
+
+test('en cualquier mapa con nave, quien sale queda fuera del círculo aunque haya rocas', () => {
+  WORLDS.forEach((w, i) =>
+    w.maps?.forEach((m, j) => {
+      const { h } = partida(jugador('mago', { wm: [i, j] }));
+      for (let y = 250; y <= WH - 500; y += 40)
+        for (const portal of [null, { x: WW / 2 + 460, y: y + 160 }]) {
+          const nave = { x: WW / 2, y },
+            p = puntoDeBajada(nave, portal, h.mid);
+          assert.ok(!enLaPuerta(nave, p) && p.y < WH && p.x > 0 && p.x < WW, `${m.n} ${y}`);
+        }
+    }),
+  );
 });

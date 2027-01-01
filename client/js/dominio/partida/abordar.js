@@ -1,3 +1,4 @@
+import { pushOut } from '../mundos/mapa.js';
 import { ht } from './estado.js';
 
 // Subir a la nave de extracción. Donde hay herrero (la Torre del Abismo) nadie sube sin confirmarlo: el jefe cae justo
@@ -26,9 +27,21 @@ export function faltaParaDespegar(h) {
     porTiempo = limiteAhora(h) - t;
   return listos > 0 ? Math.min(porTiempo, DESPEGUE.espera - listos) : porTiempo;
 }
-// Dónde queda quien se baja: fuera del círculo, y del lado del portal si lo hay.
-export const puntoDeBajada = (nave, portal) =>
-  portal ? { x: nave.x + 150, y: nave.y + PUERTA.abajo } : { x: nave.x, y: nave.y + PUERTA.abajo + 150 };
+// Dónde queda quien se baja: fuera del círculo, del lado del portal si lo hay. Si ahí hay una roca que lo regresaría a
+// la puerta (y subiría otra vez sin querer), se prueba alrededor y luego más lejos.
+export function puntoDeBajada(nave, portal, mid) {
+  const preferido = portal ? 0 : Math.PI / 2;
+  let punto;
+  for (let k = 0; k < 64; k++) {
+    const n = k % 16,
+      lejos = 150 + 50 * Math.floor(k / 16),
+      giro = preferido + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * (Math.PI / 8);
+    punto = { x: nave.x + Math.cos(giro) * lejos, y: nave.y + PUERTA.abajo + Math.sin(giro) * lejos };
+    for (let paso = 0; paso < 8; paso++) pushOut(punto, 16, mid); // entre rocas pegadas una lo empuja contra la otra
+    if (!enLaPuerta(nave, punto)) break;
+  }
+  return punto;
+}
 
 const puedeSubir = (e, P) => e.t > ATERRIZA && !e.go && !P.dead && !P.left && !P.bd && enLaPuerta(e, P);
 export function abordar(h, P) {
@@ -39,7 +52,7 @@ export function abordar(h, P) {
 export function bajar(h, P) {
   const e = h.ex;
   if (!e || e.go || !P.bd) return;
-  Object.assign(P, { bd: 0 }, puntoDeBajada(e, h.pt));
+  Object.assign(P, { bd: 0 }, puntoDeBajada(e, h.pt, h.mid));
   if (!P.yaBajo) e.t = Math.min(e.t, limiteAhora(h) - DESPEGUE.margen);
   P.yaBajo = 1;
   e.listos = 0;
