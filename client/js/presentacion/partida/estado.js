@@ -7,7 +7,9 @@ export let INTRO_FX = {};
 export const introAge = () => performance.now() / 1000 - INTRO_T0,
   introLock = () => introAge() < 3.6,
   // Jugando solo, la partida se detiene mientras eliges una pasiva.
-  enPausa = () => !!G && G.st === 'play' && !!G.pau;
+  enPausa = () => !!G && G.st === 'play' && !!G.pau,
+  // ¿Sigue alguien más en la partida? st[15]: se fue.
+  conAmigos = () => !!G && G.pl.filter((st) => !st[15]).length > 1;
 export const stars = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random(), z: rnd(0.15, 1) }));
 const deco = Array.from({ length: 22 }, () => ({
   x: rnd(0, WW),

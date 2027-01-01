@@ -78,10 +78,11 @@ export function presOf(peer) {
 }
 // Lo más que ocupa la partida en cada envío. La sala de Claude acepta menos; con más espacio, los invitados ven más monstruos.
 const TOPE = MODO === 'claude' ? 3300 : 6000;
+const CADA = 48; // tres cuadros de una pantalla de 60; con 50 justos, a veces se iba hasta el cuarto
 export function push(force) {
   if (!room) return;
   const now = performance.now();
-  if (!force && now - lastPush < 50) return;
+  if (!force && now - lastPush < CADA) return;
   lastPush = now;
   room
     .presence({
@@ -102,6 +103,7 @@ export function push(force) {
       df: me.df | 0,
       wm: me.wm,
       mid: me.mid,
+      tm: Math.round(now), // cuándo se manda: con esto los demás dibujan el recorrido sin tirones
       x: Math.round(me.x),
       y: Math.round(me.y),
       a: Math.round(me.a * 100) / 100,

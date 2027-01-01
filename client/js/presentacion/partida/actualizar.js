@@ -13,6 +13,7 @@ import { CHT, PAS, UPG, UPK } from '../../dominio/objetos/cofres.js';
 import { MATS } from '../../dominio/objetos/mejora.js';
 import { GEMS, GK } from '../../dominio/objetos/piedras.js';
 import { POT } from '../../dominio/objetos/pociones.js';
+import { anotarPosicion, crearTrayectoria, posicionEn } from '../../dominio/sala/trayectoria.js';
 import { leerEnjambre } from '../../dominio/partida/leer-resumen.js';
 import { $ } from '../comun/dom.js';
 import { tactil } from '../comun/tactil.js';
@@ -201,16 +202,18 @@ export function clientTick(dt, now) {
       ty = +s.y || 0;
     let v = PV.get(peer);
     if (!v) {
-      v = { x: tx, y: ty, a: +s.a || 0, j: 0 };
+      v = { x: tx, y: ty, a: +s.a || 0, j: 0, ruta: crearTrayectoria(), aviso: null };
       PV.set(peer, v);
     }
-    const f = 1 - Math.exp(-dt * 14),
-      ox = v.x,
+    // Cada aviso suyo es un objeto nuevo; una versión vieja del juego no manda la hora.
+    if (v.aviso !== s) {
+      v.aviso = s;
+      anotarPosicion(v.ruta, { llega: now, envio: +s.tm || now, x: tx, y: ty, a: +s.a || 0 });
+    }
+    const ox = v.x,
       oy = v.y;
-    v.x += (tx - v.x) * f;
-    v.y += (ty - v.y) * f;
+    Object.assign(v, posicionEn(v.ruta, now));
     v.sp = Math.hypot(v.x - ox, v.y - oy) / Math.max(dt, 1e-3);
-    v.a = +s.a || 0;
     v.j = s.j;
     const acts = Array.isArray(s.act) ? s.act : [];
     const top = acts.reduce((m, a) => Math.max(m, +a[0] || 0), 0);
