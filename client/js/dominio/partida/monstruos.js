@@ -15,6 +15,7 @@ import { ataquesGuardian } from './meteorito-guardianes.js';
 import { pasoControl, ritmoDe } from './habilidades/control.js';
 import { muroEntre } from './habilidades/zonas.js';
 import { objetivoDe } from './objetivo.js';
+import { turnoSorpresa } from './sorpresas/sorpresas.js';
 import { avanzar, enSalto, pasoSalto, vuela } from './saltos.js';
 import { prisa } from './tiempo.js';
 import { asediar } from './vigilia/asediar.js';
@@ -62,6 +63,7 @@ function pasoMonstruo(h, m, live, dt) {
     turnoFranco(h, m, live, dt);
     return;
   }
+  if (turnoSorpresa(h, m, live, dt)) return;
   if (m.stun > 0) return;
   if (MON[m.t].stat) return;
   const D = MON[m.t];

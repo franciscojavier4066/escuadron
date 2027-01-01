@@ -1,6 +1,7 @@
 import { PERSISTENTE } from '../../../dominio/mundos/vigilia/defensa.js';
 import { MON } from '../../../dominio/mundos/monstruos.js';
 import { HORDAS } from '../../../dominio/mundos/hordas.js';
+import { BOMBAS, GUSANOS } from '../../../dominio/mundos/sorpresas.js';
 import { ASEDIO } from '../../../dominio/mundos/asedio.js';
 import { FRANCO } from '../../../dominio/mundos/francotiradores.js';
 import { MATERIALES } from '../../../dominio/mundos/materiales.js';
@@ -30,6 +31,8 @@ const DONDE = {
   Es: 'Hordas de Valle Ceniza, Cuenca de Peste y Cumbre de Tormenta. Lento y con mucha vida.',
   Dc: 'Hordas de Cumbre de Tormenta, Grieta del Vacío, Bastión Carmesí y la Catacumba. Pega fuerte y corre.',
   An: 'Hordas de Glaciar Eco y Grieta del Vacío. Su daño es mágico y vuela sobre las rocas.',
+  Bo: 'Todas las misiones y el Bastión de la Vigilia, desde Difícil. Corre directo hacia ti y explota al tocarte. Si la derribas antes, no explota.',
+  Gu: 'Todas las misiones y el Bastión de la Vigilia, desde Difícil. Sale bajo tus pies sin aviso y muerde a quien se quede en su círculo: muévete.',
   r: 'Grupos de monstruos de todos los mapas.',
   e: 'Grupos de monstruos de todos los mapas. Ataca de lejos.',
   z: 'Grupos de monstruos de todos los mapas. Muy rápido y vuela.',
@@ -102,12 +105,15 @@ const hordas = () => {
   const [a, b, c] = HORDAS.pasivas;
   return `<h4>Hordas</h4><p class="in">En todas las misiones salen enemigos débiles sin parar, cada vez más, hasta que cae el jefe. Cada ${HORDAS.grande.cada} segundos llega una horda grande de un solo tipo que rodea a un héroe. Dan un poco de experiencia, pero no oro, objetos ni robo de vida. Al derrotar ${a}, ${b} y ${c} por jugador, la horda suelta una pasiva ? para cada quien. No hay hordas en Enfrentamiento. En el Bastión de la Vigilia llegan con cada oleada, y la Torre del Abismo tiene su propio asedio.</p>`;
 };
+const pct = (v) => Math.round(v * 100);
+const desdeDificil = (lista) => lista.slice(1).map(pct).join(' / ');
+const sorpresas = () =>
+  `<h4>Enemigos sorpresa</h4><p class="in">Desde Difícil, salen de repente en todas las misiones y en las oleadas del Bastión de la Vigilia, menos en la Torre del Abismo y en Enfrentamiento. Su daño es verdadero: la armadura y la resistencia mágica no lo bajan, pero un escudo sí lo absorbe. Las <b>bombas andantes</b> aparecen alrededor de cada héroe y corren a explotar: cada una quita ${desdeDificil(BOMBAS.dano)} % de tu vida máxima en Difícil, Experto y Diabólico. Derríbalas antes de que lleguen, atúrdelas o esquívalas con el destello. Los <b>gusanos del subsuelo</b> brotan bajo tus pies sin avisar, ${GUSANOS.brotes} veces seguidas: quitan ${desdeDificil(GUSANOS.golpe)} % al salir y ${desdeDificil(GUSANOS.mordida)} % más cada medio segundo que sigas en su círculo. No dan oro ni objetos.</p>`;
 const francotiradores = () =>
   `<h4>Francotiradores</h4><p class="in">En cada mapa hay ${FRANCO.porMapa}, repartidos por las zonas; los que derrotas no vuelven. El que ya te vio no te pierde: te sigue y te dispara hasta que uno de los dos caiga. Te apuntan de lejos con un láser rojo durante ${FRANCO.apunta.join(' / ')} segundos, según la dificultad. Cuando el láser se pone claro ya no te sigue: hazte a un lado, cúbrete tras una roca o usa el destello. Si no lo ves, la flecha roja del borde dice dónde está. Después de disparar tarda en recargar: es el momento de ir por él. Aturdirlo le corta el disparo. No hay en Enfrentamiento. En el Bastión de la Vigilia llegan con las oleadas, se quedan lejos de las torres y, si no ven a nadie, le disparan a la base.</p>`;
-const pct = (v) => Math.round(v * 100);
 const MINI_JEFES = WORLDS.flatMap((w) => w.maps || []).flatMap((m) => m.arena?.jefe || []);
 const tarjeta = ([k, m]) =>
-  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ` · ${pct(CRITICO.subjefe)} % crítico (${pct(CRITICO.jefe)} % como jefe final), parte de su daño es verdadero` : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
+  `<div class="ei" style="--ic:${m.col}">${monImg(k) ? `<img src="${monImg(k)}" width="44" height="44" style="object-fit:contain">` : ''}<div><b>${m.n}</b>${m.boss ? ` <small style="display:inline;color:#ff3b5c">· ${m.guardian ? 'Enemigo especial' : MINI_JEFES.includes(k) ? 'Mini-jefe' : m.mundo && !m.logro ? 'Subjefe' : 'Jefe'}</small>` : ''}<small>Vida ${m.hp}${m.sorpresa ? ' · Daño verdadero' : m.dmg ? ` · Daño ${m.dmg} ${m.ty === 'm' ? 'mágico' : 'físico'}` : ' · No ataca'}${m.boss ? ` · ${pct(CRITICO.subjefe)} % crítico (${pct(CRITICO.jefe)} % como jefe final), parte de su daño es verdadero` : ''}</small><small>${W(DONDE[k] || '')}</small></div></div>`;
 const robo = () =>
   `<h4>Robo de vida enemigo</h4><p class="in">Los enemigos del Bastión Carmesí se curan con parte de la vida que te quitan; el escudo no cuenta. Roban más cerca de un altar o de un gólem, durante un eclipse, si llevas la marca sangrienta y en dificultades altas. La Cota de Espinas Carmesí (${pct(EFECTO.cotaesp.freno)} %), el Yelmo del Penitente (${pct(EFECTO.yelmop.freno)} %), la Rodela de Obsidiana (${pct(EFECTO.rodelao.freno)} %) y el Sello de eclipse (${pct(SELLO.freno)} %) se suman para quitarles hasta ${pct(ROBO.tope)} % de ese robo.</p>`;
 const meteoritos = () =>
@@ -124,7 +130,7 @@ export const monstruos = () => {
     .map(tarjeta)
     .join(
       '',
-    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona. Un crítico de un jefe o subjefe pega ×${CRITICO.dano}, pero por ser crítico nunca pasa de ${pct(CRITICO.tope)} % de tu vida máxima.</p>${francotiradores()}${robo()}${hordas()}${meteoritos()}`;
+    )}</div><p class="in" style="margin-top:10px">La vida y el daño suben con la dificultad y la zona. Un crítico de un jefe o subjefe pega ×${CRITICO.dano}, pero por ser crítico nunca pasa de ${pct(CRITICO.tope)} % de tu vida máxima.</p>${francotiradores()}${robo()}${hordas()}${sorpresas()}${meteoritos()}`;
 };
 
 const jefeDe = (m) => {

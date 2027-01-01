@@ -36,7 +36,7 @@ function hordaGrande(h, live, tipos) {
 // Los que se quedaron atrás vuelven a aparecer cerca, para que el equipo no los deje de ver al avanzar.
 function alcanzar(h, live) {
   for (const m of h.mons)
-    if (esEnjambre(m) && live.every((P) => Math.hypot(P.x - m.x, P.y - m.y) > HORDAS.perdido)) {
+    if (esEnjambre(m) && !m.fijo && live.every((P) => Math.hypot(P.x - m.x, P.y - m.y) > HORDAS.perdido)) {
       const P = alguno(live);
       ubicar(h, m, P.x, P.y, rnd(0, 6.283), rnd(...HORDAS.lejos));
     }

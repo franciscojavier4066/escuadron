@@ -10,7 +10,8 @@ const jefes = Object.keys(MON).filter((t) => MON[t].boss && !MON[t].guardian);
 
 export const JEFES = jefes.filter(esFinal);
 export const SUBJEFES = jefes.filter((t) => !esFinal(t));
-export const HORDA = ENJAMBRE;
+// Las bombas y los gusanos no van en la bolsa: salen por su cuenta (partida/sorpresas/).
+export const HORDA = ENJAMBRE.filter((t) => !MON[t].sorpresa);
 export const TIRADORES = Object.keys(MON).filter((t) => MON[t].franco);
 // Construcciones enemigas que sirven en cualquier mapa: raíz que cura, colmena, altar de sangre y ataúd.
 export const APOYOS = ['Po', 'Pc', 'Xt', 'Xc'];

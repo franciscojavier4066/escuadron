@@ -1,6 +1,7 @@
 import { rnd } from '../../dominio/comun/util.js';
 import { MON } from '../../dominio/mundos/monstruos.js';
 import { avisoTiron, dibujarSumergida, escudoEscarcha } from './monstruos-glaciar.js';
+import { sueloDeSorpresa } from './sorpresas.js';
 import { drawShape } from '../graficos/figuras.js';
 import { MSPR } from '../graficos/monstruos-sprites.js';
 import { PART } from '../partida/estado.js';
@@ -19,6 +20,7 @@ export function drawMonster(v, t) {
   cx.translate(v.x, v.y);
   const SP = MSPR[v.t];
   if (SP) {
+    if (D.sorpresa) sueloDeSorpresa(v, t);
     if (v.t === 'S' && v.tl != null) {
       cx.save();
       cx.rotate(v.tl / 100);

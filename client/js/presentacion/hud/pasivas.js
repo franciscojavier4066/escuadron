@@ -12,6 +12,7 @@ import { eventoVigilia } from '../efectos/vigilia.js';
 import { eventoTormenta } from '../efectos/tormenta.js';
 import { eventoFuria } from '../efectos/furia.js';
 import { eventoFranco } from '../efectos/francotirador.js';
+import { eventoSorpresa } from '../efectos/sorpresas.js';
 import { eventoMeteorito } from '../efectos/meteorito.js';
 import { eventoObjeto } from '../efectos/objetos.js';
 import { eventoPasiva } from '../efectos/pasivas.js';
@@ -50,6 +51,7 @@ export function svEvents() {
     else if (k[0] === 's') eventoPasiva(k, x, y, a, b);
     else if (k[0] === 'a') eventoMascota(k, x, y, a, b);
     else if (k[0] === 'i') eventoHechizo(k, x, y, a);
+    else if (k[0] === 'n') eventoSorpresa(k, x, y);
     else if (k === 'lr') eventoReliquia(x, y, a);
     else if (k === 'ev') celebrarEvolucion(x, y, a, b);
     else if (k === 'le') eventoPlanta(x, y, a, b);

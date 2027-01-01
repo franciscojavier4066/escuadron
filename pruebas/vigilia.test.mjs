@@ -358,11 +358,27 @@ test('en el modo salen todos los enemigos del juego, menos los que son parte de 
     salen = new Set([...JEFES, ...SUBJEFES, ...HORDA, ...APOYOS, ...TIRADORES]);
   for (const t of MAPAS.flatMap((m) => m.mon.flat())) salen.add(t);
   for (const M of METEORITOS) for (const t of [M.roca, M.guardian, ...M.crias]) salen.add(t);
+  for (const t of Object.keys(MON)) if (MON[t].sorpresa) salen.add(t); // salen aparte: lo revisa la prueba siguiente
   for (const [t, quien] of Object.entries(losLlaman)) if (salen.has(quien)) salen.add(t);
   assert.deepEqual(
     Object.keys(MON).filter((t) => !salen.has(t)),
     deOtroMapa,
   );
+});
+
+test('desde Difícil, las bombas y los gusanos salen durante la oleada y no en el descanso', () => {
+  for (const df of [0, 1]) {
+    const { h } = mision(0);
+    h.df = df;
+    const vistos = new Set();
+    pasar(h, 120, () => {
+      firme(h);
+      if (h.vg.fase === 'descanso') assert.ok(!(h.sev || []).some((e) => e[1][0] === 'n' && e[0] > (h.visto || 0)));
+      h.visto = h.sid;
+      for (const m of h.mons) if (MON[m.t].sorpresa) vistos.add(m.t);
+    });
+    assert.deepEqual([...vistos].sort(), df ? ['Bo', 'Gu'] : []);
+  }
 });
 
 test('en el último mapa de verdad aparecen la horda, los tiradores y las construcciones, todos', () => {
