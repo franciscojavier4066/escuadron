@@ -32,4 +32,5 @@ export function mostrarResumen(s) {
     '<p class="rnote">El daño de quemaduras, veneno y reflejo cuenta como verdadero. Soportes y magos hacen daño mágico; los demás roles, físico.</p>',
   ].join('\n  ');
   $('over').style.display = 'grid';
+  $('overC').scrollTop = 0; // cada misión empieza a leerse desde arriba
 }
