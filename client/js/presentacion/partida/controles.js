@@ -1,10 +1,11 @@
 import { prof } from '../../datos/perfil-repositorio.js';
 import { myPeer } from '../../datos/sala.js';
 import { CURM } from '../../dominio/mundos/mapa.js';
+import { modoDe } from '../../dominio/perfil/controles.js';
 import { tactil } from '../comun/tactil.js';
 import { G, L, PV, mvList } from './estado.js';
 
-export const kbMode = () => prof && prof.ctl === 'teclado';
+export const kbMode = () => prof && modoDe(prof) === 'teclado';
 // Sin cursor (flechas o dedo) todo apunta al enemigo más cercano y el destello va hacia donde camina.
 export const sinCursor = () => tactil() || kbMode();
 export const KEYS = new Set();

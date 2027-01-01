@@ -1,4 +1,5 @@
 import { AUTO_ALCANCE } from '../../../dominio/heroes/basico.js';
+import { modoDe } from '../../../dominio/perfil/controles.js';
 
 const MODOS = [
   {
@@ -34,20 +35,20 @@ export function crearControlesVM({ leer, guardar, tactil = () => false }) {
       primeraVez,
       tactil: tactil(),
       automatico: { n: BASICO.n, d: tactil() ? BASICO.dt : BASICO.d, prendido: !!leer().auto },
-      modos: MODOS.map(({ id, n, d }) => ({ id, n, d, elegido: leer().ctl === id })),
+      modos: MODOS.map(({ id, n, d }) => ({ id, n, d, elegido: modoDe(leer()) === id })),
     }),
     abrir: (primera) => (primeraVez = !!primera),
     // Prende o apaga el ataque básico automático. Devuelve el aviso.
     alternarAuto() {
       const p = leer();
       p.auto = p.auto ? 0 : 1;
-      if (tactil() && !p.ctl) p.ctl = MODOS[0].id; // sin controles elegidos, el perfil vuelve a lo inicial al abrir el juego
+      p.ctl = modoDe(p); // sin controles elegidos, el perfil vuelve a lo inicial al abrir el juego
       guardar();
       return p.auto ? BASICO.si : BASICO.no;
     },
     // Guarda el modo y dice qué avisar y si era la primera vez.
     elegir(id) {
-      const m = MODOS.find((x) => x.id === id) || MODOS[0],
+      const m = MODOS.find((x) => x.id === id) || MODOS.find((x) => x.id === modoDe(leer())),
         eraPrimeraVez = primeraVez;
       leer().ctl = m.id;
       guardar();

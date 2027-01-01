@@ -19,8 +19,8 @@ const autoHtml = (a) =>
   `<button type="button" class="ach ctlauto ${a.prendido ? 'ok' : ''}" data-auto="1" aria-pressed="${a.prendido}"><span><b>${a.n}</b><small>${a.d}</small></span><em>${a.prendido ? 'Sí' : 'No'}</em></button>`;
 const tactilHtml = ({ automatico }) =>
   `<p class="in">Apoya el pulgar en la <b>mitad izquierda</b> y arrástralo para caminar. A la derecha: ${automatico.prendido ? '' : '<b>⚔</b> ataca, '}<b>Q W E R</b> son tus habilidades y <b>D</b> es el destello. Todo apunta solo al enemigo más cercano.</p>${autoHtml(automatico)}`;
-const pcHtml = ({ modos, automatico }) =>
-  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div>${autoHtml(automatico)}<p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · A ataque automático · T tienda · I inventario · M música · F herrero · Esc menú.</p>`;
+const pcHtml = ({ modos, automatico, primeraVez }) =>
+  `<p class="in">Elige cómo quieres controlar a tu héroe. Se guarda en tu perfil y lo puedes cambiar también dentro de la partida con el botón ⚙.</p><div class="achg">${modos.map(opcionHtml).join('')}</div>${autoHtml(automatico)}<p class="in" style="margin-top:10px">En los dos modos: 1 2 3 pociones · A ataque automático · T tienda · I inventario · M música · F herrero · Esc menú.</p>${primeraVez ? '<button type="button" class="btn pri" data-ctl="">Jugar así</button>' : ''}`;
 
 const opcionesHtml = (s) => (s.tactil ? tactilHtml(s) : pcHtml(s));
 
@@ -30,7 +30,7 @@ export function abrirControles(primeraVez = false) {
   abrirVentana(
     s.titulo,
     (s.primeraVez
-      ? '<p class="in"><b>¡Bienvenido!</b> Antes de empezar elige tus controles. Si nunca has jugado un MOBA, te recomendamos <b>Teclado</b>.</p>'
+      ? '<p class="in"><b>¡Bienvenido!</b> Ya dejamos elegido lo más fácil: <b>Teclado</b> y ataque automático. Puedes cambiarlo aquí o pulsar «Jugar así».</p>'
       : '') + opcionesHtml(s),
   );
   subirVentana();

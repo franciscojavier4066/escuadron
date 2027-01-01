@@ -55,7 +55,7 @@ test('con el dedo, apagar el automático se recuerda aunque nunca haya elegido c
   assert.equal(vm.estado().tactil, true);
   assert.equal(vm.estado().automatico.prendido, true);
   vm.alternarAuto();
-  assert.deepEqual([perfil.auto, perfil.ctl], [0, 'raton']);
+  assert.deepEqual([perfil.auto, perfil.ctl], [0, 'teclado']);
   assert.equal(normProf(perfil).auto, 0);
 });
 
