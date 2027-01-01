@@ -28,7 +28,7 @@ const companero = (st, nombre, yo) => {
     yo,
     caido: j.caido,
     vida: pct(j.vida, j.vidaMax),
-    nota: j.salio ? 'Salió' : j.caido ? `Caído ${Math.min(100, j.revivir * 4)}%` : 'Nv ' + j.nivel,
+    nota: j.salio ? 'Salió' : j.caido ? `Caído ${Math.min(100, j.revivir)}%` : 'Nv ' + j.nivel,
   };
 };
 function habilidad(k, j, rol, espera, recarga) {

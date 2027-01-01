@@ -1,4 +1,4 @@
-import { G, L, setShake } from '../partida/estado.js';
+import { G, L, setShake, lejosDelOjo } from '../partida/estado.js';
 import { sfx } from '../sonido/efectos.js';
 import { pxb } from './crear.js';
 
@@ -15,7 +15,7 @@ export function impactosDeLluvia() {
   const ahora = new Map(G.aw.filter((a) => a[6]).map((a) => [a[0] + ',' + a[1], a]));
   for (const [k, [x, y, r, p]] of cayendo) {
     if (ahora.has(k) || p < CAIDO) continue;
-    const d = L ? Math.hypot(L.x - x, L.y - y) : 1e9;
+    const d = L ? lejosDelOjo(x, y) : 1e9;
     if (d > 1200) continue;
     pxb(x, y, FUEGO, 22, 380, 0.6, { s: 8 });
     if (d < 600) sfx('boom');

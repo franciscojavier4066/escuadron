@@ -1,0 +1,88 @@
+/* El panel de quien cayó, en el lugar de los avisos; los avisos pasan debajo. */
+#espectador {
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(340px, calc(100% - 24px));
+  padding: 6px 8px;
+  text-align: center;
+  background: #0b1026e6;
+  border: 1px solid var(--c);
+  border-radius: 12px;
+  pointer-events: auto;
+}
+#espectador .fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#espectador .quien {
+  flex: 1;
+  min-width: 0;
+}
+#espectador b {
+  font: 700 16px 'Chakra Petch';
+  color: var(--c);
+}
+#espectador .quien span {
+  margin-left: 6px;
+  color: #b8c1ea;
+}
+#espectador p {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+#espectador button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 46px;
+  height: 38px;
+  padding: 0 8px;
+  font: 700 22px 'Chakra Petch';
+  color: #fff;
+  background: #1a2350;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+#espectador kbd {
+  font-size: 11px;
+}
+#defensa:not(:empty) ~ #espectador {
+  top: 116px;
+}
+body.espectador #toast {
+  top: 152px;
+}
+body.espectador #defensa:not(:empty) + #toast {
+  top: 200px;
+}
+body.espectador .tm {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.tm.visto {
+  outline: 2px solid #fff;
+}
+/* En el celular ocupa lo mismo que los avisos: una franja arriba del héroe. */
+body.tactil #espectador {
+  top: 47px;
+  width: min(290px, 40vw);
+  padding: 3px 5px;
+  font-size: 11px;
+}
+body.tactil #espectador b {
+  font-size: 13px;
+}
+body.tactil #espectador p {
+  margin-top: 2px;
+}
+body.tactil #defensa:not(:empty) ~ #espectador {
+  top: 85px;
+}
+body.tactil.espectador #toast,
+body.tactil.espectador #defensa:not(:empty) + #toast {
+  top: 66%;
+}

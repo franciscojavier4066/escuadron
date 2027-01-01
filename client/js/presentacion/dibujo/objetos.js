@@ -4,7 +4,7 @@ import { conResplandor } from './resplandor.js';
 import { ENVC } from './escenario.js';
 import { enPantalla, puntoEnOrilla } from './orilla.js';
 import { SLOTC } from '../graficos/figuras.js';
-import { G, L, PART, camX, camY, idx } from '../partida/estado.js';
+import { G, PART, camX, camY, idx, lejosDelOjo } from '../partida/estado.js';
 import { H2, W, cx } from '../partida/lienzo.js';
 
 export function drawBoulder(x, y, t) {
@@ -321,7 +321,7 @@ export function deadArrows(pu) {
       sx = wx - camX,
       sy = wy - camY,
       me0 = G.pl[idx],
-      dist = L ? Math.hypot(wx - L.x, wy - L.y) : 0,
+      dist = lejosDelOjo(wx, wy),
       lab = String(G.nm[i]).slice(0, 16) + ' · ' + Math.round(dist / 20) + ' m';
     cx.font = '700 13px "Chakra Petch",sans-serif';
     cx.textAlign = 'center';

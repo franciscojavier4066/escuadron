@@ -38,6 +38,7 @@ import {
   setTXT,
 } from './estado.js';
 import { vaciarAgenda } from '../efectos/agenda.js';
+import { olvidarSeguido } from './espectador.js';
 import { hechizosQueLleva } from './hechizos.js';
 import { FOG, setFOG } from './niebla.js';
 import { sfx } from '../sonido/efectos.js';
@@ -118,6 +119,7 @@ export function enterGame(g) {
     res: false,
   });
   if (CURM.arena || CURM.vigilia) FOG.fill(1); // se ven enteros: hay que saber de dónde viene cada enemigo
+  olvidarSeguido();
   setFX([]);
   vaciarAgenda();
   setTXT([]);
