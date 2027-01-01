@@ -4,7 +4,7 @@ import { SVE, SVP } from './pasivas-catalogo.js';
 // Cada combinación tiene la suya, y las pasivas sueltas evolucionan con otra de su misma familia. Son 3 familias y caben
 // 4 pasivas o más, así que siempre hay al menos dos de la misma: quien llega al máximo nunca se queda sin evolución.
 const FAMILIAS = {
-  elementos: ['bola', 'hielo', 'chispa', 'estrella', 'rebote', 'aislante', 'mana', 'cazador'],
+  elementos: ['bola', 'hielo', 'chispa', 'estrella', 'rebote', 'aislante', 'mana', 'cazador', 'rastreador'],
   acero: ['rastro', 'cuchillas', 'espinas', 'onda', 'eco', 'filo', 'cadencia', 'piel', 'firme'],
   vida: ['iman', 'corazon', 'drenaje', 'luz', 'reserva', 'brisa', 'pulso', 'pacto', 'retorno'],
 };
@@ -67,7 +67,7 @@ const esCombinacion = (a, b) => SVE.some((E) => (E.a === a && E.b === b) || (E.a
 // Qué dos pasivas dan cada evolución: { u: evolución, a, b, e: combinación que ya formaban, o -1 }.
 // Las parejas que son combinación solo evolucionan por la suya. El orden viaja por la red: las parejas de las 12 primeras
 // pasivas conservan su lugar y las que llevan una más nueva van después, por tandas.
-const TANDAS = [12, 25]; // cuántas pasivas había antes de agregar cada tanda
+const TANDAS = [12, 25, 26]; // cuántas pasivas había antes de agregar cada tanda
 const tanda = (R) => TANDAS.filter((n) => Math.max(R.a, R.b) >= n).length;
 export const RECETAS = EVOLUCIONES.flatMap((E, u) => {
   const e = SVE.findIndex((C) => C.id === E.de);

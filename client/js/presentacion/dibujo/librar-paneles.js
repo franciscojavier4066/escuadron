@@ -13,7 +13,8 @@ const tapa = (r, x, y) =>
 // y así sigue señalando el lado correcto. Si el panel llega al centro (en un celular), va debajo de él, o encima si no cabe.
 export function librarPaneles({ x, y }, paneles, ancho, abajo) {
   const aire = FLECHA.ancho + FLECHA.aire;
-  for (const r of paneles) {
+  // Dos vueltas: al esquivar uno puede quedar bajo otro que ya se había revisado.
+  for (const r of [...paneles, ...paneles]) {
     if (!tapa(r, x, y)) continue;
     const izquierda = r.left + r.right < ancho,
       nx = izquierda ? r.right + aire : r.left - aire;
