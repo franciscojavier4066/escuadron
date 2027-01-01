@@ -1,5 +1,6 @@
 import { FUERZA, IMAN_ORO, NIVEL_MAXIMO, ROMANO, SVP } from '../../../dominio/partida/pasivas-catalogo.js';
 import { textoPacto } from '../../../dominio/partida/pacto.js';
+import { valorEnNivel } from '../../../dominio/partida/refuerzos/catalogo.js';
 import {
   alternarPasiva,
   comprarEspacioPasiva,
@@ -10,9 +11,12 @@ import {
 
 const textoDelPacto = (nivel, maximo) =>
   !nivel ? `${textoPacto(1)}, en nivel I` : maximo ? textoPacto(nivel) : `${textoPacto(nivel)} → ${textoPacto(nivel + 1)}`;
-// El Imán no pega: lo que crece es el oro.
-const poder = (id, nivel) =>
-  id === 'iman' ? `Oro +${Math.round(IMAN_ORO * nivel * 100)} %` : `Fuerza ${Math.round(FUERZA[nivel] * 100)} %`;
+// El Imán y Retorno Veloz no pegan: lo que crece es el oro y lo que se acorta la espera.
+const poder = (id, nivel) => {
+  if (id === 'iman') return `Oro +${Math.round(IMAN_ORO * nivel * 100)} %`;
+  if (id === 'retorno') return `Tiempo −${Math.round(valorEnNivel(id, 'tiempo', nivel) * 100)} %`;
+  return `Fuerza ${Math.round(FUERZA[nivel] * 100)} %`;
+};
 const textoPoder = (id, nivel, maximo) =>
   id === 'pacto'
     ? textoDelPacto(nivel, maximo)

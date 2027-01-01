@@ -10,7 +10,7 @@ import { pasoTerreno } from './terreno/terreno.js';
 import { pasoZonas } from './habilidades/zonas.js';
 import { hordeTick, wakePacks } from './grupos.js';
 import { pasoHordas } from './hordas.js';
-import { pasoJugador, pasoRevivir } from './jugadores.js';
+import { pasoJugador } from './jugadores.js';
 import { pasoAlimento } from './mascotas/botin.js';
 import { pasoMeteorito } from './meteorito.js';
 import { pasoTiempo } from './tiempo.js';
@@ -22,6 +22,7 @@ import { pasoAreas, pasoProyectiles } from './proyectiles.js';
 import { pasoBotin } from './recoger.js';
 import { pasoPlantas } from './plantas.js';
 import { pasoReliquia } from './reliquia.js';
+import { pasoRevivir } from './revivir.js';
 import { towerTick } from './torre.js';
 import { pasoVigilia } from './vigilia/vigilia.js';
 

@@ -34,11 +34,11 @@ const pasar = ({ h, P }, seg) => {
   for (let t = 0; t < seg; t += 0.05) svTick(P, 0.05, h);
 };
 
-test('hay 25 pasivas, cada una con id propio e icono', () => {
-  assert.equal(SVP.length, 25);
-  assert.equal(new Set(SVP.map((s) => s.id)).size, 25);
-  assert.equal(SVI.length, 25);
-  assert.equal(new Set(SVI).size, 25);
+test('hay 26 pasivas, cada una con id propio e icono', () => {
+  assert.equal(SVP.length, 26);
+  assert.equal(new Set(SVP.map((s) => s.id)).size, 26);
+  assert.equal(SVI.length, 26);
+  assert.equal(new Set(SVI).size, 26);
   for (const s of SVP) assert.ok(s.n && s.d.length > 20 && s.d.length <= 120 && /^#[0-9a-f]{6}$/.test(s.c), s.id);
   // Lo guardado y lo que viaja por la red dependen de estos ids y de su orden.
   assert.deepEqual(

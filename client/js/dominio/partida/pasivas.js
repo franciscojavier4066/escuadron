@@ -6,6 +6,7 @@ import { dmgMon, heal } from './dano.js';
 import { pstats } from './estadisticas.js';
 import { DK, H, ht, setDK } from './estado.js';
 import { burnM, psnM } from './estados-alterados.js';
+import { seRevive } from './revivir.js';
 import { soltar } from './suelo.js';
 import {
   ESPACIOS_PASIVAS,
@@ -55,7 +56,7 @@ export function svLibres(P) {
     c = [];
   for (let i = 0; i < SVP.length; i++) {
     const l = P.sv[i] | 0;
-    if (l ? l < NIVEL_PARTIDA && !svEvo(P, i) : own < svEspacios(P)) c.push(i);
+    if (l ? l < NIVEL_PARTIDA && !svEvo(P, i) : own < svEspacios(P) && (!SVP[i].equipo || seRevive(H))) c.push(i);
   }
   return c;
 }

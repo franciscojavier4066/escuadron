@@ -1,11 +1,11 @@
 import { WW } from '../comun/constantes.js';
 import { clamp } from '../comun/util.js';
 import { energiaMaxima, regeneracionDeEnergia } from '../heroes/energia.js';
-import { CURM, WH } from '../mundos/mapa.js';
+import { WH } from '../mundos/mapa.js';
 import { FOGATA, enFogata } from '../mundos/terreno/viento.js';
 import { GEMLV } from '../objetos/piedras.js';
 import { hostActions } from './acciones.js';
-import { heal, revive } from './dano.js';
+import { heal } from './dano.js';
 import { activarEfectos } from './efectos-objetos.js';
 import { pstats } from './estadisticas.js';
 import { ht, pst, setPVC } from './estado.js';
@@ -129,20 +129,5 @@ export function pasoJugador(h, P, dt) {
               : 0)) *
           dt,
     );
-  }
-}
-// Los vivos se paran en el círculo del caído 5 s para revivirlo (en Enfrentamiento no se revive).
-export function pasoRevivir(h, live, dt) {
-  if (CURM.pvp) return;
-  for (const P of h.pl) {
-    if (!P.dead || P.left) continue;
-    if (live.every((Q) => Math.hypot(Q.x - P.dx, Q.y - P.dy) < 130))
-      P.rev += dt * (live.some((Q) => Q.rs?.has('salvador')) ? 1.3 : 1);
-    else P.rev = Math.max(0, P.rev - dt * 0.5);
-    if (P.rev >= 5) {
-      P.x = P.dx;
-      P.y = P.dy;
-      revive(P, 0.4);
-    }
   }
 }

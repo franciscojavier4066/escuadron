@@ -78,6 +78,7 @@ export function heal(Q, amt, show) {
 export function revive(Q, f) {
   Q.dead = 0;
   Q.rev = 0;
+  Q.cae = 0;
   Q.hp = pstats(Q).maxhp * Math.min(1, f + (Q.rs?.has('aliento') ? 0.3 : 0));
   Q.bf = { inv: 2 };
   ht(Q.x, Q.y - 34, 0, 8);
@@ -443,6 +444,7 @@ export function dmgPlayer(Q, amt, type, el, pk, fp, golpe) {
     Q.dy = Q.y;
     Q.dy = orilla(H, Q.dx, Q.dy);
     Q.rev = 0;
+    Q.cae = 0; // segundos que lleva en el suelo
     Q.tsh = 0;
     Q.bf = {};
   }

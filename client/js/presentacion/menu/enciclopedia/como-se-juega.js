@@ -2,6 +2,7 @@ import { PRECIO_CAMBIAR } from '../../../dominio/encargos/catalogo.js';
 import { HECHIZOS } from '../../../dominio/hechizos/catalogo.js';
 import { COSTO_ESPACIO } from '../../../dominio/perfil/hechizos.js';
 import { PLANTA_ENERGIA, PLANTA_VIDA } from '../../../dominio/mundos/plantas.js';
+import { REVIVIR } from '../../../dominio/partida/revivir.js';
 import { EFECTIVIDAD_BAJA } from '../../../dominio/objetos/efectividad.js';
 import { MAX_POR_ESTADISTICA } from '../../../dominio/heroes/puntos.js';
 import { TIEMPO, segundosDeMision } from '../../../dominio/mundos/tiempo.js';
@@ -30,7 +31,7 @@ const TEMAS = [
   '<b>Entorno:</b> las rocas grandes son sólidas: nadie las atraviesa y frenan los disparos enemigos.',
   '<b>Kiteo:</b> el básico tiene una preparación corta en la que te detienes. Justo cuando sale el golpe o el proyectil, da clic derecho para moverte y cortar el final de la animación; el siguiente ataque llega igual de rápido. Si te mueves antes de que salga, cancelas el golpe. En modo Teclado, con flechas y Espacio presionados caminas solo entre golpes.',
   `<b>Ataque automático:</b> se prende en <b>⚙ Controles</b> o, en la partida, con <b>A</b> o el botón <b>Auto</b>. Tu héroe ataca solo al enemigo más cercano que alcance, primero hacia donde apuntas (el cursor si ataca a distancia; hacia donde caminas si es cuerpo a cuerpo o usas teclado), sin detenerse, pero su básico llega ${MENOS} % menos lejos.`,
-  '<b>Revivir:</b> si alguien cae, todos los vivos se paran en su círculo 5 s para revivirlo. Mientras esperas, la cámara sigue a tus compañeros: cambia con ← → o tocando su tarjeta.',
+  `<b>Revivir:</b> si alguien cae, todos los vivos se paran en su círculo ${REVIVIR.ayuda.tarda} s para revivirlo con ${REVIVIR.ayuda.vida * 100} % de vida. Si nadie llega, en equipo vuelve solo a los ${REVIVIR.solo.tarda} s, con ${REVIVIR.solo.vida * 100} %. Si caen todos a la vez, pierden. La pasiva Retorno Veloz acorta los dos tiempos. Mientras esperas, la cámara sigue a tus compañeros: cambia con ← → o tocando su tarjeta.`,
 ];
 
 export const comoSeJuega = () => `<ul class="steps">${TEMAS.map((t) => `<li>${t}</li>`).join('')}</ul>`;

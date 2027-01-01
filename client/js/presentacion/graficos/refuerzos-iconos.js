@@ -1,6 +1,6 @@
 import { iconoDeLetras } from './icono-letras.js';
 
-// Iconos de las pasivas que refuerzan al héroe y del Pacto de Sangre, en el mismo orden que en SVP.
+// Iconos de las pasivas que refuerzan al héroe del Pacto de Sangre y de Retorno Veloz, en el mismo orden que en SVP.
 const DIBUJOS = {
   eco: [
     ['#9f1239', '#fb7185', '#ffffff'],
@@ -53,6 +53,10 @@ const DIBUJOS = {
   pacto: [
     ['#7f1d1d', '#ff3b5c', '#ffd5dc', '#12060a'],
     ['a......a', 'ba.aa.ab', '.bbbbbb.', '.bddddb.', '.bcddcb.', '.bbddbb.', '..bccb..', '...bb...'],
+  ],
+  retorno: [
+    ['#86198f', '#f0abfc', '#ffffff'],
+    ['...bb...', '..bccb..', '.bccccb.', 'bbbccbbb', '..bccb..', '..bccb..', 'a..bb..a', '.aaaaaa.'],
   ],
 };
 export const ICONOS_REFUERZO = Object.values(DIBUJOS).map(iconoDeLetras);
