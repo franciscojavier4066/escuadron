@@ -19,13 +19,13 @@ function habilidadBajo({ clientX: x, clientY: y, target }) {
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
   });
 }
-function ocultar() {
+export function ocultarDescripcion() {
   if (mostrada) $('abTip').style.display = 'none';
   mostrada = '';
 }
 function alMover(e) {
   const el = habilidadBajo(e);
-  if (!el) return ocultar();
+  if (!el) return ocultarDescripcion();
   const clave = el.id + '|' + me.rl;
   if (clave === mostrada) return;
   mostrada = clave;

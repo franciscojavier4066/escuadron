@@ -104,6 +104,7 @@ Para una pantalla nueva: crea la carpeta, escribe el ViewModel con su prueba, lu
 | El herrero | reglas, con qué oro y materiales paga (los guardados y los de la misión, sin entregarlos otra vez al terminar) y cuánto sube cada estadística en `dominio/perfil/herrero.js`; casilla, panel y mensajes en `presentacion/menu/herrero/` (`escena.js`: el yunque, los 5 s de forja y el mensaje final; el resultado se decide y se guarda al empezar, no al terminar). Figuras en `presentacion/graficos/herrero-sprites.js`, sonidos en `presentacion/sonido/fragua.js`, estilos en `estilos/herrero.css` |
 | Arrastrar algo con el ratón o el dedo | `presentacion/comun/arrastrar.js` |
 | El nivel del jugador: experiencia, niveles y puntos | `dominio/perfil/nivel.js` (qué estadísticas suben y cuánto da cada punto: `dominio/heroes/puntos.js`; pantalla en `presentacion/menu/nivel/`) |
+| La celebración al volver al menú con un nivel de jugador nuevo | `presentacion/menu/subida/` (MVVM; ahí mismo se ponen los puntos, con las fichas del ViewModel del nivel). Estilos en `estilos/subida.css`, sonido en `presentacion/sonido/subida.js`; quién la abre: `presentacion/partida/terminar.js` |
 | Lo que ganas al terminar una misión | `dominio/perfil/recompensas.js` (la pantalla final en `presentacion/resumen/`) |
 | Las secciones del menú (Jugar, Héroe, Equipo…) | `presentacion/menu/pestanas/`; cada sección es un `data-pestana` en `index.html`, y un botón con `data-ir="…"` lleva a ella |
 | La barra de abajo y sus botones según la situación | `presentacion/menu/escuadron/` |

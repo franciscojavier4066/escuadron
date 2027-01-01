@@ -8,9 +8,11 @@ import { cobrarMision } from '../../dominio/perfil/recompensas.js';
 import { sigueEnEscuadron } from '../../dominio/sala/escuadron.js';
 import { $ } from '../comun/dom.js';
 import { setMode } from '../comun/modo.js';
+import { ocultarDescripcion } from '../hud/descripcion/vista.js';
 import { cerrarEspectador } from '../hud/espectador/vista.js';
 import { cerrarPaneles } from '../hud/paneles.js';
 import { materialesGastados, oroGastado } from '../menu/herrero/vista.js';
+import { celebrarSubida } from '../menu/subida/vista.js';
 import { irA } from '../menu/pestanas/vista.js';
 import { pintarMenu } from '../menu/menu.js';
 import { vistaResumen } from '../resumen/viewmodel.js';
@@ -20,6 +22,7 @@ import { usarBotonera } from './botones.js';
 import { G, done, setG, setL } from './estado.js';
 
 const ABANDONO = 'Abandonó la misión';
+let subioDesde = null; // nivel de jugador que tenía antes de subir: se celebra al volver al menú
 
 function cobrar(g, st, resultado) {
   const cobro = cobrarMision(prof, {
@@ -33,6 +36,7 @@ function cobrar(g, st, resultado) {
     fecha: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
   });
   if (resultado === 'Victoria' || g.cat) me.wm = proximoMapa(prof, g.wd | 0, g.mp | 0); // propone el siguiente mapa
+  if (cobro.jugador.subio) subioDesde ??= cobro.jugador.nivel - cobro.jugador.subio;
   saveProf();
   syncMe(); // la siguiente misión empieza con el equipo como quedó
   return cobro;
@@ -68,6 +72,7 @@ export function toMenu() {
   );
   pintarPanel(null);
   cerrarPaneles();
+  ocultarDescripcion(); // si el ratón quedó sobre una habilidad, su texto taparía el menú
   cerrarEspectador();
   $('over').style.display = 'none';
   $('leave').style.display = 'none';
@@ -76,6 +81,8 @@ export function toMenu() {
   pintarMenu();
   irA('jugar');
   scrollTo(0, 0);
+  if (subioDesde != null) celebrarSubida(subioDesde);
+  subioDesde = null;
 }
 export function iniciarSalida() {
   $('back').onclick = toMenu;

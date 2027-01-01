@@ -8,6 +8,7 @@ import { expDeMision, expParaSubir, nivelDe, puntosLibres } from '../client/js/d
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
 import { cobrarMision } from '../client/js/dominio/perfil/recompensas.js';
 import { crearNivelVM } from '../client/js/presentacion/menu/nivel/viewmodel.js';
+import { crearSubidaVM } from '../client/js/presentacion/menu/subida/viewmodel.js';
 import { vistaResumen } from '../client/js/presentacion/resumen/viewmodel.js';
 import { jugador, partida } from './ayudas.mjs';
 
@@ -98,4 +99,23 @@ test('al terminar la misión suma experiencia y avisa del nivel nuevo', () => {
   const v = vistaResumen({ g, yo: 0, resultado: 'Victoria', cobro, pvp: false, zonas: 3 });
   assert.match(v.texto, /Subiste al nivel 2 de jugador! Tienes 1 punto por repartir/);
   assert.equal(v.tarjetas.find((t) => t.n === 'Experiencia de jugador').v, '+200');
+});
+
+test('la celebración muestra el nivel nuevo y cómo sube cada estadística al poner el punto', () => {
+  const { p, puerto } = menu({ exp: expHasta(3), pts: { vida: 1 } }),
+    vm = crearSubidaVM(puerto);
+  vm.empezar(2);
+  const antes = vm.estado(),
+    vida = antes.fichas.find((f) => f.id === 'vida');
+  assert.deepEqual([antes.desde, antes.nivel, antes.premio, antes.terminado], [2, 3, '+1 punto de estadística', false]);
+  assert.match(antes.aviso, /te queda 1 punto/);
+  assert.deepEqual([vida.antes, vida.puedeSumar], ['', true]);
+
+  vm.subir('vida');
+  const despues = vm.estado(),
+    subida = despues.fichas.find((f) => f.id === 'vida');
+  assert.deepEqual([p.pts.vida, puerto.guardados], [2, 1]);
+  assert.equal(subida.antes, vida.total);
+  assert.notEqual(subida.total, vida.total);
+  assert.ok(despues.terminado && despues.fichas.every((f) => !f.puedeSumar));
 });
