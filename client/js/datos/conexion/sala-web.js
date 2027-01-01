@@ -11,9 +11,11 @@ export function crearSalaWeb(iniciarTransporte) {
   let conn = false,
     prob = null,
     snap = [],
-    raf = 0;
+    viejo = false, // llegó algo que `snap` aún no tiene
+    aviso = 0;
 
   const build = () => {
+    viejo = false;
     snap = Object.freeze([
       Object.freeze({ peer: red.miId, sameTab: true, isMe: true, kind: 'viewer', guest: false, presence: red.presencia }),
       ...[...red.otros].map(([id, p]) =>
@@ -46,11 +48,12 @@ export function crearSalaWeb(iniciarTransporte) {
       for (const f of probFns) f(t);
     },
     refrescar() {
-      if (!raf)
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          notify();
-        });
+      viejo = true;
+      // Con temporizador y no con requestAnimationFrame, que se detiene si la pestaña no se ve.
+      aviso ||= setTimeout(() => {
+        aviso = 0;
+        notify();
+      }, 16);
     },
     conectado(v) {
       if (conn === v) return;
@@ -114,6 +117,7 @@ export function crearSalaWeb(iniciarTransporte) {
       return Promise.resolve();
     },
     peers() {
+      if (viejo) build();
       return snap;
     },
     onPeers(f) {
