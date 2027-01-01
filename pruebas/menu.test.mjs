@@ -461,6 +461,22 @@ test('controles: quien es nuevo empieza con el básico en automático y quien ya
   assert.equal(de({ ctl: 'teclado', auto: 'x' }), 1);
 });
 
+test('controles: sin haber elegido salen marcados Teclado y el básico automático, y seguir así lo guarda', () => {
+  const { p, puerto } = conPerfil(normProf({ items: { filo: 1 } })), // un perfil guardado que nunca eligió
+    vm = crearControlesVM(puerto),
+    marcados = () =>
+      vm
+        .estado()
+        .modos.filter((m) => m.elegido)
+        .map((m) => m.id);
+  vm.abrir(true);
+  assert.deepEqual([marcados(), vm.estado().automatico.prendido, p.ctl], [['teclado'], true, undefined]);
+  assert.equal(vm.elegir('').eraPrimeraVez, true);
+  assert.deepEqual([p.ctl, p.auto], ['teclado', 1]);
+  vm.elegir('raton');
+  assert.deepEqual(marcados(), ['raton']);
+});
+
 test('controles: el básico automático se prende y se apaga sin cambiar lo demás', () => {
   const { p, puerto } = conPerfil({ ctl: 'teclado' }),
     vm = crearControlesVM(puerto);
