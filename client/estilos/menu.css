@@ -334,6 +334,8 @@ input[type='text'] {
 .dhero {
   display: grid;
   place-items: center;
+}
+.dhero img {
   filter: drop-shadow(0 6px 10px #0009);
 }
 .dc {

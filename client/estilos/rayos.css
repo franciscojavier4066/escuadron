@@ -1,0 +1,49 @@
+/* Rayos de lo que está en +7 o más: una tira de 16 cuadros que se corre de uno en uno (presentacion/graficos/rayos/) */
+.con-rayos {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.rayos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--lado);
+  height: var(--lado);
+  margin: calc(var(--lado) / -2) 0 0 calc(var(--lado) / -2);
+  overflow: hidden;
+  pointer-events: none;
+}
+.rayos i {
+  display: block;
+  width: calc(var(--lado) * 16);
+  height: var(--lado);
+  position: static;
+  background-size: 100% 100%;
+  animation: rayos 1.14s steps(16) infinite;
+}
+@keyframes rayos {
+  to {
+    transform: translateX(-100%);
+  }
+}
+/* Al ponerse la pieza */
+.dhero.descarga .con-rayos {
+  animation: descarga 0.9s ease-out;
+}
+@keyframes descarga {
+  0% {
+    filter: brightness(3.2) drop-shadow(0 0 18px #7dd3fc);
+    transform: scale(1.12);
+  }
+  25% {
+    filter: brightness(1.2) drop-shadow(0 0 8px #facc15);
+  }
+  40% {
+    filter: brightness(2.4) drop-shadow(0 0 16px #facc15);
+  }
+  100% {
+    filter: brightness(1);
+    transform: none;
+  }
+}
