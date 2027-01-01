@@ -1,0 +1,42 @@
+/* Pantalla final: el resumen se desliza y el botón para salir queda siempre a la vista. */
+#over .box {
+  display: flex;
+  flex-direction: column;
+  max-width: 860px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px); /* lo que de verdad se ve con la barra del navegador */
+  overflow: hidden;
+}
+#overC {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#over h2,
+#over .rowc {
+  flex: none;
+}
+#over .rowc {
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Celular acostado: poca altura, así que el título y el botón dejan más lugar al resumen. */
+@media (max-height: 500px) {
+  #over {
+    padding-block: 8px;
+  }
+  #over .box {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding-block: 10px;
+  }
+  #over h2 {
+    margin-bottom: 4px;
+  }
+  #over .rowc {
+    padding-top: 8px;
+  }
+}

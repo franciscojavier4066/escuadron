@@ -819,11 +819,6 @@
   width: 100%;
   text-align: center;
 }
-#over .box {
-  max-width: 860px;
-  max-height: 92vh;
-  overflow: auto;
-}
 .rh {
   font: 700 16px 'Chakra Petch';
   margin: 14px 0 6px;
