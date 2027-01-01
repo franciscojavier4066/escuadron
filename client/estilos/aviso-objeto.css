@@ -1,71 +1,71 @@
-/* La ventana de la Forja: qué da la pieza y cuánto cuesta. El marco es el de .aviso-menu y .ap-caja (piedras.css). */
-.af-cabeza {
+/* La ventana de la Forja y la Tienda: qué da el objeto y cuánto cuesta. El marco es el de .aviso-menu y .ap-caja (piedras.css). */
+.ao-cabeza {
   display: flex;
   gap: 14px;
   align-items: center;
   text-align: left;
 }
-.af-cabeza svg {
+.ao-cabeza svg {
   flex: none;
 }
-.af-cabeza p {
+.ao-cabeza p {
   margin: 3px 0 0;
   color: var(--mute);
   font-size: 13.5px;
 }
-.af-cabeza .af-rol {
+.ao-cabeza .ao-rol {
   color: #86efac;
 }
-.af-cabeza .af-rol.no {
+.ao-cabeza .ao-rol.no {
   color: #fca5a5;
   font-weight: 700;
 }
-.af-da {
+.ao-da {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 8px;
   margin: 14px 0;
 }
-.af-da span,
-.af-costo span {
+.ao-da span,
+.ao-costo span {
   padding: 6px 8px;
   border-radius: 8px;
   background: #ffffff0d;
   color: var(--mute);
   font-size: 12.5px;
 }
-.af-da b,
-.af-costo b {
+.ao-da b,
+.ao-costo b {
   display: block;
   color: #86efac;
   font-size: 17px;
 }
-.af-da .baja b {
+.ao-da .baja b {
   color: #fca5a5;
 }
-.af-costo {
+.ao-costo {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 8px;
 }
-.af-costo b {
+.ao-costo b {
   color: #fdba74;
 }
-.af-costo .falta {
+.ao-costo .falta {
   color: #fca5a5;
 }
 @media (max-height: 500px) {
-  .af-da {
+  .ao-da {
     grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
     gap: 5px;
     margin: 8px 0;
   }
-  .af-da span,
-  .af-costo span {
+  .ao-da span,
+  .ao-costo span {
     padding: 3px 6px;
   }
-  .af-da b,
-  .af-costo b {
+  .ao-da b,
+  .ao-costo b {
     font-size: 15px;
   }
 }

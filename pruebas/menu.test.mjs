@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { ITEMS } from '../client/js/dominio/objetos/catalogo.js';
+import { ITEM, ITEMS } from '../client/js/dominio/objetos/catalogo.js';
 import { porSegmento } from '../client/js/dominio/objetos/segmentos.js';
 import { test } from 'node:test';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
@@ -49,6 +49,23 @@ test('tienda: comprar cobra una sola vez y desactiva el botón', () => {
   assert.equal(p.gold, 1000 - it.p);
   assert.equal(puerto.guardados, 1);
   assert.deepEqual([vm.estado().objetos[0].sePuede, vm.estado().objetos[0].boton], [false, 'Ya lo tienes']);
+});
+
+test('tienda: mirar un objeto enseña lo que da y no gasta; solo «Comprar» cobra', () => {
+  const { p, puerto } = conPerfil({ gold: 1000 }),
+    vm = crearTiendaVM(puerto);
+  vm.mirar('dcasco'); // las piezas de set no se venden
+  assert.equal(vm.elegido(), null);
+  vm.mirar('filo');
+  const s = vm.elegido();
+  assert.deepEqual([s.it.n, s.boton, s.sePuede, s.set], [ITEM.filo.n, 'Comprar', true, null]);
+  assert.deepEqual(s.costo, [{ n: 'de oro', cuesta: ITEM.filo.p, tengo: 1000, alcanza: true }]);
+  assert.deepEqual(s.estadisticas, [{ n: 'Ataque', valor: '+18', baja: false }]);
+  vm.soltar();
+  assert.deepEqual([vm.elegido(), vm.aceptarElegido(), p.gold, puerto.guardados], [null, '', 1000, 0]);
+  vm.mirar('filo');
+  assert.equal(vm.aceptarElegido(), `Compraste ${ITEM.filo.n}.`);
+  assert.deepEqual([vm.elegido(), p.gold, p.items.filo, puerto.guardados], [null, 1000 - ITEM.filo.p, 1, 1]);
 });
 
 test('tienda: sin oro no compra ni guarda', () => {
@@ -163,7 +180,7 @@ test('forja: mirar una pieza enseña lo que da y no gasta; solo «Forjar» cobra
   const { p, puerto } = conPerfil({ esc: 10, gold: 1500, role: 'tanque' }),
     vm = crearForjaVM(puerto);
   vm.mirar('despada');
-  const s = vm.elegida();
+  const s = vm.elegido();
   assert.deepEqual([s.sePuede, s.sirve, s.rol, s.set.tengo], [true, false, 'Luchador', 0]);
   assert.deepEqual(
     s.costo.map((c) => [c.cuesta, c.tengo, c.alcanza]),
@@ -175,12 +192,12 @@ test('forja: mirar una pieza enseña lo que da y no gasta; solo «Forjar» cobra
   // 80 de la espada y 21 del extra de su set.
   assert.equal(s.estadisticas.find((e) => e.n === 'Ataque').valor, '+101');
   vm.soltar();
-  assert.deepEqual([vm.elegida(), vm.forjarElegida(), p.esc, p.gold, p.items, puerto.guardados], [null, '', 10, 1500, {}, 0]);
+  assert.deepEqual([vm.elegido(), vm.aceptarElegido(), p.esc, p.gold, p.items, puerto.guardados], [null, '', 10, 1500, {}, 0]);
   vm.mirar('despada');
-  assert.match(vm.forjarElegida(), /^Forjaste Colmillo de dragón/);
-  assert.deepEqual([vm.elegida(), p.esc, p.gold, p.items.despada, puerto.guardados], [null, 0, 0, 1, 1]);
+  assert.match(vm.aceptarElegido(), /^Forjaste Colmillo de dragón/);
+  assert.deepEqual([vm.elegido(), p.esc, p.gold, p.items.despada, puerto.guardados], [null, 0, 0, 1, 1]);
   vm.mirar('dcasco');
-  assert.deepEqual([vm.elegida().sePuede, vm.elegida().set.tengo], [false, 1]);
+  assert.deepEqual([vm.elegido().sePuede, vm.elegido().set.tengo], [false, 1]);
 });
 
 test('forja: con los materiales pero sin oro no forja ni cobra', () => {
