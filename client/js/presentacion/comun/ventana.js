@@ -3,6 +3,8 @@ import { $ } from './dom.js';
 // Ventana que comparten Enciclopedia, Logros, Controles, Herrero y la oferta del tutorial.
 export function abrirVentana(titulo, html, pestanas = '') {
   $('enc').querySelector('.ench b').textContent = titulo;
+  $('encBusca').hidden = true; // solo lo muestra la Enciclopedia
+  $('encTabs').classList.remove('buscando');
   $('encTabs').innerHTML = pestanas;
   $('encC').innerHTML = html;
   $('enc').style.display = 'flex';

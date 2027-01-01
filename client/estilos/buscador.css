@@ -1,0 +1,75 @@
+/* Buscador de la Enciclopedia: va en la cabecera de la ventana para no quitarle alto al contenido. */
+#enc #encBusca {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 380px;
+  margin: 0 14px 0 auto;
+}
+#enc #encBusca[hidden] {
+  display: none;
+}
+#encBusca input {
+  width: 100%;
+  height: 36px;
+  padding: 0 40px 0 14px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #111827;
+  color: #e8ecff;
+  color-scheme: dark;
+  /* Con menos de 16 px el iPhone acerca la página al escribir. */
+  font-size: 16px;
+}
+#encBusca input:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 1px;
+}
+#encBusca input::-webkit-search-cancel-button {
+  display: none;
+}
+#enc .ench #encBorrar {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 40px;
+  height: 100%;
+  border: 0;
+  color: #94a3b8;
+}
+body.tactil #enc .buscando {
+  display: none;
+}
+#enc mark {
+  background: #f59e0b40;
+  color: inherit;
+  border-radius: 3px;
+}
+.eb-sec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e293b;
+}
+.eb-sec b {
+  font: 700 18px 'Chakra Petch';
+  color: #fde68a;
+}
+.eb-accesos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.eb-ir {
+  padding: 6px 12px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #111827;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+body.tactil .eb-ir {
+  min-height: 40px;
+}

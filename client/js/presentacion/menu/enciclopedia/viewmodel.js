@@ -3,6 +3,7 @@ import { ROLES, ROLE_IDS } from '../../../dominio/heroes/heroes.js';
 import { guardadas } from '../../../dominio/perfil/piedras.js';
 import { coleccionReliquias } from '../../../dominio/perfil/reliquias.js';
 import { fichasDeHabilidades } from '../heroe/viewmodel.js';
+import { buscar } from './buscador/buscar.js';
 
 const PESTANAS = [
   ['jug', 'Cómo se juega'],
@@ -27,8 +28,11 @@ const heroes = () => ROLE_IDS.map((id) => ({ id, n: ROLES[id].hn, pasiva: ROLES[
 // Qué pestaña está abierta y lo que el jugador ya tiene; los textos fijos están en cada sección.
 export function crearEnciclopediaVM({ leer, leerCombinaciones, leerEvoluciones = () => [] }) {
   let abierta = PESTANAS[0][0];
+  const secciones = PESTANAS.map(([id, n]) => ({ id, n }));
   return {
     abrir: (id) => (abierta = id || abierta),
+    // null si todavía no hay suficientes letras: se sigue viendo la pestaña abierta.
+    buscar: (fichas, consulta) => buscar(fichas, secciones, consulta),
     estado() {
       const p = leer();
       return {
