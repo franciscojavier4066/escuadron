@@ -52,7 +52,7 @@ export function piedra(codigo) {
 // Los jefes que las sueltan (Dragón, Rey Troll, Señor del Abismo y los jefes mayores de las guaridas) y la suerte de cada jugador, por dificultad.
 export const JEFES_CON_PIEDRA = ['D', 'Y', 'A', ...Object.keys(MON).filter((t) => MON[t].mayor)],
   PROB_PIEDRA = [0, 0.35, 0.5, 0.75];
-// Qué objetos tienen hueco.
+// Qué objetos traen hueco. A las demás piezas de set se les abre con oro (ver perfil/piedras.js).
 export const SOCK = {
   filo: 'arma',
   vamp: 'arma',

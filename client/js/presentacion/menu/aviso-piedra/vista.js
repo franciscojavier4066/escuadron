@@ -31,7 +31,7 @@ function cerrar() {
   vm.cancelar();
   pintar();
 }
-// Lo llaman la sección de piedras y «Tus objetos». `tipo`: 'colocar', 'quitar' o 'limpiar'.
+// Lo llaman la sección de piedras y «Tus objetos». `tipo`: 'colocar', 'quitar', 'limpiar' o 'abrir'.
 export function preguntar(tipo, id, codigo) {
   if (vm.preguntar(tipo, id, codigo)) pintar();
 }

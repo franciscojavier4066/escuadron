@@ -1,21 +1,21 @@
 import { ITEM } from '../../../dominio/objetos/catalogo.js';
 import { EXITO_AL_COLOCAR, GEMLV, piedra } from '../../../dominio/objetos/piedras.js';
 import { PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../../../dominio/objetos/precios.js';
-import { colocarPiedra, huecoDe, limpiarHueco, quitarPiedra } from '../../../dominio/perfil/piedras.js';
+import { abrirHueco, colocarPiedra, huecoDe, limpiarHueco, precioHueco, quitarPiedra } from '../../../dominio/perfil/piedras.js';
 
 const EXITO = Math.round(EXITO_AL_COLOCAR * 100);
 
-// Lo que se pregunta antes de hacer algo con una piedra. `estado` es cómo debe estar el hueco y `precio`, lo que cobra.
+// Lo que se pregunta antes de hacer algo con una piedra. `estado` es cómo debe estar el hueco y `precio()`, lo que cobra.
 const PREGUNTAS = {
   colocar: {
     estado: 'libre',
-    precio: 0,
+    precio: () => 0,
     titulo: '¿Colocar la piedra?',
     texto: () => '',
   },
   quitar: {
     estado: 'puesta',
-    precio: PRECIO_QUITAR_PIEDRA,
+    precio: () => PRECIO_QUITAR_PIEDRA,
     titulo: '¿Quitar la piedra?',
     texto: (it, g) =>
       `${g.n} sale entera de ${it.n} y vuelve a tus piedras guardadas. Para ponerla otra vez, en este objeto o en otro, tendrás que arriesgarte de nuevo.`,
@@ -24,11 +24,20 @@ const PREGUNTAS = {
   },
   limpiar: {
     estado: 'sucio',
-    precio: PRECIO_LIMPIAR,
+    precio: () => PRECIO_LIMPIAR,
     titulo: '¿Limpiar el hueco?',
     texto: (it) => `En ${it.n} se rompió una piedra. Limpio, podrá recibir otra.`,
     hacer: limpiarHueco,
     hecho: (it) => `Limpiaste ${it.n} por ${PRECIO_LIMPIAR} de oro: ya puede recibir otra piedra.`,
+  },
+  abrir: {
+    estado: 'cerrado',
+    precio: precioHueco,
+    titulo: '¿Abrir un hueco?',
+    texto: (it) =>
+      `${it.n} podrá llevar una piedra de dragón. Abrirlo siempre sale bien y es para siempre; el siguiente hueco de este set costará más.`,
+    hacer: abrirHueco,
+    hecho: (it, _, precio) => `Abriste un hueco en ${it.n} por ${precio} de oro: ya puede llevar una piedra.`,
   },
 };
 
@@ -42,7 +51,8 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
       Q = PREGUNTAS[tipo],
       it = ITEM[id],
       g = piedra(codigo),
-      falta = Math.max(0, Q.precio - leer().gold);
+      precio = Q.precio(leer(), id),
+      falta = Math.max(0, precio - leer().gold);
     return {
       fase: 'pregunta',
       sale: tipo === 'quitar', // el dibujo muestra la piedra saliendo del objeto
@@ -59,7 +69,7 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
               siFalla: `La piedra se rompe y la pierdes. ${it.n} sigue siendo tuyo y conserva sus estadísticas, pero no acepta otra piedra hasta que pagues ${PRECIO_LIMPIAR} de oro para limpiarlo.`,
             }
           : null,
-      precio: Q.precio,
+      precio,
       falta,
     };
   }
@@ -84,10 +94,11 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
         it = ITEM[id],
         g = piedra(codigo);
       if (tipo !== 'colocar') {
+        const precio = Q.precio(leer(), id);
         if (!Q.hacer(leer(), id).ok) return null;
         cerrar();
         guardar();
-        return { mensaje: Q.hecho(it, g) };
+        return { mensaje: Q.hecho(it, g, precio) };
       }
       const r = colocarPiedra(leer(), id, codigo);
       if (!r) return null;

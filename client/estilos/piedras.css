@@ -69,6 +69,9 @@
   border-style: dashed;
   border-color: #ef4444;
 }
+.pd-objeto.cerrado {
+  border-style: dashed;
+}
 .con-piedra .pd-objeto.libre {
   border-color: #4ade80;
 }

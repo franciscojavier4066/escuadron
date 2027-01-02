@@ -1,11 +1,12 @@
-import { ITEM } from '../objetos/catalogo.js';
+import { ITEM, ITEMS } from '../objetos/catalogo.js';
 import { EXITO_AL_COLOCAR, GK, NIVEL_MAX_PIEDRA, SOCK, codigoPiedra, piedra } from '../objetos/piedras.js';
-import { PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../objetos/precios.js';
+import { PRECIO_HUECO, PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../objetos/precios.js';
 
 // Piedras de dragón del jugador. En el perfil:
 //   gm:  las guardadas, { código: cuántas } (el código dice el tipo y el nivel; ver objetos/piedras.js)
 //   sk:  las puestas, { objeto: código }
 //   suc: los objetos con el hueco sucio porque ahí se rompió una, { objeto: 1 }
+//   hue: las piezas de set a las que ya les abrió un hueco, { objeto: 1 }
 const NIVELES = Array.from({ length: NIVEL_MAX_PIEDRA }, (_, i) => i + 1);
 const CODIGOS = GK.flatMap((k) => [k, ...NIVELES.map((u) => codigoPiedra(k, u))]);
 const datos = (v) => (v && typeof v === 'object' ? v : {});
@@ -14,12 +15,17 @@ export const normGuardadas = (gm) =>
   Object.fromEntries(
     CODIGOS.map((c) => [c, Math.max(0, Math.round(+datos(gm)[c] || 0))]).filter(([c, n]) => n || GK.includes(c)),
   );
-export const normPuestas = (sk, items) =>
-  Object.fromEntries(Object.entries(datos(sk)).filter(([id, c]) => SOCK[id] && items[id] && piedra(c)));
-export const normSucios = (suc, items, sk) =>
+// Las piezas de set que no traen hueco: se les puede abrir uno.
+export const SIN_HUECO = ITEMS.filter((it) => it.set && !SOCK[it.id]).map((it) => it.id);
+export const normAbiertos = (hue, items) =>
+  Object.fromEntries(SIN_HUECO.filter((id) => items[id] && datos(hue)[id]).map((id) => [id, 1]));
+const aceptaPiedra = (id, hue) => !!(SOCK[id] || hue[id]);
+export const normPuestas = (sk, items, hue) =>
+  Object.fromEntries(Object.entries(datos(sk)).filter(([id, c]) => aceptaPiedra(id, hue) && items[id] && piedra(c)));
+export const normSucios = (suc, items, sk, hue) =>
   Object.fromEntries(
     Object.keys(datos(suc))
-      .filter((id) => SOCK[id] && items[id] && !sk[id])
+      .filter((id) => aceptaPiedra(id, hue) && items[id] && !sk[id])
       .map((id) => [id, 1]),
   );
 
@@ -29,13 +35,21 @@ export function guardarPiedra(p, codigo, n = 1) {
   p.gm[codigo] = (p.gm[codigo] || 0) + n;
   if (!p.gm[codigo] && !GK.includes(codigo)) delete p.gm[codigo];
 }
-// El hueco de un objeto: { estado: 'libre' | 'puesta' | 'sucio', piedra }, o null si no tiene hueco.
+// Lo que cuesta abrirle el hueco a esta pieza: depende de cuántos lleva abiertos en su set.
+export function precioHueco(p, id) {
+  const abiertos = Object.keys(p.hue).filter((x) => ITEM[x].set === ITEM[id].set).length;
+  return Math.round(PRECIO_HUECO.oro * (1 + PRECIO_HUECO.sube) ** abiertos);
+}
+// El hueco de un objeto: { estado: 'libre' | 'puesta' | 'sucio' | 'cerrado', piedra }, o null si no puede tener.
+// `cerrado` es una pieza de set a la que se le puede abrir, y trae su `precio`.
 export function huecoDe(p, id) {
-  if (!SOCK[id]) return null;
+  if (!aceptaPiedra(id, p.hue))
+    return SIN_HUECO.includes(id) ? { estado: 'cerrado', piedra: null, precio: precioHueco(p, id) } : null;
   const puesta = piedra(p.sk[id]);
   return { estado: puesta ? 'puesta' : p.suc[id] ? 'sucio' : 'libre', piedra: puesta };
 }
-export const conHueco = (p) => Object.keys(SOCK).filter((id) => p.items[id] && ITEM[id]);
+// Los objetos del jugador que tienen hueco o lo pueden tener.
+export const conHueco = (p) => [...Object.keys(SOCK), ...SIN_HUECO].filter((id) => p.items[id] && ITEM[id]);
 
 // Prueba suerte. Si falla, la piedra se pierde y el hueco queda sucio. Devuelve null si no se puede colocar.
 export function colocarPiedra(p, id, codigo, azar = Math.random) {
@@ -60,4 +74,5 @@ export const quitarPiedra = (p, id) =>
     guardarPiedra(p, p.sk[id]);
     delete p.sk[id];
   });
+export const abrirHueco = (p, id) => pagando(p, id, 'cerrado', precioHueco(p, id), () => (p.hue[id] = 1));
 export const limpiarHueco = (p, id) => pagando(p, id, 'sucio', PRECIO_LIMPIAR, () => delete p.suc[id]);
