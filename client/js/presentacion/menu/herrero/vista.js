@@ -12,6 +12,7 @@ import { itemSvg } from '../../graficos/objetos-iconos.js';
 import { G, done, idx } from '../../partida/estado.js';
 import { sfx } from '../../sonido/efectos.js';
 import { barraEfectividad, claseEfectividad, textoEfectividad } from '../equipo/efectividad.js';
+import { compradoHtml, ofertaHtml } from './compra.js';
 import { escenaHtml, forjar, resultadoHtml, sonarResultado } from './escena.js';
 import { crearHerreroVM } from './viewmodel.js';
 
@@ -39,9 +40,14 @@ const pideHtml = (alcanza, html) => `<span class="${alcanza ? 'si' : 'no'}">${al
 const cambioHtml = (c, hayMejora) =>
   `<tr class="${c.cambia ? 'sube' : ''}"><th>${c.n}</th><td>${c.antes}</td>${hayMejora ? (c.cambia ? `<td>→ <b>${c.despues}</b></td><td><em>${c.diferencia}</em></td>` : '<td colspan="2">no cambia</td>') : ''}</tr>`;
 const suerteHtml = (o) =>
-  `<p class="smsuerte"><b>${o.siguiente.exito} %</b> de éxito${o.siFalla == null ? '' : `<small>Si falla, baja a +${o.siFalla} y pierdes el oro y los materiales. ${o.gema ? 'La piedra' : 'El objeto'} no se pierde.</small>`}</p>`;
+  `<p class="smsuerte"><b>${o.siguiente.exito} %</b> de éxito${o.siFalla == null ? '' : `<small>Si falla, ${o.siFalla < o.nivel ? 'baja a' : 'se queda en'} +${o.siFalla} y pierdes el oro y los materiales. ${o.gema ? 'La piedra' : 'El objeto'} no se pierde.</small>`}</p>`;
 const mejoraHtml = (id, s) =>
-  `<div class="smpide">${pideHtml(s.oro.alcanza, s.oro.pide + ' de oro')}${s.materiales.map((m) => pideHtml(m.alcanza, `${matSvg(m.i, 14)} ${m.n} ${m.hay}/${m.pide}`)).join('')}</div>${s.sePuede ? `<button type="button" class="btn pri smgrande" data-smup="${id}">Mejorar a +${s.nivel} · ${s.exito} %</button>` : `<p class="smfalta">${s.falta}</p>`}`;
+  `<div class="smpide">${pideHtml(s.oro.alcanza, s.oro.pide + ' de oro')}${s.materiales
+    .filter((m) => m.pide)
+    .map((m) => pideHtml(m.alcanza, `${matSvg(m.i, 14)} ${m.n} ${m.hay}/${m.pide}`))
+    .join(
+      '',
+    )}</div>${s.comprado ? compradoHtml(s.compra) : ''}${s.sePuede ? `<button type="button" class="btn pri smgrande" data-smup="${id}">Mejorar a +${s.nivel} · ${s.exito} %${s.comprado ? ` · ${s.oro.pide} oro` : ''}</button>` : `<p class="smfalta">${s.falta}</p>`}${s.compra && !s.comprado ? ofertaHtml(s.compra) : ''}`;
 const repararHtml = (o) =>
   o.reparar
     ? `<div class="smrep"><span class="eft ${o.estado}">${textoEfectividad(o)}</span>${o.reparar.falta ? `<p class="smfalta">Reparar cuesta ${o.reparar.costo}: te faltan ${o.reparar.falta} de oro</p>` : `<button type="button" class="btn smbtn" data-smrep="${o.it.id}">Reparar · ${o.reparar.costo} oro</button>`}</div>`
@@ -114,6 +120,8 @@ export function iniciarHerrero() {
   alPulsar('enc', {
     smrep: (id) => cambiar(vm.reparar(id), 'lvl'),
     smup: mejorar,
+    smcompra: () => cambiar(vm.comprar(), 'pick'),
+    smnocompra: () => cambiar(vm.comprar(false)),
     smpon: poner,
     smquita: quitar,
     smsigue() {

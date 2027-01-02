@@ -3,6 +3,7 @@ import { ITEM, ITEMS } from '../objetos/catalogo.js';
 import { smCost, upS } from '../objetos/mejora.js';
 import { codigoPiedra, piedra } from '../objetos/piedras.js';
 import { segunCalidad } from '../objetos/segun-calidad.js';
+import { compraAlHerrero } from './compra-herrero.js';
 import { costoReparar, reparar } from './efectividad.js';
 import { guardadas, guardarPiedra } from './piedras.js';
 
@@ -34,7 +35,7 @@ export function alcanza(costo, hay) {
   const falta = faltaParaMejorar(costo, hay);
   return !falta.oro && falta.materiales.every(([, n]) => !n);
 }
-// El material que le falta a una mochila `bag` con la que no se podría mejorar ningún objeto ni piedra; null si sirve para alguno.
+// El material que le falta a una mochila `bag` con la que no se podría mejorar ningún objeto ni piedra sin comprarle al herrero; null si sirve para alguno.
 // No cuenta el oro ni los fragmentos del abismo: ambos se ganan dentro de la torre.
 export function materialQueFalta(p, bag) {
   const niveles = [...Object.keys(p.items).map((id) => nivelDe(p, id)), ...piedrasPorMejorar(p).map((x) => x.piedra.nivel)];
@@ -90,15 +91,20 @@ function cobrar(p, costo, gasto, conseguido) {
   }
 }
 // Cobra y prueba suerte para pasar de `nivel` al siguiente. Si falla, baja uno. Devuelve null si no se puede.
-function forjar(p, nivel, gasto, conseguido, azar) {
-  const costo = smCost(nivel + 1);
-  if (!costo || !alcanza(costo, disponibles(p, gasto, conseguido))) return null;
+// Con `comprar`, los materiales que falten se le pagan al herrero en el mismo cobro: así no se puede comprar y
+// mejorar después sin la baja de suerte.
+function forjar(p, nivel, gasto, conseguido, comprar, azar) {
+  const normal = smCost(nivel + 1);
+  if (!normal) return null;
+  const hay = disponibles(p, gasto, conseguido),
+    costo = (comprar && compraAlHerrero(normal, hay)?.costo) || normal;
+  if (!alcanza(costo, hay)) return null;
   cobrar(p, costo, gasto, conseguido);
   const exito = azar() < costo.p;
   return { exito, nivel: exito ? nivel + 1 : Math.max(0, nivel - 1) };
 }
-export function mejorar(p, id, gasto, conseguido, azar = Math.random) {
-  const r = p.items[id] ? forjar(p, nivelDe(p, id), gasto, conseguido, azar) : null;
+export function mejorar(p, id, gasto, conseguido, comprar = false, azar = Math.random) {
+  const r = p.items[id] ? forjar(p, nivelDe(p, id), gasto, conseguido, comprar, azar) : null;
   if (!r) return null;
   p.up = p.up || {};
   if (r.nivel) p.up[id] = r.nivel;
@@ -120,9 +126,9 @@ export const piedrasPorMejorar = (p) => [
   ...guardadas(p).map((g) => ({ ref: refGuardada(g.codigo), piedra: piedra(g.codigo), en: '', tengo: g.tengo })),
 ];
 // Como `mejorar`, para una sola piedra. `ref` es la nueva referencia: una guardada la cambia al cambiar de nivel.
-export function mejorarPiedra(p, ref, gasto, conseguido, azar = Math.random) {
+export function mejorarPiedra(p, ref, gasto, conseguido, comprar = false, azar = Math.random) {
   const antes = piedraDeRef(p, ref),
-    r = antes && forjar(p, antes.nivel, gasto, conseguido, azar);
+    r = antes && forjar(p, antes.nivel, gasto, conseguido, comprar, azar);
   if (!r) return null;
   const [donde, x] = ref.split(':'),
     codigo = codigoPiedra(antes.k, r.nivel);

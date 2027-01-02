@@ -4,19 +4,19 @@ import { cargarMochila, espaciosMochila, llenarMochila } from '../../../dominio/
 import { materialQueFalta } from '../../../dominio/perfil/herrero.js';
 import { eleccion } from '../escuadron/eleccion.js';
 
-// Avisa si con lo que lleva el herrero no podría mejorar nada. `sePuedeLlenar`: lo que falta está guardado en el perfil.
+// Avisa si con lo que lleva el herrero no podría mejorar nada sin comprarle los materiales, que salen caros. `sePuedeLlenar`: lo que falta está guardado en el perfil.
 function aviso(p, llevo) {
   const falta = materialQueFalta(p, llevo);
   if (falta === null) return null;
   const vacia = llevo.every((n) => !n);
   if (materialQueFalta(p, p.mat) === null)
     return {
-      texto: `${vacia ? 'Tu mochila va vacía' : 'Con esta mochila el herrero no podrá mejorar nada'} y tienes materiales guardados.`,
+      texto: `${vacia ? 'Tu mochila va vacía' : 'Con esta mochila no podrás mejorar nada sin comprarle al herrero'} y tienes materiales guardados.`,
       corto: vacia ? 'Tu mochila va vacía.' : 'Tu mochila no alcanza para el herrero.',
       sePuedeLlenar: true,
     };
   return {
-    texto: `Todavía no podrás mejorar nada con el herrero: te falta ${MATS[falta].n}. Lo suelta: ${MATS[falta].w}.`,
+    texto: `Te falta ${MATS[falta].n} para mejorar con el herrero. Él te lo vende, pero caro y con menos éxito. Lo suelta: ${MATS[falta].w}.`,
     corto: `Te falta ${MATS[falta].n} para el herrero.`,
     sePuedeLlenar: false,
   };

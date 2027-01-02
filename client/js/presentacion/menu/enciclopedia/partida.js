@@ -1,6 +1,7 @@
 import { PLANTA_ENERGIA, PLANTA_VIDA } from '../../../dominio/mundos/plantas.js';
 import { CHT } from '../../../dominio/objetos/cofres.js';
 import { MATS, UPC } from '../../../dominio/objetos/mejora.js';
+import { PRECIO_MATERIAL, SUERTE_POR_COMPRAR } from '../../../dominio/objetos/precios.js';
 import { POT } from '../../../dominio/objetos/pociones.js';
 import {
   LLEVAR_GRATIS,
@@ -16,7 +17,7 @@ import { SVI, matSvg, potSvg } from '../../graficos/iconos.js';
 import { evolucionesHtml, filasHtml } from '../../hud/combinaciones/filas.js';
 
 export const herrero = (s) => {
-  return `<p class="in">El herrero aparece en lo alto de la Torre del Abismo al vencer al Señor del Abismo (pulsa F junto a él). Arrastra un objeto a la casilla de su yunque: verás cuánto sube cada estadística, cuánto cuesta y qué probabilidad de éxito tiene. Mejora cualquier objeto tuyo hasta +9: cada nivel da +7 % a todas sus estadísticas (+9 = +63 %). También mejora tus piedras de dragón, guardadas o puestas; la velocidad que quita no aumenta. Si falla, el objeto no se rompe pero baja un nivel, y pierdes el oro y los materiales. Paga con todo tu oro: el guardado y el que ganaste en esa misión. Antes de entrar a la torre, elige en la mochila qué materiales llevas (6 espacios de 10).</p><div class="eg">${MATS.map((m, i) => `<div class="ei" style="--ic:${m.c}">${matSvg(i, 34)}<div><b>${m.n}</b> <small style="display:inline;color:#4ade80">· Tienes ${s.materiales[i]}</small><small>Lo suelta: ${m.w}</small></div></div>`).join('')}</div><h4 class="wsh">Costo de cada mejora</h4><div class="eg">${UPC.slice(
+  return `<p class="in">El herrero aparece en lo alto de la Torre del Abismo al vencer al Señor del Abismo (pulsa F junto a él). Arrastra un objeto a la casilla de su yunque: verás cuánto sube cada estadística, cuánto cuesta y qué probabilidad de éxito tiene. Mejora cualquier objeto tuyo hasta +9: cada nivel da +7 % a todas sus estadísticas (+9 = +63 %). También mejora tus piedras de dragón, guardadas o puestas; la velocidad que quita no aumenta. Si falla, el objeto no se rompe pero baja un nivel, y pierdes el oro y los materiales. Paga con todo tu oro: el guardado y el que ganaste en esa misión. Antes de entrar a la torre, elige en la mochila qué materiales llevas (6 espacios de 10). Si al llegar te falta alguno, el herrero te lo vende: sale caro y esa mejora tiene ${SUERTE_POR_COMPRAR * 100} puntos menos de éxito (de 90 % baja a 80 %), sin importar cuántos le compres.</p><div class="eg">${MATS.map((m, i) => `<div class="ei" style="--ic:${m.c}">${matSvg(i, 34)}<div><b>${m.n}</b> <small style="display:inline;color:#4ade80">· Tienes ${s.materiales[i]}</small><small>Lo suelta: ${m.w}</small><small>El herrero lo vende a ${PRECIO_MATERIAL[i]} de oro</small></div></div>`).join('')}</div><h4 class="wsh">Costo de cada mejora</h4><div class="eg">${UPC.slice(
     1,
   )
     .map(
