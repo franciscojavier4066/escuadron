@@ -36,7 +36,8 @@ export const GEMS = {
   GK = ['rf', 've', 'fu', 'vi', 'en'],
   GEMLV = 20,
   NIVEL_MAX_PIEDRA = 9,
-  EXITO_AL_COLOCAR = 0.8;
+  // La primera piedra sale bien el 80 % de las veces; cada una más que ya tenga el equipo lo baja (pedido de Francisco).
+  EXITO_AL_COLOCAR = { primera: 80, baja: 5 };
 
 // Una piedra se guarda y viaja como un código: 'fu' es la de furia sin mejorar y 'fu3', la de furia +3.
 export const codigoPiedra = (k, nivel) => k + (nivel || '');

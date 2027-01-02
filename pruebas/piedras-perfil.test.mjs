@@ -5,7 +5,7 @@ import { GEMLV, GK, SOCK, piedra } from '../client/js/dominio/objetos/piedras.js
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { pasoJugador } from '../client/js/dominio/partida/jugadores.js';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
-import { SIN_HUECO, colocarPiedra, huecoDe } from '../client/js/dominio/perfil/piedras.js';
+import { SIN_HUECO, colocarPiedra, exitoAlColocar, huecoDe } from '../client/js/dominio/perfil/piedras.js';
 import { crearAvisoPiedraVM } from '../client/js/presentacion/menu/aviso-piedra/viewmodel.js';
 import { crearHerreroVM } from '../client/js/presentacion/menu/herrero/viewmodel.js';
 import { crearPiedrasVM } from '../client/js/presentacion/menu/piedras/viewmodel.js';
@@ -82,6 +82,27 @@ test('piedras: quitar cuesta 400 y la devuelve con su nivel', () => {
   p.gold = 1000;
   assert.match(aviso.aceptar().mensaje, /Piedra de vida \+4/);
   assert.deepEqual([p.gold, p.sk, p.gm.vi4], [600, {}, 1]);
+});
+
+test('piedras: cada tipo de pieza que ya tiene piedra baja 5 % la suerte, puesta o no', () => {
+  const { p, aviso } = con({
+    gm: { fu: 1 },
+    items: { filo: 1, daga: 1, coraza: 1, capa: 1, egida: 1 },
+    lo: [],
+    sk: { daga: 've', coraza: 'rf', capa: 'vi' },
+  });
+  assert.equal(exitoAlColocar(p, 'egida'), 65);
+  assert.equal(exitoAlColocar(p, 'filo'), 70, 'otra arma no cuenta: solo se lleva una');
+  aviso.preguntar('colocar', 'egida', 'fu');
+  assert.deepEqual([aviso.estado().riesgo.exito, aviso.estado().riesgo.falla], [65, 35]);
+  assert.match(aviso.estado().texto, /otros 3 tipos/);
+  siempre(0.65);
+  assert.equal(aviso.aceptar().exito, false);
+  const todas = Object.fromEntries(
+      ['hcasco', 'harmadura', 'hbotas', 'hcapa', 'hcinto', 'hguantes', 'hanillo', 'hamuleto', 'hmaza'].map((id) => [id, 'fu']),
+    ),
+    lleno = normProf({ items: { ...todas, hescudo: 1 }, hue: todas, sk: todas });
+  assert.equal(exitoAlColocar(lleno, 'hescudo'), 35, 'la décima');
 });
 
 test('sets: a cada pieza sin hueco se le abre uno con oro, y el siguiente del mismo set cuesta 30 % más', () => {

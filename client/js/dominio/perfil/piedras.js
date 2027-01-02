@@ -1,4 +1,5 @@
 import { ITEM, ITEMS } from '../objetos/catalogo.js';
+import { KIND } from '../objetos/equipo.js';
 import { EXITO_AL_COLOCAR, GK, NIVEL_MAX_PIEDRA, SOCK, codigoPiedra, piedra } from '../objetos/piedras.js';
 import { PRECIO_HUECO, PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../objetos/precios.js';
 
@@ -40,13 +41,24 @@ export function precioHueco(p, id) {
   const abiertos = Object.keys(p.hue).filter((x) => ITEM[x].set === ITEM[id].set).length;
   return Math.round(PRECIO_HUECO.oro * (1 + PRECIO_HUECO.sube) ** abiertos);
 }
+// Cuántas piedras acompañarían a la de este objeto: los demás tipos de pieza (casco, botas…) que ya tienen una.
+// Cuentan aunque no las lleves puestas, para que quitarse el equipo no suba la suerte; dos armas cuentan como una.
+export const piedrasJunto = (p, id) =>
+  new Set(
+    Object.keys(p.sk)
+      .map((x) => KIND[x])
+      .filter((k) => k !== KIND[id]),
+  ).size;
+// Cuántas veces de cada 100 sale bien colocar una piedra en este objeto.
+export const exitoAlColocar = (p, id) => EXITO_AL_COLOCAR.primera - EXITO_AL_COLOCAR.baja * piedrasJunto(p, id);
 // El hueco de un objeto: { estado: 'libre' | 'puesta' | 'sucio' | 'cerrado', piedra }, o null si no puede tener.
-// `cerrado` es una pieza de set a la que se le puede abrir, y trae su `precio`.
+// `cerrado` es una pieza de set a la que se le puede abrir, y trae su `precio`; `libre` trae su `exito` en %.
 export function huecoDe(p, id) {
   if (!aceptaPiedra(id, p.hue))
     return SIN_HUECO.includes(id) ? { estado: 'cerrado', piedra: null, precio: precioHueco(p, id) } : null;
   const puesta = piedra(p.sk[id]);
-  return { estado: puesta ? 'puesta' : p.suc[id] ? 'sucio' : 'libre', piedra: puesta };
+  if (puesta) return { estado: 'puesta', piedra: puesta };
+  return p.suc[id] ? { estado: 'sucio', piedra: null } : { estado: 'libre', piedra: null, exito: exitoAlColocar(p, id) };
 }
 // Los objetos del jugador que tienen hueco o lo pueden tener.
 export const conHueco = (p) => [...Object.keys(SOCK), ...SIN_HUECO].filter((id) => p.items[id] && ITEM[id]);
@@ -54,7 +66,7 @@ export const conHueco = (p) => [...Object.keys(SOCK), ...SIN_HUECO].filter((id) 
 // Prueba suerte. Si falla, la piedra se pierde y el hueco queda sucio. Devuelve null si no se puede colocar.
 export function colocarPiedra(p, id, codigo, azar = Math.random) {
   if (!p.items[id] || huecoDe(p, id)?.estado !== 'libre' || !(p.gm[codigo] > 0)) return null;
-  const exito = azar() < EXITO_AL_COLOCAR;
+  const exito = azar() * 100 < exitoAlColocar(p, id);
   guardarPiedra(p, codigo, -1);
   if (exito) p.sk[id] = codigo;
   else p.suc[id] = 1;

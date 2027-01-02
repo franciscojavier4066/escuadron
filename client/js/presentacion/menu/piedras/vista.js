@@ -19,7 +19,7 @@ const sinTenerHtml = (g) =>
   `<div class="pd-piedra no" style="--c:${g.c}">${gemSvg(g.k, 30)}<span><b>${g.n} ×0</b>${mayuscula(g.d)}</span></div>`;
 
 const HUECO = {
-  libre: () => '<small>Hueco libre</small>',
+  libre: ({ exito }) => `<small>Hueco libre</small><em>${exito} % sale bien</em>`,
   puesta: ({ piedra: g }) =>
     `<small style="color:${g.c}">${gemSvg(g.k, 14)} ${g.n}</small><em>Quitar · ${PRECIO_QUITAR_PIEDRA} oro</em>`,
   sucio: () => `<small class="eft nula">Hueco sucio</small><em>Limpiar · ${PRECIO_LIMPIAR} oro</em>`,
@@ -31,7 +31,7 @@ const objetoHtml = (f) =>
 export function pintarPiedras() {
   const s = vm.estado();
   $('piedras').innerHTML =
-    `<div class="forja pd ${s.elegida ? 'con-piedra' : ''}"><div class="fh"><b>Piedras de dragón</b><span>${s.total === 1 ? '1 piedra guardada' : s.total + ' piedras guardadas'}</span></div><small>Toca una piedra y luego el objeto donde la quieres. Sale bien ${Math.round(EXITO_AL_COLOCAR * 100)} de cada 100 veces; antes de colocarla te lo preguntamos. Funcionan desde el <b>nivel ${GEMLV}</b> de la misión y el herrero de la Torre las mejora hasta +9. Las sueltan ${jefesConPiedra()}: ${SUERTE_PIEDRA}, para cada jugador. A las piezas de Dragón y de Hielo que no traen hueco se lo abres con oro.</small><h4>1. Elige la piedra</h4><div class="pd-piedras">${s.guardadas.map(guardadaHtml).join('')}${s.sinTener.map(sinTenerHtml).join('')}</div><h4>2. ${s.elegida ? `¿Dónde colocas ${s.elegida.n}?` : 'Elige el objeto'}</h4>${s.objetos.length ? `<div class="pd-objetos">${s.objetos.map(objetoHtml).join('')}</div><small>✔ lo llevas puesto.</small>` : '<p class="empty">Aún no tienes objetos con hueco para piedra.</p>'}</div>`;
+    `<div class="forja pd ${s.elegida ? 'con-piedra' : ''}"><div class="fh"><b>Piedras de dragón</b><span>${s.total === 1 ? '1 piedra guardada' : s.total + ' piedras guardadas'}</span></div><small>Toca una piedra y luego el objeto donde la quieres. La primera sale bien el ${EXITO_AL_COLOCAR.primera} % de las veces y cada tipo de pieza que ya tenga piedra baja ${EXITO_AL_COLOCAR.baja} % la suerte; antes de colocarla te lo preguntamos. Funcionan desde el <b>nivel ${GEMLV}</b> de la misión y el herrero de la Torre las mejora hasta +9. Las sueltan ${jefesConPiedra()}: ${SUERTE_PIEDRA}, para cada jugador. A las piezas de Dragón y de Hielo que no traen hueco se lo abres con oro.</small><h4>1. Elige la piedra</h4><div class="pd-piedras">${s.guardadas.map(guardadaHtml).join('')}${s.sinTener.map(sinTenerHtml).join('')}</div><h4>2. ${s.elegida ? `¿Dónde colocas ${s.elegida.n}?` : 'Elige el objeto'}</h4>${s.objetos.length ? `<div class="pd-objetos">${s.objetos.map(objetoHtml).join('')}</div><small>✔ lo llevas puesto.</small>` : '<p class="empty">Aún no tienes objetos con hueco para piedra.</p>'}</div>`;
 }
 export function iniciarPiedras() {
   alPulsar('piedras', {
