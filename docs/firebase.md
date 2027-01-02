@@ -2,7 +2,7 @@
 
 «Mi cuenta» guarda el perfil en la nube para seguir jugando en otra computadora o teléfono. Es opcional: sin cuenta, el progreso se queda en el aparato. Las salas no usan Firebase; siguen en el servidor de AWS.
 
-## Encenderlo
+## Cómo se enciende
 
 1. En la [consola de Firebase](https://console.firebase.google.com) crea el proyecto con el plan gratis (Spark).
 2. **Authentication → Sign-in method:** activa Google.
@@ -10,7 +10,7 @@
 4. **Firestore Database:** crea la base en modo producción. En **Reglas**, pega `firebase/firestore.rules` y publícalas.
 5. **Configuración del proyecto → Tus apps:** agrega una app web y copia su `firebaseConfig` en `PROYECTO`, en `client/js/datos/nube/configuracion.js`. No es secreto: lo que protege los datos son las reglas.
 
-Mientras `PROYECTO` sea `null`, el botón no se muestra y nada se conecta a Firebase.
+Ya está encendido con el proyecto `escuadron5` (2 ene 2027). Con `PROYECTO` en `null`, el botón no se muestra y nada se conecta a Firebase.
 
 ## Qué se guarda
 
