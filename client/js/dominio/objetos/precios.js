@@ -12,4 +12,8 @@ export const PRECIO_LIMPIAR = 800;
 export const PRECIO_QUITAR_PIEDRA = 400;
 // Abrir un hueco en una pieza de set que no lo trae. Como en la Forja, cada uno hace más caro el siguiente de ese set.
 export const PRECIO_HUECO = { oro: 1500, sube: 0.3 };
+// Lo que cobra el herrero por cada material que falte, en el orden de MATS: caro a propósito, para que convenga buscarlos.
+export const PRECIO_MATERIAL = [500, 900, 1500, 400];
+// Y además, comprarle baja el éxito de esa mejora: 10 puntos menos, sean cuantos sean los materiales.
+export const SUERTE_POR_COMPRAR = 0.1;
 export const oroPorRepetido = (it) => Math.floor(it.p * PARTE_REPETIDO);

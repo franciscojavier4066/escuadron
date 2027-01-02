@@ -4,6 +4,7 @@ import { MATS, smCost } from '../../../dominio/objetos/mejora.js';
 import { GEMS, codigoPiedra, piedra } from '../../../dominio/objetos/piedras.js';
 import { estadoDe } from '../../../dominio/objetos/efectividad.js';
 import { costoReparar, efectividadDe } from '../../../dominio/perfil/efectividad.js';
+import { compraAlHerrero } from '../../../dominio/perfil/compra-herrero.js';
 import {
   SIN_MISION,
   alcanza,
@@ -62,12 +63,14 @@ const cambiosDe = (p, { gema, ref }, de, a) => (gema ? cambiosPiedra(gema, de, a
 
 // La casilla del herrero pasa por tres fases: 'elegir', 'forjando' (ya se cobró y se sabe el resultado, pero no se dice)
 // y 'resultado'. Así, cerrar la ventana a media forja no cambia la suerte ni pierde nada.
+// `comprando`: aceptó comprarle al herrero lo que falta para la mejora de la casilla. Se cobra al mejorar.
 // `leerMision` da { mid, oro, materiales, desgaste } de la partida actual, o null fuera de ella
 // o cuando lo ganado ya pasó al perfil.
 export function crearHerreroVM({ leer, guardar, leerMision }) {
   let gasto = sinGastar(),
     mensaje = '',
     elegido = null,
+    comprando = false,
     fase = 'elegir',
     resultado = null;
   function conseguido() {
@@ -78,8 +81,11 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
   }
   const perdido = () => leerMision()?.desgaste ?? {};
   // Lo que pide y la suerte de la próxima mejora; null si ya está al máximo. Es igual para objetos y piedras.
-  function siguienteDe(nivel, hay) {
-    const costo = smCost(nivel + 1);
+  // `compra` es lo que el herrero vende para ella, o null si no falta ningún material.
+  function siguienteDe(nivel, hay, conCompra = false) {
+    const normal = smCost(nivel + 1),
+      compra = normal && compraAlHerrero(normal, hay),
+      costo = conCompra && compra ? compra.costo : normal;
     return (
       costo && {
         nivel: nivel + 1,
@@ -94,6 +100,15 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
         })),
         falta: textoFalta(faltaParaMejorar(costo, hay)),
         sePuede: alcanza(costo, hay),
+        comprado: costo !== normal,
+        compra: compra && {
+          oro: compra.oro,
+          total: compra.costo.g,
+          falta: Math.max(0, compra.costo.g - hay.oro),
+          antes: Math.round(normal.p * 100),
+          exito: Math.round(compra.costo.p * 100),
+          materiales: compra.materiales.map(([i, cuantos, oro]) => ({ i, n: MATS[i].n, cuantos, oro })),
+        },
       }
     );
   }
@@ -140,7 +155,8 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
           .sort((a, b) => p.lo.includes(b.id) - p.lo.includes(a.id) || b.lv - a.lv)
           .map((it) => objeto(p, it, hay)),
         piedras = piedrasPorMejorar(p).map((x) => piedraVista(x, hay)),
-        puesto = [...objetos, ...piedras].find((o) => o.ref === elegido) ?? null;
+        enCasilla = [...objetos, ...piedras].find((o) => o.ref === elegido) ?? null,
+        puesto = enCasilla && { ...enCasilla, siguiente: siguienteDe(enCasilla.nivel, hay, comprando) };
       return {
         fase,
         mensaje,
@@ -163,10 +179,12 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       if (fase !== 'forjando') mensaje = '';
       fase = 'elegir';
       elegido = resultado = null;
+      comprando = false;
     },
     poner(id) {
       if (fase === 'forjando' || !existe(leer(), id)) return false;
       elegido = id;
+      comprando = false;
       fase = 'elegir';
       mensaje = '';
       return true;
@@ -174,8 +192,15 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
     quitar() {
       if (fase === 'forjando' || !elegido) return false;
       elegido = null;
+      comprando = false;
       fase = 'elegir';
       mensaje = '';
+      return true;
+    },
+    // Acepta (o deja) comprarle al herrero lo que falta. Todavía no cobra nada.
+    comprar(si = true) {
+      if (fase === 'forjando' || !elegido) return false;
+      comprando = si;
       return true;
     },
     reparar(id) {
@@ -194,8 +219,10 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
         g = piedraDeRef(p, ref),
         antes = g ? g.nivel : (p.up || {})[ref] | 0,
         tomado = conseguido(),
-        r = g ? mejorarPiedra(p, ref, gasto, tomado) : mejorar(p, ref, gasto, tomado);
+        compra = comprando && ref === elegido,
+        r = (g ? mejorarPiedra : mejorar)(p, ref, gasto, tomado, compra);
       if (!r) return null;
+      comprando = false;
       if (g) elegido = r.ref; // una piedra cambia de referencia con su nivel
       guardar();
       const cosa = g ? { gema: g.k, n: GEMS[g.k].n } : { it: ITEM[ref], n: ITEM[ref].n };

@@ -366,11 +366,11 @@ test('mochila: avisa si el herrero no podrá mejorar nada y se llena sola', () =
     vm = crearMochilaVM({ ...puerto, leerSala: sala.leer });
   assert.match(vm.estado().aviso.texto, /va vacía/);
   vm.cargar(3, 5); // con solo fragmentos tampoco se puede mejorar
-  assert.match(vm.estado().aviso.texto, /no podrá mejorar nada/);
+  assert.match(vm.estado().aviso.texto, /no podrás mejorar nada sin comprarle/);
   vm.llenar();
   assert.deepEqual([p.bag, vm.estado().aviso, vm.estado().usados], [[50, 0, 0, 9], null, 6]);
   p.mat = [0, 0, 0, 9];
-  assert.match(vm.estado().aviso.texto, /te falta Núcleo de ceniza.*Coloso del vacío/);
+  assert.match(vm.estado().aviso.texto, /Te falta Núcleo de ceniza.*Coloso del vacío/);
   assert.equal(vm.estado().aviso.sePuedeLlenar, false);
   sala.s.yo.wm = [0, 0];
   assert.equal(vm.estado().aviso, null);
