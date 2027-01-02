@@ -25,6 +25,8 @@ const HUECO = {
     `${gemSvg(g.k, 18)}<b style="color:${g.c}">${g.n}</b><span>${g.d} (desde nivel ${GEMLV})</span><button type="button" data-unsock="${id}">Quitar · ${PRECIO_QUITAR_PIEDRA} oro</button>`,
   sucio: (id) =>
     `<span class="eft nula">Hueco sucio: se rompió una piedra</span><button type="button" data-limpia="${id}">Limpiar · ${PRECIO_LIMPIAR} oro</button>`,
+  cerrado: (id, { precio }) =>
+    `<span>Sin hueco para piedra</span><button type="button" data-abre="${id}">Abrir hueco · ${precio} oro</button>`,
   libre: (id, _, piedras) =>
     `<span>Hueco para piedra:</span>${piedras.length ? piedras.map((g) => `<button type="button" data-sock="${id}" data-g="${g.codigo}" title="${g.n}: ${g.d}" aria-label="Colocar ${g.n}">${gemSvg(g.k, 16)}${g.nivel ? `+${g.nivel}` : ''}</button>`).join('') : '<i>vacío</i>'}`,
 };
@@ -74,6 +76,7 @@ export function iniciarInventario() {
     sock: (id, b) => preguntar('colocar', id, b.dataset.g),
     unsock: (id) => preguntar('quitar', id),
     limpia: (id) => preguntar('limpiar', id),
+    abre: (id) => preguntar('abrir', id),
     rep: (id) => mostrarMensaje(vm.reparar(id)),
     eq: (id) => mostrarMensaje(vm.alternar(id)),
     isel: (id) => {

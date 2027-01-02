@@ -5,7 +5,7 @@ import { GEMLV, GK, SOCK, piedra } from '../client/js/dominio/objetos/piedras.js
 import { pstats } from '../client/js/dominio/partida/estadisticas.js';
 import { pasoJugador } from '../client/js/dominio/partida/jugadores.js';
 import { normProf } from '../client/js/dominio/perfil/perfil.js';
-import { colocarPiedra } from '../client/js/dominio/perfil/piedras.js';
+import { SIN_HUECO, colocarPiedra, huecoDe } from '../client/js/dominio/perfil/piedras.js';
 import { crearAvisoPiedraVM } from '../client/js/presentacion/menu/aviso-piedra/viewmodel.js';
 import { crearHerreroVM } from '../client/js/presentacion/menu/herrero/viewmodel.js';
 import { crearPiedrasVM } from '../client/js/presentacion/menu/piedras/viewmodel.js';
@@ -82,6 +82,34 @@ test('piedras: quitar cuesta 400 y la devuelve con su nivel', () => {
   p.gold = 1000;
   assert.match(aviso.aceptar().mensaje, /Piedra de vida \+4/);
   assert.deepEqual([p.gold, p.sk, p.gm.vi4], [600, {}, 1]);
+});
+
+test('sets: a cada pieza sin hueco se le abre uno con oro, y el siguiente del mismo set cuesta 30 % más', () => {
+  assert.equal(SIN_HUECO.length + Object.keys(SOCK).filter((id) => ITEM[id].set).length, 28);
+  const { p, aviso, seccion } = con({
+    gold: 3449,
+    gm: { fu: 1 },
+    items: { hescudo: 1, hcasco: 1, dbotas: 1, darmadura: 1, botas: 1 },
+  });
+  assert.deepEqual(
+    ['darmadura', 'botas'].map((id) => huecoDe(p, id)?.estado),
+    ['libre', undefined],
+  );
+  assert.equal(aviso.preguntar('colocar', 'hescudo', 'fu'), false, 'cerrado no acepta piedra');
+  assert.deepEqual(seccion.tocarObjeto('hescudo').pregunta.slice(0, 2), ['abrir', 'hescudo']);
+  aviso.preguntar('abrir', 'hescudo');
+  assert.deepEqual([aviso.estado().precio, aviso.estado().falta], [1500, 0]);
+  assert.match(aviso.aceptar().mensaje, /Escudo de hielo por 1500 de oro/);
+  assert.deepEqual([p.gold, p.hue, aviso.preguntar('abrir', 'hescudo')], [1949, { hescudo: 1 }, false]);
+  assert.deepEqual([huecoDe(p, 'hcasco').precio, huecoDe(p, 'dbotas').precio], [1950, 1500]);
+  aviso.preguntar('abrir', 'hcasco');
+  assert.deepEqual([aviso.estado().falta, aviso.aceptar(), p.gold], [1, null, 1949]);
+  aviso.preguntar('colocar', 'hescudo', 'fu');
+  siempre(0.1);
+  assert.equal(aviso.aceptar().exito, true);
+  const otra = normProf(JSON.parse(JSON.stringify({ ...p, suc: { hcasco: 1 } })));
+  assert.deepEqual([otra.hue, otra.sk, otra.suc], [{ hescudo: 1 }, { hescudo: 'fu' }, {}]);
+  assert.deepEqual(normProf({ items: { hescudo: 1, botas: 1 }, hue: { botas: 1, hcasco: 1 }, sk: { hescudo: 'fu' } }).sk, {});
 });
 
 test('sección de piedras: muestra tus objetos con hueco y pide elegir antes la piedra', () => {

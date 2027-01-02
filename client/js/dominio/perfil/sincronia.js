@@ -5,11 +5,13 @@ import { ITEM } from '../objetos/catalogo.js';
 import { SVP } from '../partida/pasivas-catalogo.js';
 import { nivelDe } from './nivel.js';
 import { defProf } from './perfil.js';
+import { SIN_HUECO } from './piedras.js';
 
 // Qué hacer cuando el progreso de este aparato y el de la nube no coinciden.
 
-// Cuánto contenido conoce esta versión del juego. Una versión vieja borraría del perfil los objetos que no conoce.
-export const CATALOGO = [HECHIZOS, MASCOTAS, SVP, Object.keys(ITEM), ...WORLDS.map((W) => W.maps || [])].reduce(
+// Cuánto contenido conoce esta versión del juego. Una versión vieja borraría del perfil los objetos que no conoce,
+// y las piedras puestas en los huecos que no sabe que se abren.
+export const CATALOGO = [HECHIZOS, MASCOTAS, SVP, Object.keys(ITEM), SIN_HUECO, ...WORLDS.map((W) => W.maps || [])].reduce(
   (n, lista) => n + lista.length,
   0,
 );

@@ -17,7 +17,7 @@ import { normHechizos } from './hechizos.js';
 import { normMascotas } from './mascotas.js';
 import { normExp, normPts } from './nivel.js';
 import { normPas, normPase, normPasl } from './pasivas.js';
-import { normGuardadas, normPuestas, normSucios } from './piedras.js';
+import { normAbiertos, normGuardadas, normPuestas, normSucios } from './piedras.js';
 import { normReli } from './reliquias.js';
 
 export const defProf = () => ({
@@ -32,6 +32,7 @@ export const defProf = () => ({
   gm: normGuardadas(),
   sk: {},
   suc: {},
+  hue: {},
   hist: [],
   tot: { m: 0, win: 0, k: 0, best: 0 },
   exp: 0,
@@ -97,8 +98,9 @@ export function normProf(p) {
   r.dur = normDur(p.dur, r.items);
   r.bag = [0, 1, 2, 3].map((i) => Math.max(0, Math.min(BAGST * BAGMAX, Math.round(+(p.bag || [])[i] || 0))));
   r.gm = normGuardadas(p.gm);
-  r.sk = normPuestas(p.sk, r.items);
-  r.suc = normSucios(p.suc, r.items, r.sk);
+  r.hue = normAbiertos(p.hue, r.items);
+  r.sk = normPuestas(p.sk, r.items, r.hue);
+  r.suc = normSucios(p.suc, r.items, r.sk, r.hue);
   r.comb = normComb(p.comb);
   r.reli = normReli(p.reli);
   r.masc = normMascotas(p.masc);

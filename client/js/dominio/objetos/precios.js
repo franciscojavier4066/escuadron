@@ -10,4 +10,6 @@ export const PARTE_REPETIDO = 0.22; // un objeto repetido se cambia por el 22 % 
 // Lo que cobran por las piedras de dragón: limpiar el hueco donde se rompió una y quitar una ya puesta.
 export const PRECIO_LIMPIAR = 800;
 export const PRECIO_QUITAR_PIEDRA = 400;
+// Abrir un hueco en una pieza de set que no lo trae. Como en la Forja, cada uno hace más caro el siguiente de ese set.
+export const PRECIO_HUECO = { oro: 1500, sube: 0.3 };
 export const oroPorRepetido = (it) => Math.floor(it.p * PARTE_REPETIDO);

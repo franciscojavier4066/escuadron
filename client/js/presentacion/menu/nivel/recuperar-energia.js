@@ -42,7 +42,7 @@ export function recuperarEnergia(rol) {
       },
       {
         n: GEMS.en.n,
-        d: `cada una que pongas en un arma, escudo o armadura suma ${pct(REGENERA_PIEDRA)} de tu energía máxima por segundo, desde el nivel ${GEMLV}. El herrero la sube un poco en cada nivel.`,
+        d: `cada una que pongas en un objeto con hueco suma ${pct(REGENERA_PIEDRA)} de tu energía máxima por segundo, desde el nivel ${GEMLV}. El herrero la sube un poco en cada nivel.`,
       },
       {
         n: 'Plantas de energía',
