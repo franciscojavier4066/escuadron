@@ -16,9 +16,19 @@ export async function conectarFirebase(configuracion) {
   google.setCustomParameters({ prompt: 'select_account' });
   const ficha = (uid) => F.doc(db, 'jugadores', uid);
 
+  // Quien solo tiene correo y contraseña confirma con ella; los demás, con Google.
+  const conClave = (u) => !u.providerData.some((p) => p.providerId === 'google.com');
+
   return {
-    alCambiarSesion: (f) => A.onAuthStateChanged(auth, (u) => f(u && { uid: u.uid, correo: u.email || u.displayName || '' })),
+    alCambiarSesion: (f) =>
+      A.onAuthStateChanged(auth, (u) => f(u && { uid: u.uid, correo: u.email || u.displayName || '', conClave: conClave(u) })),
     entrar: () => A.signInWithPopup(auth, google),
+    entrarConCorreo: (correo, clave) => A.signInWithEmailAndPassword(auth, correo, clave),
+    async crearConCorreo(correo, clave) {
+      const { user } = await A.createUserWithEmailAndPassword(auth, correo, clave);
+      A.sendEmailVerification(user).catch(() => {}); // si el aviso no sale, la cuenta ya quedó
+    },
+    recuperarClave: (correo) => A.sendPasswordResetEmail(auth, correo),
     salir: () => A.signOut(auth),
     async leer(uid) {
       const s = await F.getDoc(ficha(uid));
@@ -34,10 +44,11 @@ export async function conectarFirebase(configuracion) {
         t.set(ficha(uid), { ...datos, rev: rev + 1, cuando: F.serverTimestamp() });
         return rev + 1;
       }),
-    // Google pide confirmar quién es antes de borrar la cuenta.
-    async borrarCuenta() {
+    // Firebase pide confirmar quién es antes de borrar la cuenta.
+    async borrarCuenta(clave) {
       const u = auth.currentUser;
-      await A.reauthenticateWithPopup(u, google);
+      if (conClave(u)) await A.reauthenticateWithCredential(u, A.EmailAuthProvider.credential(u.email, clave));
+      else await A.reauthenticateWithPopup(u, google);
       await F.deleteDoc(ficha(u.uid));
       await A.deleteUser(u);
     },

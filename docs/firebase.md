@@ -5,7 +5,7 @@
 ## Cómo se enciende
 
 1. En la [consola de Firebase](https://console.firebase.google.com) crea el proyecto con el plan gratis (Spark).
-2. **Authentication → Sign-in method:** activa Google.
+2. **Authentication → Sign-in method:** activa Google y **Correo electrónico/contraseña** (sin el enlace por correo).
 3. **Authentication → Settings → Authorized domains:** agrega `franciscojavier4066.github.io` y `100-61-95-2.sslip.io`.
 4. **Firestore Database:** crea la base en modo producción. En **Reglas**, pega `firebase/firestore.rules` y publícalas.
 5. **Configuración del proyecto → Tus apps:** agrega una app web y copia su `firebaseConfig` en `PROYECTO`, en `client/js/datos/nube/configuracion.js`. No es secreto: lo que protege los datos son las reglas.
@@ -29,6 +29,10 @@ El nombre y el correo de Google no se guardan en Firestore; Firebase Authenticat
 ## Cuando hay dos progresos
 
 Las reglas están en `dominio/perfil/sincronia.js`. Si solo cambió uno, gana ese. Si cambiaron los dos, el juego pregunta y guarda una copia del otro en el aparato. A media misión nunca se cambia el progreso.
+
+## En un aparato ajeno
+
+Al salir, el juego pregunta si el aparato es tuyo. Con «No es mío» comprueba que todo esté en la nube, quita el progreso y devuelve el que ya había ahí. Si algo falta por subir, no quita nada y lo dice.
 
 ## Dónde no funciona
 

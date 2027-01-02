@@ -4,8 +4,13 @@ import { OtraRevision } from './firebase.js';
 
 const HUELLA = 'escuadron5.nube',
   RESPALDO = 'escuadron5.respaldo',
+  PREVIO = 'escuadron5.respaldo-previo', // '1' si la copia es lo que ya había en este aparato antes de entrar
   APARATO = 'escuadron5.aparato',
   ESPERA = 4000; // junta varios cambios seguidos en un solo guardado
+
+export class SinGuardar extends Error {
+  code = 'sin-guardar';
+}
 
 // La cuenta del jugador: entrar, salir y mantener igual el progreso de este aparato y el de la nube.
 //   conectar()       da el servicio (firebase.js)
@@ -37,7 +42,10 @@ export function crearCuenta({ conectar, almacen, perfil, puedeReemplazar, alCamb
     alCambiar();
   };
   const marcar = (h) => almacen.guardar(HUELLA, JSON.stringify((huella = h)));
-  const respaldar = (p) => almacen.guardar(RESPALDO, JSON.stringify(p));
+  function respaldar(p, previo) {
+    almacen.guardar(RESPALDO, p ? JSON.stringify(p) : '');
+    almacen.guardar(PREVIO, previo ? '1' : '');
+  }
   function aparato() {
     let id = almacen.leer(APARATO);
     if (!id) almacen.guardar(APARATO, (id = Math.random().toString(36).slice(2, 14)));
@@ -109,6 +117,7 @@ export function crearCuenta({ conectar, almacen, perfil, puedeReemplazar, alCamb
       fase,
       guardado,
       correo: sesion?.correo ?? '',
+      conClave: !!sesion?.conClave,
       respaldo: !!almacen.leer(RESPALDO),
       choque: choque && {
         aqui: resumirProgreso(perfil.leer()),
@@ -120,6 +129,9 @@ export function crearCuenta({ conectar, almacen, perfil, puedeReemplazar, alCamb
     conectarse,
     sincronizar,
     entrar: () => servicio.entrar(),
+    entrarConCorreo: (correo, clave) => servicio.entrarConCorreo(correo, clave),
+    crearConCorreo: (correo, clave) => servicio.crearConCorreo(correo, clave),
+    recuperarClave: (correo) => servicio.recuperarClave(correo),
     // Cada vez que el juego guarda el perfil.
     tocar() {
       cambios++;
@@ -136,9 +148,9 @@ export function crearCuenta({ conectar, almacen, perfil, puedeReemplazar, alCamb
         rev = nube?.rev ?? 0;
       choque = null;
       if (cual === 'nube') {
-        respaldar(perfil.leer());
+        respaldar(perfil.leer(), huella?.uid !== uid);
         perfil.poner(nube ? JSON.parse(nube.perfil) : defProf());
-      } else if (nube) respaldar(JSON.parse(nube.perfil));
+      } else if (nube) respaldar(JSON.parse(nube.perfil), false);
       marcar({ uid, rev, sucio: cual === 'aqui' || !nube, dentro: true });
       return sincronizar();
     },
@@ -146,7 +158,7 @@ export function crearCuenta({ conectar, almacen, perfil, puedeReemplazar, alCamb
     recuperar() {
       const copia = leerJson(RESPALDO);
       if (!copia) return;
-      respaldar(perfil.leer());
+      respaldar(perfil.leer(), false);
       perfil.poner(copia);
       this.tocar();
       poner({});
@@ -156,14 +168,26 @@ export function crearCuenta({ conectar, almacen, perfil, puedeReemplazar, alCamb
       if (this.hayCambios()) await sincronizar();
       await servicio.salir();
     },
-    async borrar() {
+    // Para un aparato ajeno: sale sin dejar el progreso y devuelve el que ya había aquí. Antes se asegura de que
+    // todo esté en la nube; si no lo está, no quita nada y falla.
+    async salirSinDejarNada() {
+      await sincronizar();
+      if (choque || guardado !== 'listo' || huella?.sucio) throw new SinGuardar();
+      const previo = almacen.leer(PREVIO) ? leerJson(RESPALDO) : null;
+      await servicio.salir();
+      marcar(null);
+      respaldar(null, false);
+      perfil.poner(previo ?? defProf());
+      poner({});
+    },
+    async borrar(clave) {
       clearTimeout(reloj);
       reloj = 0;
       await fila;
       const antes = sesion;
       sesion = null; // que nada vuelva a subirse mientras se borra
       try {
-        await servicio.borrarCuenta();
+        await servicio.borrarCuenta(clave);
       } catch (e) {
         sesion = antes;
         throw e;

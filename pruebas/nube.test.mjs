@@ -167,6 +167,38 @@ test('nube: otra persona en el mismo aparato no se queda con el progreso ajeno s
   assert.equal(oroEnNube(nube), 900);
 });
 
+test('nube: en un aparato ajeno, salir quita mi progreso y devuelve el que había', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const nube = crearNube(),
+    pc = aparato(nube, 900),
+    amigo = aparato(nube, 50),
+    vacia = aparato(nube);
+  await pc.entrar();
+  await amigo.entrar();
+  await amigo.cuenta.elegir('nube');
+  amigo.cambiar(1500);
+  await amigo.cuenta.salirSinDejarNada();
+  assert.equal(oroEnNube(nube), 1500);
+  assert.equal(amigo.oro(), 50);
+  assert.equal(amigo.cuenta.estado().respaldo, false);
+  await vacia.entrar();
+  assert.equal(vacia.oro(), 1500);
+  await vacia.cuenta.salirSinDejarNada();
+  assert.equal(vacia.oro(), defProf().gold);
+});
+
+test('nube: en un aparato ajeno sin conexión no se quita nada', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const nube = crearNube(),
+    pc = aparato(nube, 900);
+  await pc.entrar();
+  nube.caida = true;
+  pc.cambiar(1000);
+  await assert.rejects(pc.cuenta.salirSinDejarNada(), { code: 'sin-guardar' });
+  assert.equal(pc.oro(), 1000);
+  assert.equal(pc.cuenta.estado().fase, 'dentro');
+});
+
 test('nube: una versión vieja del juego no baja ni pisa el progreso de una nueva', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const nube = crearNube(),
@@ -208,4 +240,30 @@ test('cuenta: la ventana se abre sola para elegir y se puede dejar para después
   assert.equal(vm.estado().visible, false);
   await vm.entrar();
   assert.match(vm.estado().falla, /ventanas emergentes/);
+});
+
+test('cuenta: con correo se entra, se crea o se pide otra contraseña según el modo', async () => {
+  const hecho = [];
+  const vm = crearCuentaVM({
+    estado: () => ({ fase: 'fuera', guardado: 'pendiente', correo: '', respaldo: false, choque: null }),
+    conectarse() {},
+    entrarConCorreo: async (...a) => Promise.reject((hecho.push(['entrar', ...a]), { code: 'auth/invalid-credential' })),
+    crearConCorreo: async (...a) => hecho.push(['crear', ...a]),
+    recuperarClave: async (...a) => hecho.push(['olvide', ...a]),
+  });
+  vm.abrir();
+  await vm.enviar(' a@b.mx ', 'secreta');
+  assert.match(vm.estado().falla, /no coinciden/);
+  vm.cambiarModo('crear');
+  assert.equal(vm.estado().falla, '');
+  await vm.enviar('a@b.mx', 'secreta');
+  assert.match(vm.estado().aviso, /confirmar/);
+  vm.cambiarModo('olvide');
+  await vm.enviar('a@b.mx');
+  assert.equal(vm.estado().modo, 'entrar');
+  assert.deepEqual(hecho, [
+    ['entrar', 'a@b.mx', 'secreta'],
+    ['crear', 'a@b.mx', 'secreta'],
+    ['olvide', 'a@b.mx'],
+  ]);
 });
