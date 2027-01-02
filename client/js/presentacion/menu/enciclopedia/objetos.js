@@ -7,7 +7,16 @@ import { SLOTMAX, SLOTP0, kindTxt } from '../../../dominio/objetos/equipo.js';
 import { dondeCae } from '../../../dominio/objetos/mundos-objetos.js';
 import { armaDePareja } from '../../../dominio/objetos/parejas/parejas.js';
 import { PESO, PESO_SET } from '../../../dominio/objetos/peso.js';
-import { EXITO_AL_COLOCAR, GEMLV, GEMS, GK, NIVEL_MAX_PIEDRA, SOCK, piedra } from '../../../dominio/objetos/piedras.js';
+import {
+  EXITO_AL_COLOCAR,
+  EXITO_AL_QUITAR,
+  GEMLV,
+  GEMS,
+  GK,
+  NIVEL_MAX_PIEDRA,
+  SOCK,
+  piedra,
+} from '../../../dominio/objetos/piedras.js';
 import { PARTE_REPETIDO, PRECIO_HUECO, PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../../../dominio/objetos/precios.js';
 import { porSegmento } from '../../../dominio/objetos/segmentos.js';
 import { SETS } from '../../../dominio/objetos/sets.js';
@@ -69,7 +78,7 @@ export const calidades = () => {
 
 export const piedras = (s) => {
   return `<p class="in">Las piedras se ponen en el hueco de un objeto y lo mejoran. Solo funcionan cuando llegas a ${W('nivel ' + GEMLV)} en la misión.</p><div class="eg">${GK.map((k) => `<div class="ei" style="--ic:${GEMS[k].c}">${gemSvg(k, 34)}<div><b style="color:${GEMS[k].c}">${GEMS[k].n}</b> <small style="display:inline">· tienes ${s.piedras[k]}</small><small>${piedra(k).d[0].toUpperCase() + piedra(k).d.slice(1)}.</small></div></div>`).join('')}</div>
-<h4>Dónde se consiguen</h4><p>Las sueltan ${jefesConPiedra(W)}. Cada jugador puede recibir una al vencerlos: ${SUERTE_PIEDRA}. En Normal no salen.</p><h4>Cómo se ponen</h4><ul class="steps"><li>En la ${W('Forja')}, toca la piedra y luego el objeto. También puedes hacerlo en Equipo, en «Hueco para piedra». Una piedra por objeto.</li><li>Las piezas de Dragón y de Hielo que no traen hueco lo reciben con oro, en esos mismos lugares: ${PRECIO_HUECO.oro} el primero de cada set y ${Math.round(PRECIO_HUECO.sube * 100)} % más cada siguiente. Siempre sale bien y es para siempre.</li><li>La primera sale bien el ${EXITO_AL_COLOCAR.primera} % de las veces. Cada otro tipo de pieza que ya tenga piedra, la lleves puesta o no, baja ${EXITO_AL_COLOCAR.baja} %: la décima queda en ${EXITO_AL_COLOCAR.primera - 9 * EXITO_AL_COLOCAR.baja} %.</li><li>Puedes llevar hasta 10 piedras, una por tipo de pieza, con un set completo; con objetos que no son de set, hasta 6.</li><li>Si falla, la piedra se pierde y el hueco queda sucio: el objeto conserva sus estadísticas, pero no acepta otra piedra hasta que lo limpies por ${PRECIO_LIMPIAR} de oro.</li><li>Quitar una piedra cuesta ${PRECIO_QUITAR_PIEDRA} de oro. Vuelve entera a tus piedras guardadas.</li><li>El herrero de la Torre del Abismo las sube hasta +${NIVEL_MAX_PIEDRA}, con el mismo oro, materiales y suerte que los objetos. Cada nivel suma 1 % a su efecto (0.1 % la de energía); si falla, baja uno.</li><li>Dos piedras iguales en objetos distintos se suman.</li><li>La ${GEMS.en.n} no le sirve a Kael, porque no usa energía.</li></ul><h4>Objetos que ya traen hueco</h4><p>${Object.keys(
+<h4>Dónde se consiguen</h4><p>Las sueltan ${jefesConPiedra(W)}. Cada jugador puede recibir una al vencerlos: ${SUERTE_PIEDRA}. En Normal no salen.</p><h4>Cómo se ponen</h4><ul class="steps"><li>En la ${W('Forja')}, toca la piedra y luego el objeto. También puedes hacerlo en Equipo, en «Hueco para piedra». Una piedra por objeto.</li><li>Las piezas de Dragón y de Hielo que no traen hueco lo reciben con oro, en esos mismos lugares: ${PRECIO_HUECO.oro} el primero de cada set y ${Math.round(PRECIO_HUECO.sube * 100)} % más cada siguiente. Siempre sale bien y es para siempre.</li><li>La primera sale bien el ${EXITO_AL_COLOCAR.primera} % de las veces. Cada otro tipo de pieza que ya tenga piedra, la lleves puesta o no, baja ${EXITO_AL_COLOCAR.baja} %: la décima queda en ${EXITO_AL_COLOCAR.primera - 9 * EXITO_AL_COLOCAR.baja} %.</li><li>Puedes llevar hasta 10 piedras, una por tipo de pieza, con un set completo; con objetos que no son de set, hasta 6.</li><li>Si falla, la piedra se pierde y el hueco queda sucio: el objeto conserva sus estadísticas, pero no acepta otra piedra hasta que lo limpies por ${PRECIO_LIMPIAR} de oro.</li><li>Sacar una piedra cuesta ${PRECIO_QUITAR_PIEDRA} de oro y es muy arriesgado: el ${100 - EXITO_AL_QUITAR} % de las veces se rompe y la pierdes. Si sale entera, conserva su nivel. El hueco queda libre en los dos casos.</li><li>Antes de colocarlas, el herrero de la Torre del Abismo las sube hasta +${NIVEL_MAX_PIEDRA}, con el mismo oro, materiales y suerte que los objetos. Cada nivel suma 1 % a su efecto (0.1 % la de energía); si falla, baja uno. Una piedra ya puesta no sube de nivel: súbela primero y colócala después.</li><li>Dos piedras iguales en objetos distintos se suman.</li><li>La ${GEMS.en.n} no le sirve a Kael, porque no usa energía.</li></ul><h4>Objetos que ya traen hueco</h4><p>${Object.keys(
     SOCK,
   )
     .map((id) => ITEM[id].n + ' (' + SOCK[id] + ')')

@@ -58,11 +58,14 @@ const panelHtml = (o) =>
 const objetoHtml = ({ ficha: f, siguiente }, elegido) =>
   `<button type="button" class="ig ${f.equipado ? 'eq' : ''} ${f.id === elegido ? 'sel' : ''} ${claseEfectividad(f.estado)} ${siguiente?.sePuede ? 'listo' : ''}" style="--ic:${f.calidad?.c ?? f.it.col}" data-smpon="${f.id}" data-arrastra="${f.id}" title="${f.it.n}${f.mejora ? ' +' + f.mejora : ''} · ${f.tipo} · Nivel ${f.it.lv}${f.equipado ? ' · equipado' : ''}${siguiente?.sePuede ? ' · se puede mejorar' : ''}">${itemSvg(f.it, 38)}<i>Nv ${f.it.lv}</i>${f.mejora ? `<em>+${f.mejora}</em>` : ''}${f.equipado ? '<b>✔</b>' : ''}${barraEfectividad(f)}</button>`;
 const piedraHtml = (o, elegido) =>
-  `<button type="button" class="ig ${o.ref === elegido ? 'sel' : ''} ${o.siguiente?.sePuede ? 'listo' : ''}" style="--ic:${o.c}" data-smpon="${o.ref}" data-arrastra="${o.ref}" title="${o.n}${o.nivel ? ' +' + o.nivel : ''} · ${o.detalle}${o.siguiente?.sePuede ? ' · se puede mejorar' : ''}">${gemSvg(o.gema, 34)}${o.nivel ? `<em>+${o.nivel}</em>` : ''}${o.en ? `<span class="fr-en">${itemSvg(o.en, 18)}</span>` : o.tengo > 1 ? `<i>×${o.tengo}</i>` : ''}</button>`;
-const piedrasHtml = (piedras, elegido) =>
-  piedras.length
+  `<button type="button" class="ig ${o.ref === elegido ? 'sel' : ''} ${o.siguiente?.sePuede ? 'listo' : ''}" style="--ic:${o.c}" data-smpon="${o.ref}" data-arrastra="${o.ref}" title="${o.n}${o.nivel ? ' +' + o.nivel : ''} · ${o.detalle}${o.siguiente?.sePuede ? ' · se puede mejorar' : ''}">${gemSvg(o.gema, 34)}${o.nivel ? `<em>+${o.nivel}</em>` : ''}${o.tengo > 1 ? `<i>×${o.tengo}</i>` : ''}</button>`;
+const piedrasHtml = ({ piedras, hayPuestas }, elegido) =>
+  (piedras.length
     ? `<h4 class="fr-sep">Tus piedras de dragón</h4><div class="igrid">${piedras.map((o) => piedraHtml(o, elegido)).join('')}</div>`
-    : '';
+    : '') +
+  (hayPuestas
+    ? '<small class="fr-nota">Las piedras ya puestas en un objeto no suben de nivel: antes tendrías que sacarlas.</small>'
+    : '');
 const oroHtml = (o) =>
   `<span>Oro: <b>${o.total}</b>${o.deLaMision ? ` <small>(${o.guardado} guardado + ${o.deLaMision} de esta misión)</small>` : ''}</span>`;
 
@@ -71,7 +74,7 @@ function pintar() {
     bajado = document.querySelector('.fr-objetos')?.scrollTop ?? 0;
   abrirVentana(
     TITULO,
-    `<div class="smh">${oroHtml(s.oro)}${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje && !s.resultado ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="fragua"><div class="fr-objetos"><h4>Tus objetos</h4>${s.objetos.length ? `<div class="igrid">${s.objetos.map((o) => objetoHtml(o, s.elegido?.ref)).join('')}</div>` : '<p class="in">Aún no tienes objetos.</p>'}${piedrasHtml(s.piedras, s.elegido?.ref)}<small class="fr-nota">Punto verde: ya lo puedes mejorar.</small></div>${escenaHtml(s.elegido, s.resultado ? (s.resultado.exito ? 'alto' : 'triste') : 'quieto')}<div class="fr-panel">${panelHtml(s.elegido)}${conseguirHtml(s.porConseguir)}</div>${s.resultado ? resultadoHtml(s.resultado) : ''}</div>`,
+    `<div class="smh">${oroHtml(s.oro)}${s.materiales.map((m, i) => `<span>${matSvg(i)} ${m.n}: <b>${m.hay}</b></span>`).join('')}</div>${s.mensaje && !s.resultado ? `<p class="smm">${s.mensaje}</p>` : ''}<div class="fragua"><div class="fr-objetos"><h4>Tus objetos</h4>${s.objetos.length ? `<div class="igrid">${s.objetos.map((o) => objetoHtml(o, s.elegido?.ref)).join('')}</div>` : '<p class="in">Aún no tienes objetos.</p>'}${piedrasHtml(s, s.elegido?.ref)}<small class="fr-nota">Punto verde: ya lo puedes mejorar.</small></div>${escenaHtml(s.elegido, s.resultado ? (s.resultado.exito ? 'alto' : 'triste') : 'quieto')}<div class="fr-panel">${panelHtml(s.elegido)}${conseguirHtml(s.porConseguir)}</div>${s.resultado ? resultadoHtml(s.resultado) : ''}</div>`,
   );
   document.querySelector('.fr-objetos').scrollTop = bajado;
 }

@@ -1,6 +1,6 @@
 import { ITEM, ITEMS } from '../objetos/catalogo.js';
 import { KIND } from '../objetos/equipo.js';
-import { EXITO_AL_COLOCAR, GK, NIVEL_MAX_PIEDRA, SOCK, codigoPiedra, piedra } from '../objetos/piedras.js';
+import { EXITO_AL_COLOCAR, EXITO_AL_QUITAR, GK, NIVEL_MAX_PIEDRA, SOCK, codigoPiedra, piedra } from '../objetos/piedras.js';
 import { PRECIO_HUECO, PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../objetos/precios.js';
 
 // Piedras de dragón del jugador. En el perfil:
@@ -80,11 +80,14 @@ function pagando(p, id, estado, precio, hacer) {
   hacer();
   return { ok: true, falta: 0 };
 }
-// La piedra vuelve entera, con su nivel, a las guardadas.
-export const quitarPiedra = (p, id) =>
-  pagando(p, id, 'puesta', PRECIO_QUITAR_PIEDRA, () => {
-    guardarPiedra(p, p.sk[id]);
-    delete p.sk[id];
-  });
+// Prueba suerte: la piedra vuelve con su nivel a las guardadas o se rompe. El hueco queda libre en los dos casos.
+export function quitarPiedra(p, id, azar = Math.random) {
+  const exito = azar() * 100 < EXITO_AL_QUITAR,
+    pago = pagando(p, id, 'puesta', PRECIO_QUITAR_PIEDRA, () => {
+      if (exito) guardarPiedra(p, p.sk[id]);
+      delete p.sk[id];
+    });
+  return { ...pago, exito: pago.ok && exito };
+}
 export const abrirHueco = (p, id) => pagando(p, id, 'cerrado', precioHueco(p, id), () => (p.hue[id] = 1));
 export const limpiarHueco = (p, id) => pagando(p, id, 'sucio', PRECIO_LIMPIAR, () => delete p.suc[id]);

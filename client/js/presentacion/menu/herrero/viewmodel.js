@@ -119,13 +119,12 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
       siguiente: siguienteDe(nivel, hay),
     };
   }
-  const piedraVista = ({ ref, piedra: g, en, tengo }, hay) => ({
+  const piedraVista = ({ ref, piedra: g, tengo }, hay) => ({
     ref,
     gema: g.k,
     n: GEMS[g.k].n,
     c: g.c,
-    detalle: en ? `Puesta en ${ITEM[en].n}` : `Guardada${tengo > 1 ? ` · tienes ${tengo} iguales y mejoras una` : ''}`,
-    en: en ? ITEM[en] : null,
+    detalle: `Guardada${tengo > 1 ? ` · tienes ${tengo} iguales y mejoras una` : ''}`,
     tengo,
     nivel: g.nivel,
     reparar: null,
@@ -156,6 +155,7 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
         porConseguir: porConseguir(puesto ? [puesto] : [...objetos, ...piedras], fueraDeLaMochila(p, gasto)),
         objetos,
         piedras,
+        hayPuestas: Object.keys(p.sk).length > 0,
       };
     },
     // Vuelve a empezar con la casilla vacía. Si se cerró a media forja, dice cómo quedó.
@@ -196,7 +196,7 @@ export function crearHerreroVM({ leer, guardar, leerMision }) {
         tomado = conseguido(),
         r = g ? mejorarPiedra(p, ref, gasto, tomado) : mejorar(p, ref, gasto, tomado);
       if (!r) return null;
-      if (g) elegido = r.ref; // una piedra guardada cambia de referencia con su nivel
+      if (g) elegido = r.ref; // una piedra cambia de referencia con su nivel
       guardar();
       const cosa = g ? { gema: g.k, n: GEMS[g.k].n } : { it: ITEM[ref], n: ITEM[ref].n };
       fase = 'forjando';
