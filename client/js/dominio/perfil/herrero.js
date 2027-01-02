@@ -106,30 +106,22 @@ export function mejorar(p, id, gasto, conseguido, azar = Math.random) {
   return r;
 }
 
-// Las piedras de dragón se mejoran igual y cuestan lo mismo que los objetos. Cada una se nombra con una referencia,
-// porque puede estar guardada ('guardada:fu3') o puesta en un objeto ('puesta:filo').
+// Las piedras de dragón se mejoran igual y cuestan lo mismo que los objetos, pero solo las guardadas: la que está puesta
+// hay que sacarla antes (pedido de Francisco). Su referencia, 'guardada:fu3', la distingue del id de un objeto.
 const refGuardada = (codigo) => 'guardada:' + codigo;
 export function piedraDeRef(p, ref) {
   const [donde, x] = String(ref).split(':');
-  if (donde === 'puesta') return piedra(p.sk[x]);
   return donde === 'guardada' && p.gm[x] > 0 ? piedra(x) : null;
 }
-// Todas las del jugador: [{ ref, piedra, en: id del objeto que la lleva o '', tengo }]. Primero las puestas.
-export const piedrasPorMejorar = (p) => [
-  ...Object.keys(p.sk).map((id) => ({ ref: 'puesta:' + id, piedra: piedra(p.sk[id]), en: id, tengo: 1 })),
-  ...guardadas(p).map((g) => ({ ref: refGuardada(g.codigo), piedra: piedra(g.codigo), en: '', tengo: g.tengo })),
-];
-// Como `mejorar`, para una sola piedra. `ref` es la nueva referencia: una guardada la cambia al cambiar de nivel.
+// Las que se pueden mejorar: [{ ref, piedra, tengo }].
+export const piedrasPorMejorar = (p) =>
+  guardadas(p).map((g) => ({ ref: refGuardada(g.codigo), piedra: piedra(g.codigo), tengo: g.tengo }));
+// Como `mejorar`, para una sola piedra. `ref` es la nueva referencia, porque cambia con el nivel.
 export function mejorarPiedra(p, ref, gasto, conseguido, azar = Math.random) {
   const antes = piedraDeRef(p, ref),
     r = antes && forjar(p, antes.nivel, gasto, conseguido, azar);
   if (!r) return null;
-  const [donde, x] = ref.split(':'),
-    codigo = codigoPiedra(antes.k, r.nivel);
-  if (donde === 'puesta') {
-    p.sk[x] = codigo;
-    return { ...r, ref };
-  }
+  const codigo = codigoPiedra(antes.k, r.nivel);
   guardarPiedra(p, antes.codigo, -1);
   guardarPiedra(p, codigo);
   return { ...r, ref: refGuardada(codigo) };

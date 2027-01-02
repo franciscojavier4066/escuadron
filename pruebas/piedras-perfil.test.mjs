@@ -75,13 +75,21 @@ test('piedras: si falla se pierde, el objeto sigue y el hueco no acepta otra has
   assert.deepEqual([p.gold, p.suc, aviso.preguntar('colocar', 'filo', 'fu')], [0, {}, true]);
 });
 
-test('piedras: quitar cuesta 400 y la devuelve con su nivel', () => {
+test('piedras: sacarla cuesta 400; 30 % sale con su nivel y si no se rompe, con el hueco libre', () => {
   const { p, aviso } = con({ sk: { filo: 'vi4' }, gold: 399 });
   aviso.preguntar('quitar', 'filo');
   assert.deepEqual([aviso.estado().precio, aviso.estado().falta, aviso.aceptar()], [400, 1, null]);
   p.gold = 1000;
-  assert.match(aviso.aceptar().mensaje, /Piedra de vida \+4/);
-  assert.deepEqual([p.gold, p.sk, p.gm.vi4], [600, {}, 1]);
+  assert.deepEqual([aviso.estado().riesgo.exito, aviso.estado().riesgo.falla], [30, 70]);
+  siempre(0.29);
+  assert.deepEqual(aviso.aceptar(), { exito: true });
+  assert.deepEqual([p.gold, p.sk, p.gm.vi4, aviso.aceptar()], [600, {}, 1, null]);
+  p.sk.filo = 'vi4';
+  aviso.preguntar('quitar', 'filo');
+  siempre(0.3);
+  assert.deepEqual(aviso.aceptar(), { exito: false });
+  assert.match(aviso.estado().texto, /Perdiste Piedra de vida \+4/);
+  assert.deepEqual([p.gold, p.sk, p.suc, p.gm.vi4], [200, {}, {}, 1], 'la rota no vuelve');
 });
 
 test('piedras: cada tipo de pieza que ya tiene piedra baja 5 % la suerte, puesta o no', () => {
@@ -152,14 +160,14 @@ test('sección de piedras: muestra tus objetos con hueco y pide elegir antes la 
   assert.equal(seccion.estado().elegida, null);
 });
 
-test('herrero: mejora una piedra guardada o puesta, cobra como un objeto y al fallar baja uno', () => {
-  const { p, puerto } = con({ gm: { fu: 2 }, sk: { filo: 'en2' } }),
+test('herrero: mejora una piedra guardada pero no una puesta, cobra como un objeto y al fallar baja uno', () => {
+  const { p, puerto } = con({ gm: { fu: 2, en2: 1 }, sk: { filo: 'en2' } }),
     vm = enLaTorre(puerto);
   assert.deepEqual(
     vm.estado().piedras.map((x) => [x.ref, x.nivel, x.siguiente.exito]),
     [
-      ['puesta:filo', 2, 80],
       ['guardada:fu', 0, 100],
+      ['guardada:en2', 2, 80],
     ],
   );
   vm.poner('guardada:fu');
@@ -174,10 +182,11 @@ test('herrero: mejora una piedra guardada o puesta, cobra como un objeto y al fa
   assert.deepEqual([vm.estado().resultado.n, vm.estado().resultado.nivel], ['Piedra de furia', 1]);
   vm.seguir();
   assert.equal(vm.estado().elegido.ref, 'guardada:fu1', 'sigue en la casilla');
-  vm.poner('puesta:filo');
+  assert.deepEqual([vm.poner('puesta:filo'), vm.mejorar('puesta:filo'), vm.estado().hayPuestas], [false, null, true]);
+  vm.poner('guardada:en2');
   siempre(0.99);
-  assert.equal(vm.mejorar('puesta:filo').exito, false);
-  assert.deepEqual([p.sk.filo, p.gold], ['en1', 4350]);
+  assert.equal(vm.mejorar('guardada:en2').exito, false);
+  assert.deepEqual([p.sk.filo, p.gm.en1, p.gm.en2, p.gold], ['en2', 1, undefined, 4350]);
   vm.revelar();
   assert.equal(vm.estado().resultado.cambios[0].diferencia, '-0.1 %');
 });
