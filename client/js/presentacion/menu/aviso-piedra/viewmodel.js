@@ -1,9 +1,16 @@
 import { ITEM } from '../../../dominio/objetos/catalogo.js';
 import { EXITO_AL_COLOCAR, GEMLV, piedra } from '../../../dominio/objetos/piedras.js';
 import { PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../../../dominio/objetos/precios.js';
-import { abrirHueco, colocarPiedra, huecoDe, limpiarHueco, precioHueco, quitarPiedra } from '../../../dominio/perfil/piedras.js';
-
-const EXITO = Math.round(EXITO_AL_COLOCAR * 100);
+import {
+  abrirHueco,
+  colocarPiedra,
+  exitoAlColocar,
+  huecoDe,
+  limpiarHueco,
+  piedrasJunto,
+  precioHueco,
+  quitarPiedra,
+} from '../../../dominio/perfil/piedras.js';
 
 // Lo que se pregunta antes de hacer algo con una piedra. `estado` es cómo debe estar el hueco y `precio()`, lo que cobra.
 const PREGUNTAS = {
@@ -11,7 +18,10 @@ const PREGUNTAS = {
     estado: 'libre',
     precio: () => 0,
     titulo: '¿Colocar la piedra?',
-    texto: () => '',
+    texto: (it, g, junto) =>
+      junto
+        ? `Tu equipo ya tiene piedra en ${junto === 1 ? 'otro tipo' : `otros ${junto} tipos`} de pieza: cada uno baja ${EXITO_AL_COLOCAR.baja} % la suerte.`
+        : '',
   },
   quitar: {
     estado: 'puesta',
@@ -52,6 +62,7 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
       it = ITEM[id],
       g = piedra(codigo),
       precio = Q.precio(leer(), id),
+      exito = exitoAlColocar(leer(), id),
       falta = Math.max(0, precio - leer().gold);
     return {
       fase: 'pregunta',
@@ -59,14 +70,14 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
       titulo: Q.titulo,
       it,
       piedra: g,
-      texto: Q.texto(it, g),
+      texto: Q.texto(it, g, piedrasJunto(leer(), id)),
       riesgo:
         tipo === 'colocar'
           ? {
-              exito: EXITO,
-              falla: 100 - EXITO,
+              exito,
+              falla: 100 - exito,
               siSale: `${it.n} gana: ${g.d}, desde el nivel ${GEMLV} de la misión.`,
-              siFalla: `La piedra se rompe y la pierdes. ${it.n} sigue siendo tuyo y conserva sus estadísticas, pero no acepta otra piedra hasta que pagues ${PRECIO_LIMPIAR} de oro para limpiarlo.`,
+              siFalla: `Pierdes la piedra. ${it.n} conserva sus estadísticas, pero no acepta otra hasta que pagues ${PRECIO_LIMPIAR} de oro para limpiarlo.`,
             }
           : null,
       precio,

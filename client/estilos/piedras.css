@@ -185,6 +185,9 @@
   .ap-dibujo {
     margin: 4px 0;
   }
+  .ap-caja p {
+    margin: 4px 0;
+  }
   .ap-dibujo svg {
     width: 36px;
     height: 36px;
