@@ -8,6 +8,18 @@ const GUARDADO = {
 // Lo que responde Google al entrar o al borrar la cuenta.
 const CERRO = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'];
 const FALLAS = {
+  'sin-guardar': 'Tu progreso todavía no está guardado en la nube, así que no quitamos nada. Inténtalo otra vez en un momento.',
+  'auth/invalid-credential': 'El correo o la contraseña no coinciden.',
+  'auth/wrong-password': 'El correo o la contraseña no coinciden.',
+  'auth/user-not-found': 'El correo o la contraseña no coinciden.',
+  'auth/missing-password': 'Escribe tu contraseña.',
+  'auth/invalid-email': 'Revisa el correo: no está bien escrito.',
+  'auth/missing-email': 'Escribe tu correo.',
+  'auth/email-already-in-use': 'Ese correo ya tiene cuenta. Entra con tu contraseña o con Google.',
+  'auth/weak-password': 'Usa una contraseña de 6 caracteres o más.',
+  'auth/password-does-not-meet-requirements': 'Usa una contraseña más larga o con letras y números.',
+  'auth/too-many-requests': 'Fueron muchos intentos. Espera unos minutos y prueba otra vez.',
+  'auth/operation-not-allowed': 'Entrar con correo todavía no está activado. Por ahora usa Google.',
   'auth/popup-blocked':
     'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes de esta página e inténtalo otra vez.',
   'auth/network-request-failed': 'No hay conexión. Inténtalo otra vez en un momento.',
@@ -29,13 +41,16 @@ export function crearCuentaVM(cuenta) {
   let abierta = false,
     despues = false, // dejó la elección para más tarde
     borrando = false,
+    saliendo = false, // pregunta si el aparato es suyo
+    modo = 'entrar', // entrar, crear u olvide
+    aviso = '',
     ocupado = false,
     falla = '';
 
   async function intentar(f) {
     if (ocupado) return;
     ocupado = true;
-    falla = '';
+    falla = aviso = '';
     try {
       await f();
     } catch (e) {
@@ -65,32 +80,67 @@ export function crearCuentaVM(cuenta) {
         elegir,
         visible: abierta || (!!elegir && !despues),
         copia: s.respaldo && s.fase === 'dentro' && !elegir,
+        conClave: s.conClave,
         borrando,
+        saliendo,
+        modo,
+        aviso,
         ocupado,
         falla,
       };
     },
     abrir() {
       abierta = true;
-      despues = borrando = false;
-      falla = '';
+      despues = borrando = saliendo = false;
+      falla = aviso = '';
+      modo = 'entrar';
       cuenta.conectarse();
     },
     cerrar() {
       if (cuenta.estado().choque) despues = true;
-      abierta = borrando = false;
+      abierta = borrando = saliendo = false;
     },
     entrar: () => intentar(cuenta.entrar),
-    salir: () => intentar(() => cuenta.salir()),
+    cambiarModo(m) {
+      modo = m;
+      falla = aviso = '';
+    },
+    enviar: (correo, clave) =>
+      intentar(async () => {
+        const c = correo.trim();
+        if (modo === 'crear') {
+          await cuenta.crearConCorreo(c, clave);
+          aviso = `Cuenta creada. Te mandamos un mensaje a ${c} para confirmar que es tuyo; revisa también el correo no deseado.`;
+        } else if (modo === 'entrar') await cuenta.entrarConCorreo(c, clave);
+        else {
+          await cuenta.recuperarClave(c);
+          modo = 'entrar';
+          aviso = `Si ${c} tiene cuenta, te llegará un enlace para cambiar la contraseña. Revisa también el correo no deseado.`;
+        }
+      }),
+    preguntarSalir(si) {
+      saliendo = si;
+      falla = aviso = '';
+    },
+    // `dejar`: si el progreso se queda en este aparato.
+    salir: (dejar) =>
+      intentar(async () => {
+        await (dejar ? cuenta.salir() : cuenta.salirSinDejarNada());
+        saliendo = false;
+        modo = 'entrar';
+        aviso = dejar
+          ? 'Saliste. Tu progreso sigue también en este dispositivo.'
+          : 'Saliste y quitamos tu progreso de este dispositivo.';
+      }),
     elegir: (cual) => intentar(() => cuenta.elegir(cual)),
     recuperar: () => cuenta.recuperar(),
     preguntarBorrar(si) {
       borrando = si;
-      falla = '';
+      falla = aviso = '';
     },
-    borrar: () =>
+    borrar: (clave) =>
       intentar(async () => {
-        await cuenta.borrar();
+        await cuenta.borrar(clave);
         borrando = false;
       }),
     // Al volver al menú se pregunta otra vez, y se revisa si hay algo nuevo de otro aparato.

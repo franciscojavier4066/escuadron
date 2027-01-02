@@ -57,9 +57,36 @@
 .ct-caja .ct-falla {
   color: #fca5a5;
 }
-.ct-borrar {
-  margin-top: 14px;
-  font-size: 13px;
+.ct-caja .ct-bien {
+  color: #86efac;
+}
+.ct-caja form {
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto;
+  text-align: left;
+}
+.ct-caja form .f {
+  margin: 0;
+}
+/* 16 px: con letra más chica, el iPhone acerca la página al tocar el campo. */
+.ct-caja input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff33;
+  border-radius: 10px;
+  background: #060918;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.ct-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  justify-content: center;
 }
 @media (max-height: 500px) {
   .ct-caja {
