@@ -1,4 +1,4 @@
-import { GEMLV } from '../../../dominio/objetos/piedras.js';
+import { EXITO_AL_QUITAR, GEMLV } from '../../../dominio/objetos/piedras.js';
 import { PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../../../dominio/objetos/precios.js';
 import { alPulsar } from '../../comun/clics.js';
 import { $ } from '../../comun/dom.js';
@@ -22,7 +22,7 @@ const casilla = (f, elegido) =>
 // Los botones solo preguntan: el aviso con el riesgo y el precio está en piedras/.
 const HUECO = {
   puesta: (id, { piedra: g }) =>
-    `${gemSvg(g.k, 18)}<b style="color:${g.c}">${g.n}</b><span>${g.d} (desde nivel ${GEMLV})</span><button type="button" data-unsock="${id}">Quitar · ${PRECIO_QUITAR_PIEDRA} oro</button>`,
+    `${gemSvg(g.k, 18)}<b style="color:${g.c}">${g.n}</b><span>${g.d} (desde nivel ${GEMLV})</span><button type="button" data-unsock="${id}">Sacar · ${PRECIO_QUITAR_PIEDRA} oro · ${100 - EXITO_AL_QUITAR} % se rompe</button>`,
   sucio: (id) =>
     `<span class="eft nula">Hueco sucio: se rompió una piedra</span><button type="button" data-limpia="${id}">Limpiar · ${PRECIO_LIMPIAR} oro</button>`,
   cerrado: (id, { precio }) =>

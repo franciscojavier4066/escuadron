@@ -16,7 +16,7 @@ const riesgoHtml = (r) =>
 const preguntaHtml = (s) =>
   `<h2 id="avisoPiedraT">${s.titulo}</h2>${dibujoHtml(s)}${s.texto ? `<p>${s.texto}</p>` : ''}${s.riesgo ? riesgoHtml(s.riesgo) : ''}${s.precio ? `<p class="ap-precio">Cuesta <b>${s.precio} de oro</b>.${s.falta ? ` <span>Te faltan ${s.falta}.</span>` : ''}</p>` : ''}<div class="rowc"><button type="button" class="btn" data-cancelar="1">Cancelar</button><button type="button" class="btn pri" data-aceptar="1" ${s.falta ? 'disabled' : ''}>Aceptar</button></div>`;
 const resultadoHtml = (s) =>
-  `<div class="ap-final ${s.exito ? 'bien' : 'mal'}" role="alert">${dibujoHtml(s)}<h2 id="avisoPiedraT">${s.exito ? '¡COLOCADA!' : '¡SE ROMPIÓ LA PIEDRA!'}</h2><p>${s.texto}</p></div><div class="rowc"><button type="button" class="btn pri" data-cancelar="1">Continuar</button></div>`;
+  `<div class="ap-final ${s.exito ? 'bien' : 'mal'}" role="alert">${dibujoHtml(s)}<h2 id="avisoPiedraT">${s.titulo}</h2><p>${s.texto}</p></div><div class="rowc"><button type="button" class="btn pri" data-cancelar="1">Continuar</button></div>`;
 
 function pintar() {
   const s = vm.estado(),

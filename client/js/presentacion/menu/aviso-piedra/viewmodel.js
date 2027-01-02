@@ -1,5 +1,5 @@
 import { ITEM } from '../../../dominio/objetos/catalogo.js';
-import { EXITO_AL_COLOCAR, GEMLV, piedra } from '../../../dominio/objetos/piedras.js';
+import { EXITO_AL_COLOCAR, EXITO_AL_QUITAR, GEMLV, piedra } from '../../../dominio/objetos/piedras.js';
 import { PRECIO_LIMPIAR, PRECIO_QUITAR_PIEDRA } from '../../../dominio/objetos/precios.js';
 import {
   abrirHueco,
@@ -22,15 +22,38 @@ const PREGUNTAS = {
       junto
         ? `Tu equipo ya tiene piedra en ${junto === 1 ? 'otro tipo' : `otros ${junto} tipos`} de pieza: cada uno baja ${EXITO_AL_COLOCAR.baja} % la suerte.`
         : '',
+    riesgo: (it, g, p) => ({
+      exito: exitoAlColocar(p, it.id),
+      siSale: `${it.n} gana: ${g.d}, desde el nivel ${GEMLV} de la misión. Ya puesta no sube de nivel, y al sacarla se rompe el ${100 - EXITO_AL_QUITAR} % de las veces.`,
+      siFalla: `Pierdes la piedra. ${it.n} conserva sus estadísticas, pero no acepta otra hasta que pagues ${PRECIO_LIMPIAR} de oro para limpiarlo.`,
+    }),
+    hacer: (p, id, codigo) => colocarPiedra(p, id, codigo),
+    final: (it, g, exito) =>
+      exito
+        ? ['¡COLOCADA!', `${g.n} ya está en ${it.n}: ${g.d}, desde el nivel ${GEMLV}.`]
+        : [
+            '¡SE ROMPIÓ LA PIEDRA!',
+            `Perdiste ${g.n}. ${it.n} sigue dando sus estadísticas, pero hay que limpiarlo por ${PRECIO_LIMPIAR} de oro para ponerle otra.`,
+          ],
   },
   quitar: {
     estado: 'puesta',
     precio: () => PRECIO_QUITAR_PIEDRA,
-    titulo: '¿Quitar la piedra?',
-    texto: (it, g) =>
-      `${g.n} sale entera de ${it.n} y vuelve a tus piedras guardadas. Para ponerla otra vez, en este objeto o en otro, tendrás que arriesgarte de nuevo.`,
-    hacer: quitarPiedra,
-    hecho: (it, g) => `Quitaste ${g.n} de ${it.n} por ${PRECIO_QUITAR_PIEDRA} de oro.`,
+    titulo: '¿Sacar la piedra?',
+    texto: () => '',
+    riesgo: (it, g) => ({
+      exito: EXITO_AL_QUITAR,
+      siSale: `${g.n} vuelve entera a tus piedras guardadas.`,
+      siFalla: `La piedra se rompe y la pierdes. ${it.n} queda con el hueco libre.`,
+    }),
+    hacer: (p, id) => {
+      const r = quitarPiedra(p, id);
+      return r.ok ? r : null;
+    },
+    final: (it, g, exito) =>
+      exito
+        ? ['¡SALIÓ ENTERA!', `${g.n} vuelve a tus piedras guardadas.`]
+        : ['¡SE ROMPIÓ LA PIEDRA!', `Perdiste ${g.n}. ${it.n} quedó con el hueco libre: ya puede recibir otra.`],
   },
   limpiar: {
     estado: 'sucio',
@@ -62,7 +85,7 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
       it = ITEM[id],
       g = piedra(codigo),
       precio = Q.precio(leer(), id),
-      exito = exitoAlColocar(leer(), id),
+      riesgo = Q.riesgo?.(it, g, leer()),
       falta = Math.max(0, precio - leer().gold);
     return {
       fase: 'pregunta',
@@ -71,15 +94,7 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
       it,
       piedra: g,
       texto: Q.texto(it, g, piedrasJunto(leer(), id)),
-      riesgo:
-        tipo === 'colocar'
-          ? {
-              exito,
-              falla: 100 - exito,
-              siSale: `${it.n} gana: ${g.d}, desde el nivel ${GEMLV} de la misión.`,
-              siFalla: `Pierdes la piedra. ${it.n} conserva sus estadísticas, pero no acepta otra hasta que pagues ${PRECIO_LIMPIAR} de oro para limpiarlo.`,
-            }
-          : null,
+      riesgo: riesgo ? { ...riesgo, falla: 100 - riesgo.exito } : null,
       precio,
       falta,
     };
@@ -97,30 +112,24 @@ export function crearAvisoPiedraVM({ leer, guardar }) {
       return true;
     },
     cancelar: cerrar,
-    // Devuelve { exito } al colocar (el resultado queda a la vista) o { mensaje } en lo demás; null si no se pudo.
+    // Devuelve { exito } si había riesgo (el resultado queda a la vista) o { mensaje } en lo demás; null si no se pudo.
     aceptar() {
       if (!abierto || resultado) return null;
       const { tipo, id, codigo } = abierto,
         Q = PREGUNTAS[tipo],
         it = ITEM[id],
         g = piedra(codigo);
-      if (tipo !== 'colocar') {
+      if (!Q.riesgo) {
         const precio = Q.precio(leer(), id);
         if (!Q.hacer(leer(), id).ok) return null;
         cerrar();
         guardar();
         return { mensaje: Q.hecho(it, g, precio) };
       }
-      const r = colocarPiedra(leer(), id, codigo);
+      const r = Q.hacer(leer(), id, codigo);
       if (!r) return null;
-      resultado = {
-        exito: r.exito,
-        it,
-        piedra: g,
-        texto: r.exito
-          ? `${g.n} ya está en ${it.n}: ${g.d}, desde el nivel ${GEMLV}.`
-          : `Perdiste ${g.n}. ${it.n} sigue dando sus estadísticas, pero hay que limpiarlo por ${PRECIO_LIMPIAR} de oro para ponerle otra.`,
-      };
+      const [titulo, texto] = Q.final(it, g, r.exito);
+      resultado = { exito: r.exito, it, piedra: g, sale: tipo === 'quitar', titulo, texto };
       guardar();
       return { exito: r.exito };
     },
